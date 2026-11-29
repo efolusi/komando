@@ -37,4 +37,4 @@ Jika ada server di grup yang dilindungi dan recipe itu mengubah server, komando 
 
 ## Di command line
 
-`komando recipe run restart-nginx @production` melakukan hal yang sama.
+`komando snippet exec restart-nginx @production` melakukan hal yang sama.

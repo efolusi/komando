@@ -34,7 +34,7 @@ Dengan komando 0.15.0 dan yang lebih baru, read key juga dijauhkan dari jaringan
 
 ### Yang butuh Network checks
 
-- **Certificates** (`komando cert check`) dan pemeriksaan jaringan (`komando net`), yang menjangkau jaringan dari server.
+- **Certificates** dan pemeriksaan jaringan, yang menjangkau jaringan dari server dan di komputer dijalankan dengan `komando host ssh exec`.
 - Menjalankan resep selain health dan disk dari Shortcuts.
 
 Tanpa Network checks, pemeriksaan seperti itu berhenti dan memberi tahu, dengan pesan dari komando sendiri. Tidak ada yang berjalan.
@@ -84,7 +84,7 @@ Jawaban yang sangat besar, di atas 16 MB, dipotong supaya tidak memenuhi memori 
 
 Tab **Agent** bekerja seperti di Mac (lihat [Agen](guide:agent)), dengan ☐ **Allow changes**. **Allow Once** meminta Face ID dulu. **Stop** mengakhiri giliran agen, dan pesan terbaru tetap terlihat. Sampai Anda menyimpan key di Settings, tab ini menulis "Add your Anthropic API key in Settings first."
 
-Sebagian pembacaan bisa menjangkau alamat lain di internet: `komando net`, `komando cert check`, dan perintah server yang memakai alat jaringan seperti `curl`. Agen bertanya sebelum menjalankan salah satunya, dengan kartu yang sama seperti perubahan. Dengan ☐ **Allow changes** mati, agen tidak menjalankannya.
+Sebagian pembacaan bisa menjangkau alamat lain di internet: perintah server yang memakai alat jaringan seperti `curl`. Agen bertanya sebelum menjalankan salah satunya, dengan kartu yang sama seperti perubahan. Dengan ☐ **Allow changes** mati, agen tidak menjalankannya.
 
 ## Settings
 

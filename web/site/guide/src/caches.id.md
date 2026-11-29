@@ -36,4 +36,4 @@ Pada cache yang dilindungi, satu pertanyaan sebelum perubahan itu adalah satu-sa
 
 ## Di command line
 
-`komando cache keys sessions 'session:*'` dan `komando cache get sessions KEY` melakukan hal yang sama.
+`komando cache redis raw sessions -- KEYS 'session:*'` dan `komando cache redis raw sessions -- GET KEY` melakukan hal yang sama.

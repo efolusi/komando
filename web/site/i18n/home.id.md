@@ -55,7 +55,7 @@ The Indonesian copy of `index.html`, in its order. Each block names the English 
 - h2: komando menangani rahasia, output, dan riwayat dengan cara yang sama di setiap mesin.
 - card 1, "komando's keychain holds every secret": Keychain komando menyimpan setiap rahasia. Kata sandi tetap di keychain terenkripsi milik komando atau di password manager Anda sendiri. Agen yang dikenali komando mendapat hasilnya, tidak pernah rahasianya.
 - card 2, "Every komando answer as text or JSON": Setiap jawaban komando dalam teks atau JSON. Orang membaca teks biasa. Skrip, job CI, dan agen menambahkan -o json dan mendapat jawaban yang sama sebagai data yang bisa diolah.
-- card 3, "An audit log of every command": Log audit untuk setiap perintah. (command: komando audit)
+- card 3, "An audit log of every command": Log audit untuk setiap perintah. (command: komando audit list)
 - card 4, "One komando binary, clients built in": Satu binary komando, klien sudah di dalamnya. Klien SSH, database, dan VPN-nya sendiri sudah terpasang, dalam satu file.
 
 ## Agent

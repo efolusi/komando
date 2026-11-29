@@ -44,10 +44,10 @@ Update security juga akan tampil di Home. {coming:home-updates}
 
 ## Baris System
 
-Dengan komando 0.15.0 dan yang lebih baru, baris **System** di sini dibaca dengan `komando facts web-1 --only system`, dan Overview server membaca **Right now**, **System**, dan **Up for** dengan cara yang sama, juga di server yang dilindungi. Bila server tidak memberi nama atau uptime, barisnya menulis "Unknown".
+Dengan komando 0.15.0 dan yang lebih baru, baris **System** di sini dibaca dengan `komando snippet exec facts-only web-1`, dan Overview server membaca **Right now**, **System**, dan **Up for** dengan cara yang sama, juga di server yang dilindungi. Bila server tidak memberi nama atau uptime, barisnya menulis "Unknown".
 
 Bila komando tidak bisa membacanya, barisnya menulis "Not read", dengan satu baris di bawah kartu yang menjelaskan sebabnya. Update Anda tidak terpengaruh, dan Anda tetap bisa memasangnya. Dengan komando yang lebih lama, Mac memakai skrip kecil yang hanya membaca, dan server yang dilindungi bisa menolaknya: barisnya lalu menulis "Not read" dengan alasan dari komando.
 
 ## Di command line
 
-`komando pkg security web-1`, `komando pkg upgradable web-1`, `komando pkg upgrade web-1 --security`, dan `komando reboot web-1` melakukan hal yang sama.
+`komando pkg security web-1`, `komando pkg upgradable web-1`, `komando pkg upgrade web-1 --security`, dan `komando host ssh exec web-1 --sudo -- reboot` melakukan hal yang sama.

@@ -78,12 +78,12 @@ export const oneCommand = {
   ledeHtml: 'Agen AI Anda mendapat jangkauan yang sama tanpa pernah melihat <strong>satu kata sandi pun</strong>.',
   swapLabel: 'Alat yang Anda pakai sekarang dan baris komando yang mengerjakan hal yang sama',
   swap: [
-    ['ssh', 'komando exec web-1 -- uptime'],
-    ['psql', 'komando db schema prod-db users'],
-    ['redis-cli', 'komando cache get prod-redis session:42'],
-    ['aws s3 ls', 'komando storage list backups 2026/'],
-    ['kubectl', 'komando cluster status prod-k8s'],
-    ['wg-quick', 'komando vpn up office'],
+    ['ssh', 'komando host ssh exec web-1 -- uptime'],
+    ['psql', 'komando database postgres query prod-db "select id, email from users limit 2"'],
+    ['redis-cli', 'komando cache redis raw prod-redis -- GET session:42'],
+    ['aws s3 ls', 'komando storage s3 object list backups 2026/'],
+    ['kubectl', 'komando cluster kubernetes raw prod-k8s -- get nodes'],
+    ['wg-quick', 'komando vpn wireguard start office'],
   ],
   agentsHtml: 'komando mengenali agen AI di atas dengan sendirinya. Untuk agen lain, setel <code>KOMANDO_AGENT=1</code>.',
   agents: [
@@ -123,7 +123,7 @@ export const safety = {
   rows: [
     ['Lihat dulu', '<span class="nw">hanya-baca</span> secara default'],
     ['Tanya dulu', 'target yang dilindungi'],
-    ['Cek catatannya', '<code>komando audit verify</code>'],
+    ['Cek catatannya', '<code>komando audit check</code>'],
   ],
   link: 'Lihat apa yang gratis dan apa yang akan datang',
 };
@@ -136,7 +136,7 @@ export const features = {
     { icon: 'code', screen: 'output', title: 'Setiap jawaban komando dalam teks atau JSON',
       bodyHtml: 'Orang membaca teks biasa. Skrip, job CI, dan agen menambahkan -o json dan mendapat jawaban yang sama sebagai data yang bisa diolah.' },
     { icon: 'file-text', screen: 'audit', title: 'Log audit untuk setiap perintah',
-      bodyHtml: '<code>komando audit</code> mencantumkan apa yang dijalankan dan oleh siapa. <code>komando audit verify</code> memeriksa bahwa tidak ada yang mengubah catatannya.' },
+      bodyHtml: '<code>komando audit list</code> mencantumkan apa yang dijalankan dan oleh siapa. <code>komando audit check</code> memeriksa bahwa tidak ada yang mengubah catatannya.' },
     { icon: 'package', screen: 'clients', title: 'Satu binary komando, klien sudah di dalamnya',
       bodyHtml: 'Klien SSH, database, dan VPN-nya sendiri sudah terpasang, dalam satu file.' },
   ],

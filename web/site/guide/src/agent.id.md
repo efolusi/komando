@@ -28,14 +28,14 @@ Agen bekerja dengan perintah yang terlihat. Setiap perintah menjadi satu baris b
 
 **Don't Run** melewatinya; agen melanjutkan tanpa perintah itu.
 
-Beberapa pembacaan bisa menjangkau alamat lain di internet: `komando net`, `komando cert check`, dan perintah server yang memakai alat jaringan seperti `curl`. Agen bertanya sebelum menjalankan salah satunya, dengan kartu yang sama seperti perubahan. Jika ☐ **Allow changes** mati, agen tidak menjalankannya.
+Beberapa pembacaan bisa menjangkau alamat lain di internet: perintah server yang memakai alat jaringan seperti `curl`. Agen bertanya sebelum menjalankan salah satunya, dengan kartu yang sama seperti perubahan. Jika ☐ **Allow changes** mati, agen tidak menjalankannya.
 
 Kartu bergulir ke layar saat muncul. Jika Anda sudah menggulir ke atas untuk membaca, chip di bawah menulis "1 approval waiting"; klik untuk menuju kartu itu. Di saat-saat pertama, kartu mengabaikan klik, jadi klik yang Anda maksudkan untuk hal lain tidak bisa mengizinkan perubahan.
 
 ## Yang tidak pernah dilakukannya
 
 - Agen tidak pernah mengklaim hasil yang tidak ditunjukkan oleh perintah.
-- Agen tidak bisa membaca kata sandi Anda: komando menyembunyikan nilainya dari agen. Agen bisa melihat namanya, misalnya `secret:prod-db-pass`, dan server atau database mana yang memakai masing-masing.
+- Agen tidak bisa membaca kata sandi Anda: komando menyembunyikan nilainya dari agen. Agen bisa melihat namanya, misalnya `credential:prod-db-pass`, dan server atau database mana yang memakai masing-masing.
 - Dengan komando yang lebih lama dari 0.14.1, menyetujui perubahan pada koneksi, misalnya alamat baru, bisa mengirim kata sandi tersimpan koneksi itu ke alamat baru. Baca alamat di kartu sebelum Anda klik **Allow Once**. komando 0.14.1 dan yang lebih baru menolak langkah itu untuk agen (lihat di bawah).
 - Agen tidak pernah mengubah atau menghapus kata sandi tersimpan melewati pengaman komando. Saat diminta, agen menjelaskan mengapa ia tidak mau. Ubah kata sandi sendiri di halaman [Keychain](guide:keychain#add-or-replace-a-secret), atau di terminal.
 - Setiap perubahan yang dibuatnya, dan setiap perintah yang diblokir komando, masuk ke [audit log](guide:touch-id-and-safety#the-audit-log), ditandai dengan nama agen. Pembacaan biasa, seperti menampilkan daftar service, tidak dicatat di sana.

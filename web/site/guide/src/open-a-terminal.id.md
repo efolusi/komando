@@ -63,4 +63,4 @@ Bila Anda membuka terminal yang sama setiap hari, simpan sebagai workspace. Teka
 
 ## Di command line
 
-`komando shell web-1` di aplikasi Terminal membuka login shell yang sama.
+`komando host ssh shell web-1` di aplikasi Terminal membuka login shell yang sama.

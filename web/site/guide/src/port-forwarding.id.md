@@ -47,4 +47,4 @@ Klik ⋯ pada baris dan pilih **Stop…**. Ia bertanya dulu ("Stop the forward t
 
 ## Di command line
 
-`komando tunnel start prod-db` membuka forward yang sama. Di command line, kata yang dipakai tetap `tunnel`.
+`komando host ssh tunnel start prod-db` membuka forward yang sama.

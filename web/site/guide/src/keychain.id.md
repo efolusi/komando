@@ -2,7 +2,7 @@ komando menyimpan kata sandi dan key yang dibutuhkannya di keychain-nya sendiri,
 
 ## Isi halaman
 
-**Secrets** adalah kata sandi dan token, satu baris masing-masing, dengan nama seperti `secret:prod-db-pass`, beserta apa yang memakainya. **SSH keys** adalah key yang dipakai komando untuk login ke server.
+**Secrets** adalah kata sandi dan token, satu baris masing-masing, dengan nama seperti `credential:prod-db-pass`, beserta apa yang memakainya. **SSH keys** adalah key yang dipakai komando untuk login ke server.
 
 Nilai tidak pernah ditampilkan di halaman. Jika [kunci Touch ID](guide:touch-id-and-safety#the-touch-id-lock) menyala, halaman meminta Touch ID sebelum terbuka.
 
@@ -12,7 +12,7 @@ Nilai tidak pernah ditampilkan di halaman. Jika [kunci Touch ID](guide:touch-id-
 
 Saat komando tidak bisa terhubung ke target karena kata sandinya tidak ada, setiap tempat yang menyebutkannya punya **Add Password**: Home, tab Findings, baris target ("Password missing"), dan bagian atas Keychain.
 
-1. Klik **Add Password**. Sheet terbuka dengan nama yang sudah terisi, misalnya `secret:prod-db-pass`.
+1. Klik **Add Password**. Sheet terbuka dengan nama yang sudah terisi, misalnya `credential:prod-db-pass`.
 2. Ketik kata sandinya di **Value**.
 3. Klik **Save Secret**. Banner menyebut secret itu sudah ada di keychain. Temuan di Home hilang pada pemeriksaan berikutnya.
 
@@ -20,10 +20,10 @@ Saat komando tidak bisa terhubung ke target karena kata sandinya tidak ada, seti
 
 - **New Secret** di header menambah satu secret. Ketik **Name** dan **Value**, lalu **Save Secret**.
 - Klik kanan sebuah secret dan pilih **Replace Value…** untuk mengubahnya, misalnya setelah Anda mengganti kata sandi database.
-- Komando tidak pernah mengganti nilai tanpa bertanya. Jika nama itu sudah punya nilai, **Save Secret** bertanya "Replace secret:prod-db-pass?" dan menyebut siapa yang login dengannya, misalnya "prod-db logs in with the new value from then on." Nilai lama tidak bisa dikembalikan. **Replace Value** menyimpannya; **Cancel** tidak menyimpan apa pun.
+- Komando tidak pernah mengganti nilai tanpa bertanya. Jika nama itu sudah punya nilai, **Save Secret** bertanya "Replace credential:prod-db-pass?" dan menyebut siapa yang login dengannya, misalnya "prod-db logs in with the new value from then on." Nilai lama tidak bisa dikembalikan. **Replace Value** menyimpannya; **Cancel** tidak menyimpan apa pun.
 - Sebelum menyimpan apa pun, **Save Secret** membaca ulang daftar secret milik komando sendiri, bukan daftar di layar. Jika komando tidak bisa membaca daftar secret-nya, tidak ada yang disimpan.
 - Saat target yang dilindungi memakai secret itu, komando juga bertanya "This target is protected".
-- **Copy Reference** menyalin `secret:NAME`, untuk ditempel di form yang meminta referensi kata sandi.
+- **Copy Reference** menyalin `credential:NAME`, untuk ditempel di form yang meminta referensi kata sandi.
 
 ## Lainnya untuk secret
 
@@ -34,7 +34,7 @@ Saat komando tidak bisa terhubung ke target karena kata sandinya tidak ada, seti
 - **Rename…** dan **Copy to New Name…**.
 - **Remove…**: ketik namanya untuk mengonfirmasi. komando menolak selama masih ada target yang memakai secret itu, dan sheet menyebut target yang mana.
 
-Kata sandi lama sebuah server tetap ada di sini setelah Anda memberinya kata sandi baru (yang baru mendapat nama sendiri, misalnya `secret:web-2-pass-2`). Hapus yang lama saat tidak ada lagi yang memakainya.
+Kata sandi lama sebuah server tetap ada di sini setelah Anda memberinya kata sandi baru (yang baru mendapat nama sendiri, misalnya `credential:web-2-pass-2`). Hapus yang lama saat tidak ada lagi yang memakainya.
 
 Jika keychain Anda terbuka dengan passphrase, **Change Passphrase…** di samping judul Secrets mengubahnya. Tab Terminal terbuka, dan di sana komando meminta passphrase baru dua kali; Komando tidak pernah melihatnya.
 
@@ -48,4 +48,4 @@ Jika keychain Anda terbuka dengan passphrase, **Change Passphrase…** di sampin
 
 ## Di command line
 
-`komando secret set prod-db-pass` menyimpan secret, dan `komando key` membuat, menampilkan, memasang, dan mencabut key.
+`komando credential password add prod-db-pass` menyimpan kata sandi (`komando credential token add` menyimpan token), dan `komando credential key` membuat, menampilkan, memasang, dan mencabut key.

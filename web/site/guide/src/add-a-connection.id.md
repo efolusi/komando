@@ -7,7 +7,7 @@ Apa pun yang bukan server adalah koneksi: database, cache, storage bucket, clust
 3. Formulir terbuka dengan keluarga itu terpilih, misalnya "Add PostgreSQL". Menu **Kind** menampilkan jenis dari keluarga itu lebih dulu, jadi salah pilih cukup diperbaiki lewat satu menu.
 4. **Connection name**: nama pendek tanpa spasi, misalnya `staging-db`.
 5. Di **Connection String**, tempel alamatnya, misalnya `postgres://app@db.internal:5432/app`, tanpa kata sandi. Atau beralih ke **Individual Fields** lalu isi host, port, user, dan database satu per satu.
-6. **Password**: punya kolom sendiri dan disimpan terenkripsi sebagai `secret:staging-db-pass`. Kata sandi itu tidak pernah menimpa secret yang sudah ada: jika nama itu sudah dipakai, Komando memilih nama berikutnya yang kosong (`secret:staging-db-pass-2`). Jenis tanpa kata sandi, seperti SQLite atau Memcached, tidak menampilkan kolom ini. S3 dan SQS meminta **Secret access key**.
+6. **Password**: punya kolom sendiri dan disimpan terenkripsi sebagai `credential:staging-db-pass`. Kata sandi itu tidak pernah menimpa secret yang sudah ada: jika nama itu sudah dipakai, Komando memilih nama berikutnya yang kosong (`credential:staging-db-pass-2`). Jenis tanpa kata sandi, seperti SQLite atau Memcached, tidak menampilkan kolom ini. S3 dan SQS meminta **Secret access key**.
 7. Opsional: **Groups**, **Reach through a server or VPN** (untuk database yang hanya bisa dijangkau lewat server), dan **Protected** (untuk production).
 8. Klik **Save Connection** (⌘↩).
 
@@ -25,7 +25,7 @@ Beberapa jenis tidak punya formulir siap pakai. Komando lalu membuat formulir da
 
 Koneksi tetap disimpan, dan banner merah menampilkan pesan komando dan petunjuk.
 
-- Kata sandi salah: buka **Keychain**, klik kanan `secret:staging-db-pass`, pilih **Replace Value…** lalu simpan yang benar. Mengubahnya di dalam **Edit…** akan segera hadir. {coming:edit-login}
+- Kata sandi salah: buka **Keychain**, klik kanan `credential:staging-db-pass`, pilih **Replace Value…** lalu simpan yang benar. Mengubahnya di dalam **Edit…** akan segera hadir. {coming:edit-login}
 - Host, port, user, atau database salah: klik kanan koneksi di **Connections**, pilih **Edit…**, lalu perbaiki di sana.
 
 Lalu buka koneksi itu dan klik **Test** (⇧⌘T).
@@ -51,4 +51,4 @@ Database dan cache punya tab sendiri: lihat [Database](guide:databases) dan [Cac
 
 ## Di command line
 
-`komando conn add NAME URL` menambahkan koneksi, dan `komando test NAME` memeriksanya.
+`komando database postgres add NAME URL` menambahkan koneksi (cache, queue, storage, dan lainnya memakai kata jenisnya sendiri, misalnya `komando cache redis add`), dan `komando test NAME` memeriksanya.
