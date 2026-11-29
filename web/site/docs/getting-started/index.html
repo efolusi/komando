@@ -57,8 +57,8 @@
 <pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando version</code></pre>
 <p>It says <code>command not found</code>? The installer put komando in a folder your terminal does not look in yet. Run the <code>export PATH=...</code> line it printed, and add that line to <code>~/.zshrc</code> (macOS) or <code>~/.bashrc</code> (Linux) so it stays.</p>
 <h2 id="2-add-a-server">2. Add a server</h2>
-<p>Type <code>komando host add</code> and answer one question per line: a name, the address, the user, the port, how komando logs in, and whether it is production. komando then shows the full command, so next time you can type it yourself:</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando host add web1 ubuntu@203.0.113.10</code></pre>
+<p>Type <code>komando host ssh add</code> and answer one question per line: a name, the address, the user, the port, how komando logs in, and whether it is production. komando then shows the full command, so next time you can type it yourself:</p>
+<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando host ssh add web1 ubuntu@203.0.113.10</code></pre>
 <p>If <code>ssh</code> already works on this computer, komando usually works too: it uses the same keys and the same ssh-agent. More about logins in <a href="../servers/">Servers</a>.</p>
 <p>Already have a list of servers in <code>~/.ssh/config</code>? Bring them all in at once. The dry run shows what would be added first:</p>
 <pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando import ssh-config --dry-run
@@ -66,18 +66,18 @@ komando import ssh-config</code></pre>
 <p>Other sources, such as a <code>.env</code> file, <code>~/.pgpass</code> or PuTTY, are in <a href="../import/">Moving in and moving computers</a>.</p>
 <h2 id="3-check-it-and-look-around">3. Check it and look around</h2>
 <pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando test web1      # can komando log in?
-komando facts web1     # what is this server, and what needs attention?</code></pre>
-<p><code>facts</code> reports the OS, CPU, memory, disk, load, the package manager and the tools that are installed. It also says what needs attention, such as an OS that no longer gets security updates. More in <a href="../health/">Health and network checks</a>.</p>
+komando snippet exec facts web1     # what is this server, and what needs attention?</code></pre>
+<p>The <code>facts</code> snippet reports the OS, CPU, memory, disk, load, the package manager and the tools that are installed. It also says what needs attention, such as an OS that no longer gets security updates. More in <a href="../health/">Health and network checks</a>.</p>
 <p>Run one command, or open a shell on the server:</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando exec web1 -- uptime
-komando shell web1</code></pre>
+<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando host ssh exec web1 -- uptime
+komando host ssh shell web1</code></pre>
 <p>Everything after <code>--</code> is the command that runs on the server. <a href="../commands/">Running commands</a> shows long tasks and saved commands too.</p>
 <h2 id="4-protect-production">4. Protect production</h2>
 <p>Mark a production server as protected. Every change on it then asks you first, at your terminal:</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando host edit web1 --protected</code></pre>
+<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando host ssh edit web1 --protected</code></pre>
 <p><a href="../safety/">Safety</a> explains what komando stops, and what to do when it stops you.</p>
 <h2 id="5-connect-your-ai-agent">5. Connect your AI agent</h2>
-<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando guide install</code></pre>
+<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando agent skill install</code></pre>
 <p>This connects your agent (Claude Code, Codex, Cursor or Gemini CLI) to komando. Passwords stay in komando&#39;s vault, and the agent never gets them from it. Run it again after each <code>komando update</code>. <a href="../agent-skill/">Agent skill</a> says what it sets up and what still asks you first.</p>
 <h2 id="where-to-go-next">Where to go next</h2>
 <ul class="g-list g-list--ul"><li><a href="../targets/">Targets</a>: work on one server, a group, a tag or everything at once.</li><li><a href="../files/">Files</a>: read, edit and copy files safely.</li><li><a href="../databases/">Databases</a> and <a href="../caches/">Caches</a>: query them from the same command line.</li><li><a href="../glossary/">Glossary</a>: the words komando uses, in plain language.</li></ul></div><nav class="g-pager" aria-label="Previous and next page"><a class="g-pn g-pn--prev" href="../"><span class="g-label g-muted">Previous</span>Docs home</a><a class="g-pn g-pn--next" href="../install/"><span class="g-label g-muted">Next</span>Install, update, remove</a></nav><p class="g-path g-small g-muted">Source: <code>web/site/docs/src/getting-started.md</code>, written from komando&#39;s own docs.</p></article></div></main>
