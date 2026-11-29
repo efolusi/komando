@@ -28,14 +28,14 @@ The agent works in visible commands. Each one is a row with the exact command, h
 
 **Don't Run** skips it; the agent goes on without it.
 
-Some reads can reach other addresses on the internet: `komando net`, `komando cert check`, and a server command that uses a network tool such as `curl`. The agent asks before it runs one of them, with the same card as a change. With ☐ **Allow changes** off, it does not run them.
+Some reads can reach other addresses on the internet: a server command that uses a network tool such as `curl` or `nc`. The agent asks before it runs one of them, with the same card as a change. With ☐ **Allow changes** off, it does not run them.
 
 The card scrolls into view when it arrives. If you have scrolled up to read, a chip at the bottom says "1 approval waiting"; click it to go to the card. For its first moment the card ignores clicks, so a click you meant for something else cannot allow a change.
 
 ## What it never does
 
 - It never claims a result a command did not show.
-- It cannot read your passwords: komando hides their values from it. It can see their names, such as `secret:prod-db-pass`, and which server or database uses each one.
+- It cannot read your passwords: komando hides their values from it. It can see their names, such as `credential:prod-db-pass`, and which server or database uses each one.
 - With a komando older than 0.14.1, approving a change to a connection, such as a new address, can send that connection's saved password to the new address. Read the address on the card before you click **Allow Once**. komando 0.14.1 and newer refuse that step for the agent (see below).
 - It never changes or removes a saved password past komando's safety stop. When it is asked to, it says why it will not. Change a password yourself on the [Keychain](guide:keychain#add-or-replace-a-secret) page, or in a terminal.
 - Every change it makes, and every command komando blocks, goes to the [audit log](guide:touch-id-and-safety#the-audit-log), marked with the agent's name. Plain reads, such as listing services, are not recorded there.

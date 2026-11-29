@@ -70,4 +70,4 @@ On the phone, every change asks for Face ID first. See [Komando on iPhone and iP
 
 ## On the command line
 
-komando asks the same questions in the Terminal app, and names the flag that allows the command (`--yes`, `--write`, `--allow-dangerous`). `komando audit` and `komando audit verify` show and check the log.
+komando asks the same questions in the Terminal app, and names the flag that allows the command (`--yes`, `--write`, `--allow-dangerous`). `komando audit list` and `komando audit check` show and check the log.

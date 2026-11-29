@@ -47,4 +47,4 @@ Click the row's ⋯ and choose **Stop…**. It asks first ("Stop the forward to 
 
 ## On the command line
 
-`komando tunnel start prod-db` opens the same forward. On the command line the word is still `tunnel`.
+`komando host ssh tunnel start prod-db` opens the same forward. On the command line the word is still `tunnel`.

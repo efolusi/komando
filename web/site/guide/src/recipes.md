@@ -22,7 +22,7 @@ Other ways in:
 
 If a server in the group is protected and the recipe changes the server, komando asks first, "This target is protected", with the exact command and **Run Anyway**. It asks before it starts, so the recipe runs on every server or on none. **Cancel** stops the whole run. A recipe marked **Only reads** does not ask.
 
-> One yes covers the whole run: every command in the recipe, with its blanks filled in, on every server in the group. The question may not list each of them. So read the whole recipe before you click **Run Anyway**: open it with **Edit…** (or **Duplicate…** for a ready-made one), or run `komando recipe show restart-nginx` in Terminal. `komando recipe run restart-nginx @production --dry-run` shows what would run, changing nothing.
+> One yes covers the whole run: every command in the recipe, with its blanks filled in, on every server in the group. The question may not list each of them. So read the whole recipe before you click **Run Anyway**: open it with **Edit…** (or **Duplicate…** for a ready-made one), or run `komando snippet show restart-nginx` in Terminal. `komando snippet exec restart-nginx @production --dry-run` shows what would run, changing nothing.
 
 ## Save your own
 
@@ -37,4 +37,4 @@ The ⋯ beside a recipe's name, and a right-click on its row, hold **Copy Comman
 
 ## On the command line
 
-`komando recipe run restart-nginx @production` does the same.
+`komando snippet exec restart-nginx @production` does the same.

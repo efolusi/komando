@@ -63,4 +63,4 @@ If you open the same terminals every day, save them as a workspace. Press ⌘K a
 
 ## On the command line
 
-`komando shell web-1` in the Terminal app opens the same login shell.
+`komando host ssh shell web-1` in the Terminal app opens the same login shell.
