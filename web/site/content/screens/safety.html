@@ -17,7 +17,7 @@
 <span class="k-tile k-tile--lg k-tint-warn"><svg class="ks ks--20"><use href="#s-lock"/></svg></span>
 <b class="kalert__title">This target is protected</b>
 <span class="k-sub">This restarts nginx on web-1, which is protected, so komando asks you first.</span>
-<span class="k-approval__code">komando svc restart <span class="nw">web-1</span> nginx <span class="nw">--yes</span></span>
+<span class="k-approval__code">komando host ssh exec <span class="nw">web-1</span> --sudo <span class="nw">--yes</span> -- systemctl restart nginx</span>
 <span class="kalert__act"><span class="k-btn">Cancel</span><span class="k-btn kalert__danger">Run Anyway</span></span>
 </div>
 </div>

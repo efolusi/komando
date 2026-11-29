@@ -23,12 +23,12 @@ the older turns are left out whole (page CSS), so nothing is cut through its tex
 <div class="k-conv">
 <div class="k-approval">
 <div class="kmd-row k-top"><svg class="ks k-warn"><use href="#s-warn"/></svg><span class="kmd-two"><b>Cancel query 48213 on prod-db?</b><span class="k-sub">prod-db is protected, and this stops a running query.</span></span></div>
-<div class="k-approval__code">komando db kill prod-db 48213</div>
+<div class="k-approval__code">komando database postgres query prod-db --write &quot;select pg_cancel_backend(48213)&quot;</div>
 <div class="k-approval__act"><span class="k-btn k-btn--ghost">Don’t Run</span><span class="k-btn">Allow Once</span></div>
 </div>
 <div class="k-msg"><span class="k-mark"><svg class="ks"><use href="#s-bubble"/></svg></span><div class="k-msg__body">
 <p>The app on web-1 is waiting for prod-db.</p>
-<div class="k-tool"><div class="k-tool__head"><svg class="ks k-t3"><use href="#s-terminal"/></svg><span class="k-mono k-trunc">komando db locks prod-db</span><span class="k-spacer"></span><span class="k-pill k-c-ok">Done</span><span class="k-meta">1.1 s</span></div></div>
+<div class="k-tool"><div class="k-tool__head"><svg class="ks k-t3"><use href="#s-terminal"/></svg><span class="k-mono k-trunc">komando database postgres query prod-db &quot;select * from pg_locks&quot;</span><span class="k-spacer"></span><span class="k-pill k-c-ok">Done</span><span class="k-meta">1.1 s</span></div></div>
 <p>Query 48213 has held the orders table for 14 minutes.</p>
 </div></div>
 <div class="k-turn">
