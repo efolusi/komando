@@ -60,4 +60,4 @@ Database MongoDB bekerja dengan dokumen, bukan SQL. Tab Query-nya menampilkan da
 
 ## Di command line
 
-`komando db query prod-db 'select …'` menjalankan query yang sama, hanya-baca kecuali Anda menambahkan `--write`.
+`komando database postgres query prod-db 'select …'` menjalankan query yang sama, hanya-baca kecuali Anda menambahkan `--write`.

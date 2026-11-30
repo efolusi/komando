@@ -7,8 +7,10 @@ komando adalah satu file program. Halaman ini menunjukkan cara menginstalnya di 
 Buka terminal (di macOS, aplikasi **Terminal**) dan tempel:
 
 ```bash
-curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/sgnd/komando/main/install.sh | sh
+curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/sgnd/komando/v0.18.0/install.sh | KOMANDO_VERSION=v0.18.0 sh
 ```
+
+Baris itu menjalankan installer rilis v0.18.0 dan menginstal persis rilis itu.
 
 Lalu periksa bahwa komando berjalan:
 
@@ -21,11 +23,14 @@ Muncul `command not found`? Installer menaruh komando di folder yang belum dicar
 Ingin membaca script-nya dulu? Unduh, baca, lalu jalankan:
 
 ```bash
-curl --proto '=https' --tlsv1.2 -fsSLO https://raw.githubusercontent.com/sgnd/komando/main/install.sh
-sh install.sh
+curl --proto '=https' --tlsv1.2 -fsSLO https://raw.githubusercontent.com/sgnd/komando/v0.18.0/install.sh
+less install.sh
+KOMANDO_VERSION=v0.18.0 sh install.sh
 ```
 
-`KOMANDO_INSTALL_DIR=DIR` memilih foldernya, dan `KOMANDO_VERSION=v0.14.1` memilih satu versi (`KOMANDO_VERSION=v0.14.1 sh install.sh`).
+Baris `install.sh` di `checksums.txt` sebuah rilis adalah hash salinan script milik rilis itu sendiri, yang ada di tag-nya (`.../komando/vX.Y.Z/install.sh`). Salinan di `main` terus berubah, jadi pin dengan hash itu mengambil salinan tag, tidak pernah salinan `main`.
+
+`KOMANDO_INSTALL_DIR=DIR` memilih foldernya. `KOMANDO_VERSION` memilih versinya; tanpanya (`sh install.sh`) installer mengambil rilis terbaru.
 
 Installer menginstal rilis hanya bila rilis itu ditandatangani dengan key proyek komando, pemeriksaan yang sama dengan `komando update`: orang yang mengganti file sebuah rilis tidak bisa membuatnya menginstal file itu. Tanda tangan diperiksa dengan OpenSSL 3, atau dengan perl bila OpenSSL 3 tidak ada (macOS punya perl; `openssl` bawaannya tidak bisa memeriksa jenis tanda tangan ini). Komputer yang tidak punya keduanya tidak mendapat instalasi apa pun dan diminta menginstal salah satunya. Rilis sampai 0.13.0 tidak bertanda tangan: installer mengenal checksum yang dipakai tiap rilis itu saat dirilis, menginstal salah satunya (yang diminta dengan `KOMANDO_VERSION`) hanya bila file-nya cocok, dan mengatakannya.
 
@@ -62,23 +67,42 @@ komando update             # instal rilis terbaru
 
 `update` memeriksa bahwa rilis ditandatangani oleh proyek komando, mengunduh rilis untuk komputer ini, memeriksanya terhadap checksum bertanda tangan milik rilis itu, menjalankan program baru satu kali untuk memastikan program itu berfungsi di sini, dan baru setelah itu menggantikan yang lama. Jika ada yang gagal, komando lama tetap ada. Server, secret, dan riwayat di `~/.komando` tidak berubah.
 
-Setelah update, jalankan `komando guide install` lagi (tanpa `sudo`), agar agen AI mendapat skill versi baru. Sebelum itu `komando doctor` menyatakan skill berasal dari versi lain.
+Setelah update, jalankan `komando agent skill install` lagi (tanpa `sudo`), agar agen AI mendapat skill versi baru. Sebelum itu `komando doctor` menyatakan skill berasal dari versi lain.
 
 - komando ada di folder yang hanya bisa diubah root, seperti `/usr/local/bin`? Jalankan `sudo komando update`. Sebagai root, komando tidak menulis apa pun di `~/.komando`.
 - Di Windows, `komando.exe` yang sedang berjalan diganti namanya (Windows tidak mengizinkan program yang berjalan ditimpa) dan yang baru mengambil namanya.
-- `komando update v0.14.1` menginstal versi itu (hanya rilis setelah 0.13.0 yang bertanda tangan; lihat di bawah untuk yang lebih lama). Kembali ke versi yang lebih lama bertanya dulu kepada Anda, karena komando yang lebih lama mungkin tidak punya pemeriksaan keamanan yang dimiliki yang lebih baru. Agen AI butuh `--yes` dan "Allow once" dari Anda.
+- `komando update v0.18.0` menginstal versi itu (hanya rilis setelah 0.13.0 yang bertanda tangan; lihat di bawah untuk yang lebih lama). Kembali ke versi yang lebih lama bertanya dulu kepada Anda, karena komando yang lebih lama mungkin tidak punya pemeriksaan keamanan yang dimiliki yang lebih baru. Agen AI butuh `--yes` dan "Allow once" dari Anda.
 - `update` hanya menerima versi komando. `komando update web1` adalah kesalahan yang menunjuk ke `komando pkg upgrade web1`, yang memperbarui package di server itu.
 - Tanpa versi, `update` tidak pernah mundur, bahkan saat rilis terbaru lebih lama daripada komando yang dijalankan.
-- komando hasil build sendiri dari commit di antara rilis tidak diganti (`SOURCE_BUILD`): build ulang saja. Yang dibuild pada tag rilis (`go install ...@v0.14.1`) dihitung sebagai rilis itu.
+- komando hasil build sendiri dari commit di antara rilis tidak diganti (`SOURCE_BUILD`): build ulang saja. Yang dibuild pada tag rilis (`go install ...@v0.18.0`) dihitung sebagai rilis itu.
 - Dijalankan sebagai Anda, update ditulis ke audit log seperti perubahan lainnya.
 - `update` hanya menginstal rilis yang ditandatangani dengan key proyek komando, yang tertanam di komando. Workflow rilis menandatangani `checksums.txt` (sebagai `checksums.txt.sig`), jadi orang yang mengganti file sebuah rilis tidak bisa membuat `update` menginstalnya. Rilis tanpa tanda tangan berhenti dengan `RELEASE_SIGNATURE_NOT_FOUND`, tanda tangan yang salah dengan `RELEASE_SIGNATURE_INVALID`; tidak ada yang diubah. Jangan mengakali keduanya untuk rilis baru: laporkan ([SECURITY.md](../../SECURITY.md)). Rilis sampai 0.13.0 tidak bertanda tangan, jadi `komando update v0.13.0` juga berhenti; untuk kembali ke salah satunya, pakai baris instal dengan `KOMANDO_VERSION=v0.13.0`.
-- Tanda tangan mencakup versinya juga. Mulai 0.15.0, baris pertama `checksums.txt` menyebut rilis dan hari pembuatannya (`komando-release v0.15.0 2026-11-20`). `update` dan baris instal hanya menginstal rilis sebagai versi yang disebut baris itu, sehingga file bertanda tangan milik rilis lama tidak bisa lolos sebagai rilis yang lebih baru (`RELEASE_SIGNATURE_INVALID`). 0.14.0 dan 0.14.1 ditandatangani sebelum adanya baris itu: keduanya hanya terinstal bila diminta dengan versi. Pemeriksaan manual dengan `sha256sum -c checksums.txt` memberi peringatan tentang satu baris ini; file-nya tetap lolos.
+- Tanda tangan mencakup versinya juga. Mulai 0.15.0, baris pertama `checksums.txt` menyebut rilis dan hari pembuatannya (`komando-release v0.18.0 2026-11-30`). `update` dan baris instal hanya menginstal rilis sebagai versi yang disebut baris itu, sehingga file bertanda tangan milik rilis lama tidak bisa lolos sebagai rilis yang lebih baru (`RELEASE_SIGNATURE_INVALID`). 0.14.0 dan 0.14.1 ditandatangani sebelum adanya baris itu: keduanya hanya terinstal bila diminta dengan versi. Pemeriksaan manual dengan `sha256sum -c checksums.txt` memberi peringatan tentang satu baris ini; file-nya tetap lolos.
 - Batasan yang diketahui: orang yang mengendalikan unduhan bisa menyajikan rilis asli yang lebih lama sebagai yang terbaru. `update` lalu menyatakan komando sudah terbaru (komando tidak pernah mundur sendiri), dan baris instal menginstal rilis itu dan mencetak versi serta tanggalnya. Cocokkan keduanya dengan [halaman rilis](https://github.com/sgnd/komando/releases).
 - Untuk memeriksa juga provenance build bertanda tangan dari sebuah unduhan, pakai `gh attestation verify` (lihat [Cara instal lainnya](#other-ways-to-install)).
 - `update` memakai `HTTPS_PROXY`. `sudo` membuang variabel itu; pertahankan dengan `sudo --preserve-env=HTTPS_PROXY komando update`.
 - `--timeout` (default 10 menit) membatasi seluruh update. Saat GitHub menjawab dengan kesalahan, komando mencoba dua kali lagi.
 
-Diinstal dengan `sudo` dan baris instal? Update dengan cara yang sama: `curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/sgnd/komando/main/install.sh | sudo sh`. Tanpa `sudo`, installer tidak bisa menulis di sana, menaruh versi baru di `~/.local/bin`, dan terminal mungkin tetap menjalankan yang lama. `komando version` menunjukkan mana yang berjalan.
+Diinstal dengan `sudo` dan baris instal? Update dengan cara yang sama, dengan baris instal rilis yang Anda inginkan: `curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/sgnd/komando/v0.18.0/install.sh | sudo KOMANDO_VERSION=v0.18.0 sh`. Tanpa `sudo`, installer tidak bisa menulis di sana, menaruh versi baru di `~/.local/bin`, dan terminal mungkin tetap menjalankan yang lama. `komando version` menunjukkan mana yang berjalan.
+
+## Update ke v0.18.0
+
+v0.18.0 memindahkan store ke format baru (format 3). Perpindahan ini hanya satu arah: Anda mengetik `komando doctor` di terminal Anda sendiri (bukan lewat SSH), membaca rencananya, dan menjawab `y`. Aplikasi Komando melakukan hal yang sama lewat jendela persetujuan komando. Perintah lain tidak mengubah apa pun pada store yang belum pindah, dan menyuruh menjalankan `komando doctor`. Store yang memuat sesuatu yang tidak bisa dibawa perpindahan itu menghentikannya, dan perbaikannya dibuat dengan rilis v0.17 terakhir. Jadi lihat dulu:
+
+1. Jalankan dry run versi baru di samping yang Anda punya. Dry run membaca store dan tidak mengubah apa pun. Unduh arsip v0.18.0 untuk komputer Anda dari [Releases](https://github.com/sgnd/komando/releases), ekstrak ke folder baru `komando-v0-18-0`, dan jalankan di sana:
+
+   ```bash
+   ./komando doctor --dry-run
+   ```
+
+   Di Windows: `.\komando.exe doctor --dry-run`.
+2. Bila jawabannya `the move to format 3 would go ahead`: update dengan `komando update`, lalu jalankan `komando doctor`. Perintah itu menampilkan rencananya (jumlahnya, backup yang dibuat lebih dulu, bahwa rilis v0.17 tidak lagi membuka store sesudah perpindahan, dan jalan kembali) dan bertanya `Move the store to format 3 now? [y/N]`. Hanya `y` yang memindahkan; jawaban lain tidak mengubah apa pun.
+3. Bila jawabannya `the move to format 3 would stop`: perintah mencantumkan setiap field dan langkahnya di bawah `to fix it`. Langkah itu menyebut rilis v0.17 terakhir beserta baris instalnya, dua perintah yang dijalankan di sana, dan update sesudahnya. Lakukan, lalu ulangi langkah 1.
+4. Hapus folder `komando-v0-18-0`.
+
+Sudah update? Jalankan `komando doctor --dry-run` dulu: perintah itu tidak pernah memindahkan store. Lalu `komando doctor` dan jawab `y`. Bila perpindahan berhenti, perintah tidak menulis apa pun, tidak membuat backup, dan memberi langkah yang sama.
+
+Kembali ke rilis v0.17 terakhir setelah perpindahan: instal rilis itu, hentikan komando, pindahkan `store.db` ke samping, salin backup `store-v0-17-backup-YYYY-MM-DD-HHMMSS.db` ke `store.db`, lalu jalankan `komando doctor --accept-old-copy` milik rilis itu di terminal Anda sendiri.
 
 ## Tab completion
 
@@ -94,9 +118,9 @@ Untuk fish dan PowerShell, lihat `komando completion --help`.
 
 ## Menghapus komando
 
-1. Hentikan apa yang masih dijalankan komando. `komando status` mencantumkannya; `komando vpn down --all` dan `komando tunnel stop --all` menghentikannya.
-2. Cabut skill dan guard dari agen AI: `komando guide uninstall` (tambahkan `--project` di folder tempat Anda menjalankan `guide install --project`).
-3. Simpan salinan `~/.komando` bila mungkin butuh server atau secret itu lagi (lihat [Pindah ke komputer lain](import.md#move-to-another-computer)), lalu hapus foldernya. Key vault ada di keychain sistem? Bila salinannya disimpan, jalankan `komando secret keychain --off` dulu, kalau tidak salinan itu tidak bisa dibuka nanti. Kalau tidak, hapus item keychain bernama `komando vault ...` (macOS: aplikasi Keychain Access; Windows: Credential Manager).
+1. Hentikan apa yang masih dijalankan komando. `komando status` mencantumkannya; `komando vpn KIND stop NAME` (sekali untuk setiap VPN yang dicantumkannya) dan `komando host ssh tunnel stop --all` menghentikannya.
+2. Cabut skill dan guard dari agen AI: `komando agent skill uninstall` (tambahkan `--project` di folder tempat Anda menjalankan `agent skill install --project`).
+3. Simpan salinan `~/.komando` bila mungkin butuh server atau secret itu lagi (lihat [Pindah ke komputer lain](import.md#move-to-another-computer)), lalu hapus foldernya. Key vault ada di keychain sistem? Bila salinannya disimpan, jalankan `komando config vault keychain --off` dulu, kalau tidak salinan itu tidak bisa dibuka nanti. Kalau tidak, hapus item keychain bernama `komando vault ...` (macOS: aplikasi Keychain Access; Windows: Credential Manager).
 4. Hapus programnya: `rm "$(command -v komando)"` (dengan `sudo` bila ada di `/usr/local/bin`; di Windows hapus `komando.exe`), dan baris `export PATH=...` yang ditambahkan, bila ada.
 
 ## Pemecahan masalah

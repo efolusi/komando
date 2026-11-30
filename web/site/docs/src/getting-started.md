@@ -16,10 +16,10 @@ It says `command not found`? The installer put komando in a folder your terminal
 
 ## 2. Add a server
 
-Type `komando host add` and answer one question per line: a name, the address, the user, the port, how komando logs in, and whether it is production. komando then shows the full command, so next time you can type it yourself:
+Type `komando host ssh add` and answer one question per line: a name, the address, the user, the port, how komando logs in, and whether it is production. komando then shows the full command, so next time you can type it yourself:
 
 ```bash
-komando host add web1 ubuntu@203.0.113.10
+komando host ssh add web1 ubuntu@203.0.113.10
 ```
 
 If `ssh` already works on this computer, komando usually works too: it uses the same keys and the same ssh-agent. More about logins in [Servers](servers.md).
@@ -37,16 +37,16 @@ Other sources, such as a `.env` file, `~/.pgpass` or PuTTY, are in [Moving in an
 
 ```bash
 komando test web1      # can komando log in?
-komando facts web1     # what is this server, and what needs attention?
+komando snippet exec facts web1     # what is this server, and what needs attention?
 ```
 
-`facts` reports the OS, CPU, memory, disk, load, the package manager and the tools that are installed. It also says what needs attention, such as an OS that no longer gets security updates. More in [Health and network checks](health.md).
+The `facts` snippet reports the OS, CPU, memory, disk, load, the package manager and the tools that are installed. It also says what needs attention, such as an OS that no longer gets security updates. More in [Health and network checks](health.md).
 
 Run one command, or open a shell on the server:
 
 ```bash
-komando exec web1 -- uptime
-komando shell web1
+komando host ssh exec web1 -- uptime
+komando host ssh shell web1
 ```
 
 Everything after `--` is the command that runs on the server. [Running commands](commands.md) shows long tasks and saved commands too.
@@ -56,7 +56,7 @@ Everything after `--` is the command that runs on the server. [Running commands]
 Mark a production server as protected. Every change on it then asks you first, at your terminal:
 
 ```bash
-komando host edit web1 --protected
+komando host ssh edit web1 --protected
 ```
 
 [Safety](safety.md) explains what komando stops, and what to do when it stops you.
@@ -64,7 +64,7 @@ komando host edit web1 --protected
 ## 5. Connect your AI agent
 
 ```bash
-komando guide install
+komando agent skill install
 ```
 
 This connects your agent (Claude Code, Codex, Cursor or Gemini CLI) to komando. Passwords stay in komando's vault, and the agent never gets them from it. Run it again after each `komando update`. [Agent skill](agent-skill.md) says what it sets up and what still asks you first.

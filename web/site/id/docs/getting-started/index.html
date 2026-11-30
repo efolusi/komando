@@ -57,8 +57,8 @@
 <pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando version</code></pre>
 <p>Muncul <code>command not found</code>? Installer menaruh komando di folder yang belum dicari oleh terminal. Jalankan baris <code>export PATH=...</code> yang dicetaknya, lalu tambahkan baris itu ke <code>~/.zshrc</code> (macOS) atau <code>~/.bashrc</code> (Linux) agar tetap berlaku.</p>
 <h2 id="2-add-a-server">2. Tambah server</h2>
-<p>Ketik <code>komando host add</code> dan jawab satu pertanyaan per baris: nama, alamat, user, port, cara komando login, dan apakah ini production. Setelah itu komando menampilkan perintah lengkapnya, jadi lain kali bisa diketik sendiri:</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando host add web1 ubuntu@203.0.113.10</code></pre>
+<p>Ketik <code>komando host ssh add</code> dan jawab satu pertanyaan per baris: nama, alamat, user, port, cara komando login, dan apakah ini production. Setelah itu komando menampilkan perintah lengkapnya, jadi lain kali bisa diketik sendiri:</p>
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando host ssh add web1 ubuntu@203.0.113.10</code></pre>
 <p>Kalau <code>ssh</code> sudah berjalan di komputer ini, biasanya komando juga berjalan: komando memakai key yang sama dan ssh-agent yang sama. Selengkapnya tentang login ada di <a href="../servers/">Server</a>.</p>
 <p>Sudah punya daftar server di <code>~/.ssh/config</code>? Bawa semuanya sekaligus. Dry run menampilkan dulu apa yang akan ditambahkan:</p>
 <pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando import ssh-config --dry-run
@@ -66,18 +66,18 @@ komando import ssh-config</code></pre>
 <p>Sumber lain, seperti file <code>.env</code>, <code>~/.pgpass</code>, atau PuTTY, ada di <a href="../import/">Pindah ke komando dan pindah komputer</a>.</p>
 <h2 id="3-check-it-and-look-around">3. Periksa dan lihat-lihat</h2>
 <pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando test web1      # bisakah komando login?
-komando facts web1     # server apa ini, dan apa yang perlu diperhatikan?</code></pre>
-<p><code>facts</code> melaporkan OS, CPU, memori, disk, beban, package manager, dan tool yang terinstal. Perintah ini juga menyebut apa yang perlu diperhatikan, misalnya OS yang tidak lagi mendapat update keamanan. Selengkapnya di <a href="../health/">Pemeriksaan kesehatan dan jaringan</a>.</p>
+komando snippet exec facts web1     # server apa ini, dan apa yang perlu diperhatikan?</code></pre>
+<p>Snippet <code>facts</code> melaporkan OS, CPU, memori, disk, beban, package manager, dan tool yang terinstal. Perintah ini juga menyebut apa yang perlu diperhatikan, misalnya OS yang tidak lagi mendapat update keamanan. Selengkapnya di <a href="../health/">Pemeriksaan kesehatan dan jaringan</a>.</p>
 <p>Jalankan satu perintah, atau buka shell di server:</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando exec web1 -- uptime
-komando shell web1</code></pre>
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando host ssh exec web1 -- uptime
+komando host ssh shell web1</code></pre>
 <p>Semua yang ada setelah <code>--</code> adalah perintah yang berjalan di server. <a href="../commands/">Menjalankan perintah</a> juga menjelaskan tugas panjang dan perintah tersimpan.</p>
 <h2 id="4-protect-production">4. Lindungi production</h2>
 <p>Tandai server production sebagai protected. Setelah itu setiap perubahan di server itu bertanya dulu kepada Anda, di terminal:</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando host edit web1 --protected</code></pre>
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando host ssh edit web1 --protected</code></pre>
 <p><a href="../safety/">Keamanan</a> menjelaskan apa yang dihentikan komando, dan apa yang perlu dilakukan saat komando menghentikan Anda.</p>
 <h2 id="5-connect-your-ai-agent">5. Hubungkan agen AI</h2>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando guide install</code></pre>
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando agent skill install</code></pre>
 <p>Perintah ini menghubungkan agen (Claude Code, Codex, Cursor, atau Gemini CLI) ke komando. Kata sandi tetap di vault komando, dan agen tidak pernah mendapatkannya dari sana. Jalankan lagi setiap kali selesai <code>komando update</code>. <a href="../agent-skill/">Skill agen</a> menjelaskan apa yang dipasangnya dan apa yang tetap bertanya dulu kepada Anda.</p>
 <h2 id="where-to-go-next">Langkah berikutnya</h2>
 <ul class="g-list g-list--ul"><li><a href="../targets/">Target</a>: bekerja di satu server, satu grup, satu tag, atau semuanya sekaligus.</li><li><a href="../files/">File</a>: membaca, mengedit, dan menyalin file dengan aman.</li><li><a href="../databases/">Database</a> dan <a href="../caches/">Cache</a>: query keduanya dari command line yang sama.</li><li><a href="../glossary/">Glosarium</a>: kata-kata yang dipakai komando, dalam bahasa sehari-hari.</li></ul></div><nav class="g-pager" aria-label="Halaman sebelumnya dan berikutnya"><a class="g-pn g-pn--prev" href="../"><span class="g-label g-muted">Sebelumnya</span>Beranda dokumentasi</a><a class="g-pn g-pn--next" href="../install/"><span class="g-label g-muted">Berikutnya</span>Instal, update, hapus</a></nav><p class="g-path g-small g-muted">Sumber: <code>web/site/docs/src/getting-started.id.md</code>, ditulis dari dokumentasi komando sendiri.</p></article></div></main>

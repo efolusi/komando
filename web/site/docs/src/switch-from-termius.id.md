@@ -23,14 +23,14 @@ Mengimpor file yang sama sekali lagi tidak mengubah apa pun, dan komando mencant
 File SSH config tidak menyimpan kata sandi. Di terminal, komando meminta kata sandi saat server membutuhkannya, sama seperti `ssh`. Untuk menyimpannya sekali di vault komando, agar script dan agen AI juga bisa login:
 
 ```bash
-komando host edit web1 --ask-password      # disimpan sebagai secret:web1-pass
+komando host ssh edit web1 --ask-password      # disimpan sebagai credential:web1-pass
 ```
 
 Atau beralih ke key. komando membuat key dan memasangnya di server, dengan login yang sekarang dipakai server itu:
 
 ```bash
-komando key gen deploy
-komando key deploy deploy @work --set-default
+komando credential key create deploy
+komando credential key install deploy @work --set-default
 ```
 
 Key yang sudah berjalan dengan `ssh` di komputer ini juga berjalan dengan komando. Selengkapnya di [Server](servers.md#log-in-with-a-key).
@@ -39,24 +39,24 @@ Key yang sudah berjalan dengan `ssh` di komputer ini juga berjalan dengan komand
 
 | Tugas | Di komando |
 |------|------------|
-| Buka terminal di server | `komando shell web1` |
-| Jalankan satu perintah di banyak server | `komando exec @web -- uptime` |
-| Simpan perintah dan jalankan lagi | `komando recipe add` dan `komando recipe run` ([Menjalankan perintah](commands.md#recipes-ready-made-and-saved-commands)) |
-| Salin file ke dan dari server | `komando upload`, `komando download`, atau `komando cp` ([File](files.md#copy-files)) |
-| Salin dari satu server ke server lain | `komando cp web1:/var/backups/db.sql.gz web2:/var/backups/` |
-| Forward port | `komando tunnel start db1 -L 15432:localhost:5432` ([Server privat dan tunnel](tunnels.md#forward-any-port)) |
-| Menjangkau server lewat jump host | `komando host add db1 admin@10.0.0.5 --via bastion` |
-| Simpan kata sandi dan key | `komando secret` dan `komando key` ([Secret](secrets.md)) |
+| Buka terminal di server | `komando host ssh shell web1` |
+| Jalankan satu perintah di banyak server | `komando host ssh exec @web -- uptime` |
+| Simpan perintah dan jalankan lagi | `komando snippet create` dan `komando snippet exec` ([Menjalankan perintah](commands.md#recipes-ready-made-and-saved-commands)) |
+| Salin file ke dan dari server | `komando copy` ([File](files.md#copy-files)) |
+| Salin dari satu server ke server lain | `komando copy web1:/var/backups/db.sql.gz web2:/var/backups/` |
+| Forward port | `komando host ssh tunnel start db1 -L 15432:localhost:5432` ([Server privat dan tunnel](tunnels.md#forward-any-port)) |
+| Menjangkau server lewat jump host | `komando host ssh add db1 admin@10.0.0.5 --via bastion` |
+| Simpan kata sandi dan key | `komando credential` ([Secret](secrets.md)) |
 
 Kalau diketik tanpa argumen di terminal, sebagian besar perintah ini menanyakan apa yang kurang, satu baris per pertanyaan.
 
 ## Yang berbeda
 
 - **Ini command line.** Setiap tugas adalah perintah yang bisa diketik, taruh di script, atau serahkan ke agen AI. Aplikasi Komando gratis untuk Mac, iPhone, dan iPad yang menjalankan perintah yang sama sudah dibangun dan sedang diuji; [panduan pengguna](site:guide/) menjelaskannya.
-- **Agen AI memakainya dengan aman.** Kata sandi tetap di vault komando, dan agen tidak pernah mendapatkannya dari sana. Hubungkan agen dengan `komando guide install` ([Mulai](getting-started.md#5-connect-your-ai-agent)).
-- **Production bertanya dulu.** Tandai server dengan `komando host edit web1 --protected`, dan setiap perubahan di server itu butuh persetujuan Anda ([Keamanan](safety.md)).
+- **Agen AI memakainya dengan aman.** Kata sandi tetap di vault komando, dan agen tidak pernah mendapatkannya dari sana. Hubungkan agen dengan `komando agent skill install` ([Mulai](getting-started.md#5-connect-your-ai-agent)).
+- **Production bertanya dulu.** Tandai server dengan `komando host ssh edit web1 --protected`, dan setiap perubahan di server itu butuh persetujuan Anda ([Keamanan](safety.md)).
 - **Lebih dari server.** Daftar yang sama menyimpan database, cache, queue, storage, cluster, dan VPN.
-- **Catatan semua tindakan.** `komando audit` menampilkan apa yang dilakukan, dan oleh siapa.
+- **Catatan semua tindakan.** `komando audit list` menampilkan apa yang dilakukan, dan oleh siapa.
 
 ## Pindah ke komputer lain
 

@@ -7,14 +7,14 @@ Jangkau server dan layanan yang tidak ada di internet, lalu buka di aplikasi di 
 Banyak server privat hanya bisa dijangkau lewat satu server gerbang publik, yang disebut bastion atau jump host. Beri tahu komando sekali dengan `--via`, dan setiap perintah lewat sana dengan sendirinya:
 
 ```bash
-komando host add bastion ubuntu@203.0.113.10
-komando host add db1 admin@10.0.0.5 --via bastion          # satu langkah
-komando exec db1 -- uptime                                 # lewat bastion
+komando host ssh add bastion ubuntu@203.0.113.10
+komando host ssh add db1 admin@10.0.0.5 --via bastion          # satu langkah
+komando host ssh exec db1 -- uptime                            # lewat bastion
 ```
 
 ```bash
-komando host add web2 admin@10.1.0.7 --via bastion,db1     # rantai: bastion, lalu db1
-komando conn add prod-db postgres://app@10.0.0.9/app --via bastion   # database di belakangnya
+komando host ssh add web2 admin@10.1.0.7 --via bastion,db1     # rantai: bastion, lalu db1
+komando database postgres add prod-db postgres://app@10.0.0.9/app --via bastion   # database di belakangnya
 ```
 
 - Rantai mencantumkan langkah-langkahnya berurutan, dari komputer ini ke target.
@@ -27,21 +27,21 @@ komando conn add prod-db postgres://app@10.0.0.9/app --via bastion   # database 
 Untuk memakai TablePlus, DBeaver, psql, atau aplikasi lain pada database di belakang bastion, mulai tunnel dengan nama conn-nya. komando memilih port lokal yang bebas dan mencetaknya:
 
 ```bash
-komando tunnel start prod-db
+komando host ssh tunnel start prod-db
 ```
 
 ```text
 tunnel t1108-195255-ab12cd34 is up: 127.0.0.1:53412 (this computer) -> prod-db (10.0.0.9:5432), through bastion
-stop it with: komando tunnel stop t1108-195255-ab12cd34
+stop it with: komando host ssh tunnel stop t1108-195255-ab12cd34
 ```
 
-Jika diketik tanpa argumen di terminal, `komando tunnel start` menanyakan ke server atau conn mana tunnel itu menuju.
+Jika diketik tanpa argumen di terminal, `komando host ssh tunnel start` menanyakan ke server atau conn mana tunnel itu menuju.
 
 ```bash
-komando tunnel start prod-db --port 15432     # pilih port sendiri
+komando host ssh tunnel start prod-db --port 15432     # pilih port sendiri
 ```
 
-Arahkan aplikasi ke alamat itu, dengan nama user dan kata sandi database. Kata sandinya ada di vault komando: di terminal, `komando secret show prod-db-pass --reveal | pbcopy` menyalinnya (macOS; `xclip` di Linux) tanpa menampilkannya. Agen AI tidak pernah mendapatkannya; mereka memakai `komando db query`. Tunnel berjalan di latar belakang sampai dihentikan dengan `komando tunnel stop`.
+Arahkan aplikasi ke alamat itu, dengan nama user dan kata sandi database. Kata sandinya ada di vault komando: di terminal, `komando credential password show prod-db-pass --reveal | pbcopy` menyalinnya (macOS; `xclip` di Linux) tanpa menampilkannya. Agen AI tidak pernah mendapatkannya; mereka memakai `komando database KIND query`. Tunnel berjalan di latar belakang sampai dihentikan dengan `komando host ssh tunnel stop`.
 
 ## Forward port apa pun
 
@@ -54,11 +54,11 @@ Tunnel membuat layanan di server tampil di komputer sendiri (atau sebaliknya). A
 | `-D` | proxy SOCKS5 | `-D 1080` | aplikasi yang diatur memakai proxy `localhost:1080` tersambung lewat server |
 
 ```bash
-komando tunnel start db1 -L 15432:localhost:5432    # lalu sambungkan ke localhost:15432
-komando tunnel start web1 -L 8080:localhost:80      # aplikasi web di web1, di localhost:8080
-komando tunnel start web1 -R 9000:localhost:3000    # tampilkan aplikasi lokal Anda ke web1
-komando tunnel start bastion -D 1080                # berselancar lewat bastion
-komando tunnel start office -D 1080                 # berselancar lewat VPN office (-L juga bisa; -R butuh server)
+komando host ssh tunnel start db1 -L 15432:localhost:5432    # lalu sambungkan ke localhost:15432
+komando host ssh tunnel start web1 -L 8080:localhost:80      # aplikasi web di web1, di localhost:8080
+komando host ssh tunnel start web1 -R 9000:localhost:3000    # tampilkan aplikasi lokal Anda ke web1
+komando host ssh tunnel start bastion -D 1080                # berselancar lewat bastion
+komando host ssh tunnel start office -D 1080                 # berselancar lewat VPN office (-L juga bisa; -R butuh server)
 ```
 
 Alamat IPv6 ditulis dalam kurung siku, seperti di ssh: `-L 8080:[::1]:80`, atau `-L [::1]:8080:[fd00::5]:5432` untuk mendengarkan di loopback IPv6.
@@ -70,9 +70,9 @@ Alamat IPv6 ditulis dalam kurung siku, seperti di ssh: `-L 8080:[::1]:80`, atau 
 ## Melihat dan menghentikan tunnel
 
 ```bash
-komando tunnel list                                 # tunnel dan apakah masih berjalan
-komando tunnel stop t1108-195255-ab12cd34           # hentikan satu menurut ID-nya
-komando tunnel stop --all
+komando host ssh tunnel list                                 # tunnel dan apakah masih berjalan
+komando host ssh tunnel stop t1108-195255-ab12cd34           # hentikan satu menurut ID-nya
+komando host ssh tunnel stop --all
 ```
 
 ```text
@@ -83,7 +83,7 @@ t1108-195255-ab12cd34  bastion  local  127.0.0.1:53412  prod-db (10.0.0.9:5432) 
 - `tunnel list` menghapus entri tunnel yang sudah tidak berjalan.
 - `tunnel stop` menerima ID atau `--all`, tidak keduanya.
 - Tunnel yang prosesnya sudah hilang, atau yang process ID-nya sekarang milik program lain, tampil sebagai down dan tidak pernah diberi sinyal.
-- `komando status` menampilkan tunnel bersama VPN, login, dan job ([Apa yang masih berjalan](commands.md#see-what-is-still-running)).
+- `komando status` menampilkan tunnel bersama VPN, login, dan sesi exec ([Apa yang masih berjalan](commands.md#see-what-is-still-running)).
 
 ## Di balik proxy perusahaan
 
@@ -96,15 +96,15 @@ export NO_PROXY=.internal,10.0.0.0/8     # nama dan jaringan yang dijangkau lang
 
 | Apa | Cara keluarnya |
 |---|---|
-| API web: cluster Kubernetes (juga `cluster exec`, `cluster forward`, `cluster shell`), registry, storage S3, secret store (Vault, 1Password, Bitwarden, AWS, GCP, Azure), login dan tunnel VPN AnyConnect, Fortinet, GlobalProtect, F5, dan Pulse, serta `komando update` | lewat `HTTPS_PROXY` (dan `HTTP_PROXY` untuk alamat `http://`), kecuali yang disebut `NO_PROXY` |
-| Server (SSH), database, cache, FTP, dan SFTP | tidak lewat `HTTPS_PROXY`: `ssh` dan `psql` juga tidak membacanya, dan proxy perusahaan biasanya hanya mengizinkan lalu lintas web keluar. Jangkau lewat proxy yang ditambahkan sebagai VPN, lalu `--via NAME`: proxy HTTP dengan `komando vpn add NAME proxy --proxy-address HOST:PORT`, proxy SOCKS dengan `komando vpn add NAME socks --proxy-address HOST:PORT`; atau lewat bastion |
+| API web: cluster Kubernetes (juga `cluster kubernetes exec`, `cluster kubernetes tunnel start`, `cluster kubernetes shell`), registry, storage S3, secret store (Vault, 1Password, Bitwarden, AWS, GCP, Azure), login dan tunnel VPN AnyConnect, Fortinet, GlobalProtect, F5, dan Pulse, serta `komando update` | lewat `HTTPS_PROXY` (dan `HTTP_PROXY` untuk alamat `http://`), kecuali yang disebut `NO_PROXY` |
+| Server (SSH), database, cache, FTP, dan SFTP | tidak lewat `HTTPS_PROXY`: `ssh` dan `psql` juga tidak membacanya, dan proxy perusahaan biasanya hanya mengizinkan lalu lintas web keluar. Jangkau lewat proxy yang ditambahkan sebagai VPN, lalu `--via NAME`: proxy HTTP dengan `komando vpn proxy add NAME --proxy-address HOST:PORT`, proxy SOCKS dengan `komando vpn socks add NAME --proxy-address HOST:PORT`; atau lewat bastion |
 | VPN WireGuard, L2TP/IPsec, IPsec, dan IKEv2 | tidak lewat proxy: VPN ini memakai UDP, yang tidak bisa dibawa proxy web |
 
 - `HTTPS_PROXY`, `HTTP_PROXY`, dan `NO_PROXY` hanya berlaku saat seseorang menjalankan komando. Saat agen AI yang menjalankannya, lingkungannya milik agen, dan komando tidak mengambil proxy darinya: kalau tidak, agen bisa mengirim setiap login lewat proxy miliknya sendiri. Jika perintah agen perlu lewat proxy perusahaan, tambahkan proxy itu sebagai VPN dan pakai `--via`, atau untuk cluster taruh `proxy-url` di kubeconfig-nya.
 - komando memeriksa sertifikat terhadap CA milik komputer itu sendiri (dan `?ca=` milik conn, `--ca` milik VPN, atau CA milik kubeconfig). `SSL_CERT_FILE` dan `SSL_CERT_DIR` diabaikan, di Linux, macOS, dan Windows: proxy yang memeriksa TLS butuh CA-nya di trust store sistem, atau diberikan sebagai `?ca=` / `--ca`.
 - `proxy-url` di kubeconfig mengalahkan `HTTPS_PROXY` untuk cluster itu, seperti di `kubectl`. Nilainya boleh `http://`, `https://`, atau `socks5://`.
 - Server atau conn yang dijangkau dengan `--via` keluar lewat jalurnya sendiri, tidak pernah lewat proxy ini.
-- Proxy HTTP sebagai VPN (jenis `proxy`) membuat tunnel untuk setiap koneksi dengan CONNECT. `host ssh-command` mengubahnya menjadi `ProxyCommand` OpenSSH (`nc -X connect`) saat proxy tidak butuh login.
+- Proxy HTTP sebagai VPN (jenis `proxy`) membuat tunnel untuk setiap koneksi dengan CONNECT.
 - Alamat di komputer ini (`localhost`, port `127.0.0.1` milik tunnel) tidak pernah memakai proxy.
 - Nama user dan kata sandi di URL proxy (`http://user:password@proxy:3128`) dikirim ke proxy. Kesalahan menampilkan URL dengan kata sandi disembunyikan.
 
@@ -124,6 +124,6 @@ export NO_PROXY=.internal,10.0.0.0/8     # nama dan jaringan yang dijangkau lang
 | `OPEN_BIND` | tunnel akan mendengarkan di alamat yang bisa dijangkau komputer lain (exit 6) | pertahankan default `127.0.0.1`, atau tambahkan `--yes` bila memang bermaksud begitu |
 | `PORT_IN_USE` | port lokal sudah dipakai (exit 8); untuk `-R`, sshd di server mungkin mematikan `AllowTcpForwarding` | pilih port lain, atau `0` untuk port yang bebas |
 | `CANCELLED` | Ctrl-C menghentikan tunnel sebelum aktif; tidak ada yang tersisa berjalan | mulai lagi |
-| `TUNNEL_NOT_FOUND` | tidak ada tunnel dengan ID itu | lihat daftarnya dengan `komando tunnel list` |
-| `VPN_DOWN` | VPN atau proxy di jalur tidak aktif, atau proxy menolak port | baca pesannya; `komando vpn test NAME` mencoba lagi |
+| `TUNNEL_NOT_FOUND` | tidak ada tunnel dengan ID itu | lihat daftarnya dengan `komando host ssh tunnel list` |
+| `VPN_DOWN` | VPN atau proxy di jalur tidak aktif, atau proxy menolak port | baca pesannya; `komando vpn KIND test NAME` mencoba lagi |
 | `HOST_IN_USE` | server yang ingin dihapus masih menjadi langkah di jalur `--via` server lain | ubah `--via` mereka dulu |

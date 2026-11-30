@@ -19,11 +19,11 @@ Jika penyimpanan gagal, pesan komando muncul di atas tombol dan yang Anda ketik 
 
 Ketik di **Log in with**, pada tab **Password**, di **Set a new password**. Cara kerjanya:
 
-- Kata sandi tersimpan tidak pernah ditampilkan. Sheet menulis "Password saved (secret:web-2-pass)" di atas kolom kosong. Biarkan kolomnya kosong untuk mempertahankan kata sandi yang ada.
-- Kata sandi baru tidak pernah menimpa yang tersimpan. Komando menyimpannya dengan nama yang belum dipakai secret mana pun, misalnya `secret:web-2-pass-2`, dan web-2 login dengannya mulai saat itu.
+- Kata sandi tersimpan tidak pernah ditampilkan. Sheet menulis "Password saved (credential:web-2-pass)" di atas kolom kosong. Biarkan kolomnya kosong untuk mempertahankan kata sandi yang ada.
+- Kata sandi baru tidak pernah menimpa yang tersimpan. Komando menyimpannya dengan nama yang belum dipakai secret mana pun, misalnya `credential:web-2-pass-2`, dan web-2 login dengannya mulai saat itu.
 - Kata sandi lama tetap ada di keychain. Saat tidak ada lagi yang memakainya, hapus di halaman [Keychain](guide:keychain#more-for-a-secret). Jika server lain ikut memakainya, sheet menyebut server itu, dan kata sandinya tidak berubah.
 - Sebelum menyimpan apa pun, **Save** membaca ulang daftar secret milik komando sendiri. Jika komando tidak bisa membaca daftar secret-nya, tidak ada yang disimpan, dan sheet menyebutkannya.
-- Jika penyimpanan gagal, pesan komando muncul di sheet dan kata sandi yang Anda ketik tetap ada di kolomnya, jadi Anda bisa mencoba lagi. Jika secret baru sudah telanjur disimpan, Komando bertanya "Remove secret:web-2-pass-2 again?" sebelum menghapusnya.
+- Jika penyimpanan gagal, pesan komando muncul di sheet dan kata sandi yang Anda ketik tetap ada di kolomnya, jadi Anda bisa mencoba lagi. Jika secret baru sudah telanjur disimpan, Komando bertanya "Remove credential:web-2-pass-2 again?" sebelum menghapusnya.
 
 {shot:edit-or-remove/edit-host|Sheet Edit Host untuk web-2.}
 
@@ -55,4 +55,4 @@ Tidak ada undo. Untuk mengembalikannya, tambahkan lagi; kata sandinya masih ada 
 
 ## Di command line
 
-`komando host edit`, `komando conn edit`, `komando vpn edit`, dan `komando host rename` melakukan hal yang sama, dan `komando host rm` menghapus server.
+`komando host ssh edit`, `komando database postgres edit` (dan hal yang sama untuk setiap jenis lain), `komando vpn KIND edit`, dan `komando host ssh rename` melakukan hal yang sama, dan `komando host ssh remove` menghapus server.

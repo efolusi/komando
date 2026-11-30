@@ -70,10 +70,10 @@
 <p>Sekali saja, setelah update, Home menampilkan catatan di atas: "komando was updated. Forwards, VPN connections and server logins started before the update have ended. Start them again where you need them." Tutup dengan ✕. Di iPhone dan iPad, catatan itu menyebut komputer komando.</p>
 <h3 id="before-you-update">Sebelum Anda update</h3>
 <p>Akhiri sendiri dulu, agar tidak ada yang tertinggal berjalan di latar belakang:</p>
-<p>``<code>bash komando vpn down --all </code>``</p>
-<p>``<code>bash komando tunnel stop --all </code>``</p>
-<p>``<code>bash komando logout SERVER </code>``</p>
-<p>Jalankan baris terakhir sekali untuk setiap server yang Anda masuki dengan <code>komando login</code>. Lalu update:</p>
+<p>``<code>bash komando vpn KIND stop NAME </code>``</p>
+<p>``<code>bash komando host ssh tunnel stop --all </code>``</p>
+<p>``<code>bash komando test NAME --end </code>``</p>
+<p>Jalankan baris pertama sekali untuk setiap VPN yang tercantum di <code>komando status</code>, dan baris terakhir sekali untuk setiap server yang Anda masuki dengan <code>komando test NAME</code>. Lalu update:</p>
 <p>``<code>bash komando update </code>``</p>
 <p>Setelah update, mulai lagi forward dan koneksi VPN Anda di tempat yang Anda butuhkan.</p>
 <h3 id="if-you-already-updated">Jika Anda sudah update</h3>

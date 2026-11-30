@@ -33,4 +33,4 @@ Tombol ⋯ milik job, dan klik kanan di barisnya, berisi:
 
 ## Di command line
 
-`komando job start backup-1 -- ./backup.sh --full` memulai job yang sama, dan `komando job` mengikuti, menunggu, dan menghentikan job.
+`komando host ssh exec backup-1 -- ./backup.sh --full` memulai job yang sama dalam sebuah sesi di server. `komando host ssh exec backup-1 --attach ID` mengikutinya, `--attach ID --stop` menghentikannya, dan `--attach ID --remove` menghapus job yang sudah selesai.

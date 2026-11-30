@@ -46,18 +46,18 @@ Sekali saja, setelah update, Home menampilkan catatan di atas: "komando was upda
 Akhiri sendiri dulu, agar tidak ada yang tertinggal berjalan di latar belakang:
 
 ```bash
-komando vpn down --all
+komando vpn KIND stop NAME
 ```
 
 ```bash
-komando tunnel stop --all
+komando host ssh tunnel stop --all
 ```
 
 ```bash
-komando logout SERVER
+komando test NAME --end
 ```
 
-Jalankan baris terakhir sekali untuk setiap server yang Anda masuki dengan `komando login`. Lalu update:
+Jalankan baris pertama sekali untuk setiap VPN yang tercantum di `komando status`, dan baris terakhir sekali untuk setiap server yang Anda masuki dengan `komando test NAME`. Lalu update:
 
 ```bash
 komando update

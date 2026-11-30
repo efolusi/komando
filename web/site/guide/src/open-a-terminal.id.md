@@ -20,7 +20,7 @@ Tombol ⋯ di toolbar terminal, dan menu **Terminal**, berisi sisanya:
 - **Split Right** (⌘D) menaruh pane kedua di server yang sama, di samping pane ini. **Split Down** (⇧⌘D) menaruhnya di bawah. Paling banyak empat pane.
 - **Broadcast Input** (⌥⌘I, dengan dua pane atau lebih) mengetik ke semua pane sekaligus. Status bar menulis "Typing into 2 panes" sampai Anda memilih **Stop Broadcasting**.
 - **New Session** (⌘T) membuka sesi lain di server yang sama.
-- **Run a Recipe** menjalankan salah satu perintah tersimpan Anda di sini. Lihat [Resep](guide:recipes).
+- **Run a Recipe** menjalankan salah satu perintah tersimpan Anda di sini. Lihat [Recipe](guide:recipes).
 - **Files** membuka file server itu. Lihat [File](guide:files).
 - **Restart Session** memulai sesi dari awal.
 - **Open in Terminal App** membuka sesi yang sama di aplikasi Terminal milik Mac.
@@ -63,4 +63,4 @@ Bila Anda membuka terminal yang sama setiap hari, simpan sebagai workspace. Teka
 
 ## Di command line
 
-`komando shell web-1` di aplikasi Terminal membuka login shell yang sama.
+`komando host ssh shell web-1` di aplikasi Terminal membuka login shell yang sama.

@@ -18,7 +18,7 @@ A tab opens with this Mac on the left and the server on the right, each with its
 
 **Clear Finished** empties the list.
 
-Whole folders cannot be copied from Files yet; the app says "Folders: use komando upload -r". {coming:files-place}
+Whole folders cannot be copied from Files yet; the app says "Folders: use komando copy -r". {coming:files-place}
 
 ## Edit a file on the server
 
@@ -44,4 +44,4 @@ Copying from one server to another, through this Mac, is coming with the new Fil
 
 ## On the command line
 
-`komando cp`, `komando upload` (with `-r` for a folder), `komando download` and `komando sync` do the same, and `komando fs` lists, reads and edits files on a server.
+`komando copy` (with `-r` for a folder, and `--sync` to keep a folder in step) does the same, and `komando fs` lists, reads and edits files on a server.

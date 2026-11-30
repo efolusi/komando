@@ -36,4 +36,4 @@ On a protected cache, the one question before the change is all komando asks.
 
 ## On the command line
 
-`komando cache keys sessions 'session:*'` and `komando cache get sessions KEY` do the same.
+`komando cache redis raw sessions -- KEYS 'session:*'` and `komando cache redis raw sessions -- GET KEY` do the same.

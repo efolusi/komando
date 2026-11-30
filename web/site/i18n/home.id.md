@@ -55,7 +55,7 @@ The Indonesian copy of `index.html`, in its order. Each block names the English 
 - h2: komando menangani rahasia, output, dan riwayat dengan cara yang sama di setiap mesin.
 - card 1, "komando's keychain holds every secret": Keychain komando menyimpan setiap rahasia. Kata sandi tetap di keychain terenkripsi milik komando atau di password manager Anda sendiri. Agen yang dikenali komando mendapat hasilnya, tidak pernah rahasianya.
 - card 2, "Every komando answer as text or JSON": Setiap jawaban komando dalam teks atau JSON. Orang membaca teks biasa. Skrip, job CI, dan agen menambahkan -o json dan mendapat jawaban yang sama sebagai data yang bisa diolah.
-- card 3, "An audit log of every command": Log audit untuk setiap perintah. (command: komando audit)
+- card 3, "An audit log of every command": Log audit untuk setiap perintah. (command: komando audit list)
 - card 4, "One komando binary, clients built in": Satu binary komando, klien sudah di dalamnya. Klien SSH, database, dan VPN-nya sendiri sudah terpasang, dalam satu file.
 
 ## Agent
@@ -76,7 +76,7 @@ The Indonesian copy of `index.html`, in its order. Each block names the English 
 ## Install
 
 - h2: Instal komando di macOS, Linux, atau Windows
-- p: Satu baris menginstal rilis v0.18.0. Halaman perintah di dokumentasi sedang diperbarui ke v0.18.0, jadi sebagian masih memakai nama perintah v0.17.
+- p: Satu baris menginstal rilis v0.18.0. Datang dari v0.17? Baca dulu Update ke v0.18.0 di halaman instal: pemindahan ke format store baru dimulai dengan dry run.
 - h3: macOS, Linux, dan Windows
 - p: Buka terminal dan jalankan baris ini. Di Windows, komando berjalan lewat WSL: buka terminal WSL dan jalankan baris yang sama.
 - button: Salin perintah

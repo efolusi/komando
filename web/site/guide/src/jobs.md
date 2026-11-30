@@ -33,4 +33,4 @@ A job's ⋯, and a right-click on its row, hold:
 
 ## On the command line
 
-`komando job start backup-1 -- ./backup.sh --full` starts the same job, and `komando job` follows, waits for and stops jobs.
+`komando host ssh exec backup-1 -- ./backup.sh --full` starts the same job in a session on the server. `komando host ssh exec backup-1 --attach ID` follows it, `--attach ID --stop` stops it and `--attach ID --remove` deletes a finished one.

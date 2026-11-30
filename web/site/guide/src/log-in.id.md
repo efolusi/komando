@@ -6,7 +6,7 @@ Setiap server di Komando masuk dengan satu cara: dengan SSH agent Anda, dengan k
 
 **Saved Key.** komando masuk dengan key yang disimpan di keychain-nya sendiri. Pilih key di **Choose a key…**. Bagian publik key harus ada di server; [pasang di sana](#put-a-key-on-a-server) dulu jika belum.
 
-**Password.** Ketik kata sandi server. Kata sandi disimpan terenkripsi di keychain komando sebagai `secret:web-1-pass`, dan Anda tidak akan melihatnya lagi. komando memakainya setiap kali terhubung.
+**Password.** Ketik kata sandi server. Kata sandi disimpan terenkripsi di keychain komando sebagai `credential:web-1-pass`, dan Anda tidak akan melihatnya lagi. komando memakainya setiap kali terhubung.
 
 **Ask each time** {coming:ask-each-time}: tidak ada yang disimpan, dan Anda mengetik kata sandi setiap kali Komando terhubung. Pilihan ini belum tersedia untuk server.
 
@@ -42,11 +42,11 @@ Setiap server punya identitas, yaitu host key-nya, dengan fingerprint yang membu
 
 Pada kali pertama itu, tidak ada yang membuktikan bahwa key itu benar-benar milik server Anda. Untuk memastikan, bandingkan fingerprint yang disimpan komando dengan milik server sendiri:
 
-1. Di aplikasi Terminal, jalankan `komando audit --command host.key-pinned --target web-1 -o json`. Catatannya berisi `fingerprint` yang disimpan komando, misalnya `SHA256:pVt2…`.
+1. Di aplikasi Terminal, jalankan `komando audit list --command host.key-pinned --target web-1 -o json`. Catatannya berisi `fingerprint` yang disimpan komando, misalnya `SHA256:pVt2…`.
 2. Di konsol server itu sendiri (atau konsol penyedia cloud Anda, yang sering menampilkannya di log boot pertama), jalankan `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`.
 3. Jika kedua fingerprint cocok, selesai. Jika berbeda, berhenti memakai server itu dan tanyakan pengelolanya: mungkin ada pihak lain di antara Anda dan server.
 
-> Untuk memeriksa setiap server baru sebelum komando mempercayainya, jalankan `komando config set host_key_policy strict`. Setelah itu komando menolak server yang belum pernah ditemuinya sampai Anda menjalankan `komando host trust web-1` dan memeriksa fingerprint yang ditampilkannya.
+> Untuk memeriksa setiap server baru sebelum komando mempercayainya, jalankan `komando config set host_key_policy strict`. Setelah itu komando menolak server yang belum pernah ditemuinya sampai Anda menjalankan `komando host ssh trust web-1` dan memeriksa fingerprint yang ditampilkannya.
 
 ### Saat identitas server berubah
 
@@ -81,27 +81,27 @@ Anda tetap bisa mempercayai key itu. Di tab terminal, komando menampilkan key la
 
 Saat host key disetel ke strict, komando juga menolak server yang belum pernah dihubunginya. Terminal menampilkan "Identity not checked". **Trust Key…** membuka sheet yang sama dengan satu key, **It shows**. Periksa dengan cara yang sama, centang kotaknya, lalu klik **Trust Key…**.
 
-Di iPhone dan iPad tidak ada Trust Key. Percayai key di Mac Anda, atau di terminal dengan `komando host trust NAME --fingerprint SHA256:…`.
+Di iPhone dan iPad tidak ada Trust Key. Percayai key di Mac Anda, atau di terminal dengan `komando host ssh trust NAME --fingerprint SHA256:…`.
 
 ## Ubah cara server masuk
 
 1. Klik kanan server di **Hosts**, atau pakai ⋯-nya, lalu pilih **Edit Host…**.
 2. Di **Log in with**, cara masuk yang berlaku sekarang sudah terpilih: **SSH Agent**, **Saved Key**, atau **Password**. File key yang disetel di terminal tampil sebagai "Key file: … (set in the terminal)" tanpa tab terpilih; pilih tab hanya jika ingin mengubahnya.
 3. Pilih tab lain untuk beralih, atau ketik kata sandi baru:
-   - **Password** menampilkan "Password saved (secret:web-1-pass)" dan kolom **Set a new password** yang kosong. Biarkan kosong untuk mempertahankan kata sandi tersimpan.
-   - Kata sandi baru tidak pernah menimpa yang tersimpan. Kata sandi baru disimpan dengan nama baru, misalnya `secret:web-1-pass-2`, dan yang lama tetap di keychain. Jika server lain memakai yang lama, teks bantuan menyebut server-server itu. Hapus yang lama di **Keychain** jika tidak ada yang memakainya.
+   - **Password** menampilkan "Password saved (credential:web-1-pass)" dan kolom **Set a new password** yang kosong. Biarkan kosong untuk mempertahankan kata sandi tersimpan.
+   - Kata sandi baru tidak pernah menimpa yang tersimpan. Kata sandi baru disimpan dengan nama baru, misalnya `credential:web-1-pass-2`, dan yang lama tetap di keychain. Jika server lain memakai yang lama, teks bantuan menyebut server-server itu. Hapus yang lama di **Keychain** jika tidak ada yang memakainya.
    - Beralih dari **Password** juga membiarkan kata sandi tersimpan tetap di keychain.
 4. Klik **Save**. Server yang protected bertanya "This target is protected" dulu, dengan perintah persisnya, sebelum apa pun disimpan; **Cancel** membiarkan semuanya seperti semula. Kata sandi baru masuk ke keychain dan tidak pernah ke command line.
 
-Jika penyimpanan gagal setelah kata sandi tersimpan, Komando menghapusnya lagi. Komando bertanya dulu: "Remove secret:web-1-pass-2 again?" Klik **Remove Secret**, atau **Cancel** untuk menyimpannya.
+Jika penyimpanan gagal setelah kata sandi tersimpan, Komando menghapusnya lagi. Komando bertanya dulu: "Remove credential:web-1-pass-2 again?" Klik **Remove Secret**, atau **Cancel** untuk menyimpannya.
 
 Selain itu:
 
 - **Kata sandi yang hilang.** Jika kata sandi server tidak ada di keychain, barisnya dan Home menyebutkannya, dengan **Add Password**. Lihat [Keychain](guide:keychain#a-missing-password).
-- **Kata sandi yang dipakai beberapa server.** Untuk mengubahnya di semua server sekaligus, buka **Keychain**, klik kanan `secret:web-pass` lalu pilih **Replace Value…**. Ketik kata sandi baru lalu klik **Save Secret**. Komando bertanya "Replace secret:web-pass?" dulu. Klik **Replace Value**.
+- **Kata sandi yang dipakai beberapa server.** Untuk mengubahnya di semua server sekaligus, buka **Keychain**, klik kanan `credential:web-pass` lalu pilih **Replace Value…**. Ketik kata sandi baru lalu klik **Save Secret**. Komando bertanya "Replace secret:web-pass?" dulu. Klik **Replace Value**.
 
 Setelah perubahan apa pun, buka server lalu klik **Test** (⇧⌘T) di Overview-nya. **About this server** menyebutkan cara server masuk ("Works without a password" atau "Asks for a password") dan "Connected" jika berhasil.
 
 ## Di command line
 
-`komando host add NAME USER@ADDRESS` menambahkan server, `komando host edit` mengubah cara server masuk, dan `komando host trust NAME --fingerprint SHA256:…` mempercayai identitasnya hanya jika server menunjukkan key itu (komando 0.15.0 dan yang lebih baru).
+`komando host ssh add NAME USER@ADDRESS` menambahkan server, `komando host ssh edit` mengubah cara server masuk, dan `komando host ssh trust NAME --fingerprint SHA256:…` mempercayai identitasnya hanya jika server menunjukkan key itu (komando 0.15.0 dan yang lebih baru).

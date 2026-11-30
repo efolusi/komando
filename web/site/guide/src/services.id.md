@@ -30,4 +30,4 @@ Di server yang dilindungi, komando bertanya "This target is protected" sebelum a
 
 ## Di command line
 
-`komando svc` menampilkan, memeriksa, menjalankan, menghentikan, dan me-restart service, dan `komando svc logs` membaca log satu service.
+`komando snippet exec svc-list web-1` menampilkan service dan `komando snippet exec svc-status web-1 --var unit=nginx` memeriksa satu. Menjalankan, menghentikan, dan me-restart lewat `komando host ssh exec web-1 --sudo -- systemctl restart nginx`, dan `komando logs web-1 --unit nginx` membaca log satu service.

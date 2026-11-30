@@ -79,12 +79,12 @@ export const oneCommand = {
   ledeHtml: 'It gives your AI agent the same reach without showing it a <strong>single password</strong>.',
   swapLabel: 'The tool you use today and the komando line that does the same job',
   swap: [
-    ['ssh', 'komando exec web-1 -- uptime'],
-    ['psql', 'komando db schema prod-db users'],
-    ['redis-cli', 'komando cache get prod-redis session:42'],
-    ['aws s3 ls', 'komando storage list backups 2026/'],
-    ['kubectl', 'komando cluster status prod-k8s'],
-    ['wg-quick', 'komando vpn up office'],
+    ['ssh', 'komando host ssh exec web-1 -- uptime'],
+    ['psql', 'komando database postgres query prod-db "select count(*) from users"'],
+    ['redis-cli', 'komando cache redis raw prod-redis -- GET session:42'],
+    ['aws s3 ls', 'komando storage s3 object list backups 2026/'],
+    ['kubectl', 'komando cluster kubernetes raw prod-k8s -- get pods'],
+    ['wg-quick', 'komando vpn wireguard start office'],
   ],
   agentsHtml: 'AI agents komando recognises by itself. For any other agent, set <code>KOMANDO_AGENT=1</code>.',
   agents: [
@@ -125,7 +125,7 @@ export const safety = {
   rows: [
     ['Look first', '<span class="nw">read-only</span> by default'],
     ['Ask first', 'protected targets'],
-    ['Check the record', '<code>komando audit verify</code>'],
+    ['Check the record', '<code>komando audit check</code>'],
   ],
   link: 'See what is free and what is coming',
 };
@@ -138,7 +138,7 @@ export const features = {
     { icon: 'code', screen: 'output', title: 'Every komando answer as text or JSON',
       bodyHtml: 'People read plain text. Scripts, CI jobs and agents add -o json and get the same answer as data they can parse.' },
     { icon: 'file-text', screen: 'audit', title: 'An audit log of every command',
-      bodyHtml: '<code>komando audit</code> lists what was done and by whom. <code>komando audit verify</code> checks that nobody edited the record.' },
+      bodyHtml: '<code>komando audit list</code> lists what was done and by whom. <code>komando audit check</code> checks that nobody edited the record.' },
     { icon: 'package', screen: 'clients', title: 'One komando binary, clients built in',
       bodyHtml: 'Its own SSH, database and VPN clients are built in, in one file.' },
   ],
@@ -171,7 +171,7 @@ export const install = {
   title: 'Install komando on macOS, Linux or Windows',
   copy: 'Copy command',
   // {release} is the tag; the link keeps data-release so set_release.py finds it
-  ledeHtml: 'One line installs release <a href="https://github.com/sgnd/komando/releases/tag/{release}" data-release>{release}</a>. Then run <code>komando version</code> to check it. The command pages in the docs are being updated to v0.18.0, so some still show v0.17 command names. The source is on <a href="https://github.com/sgnd/komando">GitHub</a>.',
+  ledeHtml: 'One line installs release <a href="https://github.com/sgnd/komando/releases/tag/{release}" data-release>{release}</a>. Then run <code>komando version</code> to check it. Coming from v0.17? Read <a href="docs/install/#update-to-v0180">Update to v0.18.0</a> first: the move to the new store format starts with a dry run. The source is on <a href="https://github.com/sgnd/komando">GitHub</a>.',
   unix: {
     title: 'macOS, Linux and Windows',
     body: 'Open a terminal and run this line. On Windows, komando runs through WSL: open a WSL terminal and run the same line.',

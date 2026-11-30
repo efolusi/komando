@@ -64,7 +64,7 @@
 <h3 id="what-works-without-network-checks">What works without Network checks</h3>
 <ul class="g-list g-list--ul"><li>Home, Targets, Activity and Jobs.</li><li><b>Right now</b> on a server: CPU, memory and disk.</li><li>The <b>Health</b> and <b>Disk</b> quick checks, in plain sentences. Health read this way does not list failed services: tap <b>Services</b> for those.</li><li><b>Services</b> and <b>Test Connection</b>.</li></ul>
 <h3 id="what-needs-network-checks">What needs Network checks</h3>
-<ul class="g-list g-list--ul"><li><b>Certificates</b> (<code>komando cert check</code>) and network checks (<code>komando net</code>), which reach the network from the server.</li><li>Running a recipe other than health and disk from Shortcuts.</li></ul>
+<ul class="g-list g-list--ul"><li>Network checks, such as a <code>curl</code> or <code>nc</code> run on the server, which reach the network from it.</li><li>Running a recipe other than health and disk from Shortcuts.</li></ul>
 <p>Without Network checks, such a check stops and says so, with komando's own message. Nothing runs.</p>
 <h3 id="turn-network-checks-on">Turn Network checks on</h3>
 <p>Network checks is a switch on Welcome, above <b>Copy Both Lines</b>. It is off at first.</p>
@@ -84,7 +84,7 @@
 <p>A very large answer, over 16 MB, is cut off so it does not fill the phone's memory. The screen says it was cut. Ask for less, such as fewer log lines, or read it on your Mac.</p>
 <h2 id="agent">Agent</h2>
 <p>The <b>Agent</b> tab works as on the Mac (see <a href="../agent/">The agent</a>), with ☐ <b>Allow changes</b>. <b>Allow Once</b> asks for Face ID first. <b>Stop</b> ends the agent's turn, and the newest message stays in view. Until you save a key in Settings it says "Add your Anthropic API key in Settings first."</p>
-<p>Some reads can reach other addresses on the internet: <code>komando net</code>, <code>komando cert check</code>, and a server command that uses a network tool such as <code>curl</code>. The agent asks before it runs one of them, with the same card as a change. With ☐ <b>Allow changes</b> off, it does not run them.</p>
+<p>Some reads can reach other addresses on the internet: a server command that uses a network tool such as <code>curl</code> or <code>nc</code>. The agent asks before it runs one of them, with the same card as a change. With ☐ <b>Allow changes</b> off, it does not run them.</p>
 <h2 id="settings">Settings</h2>
 <p>Settings has the komando machine's address and version, <b>Forget This Computer</b> (<b>Forget This Mac</b> when komando runs on your Mac; <b>Leave the Demo</b> in the demo), <b>Import from a Computer…</b>, <b>Remove Imported Inventory</b> once you have imported something, <b>Upgrade</b>, and the agent's Anthropic API key (<b>Save Key</b>).</p>
 <p><b>Forget This Computer</b> takes you back to Welcome. It also deletes the keys this phone made for that machine. Use it too when that machine was rebuilt and its identity changed.</p>

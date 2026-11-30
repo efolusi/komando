@@ -18,7 +18,7 @@ Sebuah tab terbuka dengan Mac ini di kiri dan server di kanan, masing-masing den
 
 **Clear Finished** mengosongkan daftar.
 
-Folder utuh belum bisa disalin dari Files; aplikasi menulis "Folders: use komando upload -r". {coming:files-place}
+Folder utuh belum bisa disalin dari Files; aplikasi menulis "Folders: use komando copy -r". {coming:files-place}
 
 ## Edit file di server
 
@@ -44,4 +44,4 @@ Penyalinan dari satu server ke server lain, lewat Mac ini, akan hadir bersama te
 
 ## Di command line
 
-`komando cp`, `komando upload` (dengan `-r` untuk folder), `komando download`, dan `komando sync` melakukan hal yang sama, dan `komando fs` menampilkan, membaca, dan mengedit file di server.
+`komando copy` (dengan `-r` untuk folder dan `--sync` untuk menyamakan folder) melakukan hal yang sama, dan `komando fs` menampilkan, membaca, dan mengedit file di server.

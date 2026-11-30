@@ -70,10 +70,10 @@
 <p>Once, after the update, Home shows a note at the top: "komando was updated. Forwards, VPN connections and server logins started before the update have ended. Start them again where you need them." Close it with ✕. On iPhone and iPad the note names the komando computer.</p>
 <h3 id="before-you-update">Before you update</h3>
 <p>End them yourself first, so nothing is left running in the background:</p>
-<p>``<code>bash komando vpn down --all </code>``</p>
-<p>``<code>bash komando tunnel stop --all </code>``</p>
-<p>``<code>bash komando logout SERVER </code>``</p>
-<p>Run the last line once for each server you logged in to with <code>komando login</code>. Then update:</p>
+<p>``<code>bash komando vpn KIND stop NAME </code>``</p>
+<p>``<code>bash komando host ssh tunnel stop --all </code>``</p>
+<p>``<code>bash komando test SERVER --end </code>``</p>
+<p>Run the first line once for each VPN, with its kind in place of <code>KIND</code> (<code>komando vpn wireguard stop office</code>), and the last line once for each server you logged in to with <code>komando test</code>. Then update:</p>
 <p>``<code>bash komando update </code>``</p>
 <p>After the update, start your forwards and VPN connections again where you need them.</p>
 <h3 id="if-you-already-updated">If you already updated</h3>

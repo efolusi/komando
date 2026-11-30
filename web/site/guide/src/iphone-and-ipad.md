@@ -34,7 +34,7 @@ With komando 0.15.0 and newer, the read key also stays off the network. It can r
 
 ### What needs Network checks
 
-- **Certificates** (`komando cert check`) and network checks (`komando net`), which reach the network from the server.
+- Network checks, such as a `curl` or `nc` run on the server, which reach the network from it.
 - Running a recipe other than health and disk from Shortcuts.
 
 Without Network checks, such a check stops and says so, with komando's own message. Nothing runs.
@@ -84,7 +84,7 @@ A very large answer, over 16 MB, is cut off so it does not fill the phone's memo
 
 The **Agent** tab works as on the Mac (see [The agent](guide:agent)), with ☐ **Allow changes**. **Allow Once** asks for Face ID first. **Stop** ends the agent's turn, and the newest message stays in view. Until you save a key in Settings it says "Add your Anthropic API key in Settings first."
 
-Some reads can reach other addresses on the internet: `komando net`, `komando cert check`, and a server command that uses a network tool such as `curl`. The agent asks before it runs one of them, with the same card as a change. With ☐ **Allow changes** off, it does not run them.
+Some reads can reach other addresses on the internet: a server command that uses a network tool such as `curl` or `nc`. The agent asks before it runs one of them, with the same card as a change. With ☐ **Allow changes** off, it does not run them.
 
 ## Settings
 

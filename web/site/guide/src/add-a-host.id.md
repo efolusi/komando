@@ -7,7 +7,7 @@ Server, atau host, adalah komputer yang Anda masuki lewat SSH. Tambahkan setiap 
    - **Name**: nama pendek tanpa spasi, misalnya `web-1`.
    - **Address**: `user@address`, misalnya `deploy@10.0.0.4`. Tambahkan `:port` hanya jika SSH tidak mendengarkan di port 22, misalnya `deploy@10.0.0.4:2222`.
 3. Di bawah **Log in with**, pilih cara Komando masuk: **SSH Agent**, **Saved Key**, atau **Password**. [Masuk dengan key atau kata sandi](guide:log-in) menjelaskan masing-masing. {coming:ask-each-time}
-   Kata sandi disimpan sebagai secret baru, misalnya `secret:web-1-pass`. Kata sandi itu tidak pernah menimpa secret yang sudah ada: jika nama itu sudah dipakai, Komando memilih nama berikutnya yang kosong (`secret:web-1-pass-2`).
+   Kata sandi disimpan sebagai secret baru, misalnya `credential:web-1-pass`. Kata sandi itu tidak pernah menimpa secret yang sudah ada: jika nama itu sudah dipakai, Komando memilih nama berikutnya yang kosong (`credential:web-1-pass-2`).
 4. Opsional:
    - **Groups**: nama dipisah koma, misalnya `production`. Setelah itu Anda bisa menjalankan recipe di seluruh grup sebagai `@production`.
    - **Reach through a server or VPN**: nyalakan untuk server yang hanya bisa dijangkau lewat server lain (sering disebut bastion) atau VPN, lalu pilih yang mana.
@@ -33,7 +33,7 @@ Bandingkan dengan fingerprint yang diberikan pemilik server.
 - Cocok: selesai.
 - Berbeda: mungkin ada pihak lain di antara Anda dan server. Jangan pakai web-1, dan beri tahu pemiliknya. Jika Anda masuk dengan kata sandi, uji tadi sudah mengirimnya ke server itu, jadi ganti kata sandi tersebut.
 
-Menghapus web-1 tetap menyimpan key yang tersimpan. Setelah pemilik memberi Anda key yang benar, ganti di terminal dengan perintah yang ditampilkan formulir: `komando host trust web-1 --reset`.
+Menghapus web-1 tetap menyimpan key yang tersimpan. Setelah pemilik memberi Anda key yang benar, ganti di terminal dengan perintah yang ditampilkan formulir: `komando host ssh trust web-1 --reset`.
 
 ### Jika uji gagal
 
@@ -69,4 +69,4 @@ Grup adalah nama yang Anda berikan untuk beberapa server, misalnya `web` atau `p
 
 ## Di command line
 
-`komando host add` sama dengan New Host, dan `komando import ssh-config` (serta sumber lainnya) sama dengan sheet impor.
+`komando host ssh add` sama dengan New Host, dan `komando import ssh-config` (serta sumber lainnya) sama dengan sheet impor.

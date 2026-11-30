@@ -19,11 +19,11 @@ A connection's **Edit…** changes its name, groups, route and Protected. Changi
 
 Type it under **Log in with**, on the **Password** tab, in **Set a new password**. It works like this:
 
-- The saved password is never shown. The sheet says "Password saved (secret:web-2-pass)" over an empty field. Leave the field empty to keep the password you have.
-- A new password never overwrites a saved one. Komando stores it under a name no secret has yet, such as `secret:web-2-pass-2`, and web-2 logs in with it from then on.
+- The saved password is never shown. The sheet says "Password saved (credential:web-2-pass)" over an empty field. Leave the field empty to keep the password you have.
+- A new password never overwrites a saved one. Komando stores it under a name no secret has yet, such as `credential:web-2-pass-2`, and web-2 logs in with it from then on.
 - The old password stays in the keychain. When nothing uses it any more, remove it on the [Keychain](guide:keychain#more-for-a-secret) page. When other servers share it, the sheet names them, and their password does not change.
 - Before it stores anything, **Save** reads komando's own list of secrets again. If komando cannot list its secrets, nothing is stored, and the sheet says so.
-- If the save fails, komando's message shows in the sheet and the password you typed stays in its field, so you can try again. If a new secret was already stored, Komando asks "Remove secret:web-2-pass-2 again?" before it removes it.
+- If the save fails, komando's message shows in the sheet and the password you typed stays in its field, so you can try again. If a new secret was already stored, Komando asks "Remove credential:web-2-pass-2 again?" before it removes it.
 
 {shot:edit-or-remove/edit-host|The Edit Host sheet for web-2.}
 
@@ -55,4 +55,4 @@ There is no undo. To bring it back, add it again; its password is still in the k
 
 ## On the command line
 
-`komando host edit`, `komando conn edit`, `komando vpn edit` and `komando host rename` do the same, and `komando host rm` removes a server.
+`komando host ssh edit`, `komando database postgres edit` (and the same for each other type), `komando vpn KIND edit` and `komando host ssh rename` do the same, and `komando host ssh remove` removes a server.

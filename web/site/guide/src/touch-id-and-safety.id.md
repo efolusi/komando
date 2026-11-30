@@ -70,4 +70,4 @@ Di ponsel, setiap perubahan meminta Face ID dulu. Lihat [Komando di iPhone dan i
 
 ## Di command line
 
-komando mengajukan pertanyaan yang sama di aplikasi Terminal, dan menyebut flag yang mengizinkan perintah itu (`--yes`, `--write`, `--allow-dangerous`). `komando audit` dan `komando audit verify` menampilkan dan memeriksa log-nya.
+komando mengajukan pertanyaan yang sama di aplikasi Terminal, dan menyebut flag yang mengizinkan perintah itu (`--yes`, `--write`, `--allow-dangerous`). `komando audit list` dan `komando audit check` menampilkan dan memeriksa log-nya.

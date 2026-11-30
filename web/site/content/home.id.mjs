@@ -78,12 +78,12 @@ export const oneCommand = {
   ledeHtml: 'Agen AI Anda mendapat jangkauan yang sama tanpa pernah melihat <strong>satu kata sandi pun</strong>.',
   swapLabel: 'Alat yang Anda pakai sekarang dan baris komando yang mengerjakan hal yang sama',
   swap: [
-    ['ssh', 'komando exec web-1 -- uptime'],
-    ['psql', 'komando db schema prod-db users'],
-    ['redis-cli', 'komando cache get prod-redis session:42'],
-    ['aws s3 ls', 'komando storage list backups 2026/'],
-    ['kubectl', 'komando cluster status prod-k8s'],
-    ['wg-quick', 'komando vpn up office'],
+    ['ssh', 'komando host ssh exec web-1 -- uptime'],
+    ['psql', 'komando database postgres query prod-db "select id, email from users limit 2"'],
+    ['redis-cli', 'komando cache redis raw prod-redis -- GET session:42'],
+    ['aws s3 ls', 'komando storage s3 object list backups 2026/'],
+    ['kubectl', 'komando cluster kubernetes raw prod-k8s -- get nodes'],
+    ['wg-quick', 'komando vpn wireguard start office'],
   ],
   agentsHtml: 'komando mengenali agen AI di atas dengan sendirinya. Untuk agen lain, setel <code>KOMANDO_AGENT=1</code>.',
   agents: [
@@ -123,7 +123,7 @@ export const safety = {
   rows: [
     ['Lihat dulu', '<span class="nw">hanya-baca</span> secara default'],
     ['Tanya dulu', 'target yang dilindungi'],
-    ['Cek catatannya', '<code>komando audit verify</code>'],
+    ['Cek catatannya', '<code>komando audit check</code>'],
   ],
   link: 'Lihat apa yang gratis dan apa yang akan datang',
 };
@@ -136,7 +136,7 @@ export const features = {
     { icon: 'code', screen: 'output', title: 'Setiap jawaban komando dalam teks atau JSON',
       bodyHtml: 'Orang membaca teks biasa. Skrip, job CI, dan agen menambahkan -o json dan mendapat jawaban yang sama sebagai data yang bisa diolah.' },
     { icon: 'file-text', screen: 'audit', title: 'Log audit untuk setiap perintah',
-      bodyHtml: '<code>komando audit</code> mencantumkan apa yang dijalankan dan oleh siapa. <code>komando audit verify</code> memeriksa bahwa tidak ada yang mengubah catatannya.' },
+      bodyHtml: '<code>komando audit list</code> mencantumkan apa yang dijalankan dan oleh siapa. <code>komando audit check</code> memeriksa bahwa tidak ada yang mengubah catatannya.' },
     { icon: 'package', screen: 'clients', title: 'Satu binary komando, klien sudah di dalamnya',
       bodyHtml: 'Klien SSH, database, dan VPN-nya sendiri sudah terpasang, dalam satu file.' },
   ],
@@ -168,7 +168,7 @@ export const editions = {
 export const install = {
   title: 'Instal komando di macOS, Linux, atau Windows',
   copy: 'Salin perintah',
-  ledeHtml: 'Satu baris menginstal rilis <a href="https://github.com/sgnd/komando/releases/tag/{release}" data-release>{release}</a>. Lalu jalankan <code>komando version</code> untuk memeriksanya. Halaman perintah di dokumentasi sedang diperbarui ke v0.18.0, jadi sebagian masih memakai nama perintah v0.17. Kode sumbernya ada di <a href="https://github.com/sgnd/komando">GitHub</a>.',
+  ledeHtml: 'Satu baris menginstal rilis <a href="https://github.com/sgnd/komando/releases/tag/{release}" data-release>{release}</a>. Lalu jalankan <code>komando version</code> untuk memeriksanya. Datang dari v0.17? Baca dulu <a href="docs/install/#update-to-v0180">Update ke v0.18.0</a>: pemindahan ke format store baru dimulai dengan dry run. Kode sumbernya ada di <a href="https://github.com/sgnd/komando">GitHub</a>.',
   unix: {
     title: 'macOS, Linux, dan Windows',
     body: 'Buka terminal dan jalankan baris ini. Di Windows, komando berjalan lewat WSL: buka terminal WSL dan jalankan baris yang sama.',
@@ -193,7 +193,7 @@ export const closing = {
 export const screens = {
   home: { label: 'Layar Home Komando: dua temuan di bawah Needs attention, dua VPN dan satu forward berjalan, serta aktivitas terbaru' },
   keychain: { label: 'Keychain Komando: empat rahasia dan dua SSH key, masing-masing terkunci, masing-masing dengan keterangan apa yang memakainya' },
-  output: { label: 'Sebuah skrip berisi perintah komando: komando list dan komando facts untuk orang, perintah yang sama dengan -o json untuk skrip, CI, dan agen' },
+  output: { label: 'Sebuah skrip berisi perintah komando: komando list dan komando snippet exec facts untuk orang, perintah yang sama dengan -o json untuk skrip, CI, dan agen' },
   audit: { label: 'Log audit Komando, disaring dengan All: enam entri, siapa yang menjalankan masing-masing dan di mana; satu pembacaan cache gagal dan satu restart di web-1 diblokir' },
   clients: { label: 'Klien di dalam komando: SSH, database, dan VPN, semuanya sudah terpasang' },
   safety: {
