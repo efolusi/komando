@@ -168,7 +168,7 @@ export const editions = {
 export const install = {
   title: 'Instal komando di macOS, Linux, atau Windows',
   copy: 'Salin perintah',
-  ledeHtml: 'Satu baris menginstal rilis <a href="https://github.com/sgnd/komando/releases/tag/{release}" data-release>{release}</a>. Lalu jalankan <code>komando version</code> untuk memeriksanya. Kode sumbernya ada di <a href="https://github.com/sgnd/komando">GitHub</a>.',
+  ledeHtml: 'Satu baris menginstal rilis <a href="https://github.com/sgnd/komando/releases/tag/{release}" data-release>{release}</a>. Lalu jalankan <code>komando version</code> untuk memeriksanya. Datang dari v0.17? Baca dulu <a href="docs/install/#update-to-v0180">Update ke v0.18.0</a>: pemindahan ke format store baru dimulai dengan dry run. Kode sumbernya ada di <a href="https://github.com/sgnd/komando">GitHub</a>.',
   unix: {
     title: 'macOS, Linux, dan Windows',
     body: 'Buka terminal dan jalankan baris ini. Di Windows, komando berjalan lewat WSL: buka terminal WSL dan jalankan baris yang sama.',
