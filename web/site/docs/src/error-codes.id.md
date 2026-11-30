@@ -198,7 +198,7 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, contoh pesan
 | `SEALED_FILE_INVALID` | 2 | … is damaged or cut short: komando cannot read it as a sealed file; nothing was imported | salin file lagi secara utuh, atau buat lagi dengan `komando export --sealed --to FILE` |
 | `SEALED_FILE_UNSUPPORTED` | 2 | … is sealed for the iPhone app: only the phone whose key it was sealed to opens it; nothing was imported | di komputer lama, buat file untuk komputer ini dengan `komando export --sealed --to FILE` |
 | `SECRET_DESTINATION` | 6 | an AI agent asked to send …; that needs a person's yes | periksa dengan --dry-run, tanyakan kepada pengguna; setelah mereka setuju, jalankan lagi dengan --yes (komando lalu bertanya kepada mereka di jendela di layar mereka) |
-| `SECRET_EXISTS` | 8 | secret … is used by … already; --ask-password and --ask-psk do not replace it | pakai dengan --… …, atau simpan yang ini dengan nama lain: `komando credential password add NAME`, lalu --… credential:NAME |
+| `SECRET_EXISTS` | 8 | secret … is used by … already; --ask-password and --ask-psk do not replace it | pakai dengan …, atau simpan yang ini dengan nama lain: `komando credential password add NAME`, lalu … |
 | `SECRET_IN_ARGS` | 2 | refusing a secret value on the command line: it would be saved in shell history | jalankan `komando … NAME` dan ketik (tersembunyi), pakai --from-env VAR, atau salurkan lewat stdin |
 | `SECRET_IN_USE` | 8 | secret … is used by … | arahkan entri itu ke secret lain dulu, misalnya `…`, atau ganti namanya dengan `komando credential password rename` |
 | `SECRET_NOT_FOUND` | 3 | no secret named … | lihat dengan `komando credential list` |
