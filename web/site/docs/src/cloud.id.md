@@ -8,8 +8,8 @@ Untuk profil di `~/.aws/config` yang memakai SSO (`sso_session` atau `sso_start_
 
 ```bash
 komando login aws --profile prod                                   # seseorang login sekali di browser
-komando conn add backups 's3://my-bucket/db?region=eu-west-1' --option aws_profile=prod
-komando storage list backups                                       # memakai login itu sampai habis masa berlakunya
+komando storage s3 add backups 's3://my-bucket/db?region=eu-west-1' --option aws_profile=prod
+komando storage s3 object list backups                                       # memakai login itu sampai habis masa berlakunya
 ```
 
 komando menampilkan sebuah kode dan membuka halaman login AWS di browser. Konfirmasikan kode yang sama di sana. Login disimpan di tempat aws CLI menyimpannya (`~/.aws/sso/cache`, hanya bisa dibaca Anda), sehingga komando, AWS SDK, dan aws CLI semuanya memakainya.
@@ -28,15 +28,15 @@ komando menampilkan sebuah kode dan membuka halaman login AWS di browser. Konfir
 Sebuah conn menyebut profil dengan `--option aws_profile=NAME`. komando membaca profil itu setiap kali, sehingga SSO, role yang di-assume, dan key sementara bekerja seperti yang dipakai aws CLI, dan tidak ada key yang disimpan di komando:
 
 ```bash
-komando conn add backups 's3://my-bucket/db?region=eu-west-1' --option aws_profile=prod   # S3
-komando conn add orders sqs://eu-west-1 --option aws_profile=prod                         # SQS
-komando registry add ecr registry://AWS@123456789012.dkr.ecr.eu-west-1.amazonaws.com --option aws_profile=prod
-komando conn edit backups --option aws_profile=staging                                    # profil lain
+komando storage s3 add backups 's3://my-bucket/db?region=eu-west-1' --option aws_profile=prod   # S3
+komando queue sqs add orders sqs://eu-west-1 --option aws_profile=prod                          # SQS
+komando registry oci add ecr registry://AWS@123456789012.dkr.ecr.eu-west-1.amazonaws.com --option aws_profile=prod
+komando storage s3 edit backups --option aws_profile=staging                                 # profil lain
 ```
 
 - Region berasal dari conn (`region=` untuk S3, alamatnya untuk SQS dan ECR), bukan dari profil.
 - `aws_profile=default` memakai rantai AWS yang lazim: variabel `AWS_*`, profil default, atau role mesin tempat komando berjalan.
-- Secret dari AWS Secrets Manager (`--password-ref aws-sm:NAME`) juga memakai rantai yang lazim (`AWS_PROFILE` memilih profilnya).
+- Secret dari AWS Secrets Manager (`aws-sm:NAME` di `--env` atau `database postgres user add`) juga memakai rantai yang lazim (`AWS_PROFILE` memilih profilnya).
 
 Lihat [Storage](storage.md#aws-logins-sso-roles-temporary-keys), [Queue](queues.md#add-an-sqs-region), dan [Container registry](registry.md).
 
@@ -70,15 +70,15 @@ Login Google Cloud dan Azure belum tersedia. Yang bisa dipakai sebagai gantinya:
 - **Google Cloud**: application default credentials (`GOOGLE_APPLICATION_CREDENTIALS`, atau file yang disimpan gcloud), atau key service account di vault:
 
   ```bash
-  komando secret set gcs-key < key.json
-  komando conn add media gs://my-bucket/site --password-ref secret:gcs-key
+  komando credential token add gcs-key < key.json
+  komando storage gcs add media gs://my-bucket/site --credential gcs-key
   ```
 
-- **Azure**: conn Azure blob menerima key storage account atau token SAS. Secret Key Vault (`--password-ref azure-kv:VAULT/NAME`) memakai service principal (`AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET`), token yang disimpan Azure CLI, atau managed identity milik mesin.
+- **Azure**: conn Azure blob menerima key storage account atau token SAS. Secret Key Vault (`azure-kv:VAULT/NAME` di `--env` atau `database postgres user add`) memakai service principal (`AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET`), token yang disimpan Azure CLI, atau managed identity milik mesin.
 
   ```bash
-  komando secret set blob-key
-  komando conn add files azblob://mystorageacct@uploads --password-ref secret:blob-key
+  komando credential password add blob-key
+  komando storage azblob add files azblob://mystorageacct@uploads --credential blob-key
   ```
 
 Registry di Google Cloud dan Azure login dengan cara yang sama: lihat [Container registry](registry.md).

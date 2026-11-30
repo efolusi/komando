@@ -16,10 +16,10 @@ Muncul `command not found`? Installer menaruh komando di folder yang belum dicar
 
 ## 2. Tambah server
 
-Ketik `komando host add` dan jawab satu pertanyaan per baris: nama, alamat, user, port, cara komando login, dan apakah ini production. Setelah itu komando menampilkan perintah lengkapnya, jadi lain kali bisa diketik sendiri:
+Ketik `komando host ssh add` dan jawab satu pertanyaan per baris: nama, alamat, user, port, cara komando login, dan apakah ini production. Setelah itu komando menampilkan perintah lengkapnya, jadi lain kali bisa diketik sendiri:
 
 ```bash
-komando host add web1 ubuntu@203.0.113.10
+komando host ssh add web1 ubuntu@203.0.113.10
 ```
 
 Kalau `ssh` sudah berjalan di komputer ini, biasanya komando juga berjalan: komando memakai key yang sama dan ssh-agent yang sama. Selengkapnya tentang login ada di [Server](servers.md).
@@ -37,16 +37,16 @@ Sumber lain, seperti file `.env`, `~/.pgpass`, atau PuTTY, ada di [Pindah ke kom
 
 ```bash
 komando test web1      # bisakah komando login?
-komando facts web1     # server apa ini, dan apa yang perlu diperhatikan?
+komando snippet exec facts web1     # server apa ini, dan apa yang perlu diperhatikan?
 ```
 
-`facts` melaporkan OS, CPU, memori, disk, beban, package manager, dan tool yang terinstal. Perintah ini juga menyebut apa yang perlu diperhatikan, misalnya OS yang tidak lagi mendapat update keamanan. Selengkapnya di [Pemeriksaan kesehatan dan jaringan](health.md).
+Snippet `facts` melaporkan OS, CPU, memori, disk, beban, package manager, dan tool yang terinstal. Perintah ini juga menyebut apa yang perlu diperhatikan, misalnya OS yang tidak lagi mendapat update keamanan. Selengkapnya di [Pemeriksaan kesehatan dan jaringan](health.md).
 
 Jalankan satu perintah, atau buka shell di server:
 
 ```bash
-komando exec web1 -- uptime
-komando shell web1
+komando host ssh exec web1 -- uptime
+komando host ssh shell web1
 ```
 
 Semua yang ada setelah `--` adalah perintah yang berjalan di server. [Menjalankan perintah](commands.md) juga menjelaskan tugas panjang dan perintah tersimpan.
@@ -56,7 +56,7 @@ Semua yang ada setelah `--` adalah perintah yang berjalan di server. [Menjalanka
 Tandai server production sebagai protected. Setelah itu setiap perubahan di server itu bertanya dulu kepada Anda, di terminal:
 
 ```bash
-komando host edit web1 --protected
+komando host ssh edit web1 --protected
 ```
 
 [Keamanan](safety.md) menjelaskan apa yang dihentikan komando, dan apa yang perlu dilakukan saat komando menghentikan Anda.
@@ -64,7 +64,7 @@ komando host edit web1 --protected
 ## 5. Hubungkan agen AI
 
 ```bash
-komando guide install
+komando agent skill install
 ```
 
 Perintah ini menghubungkan agen (Claude Code, Codex, Cursor, atau Gemini CLI) ke komando. Kata sandi tetap di vault komando, dan agen tidak pernah mendapatkannya dari sana. Jalankan lagi setiap kali selesai `komando update`. [Skill agen](agent-skill.md) menjelaskan apa yang dipasangnya dan apa yang tetap bertanya dulu kepada Anda.

@@ -58,11 +58,11 @@ Kata sandi yang ditemukan di file-file ini masuk ke vault sebagai `<name>-pass`.
 ### Apa yang diperiksa komando
 
 - Mengimpor file yang sama lagi tidak mengubah apa pun. Database lain yang kebetulan bernama sama mendapat nama kosong berikutnya (`shop-2`).
-- Conn mendapat default TLS yang sama dengan `conn add`: URL database yang tidak menyebut TLS mendapat TLS yang memeriksa sertifikat (misalnya `sslmode=verify-full`, disebutkan dalam sebuah catatan), dan URL `redis://`, `amqp://`, atau URL teks polos lainnya ke komputer lain dilewati kecuali berakhir dengan `?insecure=1`.
-- Dengan `--overwrite`, hasilnya mencantumkan apa yang diganti. Tanpa jawaban ya, server, conn, atau VPN yang dilindungi dilewati, di dry run juga.
-- File tidak bisa menyalakan apa yang diminta `host edit` dan `vpn edit` dari seseorang: `forward_agent` pada server yang sebelumnya tidak meminjamkan ssh-agent, `legacy_crypto` atau `allow_pap` pada VPN, dan, untuk VPN yang digantikannya, CA yang tidak lagi dipakai untuk memeriksa server atau `mfa` atau perlindungan yang dimatikan. Masing-masing berhenti dengan `SAFETY_SETTING` (exit 6) sampai Anda menjawab ya: di terminal, komando bertanya, script menambahkan `--yes`, dan jawaban ya dari agen AI datang dari Anda di jendela komando. Pengaturan di dalam file tidak pernah diterapkan; hasilnya mencantumkannya di `settings_differ` beserta perintah yang dijalankan.
+- Conn mendapat default TLS yang sama dengan perintah add: URL database yang tidak menyebut TLS mendapat TLS yang memeriksa sertifikat (misalnya `sslmode=verify-full`, disebutkan dalam sebuah catatan), dan URL `redis://`, `amqp://`, atau URL teks polos lainnya ke komputer lain dilewati kecuali berakhir dengan `?insecure=1`.
+- Dengan `--overwrite`, hasilnya mencantumkan apa yang diganti. Tanpa jawaban ya, server, conn, atau VPN yang dilindungi dilewati, di dry run juga. Dengan jawaban ya, entri itu diganti dan tetap dilindungi; hanya `edit`-nya dengan `--protected=false` yang mencabut tandanya.
+- File tidak bisa menyalakan apa yang diminta `host ssh edit` dan `vpn KIND edit` dari seseorang: `forward_agent` pada server yang sebelumnya tidak meminjamkan ssh-agent, `legacy_crypto` atau `allow_pap` pada VPN, dan, untuk VPN yang digantikannya, CA yang tidak lagi dipakai untuk memeriksa server atau `mfa` yang dimatikan. Masing-masing berhenti dengan `SAFETY_SETTING` (exit 6) sampai Anda menjawab ya: di terminal, komando bertanya, script menambahkan `--yes`, dan jawaban ya dari agen AI datang dari Anda di jendela komando. VPN dilindungi yang digantikannya bertanya seperti setiap perubahan pada VPN dilindungi. Pengaturan di dalam file tidak pernah diterapkan; hasilnya mencantumkannya di `settings_differ` beserta perintah yang dijalankan.
 - Hasilnya menyebut perintah yang memeriksa apa yang masuk di `data.next`, dan seseorang melihatnya di stderr: `Next: komando test @shop`.
-- Server diperiksa seperti `host add` (port, user, `--via`). Yang buruk dilewati, dengan alasannya. Impor `csv` lebih ketat: satu baris yang buruk menghentikan seluruh impor, dan tidak ada yang ditambahkan.
+- Server diperiksa seperti `host ssh add` (port, user, `--via`). Yang buruk dilewati, dengan alasannya. Impor `csv` lebih ketat: satu baris yang buruk menghentikan seluruh impor, dan tidak ada yang ditambahkan.
 - Apa pun yang tidak bisa diimpor komando dicantumkan, dengan alasannya. Misalnya: baris `.pgpass` dengan `*`, jenis URL yang tidak dikenal komando, pola `Host *` (pengaturannya menjadi default untuk server lain), atau file `Include` yang hilang. `HostName %h.example.com` dipahami.
 - `ProxyCommand` berjalan di komputer ini, jadi agen AI butuh jawaban ya dari seseorang (`--yes` dan jendela persetujuan) untuk mengimpornya. Tanpa itu, server tersebut dikeluarkan beserta alasannya, server lain tetap masuk, dan impor berakhir dengan `IMPORT_INCOMPLETE` (exit 1).
 
@@ -76,7 +76,7 @@ komando import putty putty.reg --dry-run
 komando import putty putty.reg
 ```
 
-PuTTY tidak menyimpan kata sandi, jadi atur dengan `komando secret set` atau pakai key. Key dalam format PuTTY sendiri (`.ppk`) dicantumkan: konversikan dengan `puttygen KEY.ppk -O private-openssh -o KEY`, lalu `komando key add NAME KEY`. Sesi yang menjangkau servernya lewat proxy juga dicantumkan: atur jalan ke sana dengan `komando host edit NAME --via JUMP`.
+PuTTY tidak menyimpan kata sandi, jadi atur dengan `komando credential password add` atau pakai key. Key dalam format PuTTY sendiri (`.ppk`) dicantumkan: konversikan dengan `puttygen KEY.ppk -O private-openssh -o KEY`, lalu `komando credential key add NAME KEY`. Sesi yang menjangkau servernya lewat proxy juga dicantumkan: atur jalan ke sana dengan `komando host ssh edit NAME --via JUMP`.
 
 ### Datang dari MobaXterm
 
@@ -87,7 +87,7 @@ komando import mobaxterm sessions.mxtsessions --dry-run
 komando import mobaxterm sessions.mxtsessions
 ```
 
-Sesi SSH masuk beserta host, port, dan user-nya, dan folder tempat sebuah sesi berada menjadi grup. MobaXterm menyimpan kata sandi secara terpisah, jadi atur dengan `komando secret set` atau pakai key.
+Sesi SSH masuk beserta host, port, dan user-nya, dan folder tempat sebuah sesi berada menjadi grup. MobaXterm menyimpan kata sandi secara terpisah, jadi atur dengan `komando credential password add` atau pakai key.
 
 ### Datang dari SecureCRT
 
@@ -99,7 +99,7 @@ komando import securecrt securecrt.xml
 komando import securecrt ~/Library/Application\ Support/VanDyke/SecureCRT/Config/Sessions --dry-run
 ```
 
-Sesi SSH2 masuk beserta host, port, user, dan file key-nya, dan folder tempat sebuah sesi berada menjadi grup. Sesi Telnet, serial, dan RDP dicantumkan. Key dalam format PuTTY (`.ppk`) dan firewall atau jump host dicantumkan beserta apa yang perlu dilakukan. komando tidak pernah membaca kata sandi dan passphrase key yang disimpan SecureCRT: atur dengan `komando secret set` atau pakai key.
+Sesi SSH2 masuk beserta host, port, user, dan file key-nya, dan folder tempat sebuah sesi berada menjadi grup. Sesi Telnet, serial, dan RDP dicantumkan. Key dalam format PuTTY (`.ppk`) dan firewall atau jump host dicantumkan beserta apa yang perlu dilakukan. komando tidak pernah membaca kata sandi dan passphrase key yang disimpan SecureCRT: atur dengan `komando credential password add` atau pakai key.
 
 ### Datang dari Termius atau TablePlus
 
@@ -111,7 +111,7 @@ Ada tiga cara. Ekspor memindahkan server, conn, VPN, recipe, aturan deny sendiri
 
 ### Ekspor dan impor (tanpa kata sandi)
 
-`export` menyimpan server, conn, dan VPN, dan saat mengekspor semuanya juga recipe tersimpan, aturan deny sendiri (`policy deny`), dan pengaturan:
+`export` menyimpan server, conn, dan VPN, dan saat mengekspor semuanya juga recipe tersimpan, aturan deny sendiri (`policy create`), dan pengaturan:
 
 ```bash
 komando export --to komando-backup.json       # semuanya; tanpa kata sandi
@@ -125,23 +125,23 @@ Di komputer lain:
 
 ```bash
 komando import komando komando-backup.json
-komando secret set prod-db-pass               # impor mencantumkan kata sandi yang perlu diatur lagi
+komando credential password add prod-db-pass               # impor mencantumkan kata sandi yang perlu diatur lagi
 ```
 
-File ekspor tidak berisi kata sandi, hanya namanya, jadi atur lagi dengan `komando secret set`. Impor menambahkan aturan deny (aturan itu hanya menghentikan lebih banyak), tetapi tidak mengubah pengaturan apa pun: impor mencantumkan pengaturan yang berbeda, masing-masing dengan perintah `komando config set` yang mengaturnya, karena file dari orang lain tidak boleh mematikan sebuah pemeriksaan. Bila komando menolak sesuatu di dalam file, sisanya tetap masuk dan impor berakhir dengan `IMPORT_INCOMPLETE` (exit 1): perbaiki entri itu dan impor lagi (yang sudah masuk dilewati).
+File ekspor tidak berisi kata sandi, hanya namanya, jadi atur lagi dengan `komando credential password add`. Impor menambahkan aturan deny (aturan itu hanya menghentikan lebih banyak), tetapi tidak mengubah pengaturan apa pun: impor mencantumkan pengaturan yang berbeda, masing-masing dengan perintah `komando config set` yang mengaturnya, karena file dari orang lain tidak boleh mematikan sebuah pemeriksaan. Bila komando menolak sesuatu di dalam file, sisanya tetap masuk dan impor berakhir dengan `IMPORT_INCOMPLETE` (exit 1): perbaiki entri itu dan impor lagi (yang sudah masuk dilewati).
 
-Private key juga tidak pernah ada di file ekspor. Saat server login dengan key dari `komando key`, `export` menyebut key itu (`keys_needed`) dan file-nya (`key_files`): salin file itu sendiri ke komputer lain. Key yang dibuat komando (`key gen`) disegel di dalam komando dan tidak punya file (`keys_sealed`): buat yang baru di komputer lain dengan `komando key gen NAME` dan pasang di server dengan `komando key deploy`. Impor tetap menambahkan server, menyebut key mana yang dibutuhkan, dan membiarkan key itu kosong sampai key itu dibawa (ssh-agent atau key default mungkin bisa login sementara itu):
+Private key juga tidak pernah ada di file ekspor. Saat server login dengan key dari `komando credential key`, `export` menyebut key itu (`keys_needed`) dan file-nya (`key_files`): salin file itu sendiri ke komputer lain. Key yang dibuat komando (`credential key create`) disegel di dalam komando dan tidak punya file (`keys_sealed`): buat yang baru di komputer lain dengan `komando credential key create NAME` dan pasang di server dengan `komando credential key install`. Impor tetap menambahkan server, menyebut key mana yang dibutuhkan, dan membiarkan key itu kosong sampai key itu dibawa (ssh-agent atau key default mungkin bisa login sementara itu):
 
 ```bash
-komando key add deploy ~/Downloads/deploy     # file key yang disalin
-komando host edit db1 --key deploy
+komando credential key add deploy ~/Downloads/deploy     # file key yang disalin
+komando host ssh edit db1 --key deploy
 ```
 
 File ekspor bisa berasal dari orang lain, jadi komando mengimpornya dengan batasan ini:
 
-- `ProxyCommand` dibuang, karena akan berjalan di komputer ini. Atur sendiri dengan `komando host edit NAME --proxy-command ...`.
-- Rujukan kata sandi dipertahankan hanya bila menyebut `secret:` yang belum ada di sini. Yang lain dibuang, sehingga file tidak bisa mengarahkan kata sandi yang sudah ada ke server miliknya.
-- Recipe yang ditandai read-only diimpor sebagai perubahan. Tandai lagi sebagai read-only sendiri dengan `komando recipe add NAME ... --read-only --overwrite`.
+- `ProxyCommand` dibuang, karena akan berjalan di komputer ini. Atur sendiri dengan `komando host ssh edit NAME --proxy-command ...`.
+- Rujukan kata sandi dipertahankan hanya bila menyebut `credential:` yang belum ada di sini. Yang lain dibuang, sehingga file tidak bisa mengarahkan kata sandi yang sudah ada ke server miliknya.
+- Recipe yang ditandai read-only diimpor sebagai perubahan. Tandai lagi sebagai read-only sendiri dengan `komando snippet create NAME ... --read-only --overwrite`.
 
 Setiap pengaturan yang dibuang dicantumkan di hasilnya.
 
@@ -174,7 +174,7 @@ komando import komando move.kmdseal
 komando import komando move.kmdseal --overwrite   # juga menggantikan secret yang ada di sini dengan nilai lain (bertanya dulu)
 ```
 
-Impor mempertahankan batasan file ekspor mana pun (di bawah). Kata sandi dari file masuk ke vault bila nama itu belum ada di sini. Bila vault punya nama itu dengan nilai lain, vault mempertahankan miliknya, dan server dari file tidak mendapatkannya, kecuali ditambahkan `--overwrite` dan menjawab ya. Key dari file disimpan di store komando, seperti yang dibuat `key gen`; key dengan nama yang sudah ada di sini dikeluarkan.
+Impor mempertahankan batasan file ekspor mana pun (di bawah). Kata sandi dari file masuk ke vault bila nama itu belum ada di sini. Bila vault punya nama itu dengan nilai lain, vault mempertahankan miliknya, dan server dari file tidak mendapatkannya, kecuali ditambahkan `--overwrite` dan menjawab ya. Key dari file disimpan di store komando, seperti yang dibuat `credential key create`; key dengan nama yang sudah ada di sini dikeluarkan.
 
 Passphrase yang salah, atau file yang diubah setelah disegel, berhenti dengan `WRONG_PASSPHRASE`; file yang rusak dengan `SEALED_FILE_INVALID`. Tidak ada yang diimpor saat itu.
 
@@ -197,13 +197,13 @@ Formatnya ada di [desain sealed file](../design/sealed-file.md).
 Key vault wajib ikut berpindah, jadi beri vault passphrase dulu. Key di `store.key` atau di keychain sistem tidak ikut berpindah: folder yang disalin yang key-nya tertinggal di keychain komputer lama tidak bisa membuka secret-nya.
 
 ```bash
-komando secret passphrase                     # di komputer lama: ketik passphrase (15+ karakter)
+komando config vault passphrase                     # di komputer lama: ketik passphrase (15+ karakter)
 # salin ~/.komando ke komputer baru (flash disk, scp), lalu di sana:
 export KOMANDO_VAULT_PASS='the passphrase'    # atau ketik saat komando bertanya
 komando doctor                                # vault terbuka, server ada di sana
 ```
 
-Di komputer baru, bisa kembali ke file key dan memindahkannya ke keychain: `komando secret passphrase --off --yes`, lalu `komando secret keychain`. Salin juga file SSH key yang disimpan di luar `~/.komando` (di `~/.ssh`).
+Di komputer baru, bisa kembali ke file key dan memindahkannya ke keychain: `komando config vault passphrase --off --yes`, lalu `komando config vault keychain`. Salin juga file SSH key yang disimpan di luar `~/.komando` (di `~/.ssh`).
 
 ### Memulihkan dari backup (Time Machine, komputer baru)
 
@@ -215,9 +215,9 @@ Backup `~/.komando` (Time Machine, disk image, salinan) berisi store, tetapi tid
 | `store.key` (di dalam folder) | terbuka | terbuka, jadi perlakukan backup seperti kata sandi itu sendiri |
 | keychain OS (default) | terbuka: keychain masih punya key-nya | secret-nya tidak terbuka: key tertinggal di keychain komputer lama |
 
-Jadi untuk backup yang bisa dibawa ke komputer baru, beri vault passphrase dulu (`komando secret passphrase`), atau simpan [ekspor](#export-and-import-no-passwords) di sampingnya dan atur lagi kata sandinya dari password manager.
+Jadi untuk backup yang bisa dibawa ke komputer baru, beri vault passphrase dulu (`komando config vault passphrase`), atau simpan [ekspor](#export-and-import-no-passwords) di sampingnya dan atur lagi kata sandinya dari password manager.
 
-Kembalikan folder saat komando tidak menjalankan apa pun (tanpa VPN, tunnel, atau job yang dimulai darinya; `komando status` menampilkannya), lalu:
+Kembalikan folder saat komando tidak menjalankan apa pun (tanpa VPN, tunnel, atau sesi exec yang dimulai darinya; `komando status` menampilkannya), lalu:
 
 ```bash
 komando doctor                                # vault terbuka, server ada di sana
@@ -229,7 +229,7 @@ Bila key ada di keychain, keychain juga mengingat berapa banyak perubahan yang d
 komando doctor --accept-old-copy
 ```
 
-Lalu periksa apa yang berubah sejak backup: server atau aturan yang ditambahkan kemudian, dan host key yang di-pin sejak itu (`komando host trust` bertanya lagi untuk server yang tidak lagi dikenalnya).
+Lalu periksa apa yang berubah sejak backup: server atau aturan yang ditambahkan kemudian, dan host key yang di-pin sejak itu (`komando host ssh trust` bertanya lagi untuk server yang tidak lagi dikenalnya).
 
 ## Batasan
 

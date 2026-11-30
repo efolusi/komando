@@ -7,10 +7,10 @@ Lihat image apa yang disimpan sebuah registry, salin image antar-registry, dan b
 ```bash
 komando import docker                          # registry yang sudah Anda login
 komando list kind:registry                     # nama yang diberikan impor (ghcr.io -> ghcr ...)
-komando registry list ghcr myorg/api           # tag satu repository
+komando registry oci image list ghcr myorg/api           # tag satu repository
 ```
 
-Jika diketik tanpa argumen di terminal, `komando registry list` menanyakan registry, dengan daftar untuk dipilih, lalu repository (kosong mencantumkan semua repository).
+Jika diketik tanpa argumen di terminal, `komando registry oci image list` menanyakan registry, dengan daftar untuk dipilih, lalu repository (kosong mencantumkan semua repository).
 
 ```text
 1.4.1
@@ -24,47 +24,47 @@ latest
 
 ```bash
 komando import docker                         # dari ~/.docker/config.json
-komando registry add ghcr registry://alice@ghcr.io --ask-password                         # menanyakan token, disembunyikan
-komando registry add ghcr registry://alice@ghcr.io --password-ref secret:ghcr-token       # token yang Anda simpan dengan secret set
-komando registry add harbor 'registry://alice@harbor.lan:5000?tls=false' --via bastion    # tanpa TLS, di balik bastion
+komando registry oci add ghcr registry://alice@ghcr.io --ask-password                         # menanyakan token, disembunyikan
+komando registry oci add ghcr registry://alice@ghcr.io --credential ghcr-token       # token yang Anda simpan dengan credential password add
+komando registry oci add harbor 'registry://alice@harbor.lan:5000?tls=false' --via bastion    # tanpa TLS, di balik bastion
 ```
 
 Kata sandinya biasanya sebuah access token. Token butuh hak baca untuk melihat, hak tulis untuk menyalin ke registry, dan hak hapus untuk menghapus. Untuk Docker Hub pakai `registry://alice@docker.io`.
 
 `import docker` membaca setiap `docker login` dari `~/.docker/config.json`, dengan bertanya ke credential helper (`credsStore`, `credHelpers`) saat docker menyimpan login di sana. Amazon ECR, registry Google yang login lewat gcloud, dan registry Azure yang login dengan `az acr login` memegang token yang hanya bertahan beberapa jam: komando menambahkannya tanpa token itu dan login dengan login AWS, Google, atau Azure setiap kali (lihat di bawah).
 
-Untuk mengeluarkan registry dari daftar: `komando conn rm ghcr` (registry-nya sendiri tidak disentuh).
+Untuk mengeluarkan registry dari daftar: `komando registry oci remove ghcr` (registry-nya sendiri tidak disentuh).
 
 ### Docker Hub
 
 ```bash
-komando registry add dockerhub registry://alice@docker.io --ask-password
-komando registry list dockerhub alice/app       # tag repository Anda
-komando registry inspect dockerhub nginx        # image resmi: library/nginx:latest
+komando registry oci add dockerhub registry://alice@docker.io --ask-password
+komando registry oci image list dockerhub alice/app       # tag repository Anda
+komando registry oci image show dockerhub nginx        # image resmi: library/nginx:latest
 ```
 
 - Nama image resmi tanpa `/` (`nginx`) berarti `library/nginx`, seperti pada `docker pull`.
-- Docker Hub tidak punya daftar semua repository: `registry list dockerhub` tanpa repository memberi `REGISTRY_UNSUPPORTED`; sebut satu.
+- Docker Hub tidak punya daftar semua repository: `registry oci image list dockerhub` tanpa repository memberi `REGISTRY_UNSUPPORTED`; sebut satu.
 - Docker Hub membatasi pull (lebih sedikit tanpa login) dan menghitung setiap pembacaan manifest. Melewati batas, komando berhenti dengan `REGISTRY_RATE_LIMIT` dan menyatakan kapan mencoba lagi. `list` dan `rm` membaca tag dengan permintaan yang tidak dihitung Docker Hub; `prune` membaca setiap image sekali.
 
 ### Amazon ECR
 
-Login ECR bertahan 12 jam, jadi komando mengambil yang baru dari AWS setiap kali, dengan login AWS yang lazim (tidak butuh aws CLI). Hilangkan `--password-ref` dan sebut profil AWS-nya:
+Login ECR bertahan 12 jam, jadi komando mengambil yang baru dari AWS setiap kali, dengan login AWS yang lazim (tidak butuh aws CLI). Hilangkan `--credential` dan sebut profil AWS-nya:
 
 ```bash
-komando registry add ecr registry://AWS@123456789012.dkr.ecr.eu-west-1.amazonaws.com --option aws_profile=prod
+komando registry oci add ecr registry://AWS@123456789012.dkr.ecr.eu-west-1.amazonaws.com --option aws_profile=prod
 ```
 
 Bila login SSO sudah kedaluwarsa, kesalahannya `AWS_LOGIN_REQUIRED`: seseorang menjalankan `komando login aws --profile prod` sekali. Lihat [Login cloud](cloud.md).
 
-Login ECR berlaku untuk setiap repository yang dijangkau login AWS, jadi komando mengirimnya hanya lewat https ke registry yang sertifikatnya diperiksa. Conn dengan `?tls=false` atau `?tls=skip-verify` berhenti dengan kesalahan penggunaan. Begitu juga conn registry cloud (ECR, Google, Azure) dengan `?ca=` atau `?resolve=` dan tanpa `--password-ref`: registry cloud punya sertifikat yang dipercayai setiap komputer, di alamatnya sendiri.
+Login ECR berlaku untuk setiap repository yang dijangkau login AWS, jadi komando mengirimnya hanya lewat https ke registry yang sertifikatnya diperiksa. Conn dengan `?tls=false` atau `?tls=skip-verify` berhenti dengan kesalahan penggunaan. Begitu juga conn registry cloud (ECR, Google, Azure) dengan `?ca=` atau `?resolve=` dan tanpa `--credential`: registry cloud punya sertifikat yang dipercayai setiap komputer, di alamatnya sendiri.
 
 ### Azure Container Registry
 
-Hilangkan `--password-ref` dan komando login dengan login Azure, seperti yang dilakukan `az acr login`: komando mengambil token Azure dan menukarnya dengan registry untuk login registry yang bertahan beberapa jam. Ini dilakukan setiap kali, tidak menyimpan apa pun, dan tidak butuh program `az`:
+Hilangkan `--credential` dan komando login dengan login Azure, seperti yang dilakukan `az acr login`: komando mengambil token Azure dan menukarnya dengan registry untuk login registry yang bertahan beberapa jam. Ini dilakukan setiap kali, tidak menyimpan apa pun, dan tidak butuh program `az`:
 
 ```bash
-komando registry add acr registry://myregistry.azurecr.io
+komando registry oci add acr registry://myregistry.azurecr.io
 komando test acr
 ```
 
@@ -75,24 +75,24 @@ komando mencari login Azure dengan urutan ini:
 3. token yang disimpan Azure CLI setelah `az login` (Linux dan macOS). Token bertahan sekitar satu jam, dan perintah `az` apa pun memperbaruinya; komando membacanya tetapi tidak bisa memperbaruinya sendiri;
 4. managed identity mesin Azure tempat komando berjalan (`AZURE_CLIENT_ID` memilih yang user-assigned).
 
-Login butuh role `AcrPull` pada registry untuk melihat, `AcrPush` untuk menyalin image ke sana, dan `AcrDelete` untuk menghapus. Tanpa login, kesalahannya `AZURE_LOGIN_REQUIRED`; role yang hilang memberi `REGISTRY_AUTH`. Token registry atau user admin juga berfungsi: taruh user di URL dan berikan `--password-ref`, seperti untuk registry mana pun.
+Login butuh role `AcrPull` pada registry untuk melihat, `AcrPush` untuk menyalin image ke sana, dan `AcrDelete` untuk menghapus. Tanpa login, kesalahannya `AZURE_LOGIN_REQUIRED`; role yang hilang memberi `REGISTRY_AUTH`. Token registry atau user admin juga berfungsi: taruh user di URL dan berikan `--credential`, seperti untuk registry mana pun.
 
-Token Azure berlaku untuk seluruh subscription, bukan hanya registry-nya, jadi komando mengirimnya hanya lewat https ke registry yang sertifikatnya diperiksa. Conn dengan `?tls=false` atau `?tls=skip-verify` berhenti dengan kesalahan penggunaan; pakai token registry dengan `--password-ref`.
+Token Azure berlaku untuk seluruh subscription, bukan hanya registry-nya, jadi komando mengirimnya hanya lewat https ke registry yang sertifikatnya diperiksa. Conn dengan `?tls=false` atau `?tls=skip-verify` berhenti dengan kesalahan penggunaan; pakai token registry dengan `--credential`.
 
 ### Google Artifact Registry dan Container Registry
 
-Host seperti `europe-west1-docker.pkg.dev`, `gcr.io`, `eu.gcr.io`, `us.gcr.io`, dan `asia.gcr.io` login dengan login Google bila conn tidak punya `--password-ref`, seperti yang disiapkan `gcloud auth configure-docker`: komando mengambil access token Google (bertahan satu jam) setiap kali dan login sebagai `oauth2accesstoken`. Login itu adalah yang dipakai komando untuk storage `gs://` dan `gcp-sm:`: `GOOGLE_APPLICATION_CREDENTIALS` (file key service account), login dari `gcloud auth application-default login`, atau service account milik mesin di Google Cloud. Tidak butuh program `gcloud`:
+Host seperti `europe-west1-docker.pkg.dev`, `gcr.io`, `eu.gcr.io`, `us.gcr.io`, dan `asia.gcr.io` login dengan login Google bila conn tidak punya `--credential`, seperti yang disiapkan `gcloud auth configure-docker`: komando mengambil access token Google (bertahan satu jam) setiap kali dan login sebagai `oauth2accesstoken`. Login itu adalah yang dipakai komando untuk storage `gs://` dan `gcp-sm:`: `GOOGLE_APPLICATION_CREDENTIALS` (file key service account), login dari `gcloud auth application-default login`, atau service account milik mesin di Google Cloud. Tidak butuh program `gcloud`:
 
 ```bash
-komando registry add gar registry://europe-west1-docker.pkg.dev
-komando registry list gar my-project/my-repo/api
+komando registry oci add gar registry://europe-west1-docker.pkg.dev
+komando registry oci image list gar my-project/my-repo/api
 ```
 
 Untuk memakai key service account dari vault, simpan file key dan beri user nama `_json_key`:
 
 ```bash
-komando secret set gar-key < key.json
-komando registry add gar registry://_json_key@europe-west1-docker.pkg.dev --password-ref secret:gar-key
+komando credential token add gar-key < key.json
+komando registry oci add gar registry://_json_key@europe-west1-docker.pkg.dev --credential gar-key
 ```
 
 Login butuh role Artifact Registry Reader untuk melihat, Writer untuk menyalin image ke sana, dan Repository Administrator untuk menghapus. Tanpa login Google sama sekali, komando membaca tanpa login, jadi image publik tetap berfungsi; login yang sudah habis, atau file `GOOGLE_APPLICATION_CREDENTIALS` atau file login gcloud yang hilang atau rusak, memberi `GCP_LOGIN_REQUIRED`. Seperti Azure, token Google berlaku untuk seluruh project, jadi hanya dikirim lewat https ke registry yang sertifikatnya diperiksa: tidak dengan `?tls=false` atau `?tls=skip-verify`.
@@ -102,18 +102,18 @@ Login butuh role Artifact Registry Reader untuk melihat, Writer untuk menyalin i
 Secara default komando memeriksa sertifikat registry terhadap CA yang dipercayai komputer ini. Registry dengan sertifikat dari CA privat (mkcert, CA internal) ditolak dengan `REGISTRY_TLS`. Dua cara memperbaikinya:
 
 ```bash
-komando secret set harbor-ca < ca.crt        # 1. lebih baik: percayai CA itu (sertifikat PEM-nya), pemeriksaan tetap menyala
-komando registry add harbor 'registry://alice@harbor.lan?ca=secret:harbor-ca' --password-ref secret:harbor-token
-komando registry add harbor 'registry://alice@harbor.lan?tls=skip-verify' --password-ref secret:harbor-token   # 2. tanpa pemeriksaan sama sekali
+komando credential token add harbor-ca < ca.crt        # 1. lebih baik: percayai CA itu (sertifikat PEM-nya), pemeriksaan tetap menyala
+komando registry oci add harbor 'registry://alice@harbor.lan?ca=credential:harbor-ca' --credential harbor-token
+komando registry oci add harbor 'registry://alice@harbor.lan?tls=skip-verify' --credential harbor-token   # 2. tanpa pemeriksaan sama sekali
 ```
 
-Opsi URL ada di [Referensi](#reference). Secret CA dihitung dipakai oleh conn: `secret list` menampilkannya, `secret rm` menolaknya, `secret rename` mengubah URL juga, dan `export` mencantumkannya di `secrets_needed`.
+Opsi URL ada di [Referensi](#reference). Secret CA dihitung dipakai oleh conn: `credential list` menampilkannya, `credential password remove` menolaknya, `credential password rename` mengubah URL juga, dan `export` mencantumkannya di `secrets_needed`.
 
 Bila CA ada di tempat lain (mkcert di komputer lain) dan registry hanya mengirim sertifikatnya sendiri, simpan sertifikat itu sebagai `ca=`. komando lalu mempercayai persis sertifikat itu (di-pin), tetap memeriksa nama dan tanggalnya, dan menolak yang lain. Saat registry mendapat sertifikat baru, simpan yang baru.
 
 ```bash
-komando secret set harbor-cert < registry.crt    # sertifikat registry sendiri, PEM
-komando registry add harbor 'registry://alice@harbor.lan?ca=secret:harbor-cert'
+komando credential token add harbor-cert < registry.crt    # sertifikat registry sendiri, PEM
+komando registry oci add harbor 'registry://alice@harbor.lan?ca=credential:harbor-cert'
 ```
 
 ### Saat DNS menunjuk ke tempat lain
@@ -123,28 +123,28 @@ Kadang DNS publik registry menunjuk ke tempat selain alamat yang dipakai server,
 Lewat server (`--via`): komando mengirim nama registry ke server terakhir di jalur `--via`, dan server itu yang mencarinya, jadi `/etc/hosts` dan DNS-nya berlaku. Pemeriksaan sertifikat dan header `Host` tetap memakai nama di URL:
 
 ```bash
-komando registry add harbor 'registry://alice@registry.example.com?ca=secret:harbor-ca' --via web1
+komando registry oci add harbor 'registry://alice@registry.example.com?ca=credential:harbor-ca' --via web1
 ```
 
 Dengan `?resolve=`: bila registry bisa dijangkau dari komputer ini, server tidak dibutuhkan untuk ini. Berikan alamat IP-nya di URL, seperti `curl --resolve`. komando tersambung ke alamat itu dan tetap mengirim nama, jadi opsi TLS bekerja seperti tanpanya: sertifikat diperiksa terhadap nama (dengan atau tanpa `ca=`), atau tidak diperiksa sama sekali dengan `tls=skip-verify`:
 
 ```bash
-komando registry add harbor 'registry://alice@registry.example.com?ca=secret:harbor-ca&resolve=203.0.113.10'
-komando registry add harbor 'registry://alice@harbor.lan?tls=skip-verify&resolve=203.0.113.20'
+komando registry oci add harbor 'registry://alice@registry.example.com?ca=credential:harbor-ca&resolve=203.0.113.10'
+komando registry oci add harbor 'registry://alice@harbor.lan?tls=skip-verify&resolve=203.0.113.20'
 komando test harbor
 ```
 
-Hanya koneksi ke nama registry sendiri yang menuju IP itu. Layanan login atau unduhan di host lain dicari seperti biasa. Dengan `--via`, server terakhir di jalur yang tersambung ke IP. `komando tunnel` juga memakai IP itu.
+Hanya koneksi ke nama registry sendiri yang menuju IP itu. Layanan login atau unduhan di host lain dicari seperti biasa. Dengan `--via`, server terakhir di jalur yang tersambung ke IP. `komando host ssh tunnel` juga memakai IP itu.
 
 ## Melihat image
 
 ```bash
-komando registry list harbor                    # repository (Docker Hub dan GHCR tidak mengizinkan ini)
-komando registry list ghcr myorg/api            # tag satu repository
-komando registry inspect ghcr myorg/api:1.4.2   # digest, ukuran, platform, waktu dibuat, label
+komando registry oci image list harbor                    # repository (Docker Hub dan GHCR tidak mengizinkan ini)
+komando registry oci image list ghcr myorg/api            # tag satu repository
+komando registry oci image show ghcr myorg/api:1.4.2   # digest, ukuran, platform, waktu dibuat, label
 ```
 
-Jika diketik tanpa argumen di terminal, `komando registry inspect` menanyakan registry, lalu image.
+Jika diketik tanpa argumen di terminal, `komando registry oci image show` menanyakan registry, lalu image.
 
 ```text
 myorg/api:1.4.2
@@ -164,14 +164,14 @@ Nama mengikuti aturan OCI: repository berupa huruf kecil, angka, `.`, `_`, `-`, 
 ## Menyalin image
 
 ```bash
-komando registry copy ghcr:myorg/api:1.4.2 harbor:prod/api:1.4.2   # antar-registry
-komando registry copy ghcr:myorg/api:1.4.2 harbor:                  # pertahankan nama dan tag yang sama
-komando registry copy harbor:app:latest harbor:app:stable           # tag lain di registry yang sama
+komando registry oci image copy ghcr:myorg/api:1.4.2 harbor:prod/api:1.4.2   # antar-registry
+komando registry oci image copy ghcr:myorg/api:1.4.2 harbor:                  # pertahankan nama dan tag yang sama
+komando registry oci image copy harbor:app:latest harbor:app:stable           # tag lain di registry yang sama
 ```
 
-Jika diketik tanpa argumen di terminal, `komando registry copy` menanyakan dari mana (`ghcr:myorg/api:1.4.2`), lalu ke mana.
+Jika diketik tanpa argumen di terminal, `komando registry oci image copy` menanyakan dari mana (`ghcr:myorg/api:1.4.2`), lalu ke mana.
 
-- Kedua sisi ditulis `CONN:IMAGE`, seperti pada `komando cp`. Image adalah `REPO[:TAG]` atau `REPO@DIGEST`.
+- Kedua sisi ditulis `CONN:IMAGE`, seperti pada `komando copy`. Image adalah `REPO[:TAG]` atau `REPO@DIGEST`.
 - Setiap platform dari image multi-platform disalin, dan digest tetap sama, sehingga tanda tangan dan deployment yang di-pin tetap valid.
 - Layer yang sudah dimiliki tujuan dilewati. Di registry yang sama layer ditautkan, bukan disalin, bila registry mengizinkan.
 - Hanya tujuan yang berubah, jadi hanya tujuan yang dilindungi yang butuh `--yes`.
@@ -182,14 +182,14 @@ Jika diketik tanpa argumen di terminal, `komando registry copy` menanyakan dari 
 ## Menghapus image
 
 ```bash
-komando registry rm harbor shop/api:1.9 --dry-run     # mencantumkan setiap tag yang akan hilang
-komando registry rm harbor shop/api:1.9
+komando registry oci image delete harbor shop/api:1.9 --dry-run     # mencantumkan setiap tag yang akan hilang
+komando registry oci image delete harbor shop/api:1.9
 ```
 
 `rm` menghapus image yang ditunjuk tag, jadi setiap tag lain pada image yang sama ikut hilang. Sebut tag atau digest: `rm` tidak pernah memilih `latest` sendiri. `--dry-run` menyebut setiap tag yang akan hilang (`would_remove_tags`) sebelum apa pun dihapus:
 
 ```text
-$ komando registry rm harbor shop/api:1.9 --dry-run
+$ komando registry oci image delete harbor shop/api:1.9 --dry-run
 would delete shop/api@sha256:4c2e...
 with it goes every tag on that image: 1.9, latest
 latest is one of them: docker pull without a tag stops working
@@ -204,8 +204,8 @@ Ruang disk kembali setelah registry menjalankan garbage collection-nya.
 ### Menghapus image lama
 
 ```bash
-komando registry prune harbor shop/api --keep 10 --dry-run   # apa yang akan hilang, dan mengapa sisanya tetap
-komando registry prune harbor shop/api --keep 10 --older-than 30d --match '^v'
+komando registry oci image prune harbor shop/api --keep 10 --dry-run   # apa yang akan hilang, dan mengapa sisanya tetap
+komando registry oci image prune harbor shop/api --keep 10 --older-than 30d --match '^v'
 ```
 
 `prune` menghapus image lama dari satu repository. Di terminal, komando bertanya dulu: ketik nama repository. Agen AI atau script menambahkan `--allow-dangerous` setelah seseorang setuju. Berikan `--keep`, `--older-than`, atau keduanya:
@@ -231,7 +231,7 @@ keeps 12 tags:
 - Docker Hub dan GHCR tidak punya daftar semua repository: sebut satu.
 - `list` menampilkan paling banyak 1000 entri kecuali dinaikkan `--limit`.
 - `rm` dan dry run-nya memeriksa setiap tag repository, sampai 10000, untuk tag lain pada image yang sama.
-- `prune` membaca digest setiap tag (8 sekaligus), lalu setiap image sekali, dan berhenti dengan `TOO_MANY_TAGS` di atas 10000 tag (`--match` tidak mengangkatnya, karena setiap tag dibaca): hapus beberapa dulu dengan `registry rm`.
+- `prune` membaca digest setiap tag (8 sekaligus), lalu setiap image sekali, dan berhenti dengan `TOO_MANY_TAGS` di atas 10000 tag (`--match` tidak mengangkatnya, karena setiap tag dibaca): hapus beberapa dulu dengan `registry oci image delete`.
 - Registry dengan penghapusan dimatikan (`registry:2` tanpa `REGISTRY_STORAGE_DELETE_ENABLED=true`) menjawab `rm` dan `prune` dengan `REGISTRY_UNSUPPORTED`.
 - Token Azure dan Google hanya dikirim lewat https dengan sertifikat yang diperiksa: tidak dengan `?tls=false` atau `?tls=skip-verify`.
 - Ruang disk kembali hanya setelah garbage collection milik registry sendiri.
@@ -240,16 +240,16 @@ keeps 12 tags:
 
 | Kode | Artinya | Yang perlu dilakukan |
 |------|---------|----------------------|
-| `REGISTRY_AUTH` (exit 4) | registry menolak login, atau token kekurangan hak | periksa user di URL conn dan `--password-ref`-nya (token dengan scope atau role yang tepat) |
-| `REPOSITORY_NOT_FOUND` (exit 3) | tidak ada repository seperti itu | `komando registry list harbor` menampilkan repository |
+| `REGISTRY_AUTH` (exit 4) | registry menolak login, atau token kekurangan hak | periksa user di URL conn dan `--credential`-nya (token dengan scope atau role yang tepat) |
+| `REPOSITORY_NOT_FOUND` (exit 3) | tidak ada repository seperti itu | `komando registry oci image list harbor` menampilkan repository |
 | `REGISTRY_UNSUPPORTED` (exit 5) | registry tidak mengizinkannya: tanpa daftar semua repository, atau penghapusan dimatikan | sebut repository-nya; nyalakan penghapusan di registry |
 | `REGISTRY_RATE_LIMIT` (exit 5) | terlalu banyak permintaan (batas pull Docker Hub) | tunggu selama yang disebut hint, atau login |
-| `REGISTRY_TLS` (exit 4) | sertifikat berasal dari CA privat, atau untuk nama lain | tambahkan `?ca=secret:NAME`, atau pakai nama yang dituju sertifikat |
+| `REGISTRY_TLS` (exit 4) | sertifikat berasal dari CA privat, atau untuk nama lain | tambahkan `?ca=credential:NAME`, atau pakai nama yang dituju sertifikat |
 | `CONN_UNREACHABLE` (exit 4) | registry tidak menjawab | `komando test harbor`, dan periksa jalur `--via`-nya |
 | `AWS_LOGIN_REQUIRED` (exit 4) | login AWS profil ECR sudah habis | seseorang menjalankan `komando login aws --profile prod` |
 | `AZURE_LOGIN_REQUIRED` (exit 4) | tidak ada login Azure | atur service principal, atau seseorang menjalankan `az login` |
 | `GCP_LOGIN_REQUIRED` (exit 4) | login Google sudah habis atau file-nya rusak | seseorang menjalankan `gcloud auth application-default login`, atau atur `GOOGLE_APPLICATION_CREDENTIALS` |
-| `TOO_MANY_TAGS` (exit 2) | `prune` pada repository dengan lebih dari 10000 tag (`--match` tidak mengangkatnya) | hapus beberapa dulu dengan `registry rm` |
+| `TOO_MANY_TAGS` (exit 2) | `prune` pada repository dengan lebih dari 10000 tag (`--match` tidak mengangkatnya) | hapus beberapa dulu dengan `registry oci image delete` |
 
 ## Referensi
 
@@ -258,7 +258,7 @@ Opsi URL pada conn `registry://`:
 | Opsi URL | Fungsinya |
 |---|---|
 | (tidak ada) | HTTPS, sertifikat diperiksa terhadap CA komputer ini |
-| `?ca=secret:NAME` | HTTPS, sertifikat diperiksa terhadap CA itu ditambah sertifikat PEM di secret vault `NAME`: sebuah CA, atau sertifikat registry sendiri |
+| `?ca=credential:NAME` | HTTPS, sertifikat diperiksa terhadap CA itu ditambah sertifikat PEM di secret vault `NAME`: sebuah CA, atau sertifikat registry sendiri |
 | `?resolve=IP` | tersambung ke alamat IP ini sebagai ganti yang diberikan DNS untuk nama itu (seperti `curl --resolve`). `IP:PORT` mengatur port juga; tulis IPv6 dalam kurung siku: `[2001:db8::1]:443`. TLS tetap memakai nama di URL. Bisa dipakai bersama setiap opsi lain di tabel ini; lihat [Saat DNS menunjuk ke tempat lain](#when-dns-points-somewhere-else) |
 | `?tls=skip-verify` | HTTPS, tetapi sertifikat tidak diperiksa (seperti `insecure-registries` milik Docker). Siapa pun di jalur bisa berpura-pura menjadi registry; `komando doctor` memperingatkannya |
 | `?tls=false` | HTTP polos, tidak ada yang dienkripsi (`registry:2` di jaringan privat) |

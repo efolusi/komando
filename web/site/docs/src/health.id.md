@@ -5,10 +5,10 @@ Cari tahu server apa ini, apakah sehat, dan apa yang bisa dijangkaunya.
 ## Mengenali sebuah server
 
 ```bash
-komando facts web1
+komando snippet exec facts web1
 ```
 
-Jalankan `facts` lebih dulu pada server yang belum dikenal. Perintah ini melaporkan OS, CPU, memori, disk, beban, alamat IP, package manager, init system, dan tool yang terinstal, sehingga orang atau agen tahu perintah mana yang cocok. Perintah ini juga menyebut apa yang perlu diperhatikan. Jika diketik tanpa argumen di terminal, `komando facts` menanyakan servernya (dari daftar); `komando facts @web` memeriksa banyak server sekaligus.
+Jalankan snippet `facts` lebih dulu pada server yang belum dikenal. Perintah ini melaporkan OS, CPU, memori, disk, beban, alamat IP, package manager, init system, dan tool yang terinstal, sehingga orang atau agen tahu perintah mana yang cocok. Perintah ini juga menyebut apa yang perlu diperhatikan. Jika diketik tanpa argumen di terminal, `komando snippet exec` menanyakan snippet-nya, lalu servernya (dari daftar); `komando snippet exec facts @web` memeriksa banyak server sekaligus.
 
 ```text
 ● web1  Ubuntu 20.04.6 LTS · x86_64 · 4 cpu · 7.8 GB RAM · disk / 63% · load 0.12 · up 34d
@@ -37,7 +37,7 @@ Di JSON, `disks` mencantumkan setiap file system sungguhan: `mount`, `device`, `
 ### Hanya angkanya, cepat
 
 ```bash
-komando facts web1 --only load,mem,disks -o json
+komando snippet exec facts-only web1 -o json
 ```
 
 `--only` hanya menjalankan probe untuk bagian yang disebut, dalam sekitar satu detik, untuk aplikasi atau script yang melakukan polling: `load` (`load` 1, 5, dan 15 menit, `cpus`), `mem` (`mem_total_mb`, `mem_available_mb`, `swap_total_mb`, `swap_free_mb`), `disks` (`disks`, `disk_root_total_gb`, `disk_root_used_pct`), dan `system` (`os`, `os_version`, `os_pretty`, `uptime_sec`). Tanpa indeks package, Docker, port, unit, atau sudo; key dari bagian lain dihilangkan. Key ssh-gate yang read-only bisa menjalankannya. Nilai yang tidak dimiliki server adalah null; server tanpa `/etc/os-release` (macOS, BSD) memberi `os` dan `os_version` dari `uname`.
@@ -69,22 +69,22 @@ Hanya nama yang disimpan, tidak pernah command line atau lingkungan (keduanya bi
 
 ### Asal tanggal dukungan
 
-komando punya tabel kecil bawaan untuk Ubuntu LTS, Debian, RHEL dan turunannya (Rocky, AlmaLinux, Oracle Linux, CentOS), Alpine, dan Amazon Linux, diambil dari halaman rilis tiap vendor (sumbernya dicantumkan di `internal/cli/facts_support.go`). JSON menampilkan tanggal pemeriksaannya (`os_support.dates_checked`). Rilis yang tidak ada di tabel, seperti rilis Ubuntu yang berumur pendek, adalah `unknown`. Untuk Ubuntu, komando juga bertanya ke `pro status` apakah ESM menyala.
+komando punya tabel kecil bawaan untuk Ubuntu LTS, Debian, RHEL dan turunannya (Rocky, AlmaLinux, Oracle Linux, CentOS), Alpine, dan Amazon Linux, diambil dari halaman rilis tiap vendor (sumbernya dicantumkan di `internal/cli/host_facts_support.go`). JSON menampilkan tanggal pemeriksaannya (`os_support.dates_checked`). Rilis yang tidak ada di tabel, seperti rilis Ubuntu yang berumur pendek, adalah `unknown`. Untuk Ubuntu, komando juga bertanya ke `pro status` apakah ESM menyala.
 
 ## Memeriksa kesehatan server
 
-komando datang dengan pemeriksaan siap pakai (recipe bawaan). Jalankan salah satunya di target mana pun:
+komando datang dengan pemeriksaan siap pakai (recipe bawaan, yaitu snippet). Jalankan salah satunya di target mana pun:
 
 ```bash
-komando recipe run health @web                    # uptime, beban, memori, disk, service yang gagal
-komando recipe list                               # semuanya, beserta apa yang dijalankannya
-komando recipe list --category security           # satu kategori
-komando recipe run top-mem web1
-komando recipe run big-dirs web1 --var path=/srv
-komando recipe run oom all --var since=-2h
+komando snippet exec health @web                  # uptime, beban, memori, disk, service yang gagal
+komando snippet list                              # semuanya, beserta apa yang dijalankannya
+komando snippet list --category security          # satu kategori
+komando snippet exec top-mem web1
+komando snippet exec big-dirs web1 --var path=/srv
+komando snippet exec oom all --var since=-2h
 ```
 
-Jika diketik tanpa argumen, `komando recipe run` menanyakan recipe, lalu targetnya.
+Jika diketik tanpa argumen, `komando snippet exec` menanyakan recipe, lalu targetnya.
 
 | Kategori (`--category`) | Recipe |
 |-------------------------|--------|
@@ -95,84 +95,42 @@ Jika diketik tanpa argumen, `komando recipe run` menanyakan recipe, lalu targetn
 | security | `auth-failures`, `last-logins`, `sshd-config`, `sudoers` |
 | maintenance (ini mengubah sesuatu) | `apt-clean`, `drop-caches`, `journal-vacuum` |
 
-Sebagian recipe punya isian dengan nilai default, misalnya `big-dirs` menerima `--var path=/srv --var depth=2`. `komando recipe list` menampilkan isian tiap recipe. Waktu mundur dari sekarang ditulis dengan minus (`since=-2h`), seperti yang dibaca journalctl.
+Sebagian recipe punya isian dengan nilai default, misalnya `big-dirs` menerima `--var path=/srv --var depth=2`. `komando snippet list` menampilkan isian tiap recipe. Waktu mundur dari sekarang ditulis dengan minus (`since=-2h`), seperti yang dibaca journalctl.
 
 Pemeriksaan yang punya perintah sendiri bukan recipe:
 
 | Pemeriksaan | Perintah |
 |-------------|----------|
-| port yang mendengarkan | `komando net ports TARGET --sudo` |
-| sebuah nama di DNS | `komando net dns TARGET NAME` |
-| sebuah URL menjawab | `komando net http TARGET URL` |
-| unit yang gagal | `komando svc list TARGET --failed` |
+| port yang mendengarkan | `komando host ssh exec TARGET --sudo -- ss -ltnp` |
+| sebuah nama di DNS | `komando host ssh exec TARGET -- dig +short NAME` |
+| sebuah URL menjawab | `komando host ssh exec TARGET -- curl -sSI URL` |
+| unit yang gagal | `komando host ssh exec TARGET -- systemctl --failed` |
 | kesalahan di journal | `komando logs TARGET -p err --since 1h --sudo` |
 | update yang menunggu | `komando pkg upgradable TARGET` |
 | update keamanan | `komando pkg security TARGET` |
 | container | `komando docker ps TARGET --all` |
-| cluster Kubernetes | `komando cluster status CLUSTER` |
-| sesi database | `komando db activity CONN` |
-| sebuah cache | `komando cache info CONN` |
-| sertifikat | `komando cert check TARGET` |
+| cluster Kubernetes | `komando test CLUSTER` |
+| sesi database | `komando database KIND query NAME` pada tampilan sesi server |
+| sebuah cache | `komando test CONN` |
 | pembersihan Docker | `komando docker prune TARGET --dry-run` |
 
 Untuk menyimpan pemeriksaan sendiri, lihat [Recipe](commands.md#recipes-ready-made-and-saved-commands).
 
-## Memeriksa sertifikat TLS
-
-`cert check` memberi tahu kapan sertifikat kedaluwarsa, sebelum pengunjung yang tahu. Perintah ini hanya membaca.
-
-```bash
-komando cert check web1                               # sertifikat yang dipakai web server di web1
-```
-
-Jika diketik tanpa argumen, `komando cert check` menanyakan server atau URL.
-
-```bash
-komando cert check @web --warn 14d                   # tandai yang kedaluwarsa dalam 14 hari
-komando cert check https://shop.example.com           # sertifikat yang dikirim situs web itu
-komando cert check api.example.com:8443 intranet.example.com:443 --via bastion
-komando cert check web1 --path /etc/ssl/private/site.pem
-```
-
-- Di server, komando menemukan sertifikatnya sendiri: milik certbot (`/etc/letsencrypt/live/*/cert.pem`) dan file yang dipakai nginx (`ssl_certificate`), haproxy (`crt`), dan apache (`SSLCertificateFile`). Tambahkan lagi dengan `--path`. File yang butuh root dibaca dengan sudo hanya bila sudo bekerja tanpa kata sandi; komando tidak pernah memintanya. Hanya bagian sertifikat dari sebuah file yang dibaca: private key di file yang sama tidak pernah meninggalkan server. Bila certbot terinstal, hasilnya juga menampilkan timer pembaruannya dan apakah pembaruan terakhir gagal.
-- Untuk situs web (`https://NAME`, `NAME:PORT`) atau conn yang memakai TLS, komando tersambung dari komputer ini, atau lewat `--via` (server atau VPN), membaca sertifikat yang dikirim situs itu, dan memeriksa bahwa sertifikat itu tepercaya dan cocok dengan namanya.
-- Setiap sertifikat menampilkan namanya, penerbit, tanggal kedaluwarsa, sisa hari, asalnya, dan sebuah status: `ok`, `expiring`, `expired`, `not_yet_valid`, `not_trusted`, atau `unreadable` (tidak ada, atau butuh root).
-
-| Hasil | Exit code |
-|-------|-----------|
-| setiap sertifikat baik-baik saja | 0 |
-| satu kedaluwarsa dalam `--warn` (default 30d), sudah kedaluwarsa, tidak tepercaya, atau pembaruan terakhir certbot gagal (`CERT_PROBLEMS`) | 1 |
-| server atau situs tidak bisa dijangkau | 4 (atau 7 bila waktu habis) |
-
-File `unreadable` dicantumkan tetapi tidak membuat perintah gagal.
-
 ## Memeriksa jaringan dari server
 
-Pemeriksaan ini berjalan *dari* server, jadi terlihat apa yang mereka lihat:
+Pemeriksaan ini berjalan *dari* server, jadi terlihat apa yang mereka lihat. Perintah `net` tidak ada lagi: jalankan alat jaringan milik server sendiri dengan `host ssh exec`.
 
 ```bash
-komando net check @web 10.0.0.5:5432 10.0.0.6:6379   # bisakah tiap server membuka koneksi TCP?
+komando host ssh exec @web -- nc -zv -w 5 10.0.0.5 5432   # bisakah tiap server membuka koneksi TCP?
+komando host ssh exec web1 -- curl -sS -o /dev/null -w '%{http_code}\n' https://example.com
+komando host ssh exec web1 --sudo -- ss -ltnp             # port yang mendengarkan dan prosesnya
+komando host ssh exec web1 -- dig +short api.example.com
+komando host ssh exec web1 -- dig +short example.com MX   # MX, TXT, CNAME, NS ...
 ```
 
-Jika diketik tanpa argumen, `komando net check` menanyakan servernya, lalu alamatnya.
-
-```bash
-komando net http web1 https://example.com --expect 2xx
-komando net ports web1 --sudo                         # PROTO ADDRESS PORT PROCESS PID
-komando net dns web1 api.example.com
-komando net dns web1 example.com --type MX            # MX, TXT, CNAME, NS ... (dengan atau tanpa dig di server)
-```
-
-| Perintah | Gagal bila | Exit code |
-|----------|-----------|-----------|
-| `net check` | sebuah port tidak menjawab (`PORT_CLOSED`); hasilnya menyebut alasannya: `refused`, `timeout` (setelah 5 detik), `dns`, atau `unreachable` | 5 |
-| `net http` | tidak ada yang menjawab (`NO_RESPONSE`, dalam 15 detik, atau `--timeout`) | 4 |
-| `net http --expect 2xx` | statusnya lain (`UNEXPECTED_STATUS`); `--expect 200` menyebut satu status | 5 |
-| `net dns` | nama tidak ter-resolve (`NXDOMAIN`) atau tidak punya record jenis itu (`NO_RECORDS`) | 3 |
-
-- `net ports` memakai `ss`, atau `netstat` di sistem kecil seperti busybox. Tambahkan `--sudo` untuk melihat nama proses.
-- `net dns` tanpa `--type` menampilkan alamat yang akan dituju server. `--type` menerima A, AAAA, CNAME, MX, NS, TXT, SOA, SRV, PTR, atau CAA. A dan AAAA bekerja di mana saja; yang lain memakai `dig` di server, atau, bila tidak ada, komando menanyakan resolver server itu sendiri lewat koneksi.
-- `net http` hanya menerima URL `http://` dan `https://`. Perintah ini melaporkan status, waktu, IP yang dijangkau, dan redirect apa pun.
+- Alat itu harus ada di server (`nc`, `curl`, `ss`, `dig`). Bila tidak ada, `komando snippet exec connections web1` menampilkan koneksi yang sedang terbuka.
+- `ss -ltnp` menampilkan nama proses hanya dengan `--sudo`.
+- Waktu tunggu perintah adalah `--timeout` (default 5 menit).
 
 ## Batasan
 
@@ -180,22 +138,13 @@ komando net dns web1 example.com --type MX            # MX, TXT, CNAME, NS ... (
 - `facts` tidak pernah menyegarkan indeks package, jadi `updates` sesegar indeks milik server itu sendiri.
 - Tanggal dukungan mencakup Ubuntu LTS, Debian, RHEL dan turunannya, Alpine, dan Amazon Linux; rilis lain adalah `unknown`.
 - `facts` hanya menyimpan nama, tidak pernah command line atau lingkungan.
-- `cert check` membaca file yang butuh root hanya bila sudo bekerja tanpa kata sandi; file seperti itu tampil sebagai `unreadable` dan tidak membuat perintah gagal.
-- `net check` menyerah pada sebuah port setelah 5 detik; `net http` setelah 15 detik (atau `--timeout`).
-- `net http` hanya menerima URL `http://` dan `https://`.
-- `net dns --type` selain A dan AAAA memakai `dig` di server; bila tidak ada, komando menanyakan resolver server (`/etc/resolv.conf`) sendiri lewat TCP melalui koneksi SSH, yang butuh TCP forwarding di server (`AllowTcpForwarding`, menyala secara default).
+
+
 - Recipe dengan isian menolak nilai `--var` yang diawali `-`, kecuali angka atau waktu mundur dari sekarang (lihat [Recipe](commands.md#recipes-ready-made-and-saved-commands)).
 
 ## Pemecahan masalah
 
 | Kode kesalahan | Artinya | Yang perlu dilakukan |
 |------------|---------|----------------------|
-| `RECIPE_NOT_FOUND` | tidak ada recipe dengan nama itu (exit 3) | lihat daftarnya dengan `komando recipe list`; sebagian pemeriksaan adalah perintah (tabel di atas) |
-| `UNKNOWN_VAR` | `--var` menyebut isian yang tidak dimiliki recipe | periksa isiannya dengan `komando recipe list` |
-| `CERT_PROBLEMS` | sertifikat kedaluwarsa dalam `--warn`, sudah kedaluwarsa, tidak tepercaya, atau pembaruan terakhir certbot gagal (exit 1) | perbarui atau ganti sertifikat yang ditandai hasilnya |
-| `PORT_CLOSED` | `net check`: sebuah port tidak menjawab (exit 5) | hasilnya menyebut alasannya (`refused`, `timeout`, `dns`, `unreachable`): periksa alamat, firewall, atau service |
-| `NO_RESPONSE` | `net http`: tidak ada yang menjawab (exit 4) | periksa URL, dan bahwa server bisa menjangkaunya: `komando net check SERVER HOST:443` |
-| `UNEXPECTED_STATUS` | `net http --expect`: status lain yang kembali (exit 5) | periksa URL dan service di baliknya |
-| `NXDOMAIN` | `net dns`: nama tidak ter-resolve dari server ini (exit 3) | periksa nama dan DNS server (`/etc/resolv.conf`) |
-| `NO_RECORDS` | `net dns`: tidak ada record jenis itu (exit 3) | periksa nama dan `--type` |
-| `DIG_MISSING` | `net dns --type` tidak menemukan `dig` di server, dan komando tidak bisa menanyakan resolver-nya sendiri (tidak ada nameserver, atau tanpa TCP forwarding) | instal package yang disebut kesalahan |
+| `SNIPPET_NOT_FOUND` | tidak ada recipe dengan nama itu (exit 3) | lihat daftarnya dengan `komando snippet list`; sebagian pemeriksaan adalah perintah (tabel di atas) |
+| `UNKNOWN_VAR` | `--var` menyebut isian yang tidak dimiliki recipe | periksa isiannya dengan `komando snippet list` |

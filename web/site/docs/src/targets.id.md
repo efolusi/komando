@@ -7,7 +7,7 @@ Pilih server, conn, dan VPN yang dikerjakan sebuah perintah: satu nama, satu gru
 Kebanyakan perintah menerima sebuah *target*. Satu target memilih server, conn (database, cache, queue, storage, cluster, registry), dan VPN sekaligus:
 
 ```bash
-komando exec @web -- uptime            # jalankan di setiap server dalam grup web
+komando host ssh exec @web -- uptime            # jalankan di setiap server dalam grup web
 ```
 
 | Tulis | Memilih |
@@ -17,7 +17,7 @@ komando exec @web -- uptime            # jalankan di setiap server dalam grup we
 | `@prod` | semua yang ada di grup `prod` |
 | `tag:prod` | semua yang diberi tag `prod` |
 | `label:dc=jkt` | semua yang berlabel `dc=jkt` (`label:dc` memilih semua yang punya label `dc`) |
-| `kind:db` | setiap database (juga `kind:host`, `kind:conn`, `kind:vpn`, `kind:cache`, `kind:queue`, `kind:storage`, `kind:cluster`, `kind:registry`, `kind:postgres`, dan jenis conn lainnya) |
+| `kind:database` | setiap database (juga `kind:db`, `kind:host`, `kind:vpn`, `kind:cache`, `kind:queue`, `kind:storage`, `kind:cluster`, `kind:registry`, `kind:postgres`, dan jenis lainnya) |
 | `os:windows` | setiap server Windows (`os:linux`: setiap server lainnya) |
 | `all` | semuanya |
 | `@prod,!web2` | gabungkan dengan `,`; kecualikan dengan `!` |
@@ -44,38 +44,38 @@ prod-db  postgres  10.0.0.9:5432        bastion  prod    -     yes
 
 ```bash
 komando list                 # semuanya: server, conn, dan VPN
-komando list kind:db         # hanya database
+komando list kind:database   # hanya database
 komando test @prod           # jangkau dan login ke masing-masing
 ```
 
 ## Apa yang dilakukan setiap perintah dengan sebuah target
 
-Setiap perintah memakai apa yang bisa dikerjakannya dan memberi tahu apa yang dilewatinya. Misalnya, `komando exec @prod -- uptime` berjalan di server dalam `prod` dan mencantumkan database di bawah "skipped". `komando db query @prod "..."` melakukan sebaliknya: perintah ini memakai satu database di `@prod` (perintah `db` butuh tepat satu) dan melewati server. Jika target tidak memilih apa pun yang bisa dipakai perintah itu, kesalahan menyebut perintah yang sebaiknya dipakai. Target yang tidak memilih apa pun adalah kesalahan, bukan hasil kosong.
+Setiap perintah memakai apa yang bisa dikerjakannya dan memberi tahu apa yang dilewatinya. Misalnya, `komando host ssh exec @prod -- uptime` berjalan di server dalam `prod` dan mencantumkan database di bawah "skipped". `komando database KIND query @prod "..."` melakukan sebaliknya: perintah ini memakai satu database di `@prod` (perintah `db` butuh tepat satu) dan melewati server. Jika target tidak memilih apa pun yang bisa dipakai perintah itu, kesalahan menyebut perintah yang sebaiknya dipakai. Target yang tidak memilih apa pun adalah kesalahan, bukan hasil kosong.
 
 ## Grup, tag, dan label
 
 Atur saat menambah atau mengedit server atau conn:
 
 ```bash
-komando host edit web1 --add-group prod --add-tag web --label dc=jkt
-komando host edit web1 --rm-group prod --rm-tag web
+komando host ssh edit web1 --add-group prod --add-tag web --label dc=jkt
+komando host ssh edit web1 --rm-group prod --rm-tag web
 ```
 
 Atau kelola satu grup untuk banyak entri sekaligus:
 
 ```bash
-komando group add prod 'web-*'          # tambahkan semua yang dipilih sebuah target
-komando group add prod web1 web2        # beberapa nama
+komando group create prod 'web-*'       # tambahkan semua yang dipilih sebuah target
+komando group create prod web1 web2     # beberapa nama
 komando group list                      # setiap grup dan tag beserta anggotanya
 komando group list prod                 # anggota satu grup
-komando group rm prod web2              # keluarkan web2 dari prod
-komando group rm old --dry-run          # hapus seluruh grup: siapa yang akan keluar
-komando group rm old                    # lebih dari 3 anggota: bertanya dulu
+komando group remove prod web2          # keluarkan web2 dari prod
+komando group remove old --dry-run      # hapus seluruh grup: siapa yang akan keluar
+komando group remove old                # lebih dari 3 anggota: bertanya dulu
 ```
 
-Jika diketik tanpa argumen, `komando group add` menanyakan grup, lalu apa yang masuk ke dalamnya.
+Jika diketik tanpa argumen, `komando group create` menanyakan grup, lalu apa yang masuk ke dalamnya.
 
-Menghapus grup dengan lebih dari 3 anggota bertanya dulu: di terminal, komando bertanya `[y/N]`; agen AI atau script menambahkan `--yes` setelah seseorang setuju ([Keamanan](safety.md)). Di terminal, `group rm` ditutup dengan jalan kembali: `Next: komando group add old TARGET...`.
+Menghapus grup dengan lebih dari 3 anggota bertanya dulu: di terminal, komando bertanya `[y/N]`; agen AI atau script menambahkan `--yes` setelah seseorang setuju ([Keamanan](safety.md)). Di terminal, `group remove` ditutup dengan jalan kembali: `Next: komando group create old TARGET...`.
 
 ## Batasan
 
@@ -91,6 +91,6 @@ Menghapus grup dengan lebih dari 3 anggota bertanya dulu: di terminal, komando b
 |------------|---------|----------------------|
 | `TARGET_EMPTY` | target tidak cocok dengan apa pun (exit 3) | `komando list` menampilkan server, conn, grup, dan tag |
 | `NO_MATCHING_TARGETS` | target hanya memilih hal yang tidak bisa dipakai perintah ini (exit 3) | petunjuk menyebut perintah untuk apa yang dipilih |
-| `TARGET_NOT_FOUND` | tidak ada server dengan nama itu (exit 3) | lihat "did you mean", atau `komando host list` |
+| `TARGET_NOT_FOUND` | tidak ada server dengan nama itu (exit 3) | lihat "did you mean", atau `komando host ssh list` |
 | `USAGE` | perintah yang butuh tepat satu conn mendapat target berisi beberapa | sebut satu conn itu |
-| `CONFIRM_REQUIRED` | `group rm` pada grup dengan lebih dari 3 anggota, dari agen AI atau script tanpa `--yes` | periksa anggotanya dengan `komando group list GROUP`, lalu tambahkan `--yes` setelah seseorang setuju |
+| `CONFIRM_REQUIRED` | `group remove` pada grup dengan lebih dari 3 anggota, dari agen AI atau script tanpa `--yes` | periksa anggotanya dengan `komando group list GROUP`, lalu tambahkan `--yes` setelah seseorang setuju |

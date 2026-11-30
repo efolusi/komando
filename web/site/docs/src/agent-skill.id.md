@@ -1,18 +1,18 @@
 # Skill agen
 
-`komando guide install` menghubungkan agen AI ke komando. Halaman ini menjelaskan apa yang dipasangnya, bagaimana komando mengenali agen, apa yang bisa dilakukan agen sendiri, dan apa yang selalu menunggu jawaban dari Anda.
+`komando agent skill install` menghubungkan agen AI ke komando. Halaman ini menjelaskan apa yang dipasangnya, bagaimana komando mengenali agen, apa yang bisa dilakukan agen sendiri, dan apa yang selalu menunggu jawaban dari Anda.
 
 ## Menghubungkan agen
 
 ```bash
-komando guide install
+komando agent skill install
 ```
 
 Perintah ini menghubungkan agen (Claude Code, Codex, Cursor, atau Gemini CLI) ke komando. Perintah itu memasang skill komando dan guard untuk agen yang dipakai. Kata sandi tetap di vault komando, dan agen tidak pernah mendapatkannya dari sana.
 
 Agen menemukan komando lewat dua cara:
 
-- Agen punya skill komando, yang dipasang oleh `guide install`.
+- Agen punya skill komando, yang dipasang oleh `agent skill install`.
 - Dokumentasi komando sendiri meminta agen AI menjalankan `komando guide`.
 
 ## Bagaimana komando mengenali agen
@@ -24,10 +24,10 @@ Script, dan Anda di terminal sendiri, tidak diperlakukan sebagai agen. Agen yang
 ## Yang bisa dilakukan agen
 
 - Menjalankan perintah komando. Saat agen menjalankan komando lewat pipe, agen mendapat satu objek JSON, bukan teks ([Hasil dan kesalahan](output.md#read-a-result)).
-- Membaca secara bawaan. `db query`, `cache run`, dan `cluster run` hanya membaca kecuali `--write` ditambahkan ([Keamanan](safety.md#the-seatbelts)).
+- Membaca secara bawaan. `database KIND query`, `cache redis raw`, dan `cluster kubernetes raw` hanya membaca kecuali `--write` ditambahkan ([Keamanan](safety.md#the-seatbelts)).
 - Membaca file yang merupakan secret menurut namanya, seperti `.env`, dengan `fs cat`. Nilai secret yang dikenali komando tampil sebagai `[hidden]`.
-- Menaruh secret di server tanpa melihatnya. `fs replace` dengan `{{secret:NAME}}` di `--new` menulis nilai dari vault, setelah Anda mengizinkannya di jendela di bawah.
-- Mengganti nama secret dengan `secret rename`, tanpa melihatnya. Setiap rujukan ikut berganti.
+- Menaruh secret di server tanpa melihatnya. `fs replace` dengan `{{credential:NAME}}` di `--new` menulis nilai dari vault, setelah Anda mengizinkannya di jendela di bawah.
+- Mengganti nama secret dengan `credential password rename`, tanpa melihatnya. Setiap rujukan ikut berganti.
 
 ## Yang selalu bertanya dulu
 
@@ -38,7 +38,7 @@ Saat agen menambahkan `--yes`, `--allow-dangerous`, atau `--reveal`, komando mem
 - Jendela yang tidak dijawab siapa pun akan menutup. Agen diberi tahu bahwa tidak ada yang menjawab, lalu bertanya apakah perlu mencoba lagi.
 - Saat agen mengirim secret ke tempat baru, agen butuh `--yes`, dan jendela menyebut secret dan tempatnya.
 
-Beberapa perintah hanya dijalankan orang, di terminalnya sendiri: `secret set` dan `secret check` untuk agen, `secret keychain`, `secret passphrase`, menyiapkan `config approval-code`, dan mengganti host key yang di-pin dengan `host trust --reset`. Agen menerima `NEEDS_PERSON` dan meminta Anda menjalankannya.
+Beberapa perintah hanya dijalankan orang, di terminalnya sendiri: `credential password add` untuk agen, `config vault keychain`, `config vault passphrase`, menyiapkan `config approval-code`, dan mengganti host key yang di-pin dengan `host ssh trust --reset`. Agen menerima `NEEDS_PERSON` dan meminta Anda menjalankannya.
 
 Selengkapnya di [Keamanan](safety.md#seatbelts-for-ai-agents).
 
@@ -46,7 +46,7 @@ Selengkapnya di [Keamanan](safety.md#seatbelts-for-ai-agents).
 
 - Nilai di vault tidak pernah ditampilkan ke agen.
 - Di output dari server, file, dan database, komando menyembunyikan kata sandi, key, dan token yang dikenalinya sebagai `[hidden]`. Anda dan script melihat nilai sebenarnya. Penyamaran ini bersifat upaya terbaik: secret dengan nama tak lazim, atau yang sangat pendek, masih bisa lolos. Lihat [batasannya](safety.md#limits) di halaman Keamanan.
-- `secret show --reveal` hanya untuk orang. Agen AI tidak pernah bisa.
+- `credential password show --reveal` hanya untuk orang. Agen AI tidak pernah bisa.
 - Agen tidak bisa menyalin file yang merupakan secret menurut namanya (`.env`, private key, `credentials`) ke komputer ini.
 - Saat perintah menerima file lokal, komando tidak membaca `~/.komando`, private key, credential store, atau file yang merupakan secret menurut namanya untuk agen.
 
@@ -59,10 +59,10 @@ Guard memeriksa apa yang akan dilakukan agen di komputer ini. Sebelum agen memba
 - perubahan atau pengosongan variabel yang dipakai komando untuk mengenali agen, atau `KOMANDO_HOME`;
 - penjalanan `ssh` atau `scp` di sekitar komando.
 
-`komando guide install --no-guard` melewatinya. Guard hanya berjalan di tempat harness agen memintanya. `guide install` memasangnya untuk Claude Code, Cursor, Gemini CLI, dan Codex (setujui sekali di `/hooks`). Agen tanpa hook hanya mendapat jendela persetujuan dan penyamaran, dan itu hanya bila komando mengenalinya.
+`komando agent skill install --no-guard` melewatinya. Guard hanya berjalan di tempat harness agen memintanya. `agent skill install` memasangnya untuk Claude Code, Cursor, Gemini CLI, dan Codex (setujui sekali di `/hooks`). Agen tanpa hook hanya mendapat jendela persetujuan dan penyamaran, dan itu hanya bila komando mengenalinya.
 
 ## Memperbarui atau mencabut
 
-Setelah `komando update`, jalankan `komando guide install` lagi, tanpa `sudo`, agar agen mendapat skill versi baru. Sebelum itu, `komando doctor` menyatakan skill berasal dari versi lain ([Instal, update, hapus](install.md#update)).
+Setelah `komando update`, jalankan `komando agent skill install` lagi, tanpa `sudo`, agar agen mendapat skill versi baru. Sebelum itu, `komando doctor` menyatakan skill berasal dari versi lain ([Instal, update, hapus](install.md#update)).
 
-Untuk mencabut skill dan guard dari agen, jalankan `komando guide uninstall`. Tambahkan `--project` di folder tempat Anda menjalankan `guide install --project` ([Instal, update, hapus](install.md#remove-komando)). Agen AI yang menjalankan `guide uninstall` butuh `--yes`, karena perintah itu mencabut guard dari pengaturan agen.
+Untuk mencabut skill dan guard dari agen, jalankan `komando agent skill uninstall`. Tambahkan `--project` di folder tempat Anda menjalankan `agent skill install --project` ([Instal, update, hapus](install.md#remove-komando)). Agen AI yang menjalankan `agent skill uninstall` butuh `--yes`, karena perintah itu mencabut guard dari pengaturan agen.
