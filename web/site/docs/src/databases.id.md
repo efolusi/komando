@@ -189,7 +189,7 @@ Jenis mana yang bisa di-backup komando sendiri:
 |-------|--------------------------|------------------|
 | PostgreSQL | ya | |
 | MySQL / MariaDB | ya | |
-| SQLite | `backup` menyalin file database; tanpa `restore` | hentikan aplikasi, lalu salin file kembali |
+| SQLite | `database sqlite backup` menyalin file database; tanpa `restore` | hentikan aplikasi, lalu salin file kembali |
 | MongoDB | tidak | `mongodump` di server, dengan `komando host ssh exec` |
 | SQL Server | tidak | `BACKUP DATABASE ... TO DISK` dengan `database sqlserver query --write`, lalu `komando copy` file `.bak` |
 | Oracle | tidak | Data Pump (`expdp`, `impdp`) atau RMAN dengan `komando host ssh exec`, lalu `komando copy` |
@@ -253,7 +253,7 @@ SQL polos yang juga bisa dibaca psql dan mysql:
 - Pemilik dan hak akses dihilangkan (seperti `--no-owner --no-acl`).
 - Objek yang tidak bisa ditulisnya (aggregate, operator, foreign table, ...) menghentikan dump dengan namanya (`DUMP_UNSUPPORTED`) alih-alih dihilangkan diam-diam.
 - `--format custom` butuh `pg_dump` di sebuah server (`--run-on HOST`, atau server `--via` milik conn).
-- Untuk SQLite, `backup` menyalin file database (`--to backup.db`); nama `.gz`, `--format`, `--schema-only`, `--table`, dan `--run-on` ditolak.
+- Untuk SQLite, `database sqlite backup` menyalin file database (`--to backup.db`); nama `.gz`, `--format`, `--schema-only`, `--table`, dan `--run-on` ditolak.
 
 ### Restore dengan aman
 

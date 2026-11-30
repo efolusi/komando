@@ -123,6 +123,6 @@ build prints the files still missing. The files the pages ask for:
 - The steps follow `design/journeys.md` in `efolusi/komando-apps`, checked against what the Mac and iPhone apps on
   `main` really show (their button and label strings, 2026-11-14; the pages for apps #72 and #74 to #78 on 2026-11-16). Where the journeys describe something the app on
   `main` does not have yet, the page says what to do today and marks the rest "Coming".
-- Button names are the app's own, in bold. Commands are checked against the command list of v0.18.0.
+- Button names are the app's own, in bold. Commands are checked against the command list of v0.18.1.
 - Owner rule: function, UI/UX and docs land together. A change to a screen updates its guide page in the same
   pull request (or, until the repos share one, the next one here).
