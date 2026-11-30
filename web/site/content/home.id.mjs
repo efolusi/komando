@@ -193,7 +193,7 @@ export const closing = {
 export const screens = {
   home: { label: 'Layar Home Komando: dua temuan di bawah Needs attention, dua VPN dan satu forward berjalan, serta aktivitas terbaru' },
   keychain: { label: 'Keychain Komando: empat rahasia dan dua SSH key, masing-masing terkunci, masing-masing dengan keterangan apa yang memakainya' },
-  output: { label: 'Sebuah skrip berisi perintah komando: komando list dan komando facts untuk orang, perintah yang sama dengan -o json untuk skrip, CI, dan agen' },
+  output: { label: 'Sebuah skrip berisi perintah komando: komando list dan komando snippet exec facts untuk orang, perintah yang sama dengan -o json untuk skrip, CI, dan agen' },
   audit: { label: 'Log audit Komando, disaring dengan All: enam entri, siapa yang menjalankan masing-masing dan di mana; satu pembacaan cache gagal dan satu restart di web-1 diblokir' },
   clients: { label: 'Klien di dalam komando: SSH, database, dan VPN, semuanya sudah terpasang' },
   safety: {
