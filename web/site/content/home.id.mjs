@@ -157,7 +157,7 @@ export const editions = {
     ['Perbaikan sekali klik, agen, menu bar', 'Mac'],
     ['Perbaikan, cek cepat, dan agen saat bepergian', 'iPhone dan iPad'],
   ] },
-  later: { head: ['Upgrade, nanti', 'Belum dibuat'], rows: [
+  later: { head: ['Upgrade, nanti', 'Status'], rows: [
     ['Sinkronisasi antar perangkat', 'Segera'],
     ['Tim', 'Segera'],
     ['AI bawaan, tanpa API key sendiri', 'Segera'],

@@ -159,7 +159,7 @@ export const editions = {
     ['One-click fixes, the agent, menu bar', 'Mac'],
     ['Fixes, quick checks and the agent on the go', 'iPhone and iPad'],
   ] },
-  later: { head: ['Upgrade, later', 'Not built yet'], rows: [
+  later: { head: ['Upgrade, later', 'Status'], rows: [
     ['Sync between your devices', 'Coming'],
     ['Teams', 'Coming'],
     ['Built-in AI, with no API key of your own', 'Coming'],
