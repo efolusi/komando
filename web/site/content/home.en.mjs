@@ -2,8 +2,8 @@
 // A field named *Html holds a little inline markup (code, links, strong); every other field is plain text.
 // The Indonesian twin is home.id.mjs (from i18n/home.id.md); build.mjs renders both.
 
-export const release = 'v0.17.5';
-export const installSha = '9089ae0c0fbe7689aaf327237c02267b6b7f39dd8060187f91b22f24b46fc4af';
+export const release = 'v0.18.0';
+export const installSha = '1cc33f33ea8397f726e091d1689e2d53f14f58ec5baf8bd2259833e056f2f073';
 
 export const meta = {
   lang: 'en',
@@ -171,7 +171,7 @@ export const install = {
   title: 'Install komando on macOS, Linux or Windows',
   copy: 'Copy command',
   // {release} is the tag; the link keeps data-release so set_release.py finds it
-  ledeHtml: 'One line installs release <a href="https://github.com/sgnd/komando/releases/tag/{release}" data-release>{release}</a>. Then run <code>komando version</code> to check it. The source is on <a href="https://github.com/sgnd/komando">GitHub</a>.',
+  ledeHtml: 'One line installs release <a href="https://github.com/sgnd/komando/releases/tag/{release}" data-release>{release}</a>. Then run <code>komando version</code> to check it. The command pages in the docs are being updated to v0.18.0, so some still show v0.17 command names. The source is on <a href="https://github.com/sgnd/komando">GitHub</a>.',
   unix: {
     title: 'macOS, Linux and Windows',
     body: 'Open a terminal and run this line. On Windows, komando runs through WSL: open a WSL terminal and run the same line.',
