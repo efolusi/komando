@@ -1,18 +1,18 @@
 # Agent skill
 
-`komando guide install` connects an AI agent to komando. This page says what it sets up, how komando knows an agent, what an agent can do on its own, and what always waits for you.
+`komando agent skill install` connects an AI agent to komando. This page says what it sets up, how komando knows an agent, what an agent can do on its own, and what always waits for you.
 
 ## Connect an agent
 
 ```bash
-komando guide install
+komando agent skill install
 ```
 
 This connects your agent (Claude Code, Codex, Cursor or Gemini CLI) to komando. It sets up komando's skill and a guard for the agents you use. Passwords stay in komando's vault, and the agent never gets them from it.
 
 An agent finds komando in two ways:
 
-- It has komando's skill, which `guide install` put there.
+- It has komando's skill, which `agent skill install` put there.
 - komando's own docs tell an AI agent to run `komando guide`.
 
 ## How komando knows an agent
@@ -24,10 +24,10 @@ Scripts, and you at your own terminal, are not treated as an agent. An agent tha
 ## What an agent can do
 
 - Run komando commands. When an agent runs komando through a pipe, it gets one JSON object instead of text ([Results and errors](output.md#read-a-result)).
-- Read by default. `db query`, `cache run` and `cluster run` only read unless `--write` is added ([Safety](safety.md#the-seatbelts)).
+- Read by default. `database KIND query`, `cache redis raw` and `cluster kubernetes raw` only read unless `--write` is added ([Safety](safety.md#the-seatbelts)).
 - Read a file that is secret by its name, such as `.env`, with `fs cat`. The secret values komando recognises show as `[hidden]`.
-- Put a secret on a server without seeing it. `fs replace` with `{{secret:NAME}}` in `--new` writes the vault value, once you allow it in the window below.
-- Rename a secret with `secret rename`, without seeing it. Every reference follows.
+- Put a secret on a server without seeing it. `fs replace` with `{{credential:NAME}}` in `--new` writes the vault value, once you allow it in the window below.
+- Rename a saved password with `credential password rename`, without seeing it. Every reference follows.
 
 ## What always asks you first
 
@@ -38,7 +38,7 @@ When an agent adds `--yes`, `--allow-dangerous` or `--reveal`, komando opens a w
 - A window nobody answers closes. The agent is told that nobody answered, and asks you whether to try again.
 - When an agent sends a secret to a new place, it needs `--yes`, and the window names the secret and the place.
 
-Some commands only a person runs, at their own terminal: `secret set` and `secret check` for an agent, `secret keychain`, `secret passphrase`, setting up `config approval-code`, and replacing a pinned host key with `host trust --reset`. The agent gets `NEEDS_PERSON` and asks you to run it.
+Some commands only a person runs, at their own terminal: `credential password add` and `credential token add` for an agent, `config vault keychain`, `config vault passphrase`, setting up `config approval-code`, and replacing a pinned host key with `host ssh trust --reset`. The agent gets `NEEDS_PERSON` and asks you to run it.
 
 More in [Safety](safety.md#seatbelts-for-ai-agents).
 
@@ -46,7 +46,7 @@ More in [Safety](safety.md#seatbelts-for-ai-agents).
 
 - Vault values are never shown to an agent.
 - In output from servers, files and databases, komando hides the passwords, keys and tokens it recognises as `[hidden]`. You and your scripts see the real values. Masking is a best effort: a secret under an unusual name, or a very short one, can still get through. See the [limits](safety.md#limits) on the Safety page.
-- `secret show --reveal` is for a person. An AI agent never can.
+- `credential password show --reveal` is for a person. An AI agent never can.
 - An agent cannot copy a file that is secret by its name (`.env`, private keys, `credentials`) to this computer.
 - When a command takes a local file, komando does not read `~/.komando`, private keys, credential stores or files that are secret by name for an agent.
 
@@ -59,10 +59,10 @@ The guard checks what an agent is about to do on this computer. Before the agent
 - changing or clearing the variables komando knows an agent by, or `KOMANDO_HOME`;
 - running `ssh` or `scp` around komando.
 
-`komando guide install --no-guard` skips it. The guard runs only where the agent's harness asks for it. `guide install` sets it up for Claude Code, Cursor, Gemini CLI and Codex (approve it once in `/hooks`). An agent without hooks gets only the approval window and the masking, and only when komando recognises it.
+`komando agent skill install --no-guard` skips it. The guard runs only where the agent's harness asks for it. `agent skill install` sets it up for Claude Code, Cursor, Gemini CLI and Codex (approve it once in `/hooks`). An agent without hooks gets only the approval window and the masking, and only when komando recognises it.
 
 ## Update or remove
 
-After `komando update`, run `komando guide install` again, without `sudo`, so your agents get the skill of the new version. Until then, `komando doctor` says the skill is from another version ([Install, update, remove](install.md#update)).
+After `komando update`, run `komando agent skill install` again, without `sudo`, so your agents get the skill of the new version. Until then, `komando doctor` says the skill is from another version ([Install, update, remove](install.md#update)).
 
-To take the skill and the guard out of your agents, run `komando guide uninstall`. Add `--project` in a folder where you ran `guide install --project` ([Install, update, remove](install.md#remove-komando)). An AI agent that runs `guide uninstall` needs `--yes`, because it takes the guard out of the agent's settings.
+To take the skill and the guard out of your agents, run `komando agent skill uninstall`. Add `--project` in a folder where you ran `agent skill install --project` ([Install, update, remove](install.md#remove-komando)). An AI agent that runs `agent skill uninstall` needs `--yes`, because it takes the guard out of the agent's settings.

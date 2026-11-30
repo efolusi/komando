@@ -46,18 +46,18 @@ Once, after the update, Home shows a note at the top: "komando was updated. Forw
 End them yourself first, so nothing is left running in the background:
 
 ```bash
-komando vpn down --all
+komando vpn KIND stop NAME
 ```
 
 ```bash
-komando tunnel stop --all
+komando host ssh tunnel stop --all
 ```
 
 ```bash
-komando logout SERVER
+komando test SERVER --end
 ```
 
-Run the last line once for each server you logged in to with `komando login`. Then update:
+Run the first line once for each VPN, with its kind in place of `KIND` (`komando vpn wireguard stop office`), and the last line once for each server you logged in to with `komando test`. Then update:
 
 ```bash
 komando update

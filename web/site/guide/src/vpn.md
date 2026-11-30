@@ -35,4 +35,4 @@ Click **Edit…** in its row's ⋯. WireGuard and OpenVPN keep their file: to us
 
 ## On the command line
 
-`komando vpn up office` and `komando vpn down office` do the same.
+`komando vpn wireguard start office` and `komando vpn wireguard stop office` do the same (use the kind of your VPN in place of `wireguard`).

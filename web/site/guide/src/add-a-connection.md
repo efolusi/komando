@@ -7,7 +7,7 @@ Anything that is not a server is a connection: a database, a cache, a storage bu
 3. The form opens with that family chosen, such as "Add PostgreSQL". The **Kind** menu lists that family's kinds first, so a wrong pick is one menu away.
 4. **Connection name**: a short name with no spaces, such as `staging-db`.
 5. Under **Connection String**, paste the address, such as `postgres://app@db.internal:5432/app`, without the password. Or switch to **Individual Fields** and fill in host, port, user and database one by one.
-6. **Password**: it has its own field and is stored encrypted as `secret:staging-db-pass`. It never overwrites a secret you already have: if that name is taken, Komando picks the next free one (`secret:staging-db-pass-2`). A kind with no password, such as SQLite or Memcached, shows none. S3 and SQS ask for a **Secret access key**.
+6. **Password**: it has its own field and is stored encrypted as `credential:staging-db-pass`. It never overwrites a secret you already have: if that name is taken, Komando picks the next free one (`credential:staging-db-pass-2`). A kind with no password, such as SQLite or Memcached, shows none. S3 and SQS ask for a **Secret access key**.
 7. Optional: **Groups**, **Reach through a server or VPN** (for a database you can only reach through a server), and **Protected** (for production).
 8. Click **Save Connection** (⌘↩).
 
@@ -25,7 +25,7 @@ Some kinds have no ready-made form. Komando then builds one from what komando sa
 
 The connection is saved anyway, and a red banner shows komando's message and a hint.
 
-- A wrong password: open **Keychain**, right-click `secret:staging-db-pass`, choose **Replace Value…** and save the right one. Changing it inside **Edit…** is coming. {coming:edit-login}
+- A wrong password: open **Keychain**, right-click `credential:staging-db-pass`, choose **Replace Value…** and save the right one. Changing it inside **Edit…** is coming. {coming:edit-login}
 - A wrong host, port, user or database: right-click the connection on **Connections**, choose **Edit…**, and fix it there.
 
 Then open the connection and click **Test** (⇧⌘T).
@@ -51,4 +51,4 @@ Databases and caches have their own tabs: see [Databases](guide:databases) and [
 
 ## On the command line
 
-`komando conn add NAME URL` adds a connection, and `komando test NAME` checks it.
+`komando database postgres add NAME URL` adds a database, and `komando test NAME` checks it. Caches, queues, storage, clusters and registries add the same way: `komando TYPE PROVIDER add NAME URL`, such as `komando cache redis add` or `komando queue kafka add`.

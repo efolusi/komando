@@ -30,4 +30,4 @@ On a protected server, komando asks "This target is protected" before anything r
 
 ## On the command line
 
-`komando svc` lists, checks, starts, stops and restarts services, and `komando svc logs` reads one service's log.
+`komando snippet exec svc-list web-1` lists services and `komando snippet exec svc-status web-1 --var unit=nginx` checks one. Start, stop and restart go through `komando host ssh exec web-1 --sudo -- systemctl restart nginx`, and `komando logs web-1 --unit nginx` reads one service's log.

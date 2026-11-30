@@ -44,10 +44,10 @@ Security updates will also show on Home. {coming:home-updates}
 
 ## The System row
 
-With komando 0.15.0 and newer, the **System** row here is read with `komando facts web-1 --only system`, and the server's Overview reads **Right now**, **System** and **Up for** the same way, also on a protected server. When the server gives no name or uptime, the row says "Unknown".
+With komando 0.15.0 and newer, the **System** row here is read with `komando snippet exec facts-only web-1`, and the server's Overview reads **Right now**, **System** and **Up for** the same way, also on a protected server. When the server gives no name or uptime, the row says "Unknown".
 
 If komando cannot read it, the row says "Not read", with one line under the card that says why. Your updates are not affected, and you can still install them. With an older komando, the Mac uses a small read-only script, and a protected server may refuse it: the row then says "Not read" with komando's reason.
 
 ## On the command line
 
-`komando pkg security web-1`, `komando pkg upgradable web-1`, `komando pkg upgrade web-1 --security` and `komando reboot web-1` do the same.
+`komando pkg security web-1`, `komando pkg upgradable web-1`, `komando pkg upgrade web-1 --security` do the same, and a reboot is `komando host ssh exec web-1 --sudo -- systemctl reboot`.

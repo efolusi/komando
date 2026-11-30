@@ -60,4 +60,4 @@ A MongoDB database speaks documents, not SQL. Its Query tab lists the collection
 
 ## On the command line
 
-`komando db query prod-db 'select …'` runs the same query, read-only unless you add `--write`.
+`komando database postgres query prod-db 'select …'` runs the same query, read-only unless you add `--write`.

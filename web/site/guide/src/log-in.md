@@ -6,7 +6,7 @@ Every server in Komando logs in one way: with your SSH agent, with a key komando
 
 **Saved Key.** komando logs in with a key kept in its own keychain. Pick the key under **Choose a key…**. The public half of the key must be on the server; [put it there](#put-a-key-on-a-server) first if it is not.
 
-**Password.** Type the server's password. It is stored encrypted in komando's keychain as `secret:web-1-pass`, and you never see it again. komando uses it each time it connects.
+**Password.** Type the server's password. It is stored encrypted in komando's keychain as `credential:web-1-pass`, and you never see it again. komando uses it each time it connects.
 
 **Ask each time** {coming:ask-each-time}: nothing is saved, and you type the password each time Komando connects. It is not offered for servers yet.
 
@@ -42,11 +42,11 @@ Every server has an identity, its host key, with a fingerprint that proves it is
 
 That first time, nothing proves the key really is your server's. To be sure, compare the fingerprint komando saved with the server's own:
 
-1. In the Terminal app, run `komando audit --command host.key-pinned --target web-1 -o json`. The record has the `fingerprint` komando saved, such as `SHA256:pVt2…`.
+1. In the Terminal app, run `komando audit list --command host.key-pinned --target web-1 -o json`. The record has the `fingerprint` komando saved, such as `SHA256:pVt2…`.
 2. On the server's own console (or your cloud provider's console, which often shows it in the first boot log), run `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`.
 3. If the two fingerprints match, you are done. If they differ, stop using the server and ask whoever runs it: someone may be in between.
 
-> To check every new server before komando trusts it, run `komando config set host_key_policy strict`. komando then refuses a server it has not seen until you run `komando host trust web-1` and check the fingerprint it shows.
+> To check every new server before komando trusts it, run `komando config set host_key_policy strict`. komando then refuses a server it has not seen until you run `komando host ssh trust web-1` and check the fingerprint it shows.
 
 ### When a server's identity changes
 
@@ -81,27 +81,27 @@ You can still trust the key. In the terminal tab, komando prints the old and the
 
 When host keys are set to strict, komando also refuses a server it has never connected to. The terminal says "Identity not checked". **Trust Key…** opens the same sheet with one key, **It shows**. Check it the same way, tick the box, and click **Trust Key…**.
 
-On iPhone and iPad there is no Trust Key. Trust the key on your Mac, or in a terminal with `komando host trust NAME --fingerprint SHA256:…`.
+On iPhone and iPad there is no Trust Key. Trust the key on your Mac, or in a terminal with `komando host ssh trust NAME --fingerprint SHA256:…`.
 
 ## Change how a server logs in
 
 1. Right-click the server on **Hosts**, or use its ⋯, and choose **Edit Host…**.
 2. Under **Log in with**, the way it logs in today is chosen: **SSH Agent**, **Saved Key** or **Password**. A key file set in the terminal shows as "Key file: … (set in the terminal)" with no tab chosen; choose a tab only to change it.
 3. Choose another tab to switch, or type a new password:
-   - **Password** shows "Password saved (secret:web-1-pass)" and an empty **Set a new password** field. Leave it empty to keep the saved password.
-   - A new password never overwrites the saved one. It is saved under a new name, for example `secret:web-1-pass-2`, and the old one stays in the keychain. When other servers share the old one, the help names them. Remove an old one on **Keychain** when nothing uses it.
+   - **Password** shows "Password saved (credential:web-1-pass)" and an empty **Set a new password** field. Leave it empty to keep the saved password.
+   - A new password never overwrites the saved one. It is saved under a new name, for example `credential:web-1-pass-2`, and the old one stays in the keychain. When other servers share the old one, the help names them. Remove an old one on **Keychain** when nothing uses it.
    - Switching away from **Password** also leaves the saved password in the keychain.
 4. Click **Save**. A protected server asks "This target is protected" first, with the exact command, before anything is stored; **Cancel** leaves everything as it was. The new password goes to the keychain and never on the command line.
 
-If the save fails after the password was stored, Komando removes it again. It asks first: "Remove secret:web-1-pass-2 again?" Click **Remove Secret**, or **Cancel** to keep it.
+If the save fails after the password was stored, Komando removes it again. It asks first: "Remove credential:web-1-pass-2 again?" Click **Remove Secret**, or **Cancel** to keep it.
 
 Also:
 
 - **A missing password.** When the server's password is not in the keychain, its row and Home say so, with **Add Password**. See [Keychain](guide:keychain#a-missing-password).
-- **A password several servers share.** To change it for all of them at once, open **Keychain**, right-click `secret:web-pass` and choose **Replace Value…**. Type the new password and click **Save Secret**. Komando asks "Replace secret:web-pass?" first. Click **Replace Value**.
+- **A password several servers share.** To change it for all of them at once, open **Keychain**, right-click `credential:web-pass` and choose **Replace Value…**. Type the new password and click **Save Secret**. Komando asks "Replace credential:web-pass?" first. Click **Replace Value**.
 
 After any change, open the server and click **Test** (⇧⌘T) on its Overview. **About this server** says how it logs in ("Works without a password" or "Asks for a password") and "Connected" when it works.
 
 ## On the command line
 
-`komando host add NAME USER@ADDRESS` adds a server, `komando host edit` changes how it logs in, and `komando host trust NAME --fingerprint SHA256:…` trusts its identity only if the server shows that key (komando 0.15.0 and newer).
+`komando host ssh add NAME USER@ADDRESS` adds a server, `komando host ssh edit` changes how it logs in, and `komando host ssh trust NAME --fingerprint SHA256:…` trusts its identity only if the server shows that key (komando 0.15.0 and newer).

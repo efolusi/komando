@@ -7,7 +7,7 @@ A server, or host, is a computer you log in to over SSH. Add each one to komando
    - **Name**: a short name with no spaces, such as `web-1`.
    - **Address**: `user@address`, such as `deploy@10.0.0.4`. Add `:port` only when SSH does not listen on port 22, such as `deploy@10.0.0.4:2222`.
 3. Under **Log in with**, pick how Komando logs in: **SSH Agent**, **Saved Key** or **Password**. [Log in with a key or a password](guide:log-in) explains each one. {coming:ask-each-time}
-   A password is stored as a new secret, such as `secret:web-1-pass`. It never overwrites a secret you already have: if that name is taken, Komando picks the next free one (`secret:web-1-pass-2`).
+   A password is stored as a new credential, such as `credential:web-1-pass`. It never overwrites a credential you already have: if that name is taken, Komando picks the next free one (`credential:web-1-pass-2`).
 4. Optional:
    - **Groups**: names separated by commas, such as `production`. You can then run a recipe on the whole group as `@production`.
    - **Reach through a server or VPN**: turn it on for a server you can only reach through another server (often called a bastion) or a VPN, then pick which.
@@ -33,7 +33,7 @@ Compare it with the fingerprint the server's owner gave you.
 - It matches: you are done.
 - It differs: someone may be between you and the server. Do not use web-1, and tell its owner. If you logged in with a password, the test already sent it to that server, so change that password.
 
-Removing web-1 keeps the saved key. Once the owner gives you the right one, replace it in a terminal with the command the form shows: `komando host trust web-1 --reset`.
+Removing web-1 keeps the saved key. Once the owner gives you the right one, replace it in a terminal with the command the form shows: `komando host ssh trust web-1 --reset`.
 
 ### If the test fails
 
@@ -69,4 +69,4 @@ A group is a name you give several servers, such as `web` or `production`. It sh
 
 ## On the command line
 
-`komando host add` does the same as New Host, and `komando import ssh-config` (and the other sources) does the same as the import sheet.
+`komando host ssh add` does the same as New Host, and `komando import ssh-config` (and the other sources) does the same as the import sheet.
