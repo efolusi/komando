@@ -109,7 +109,7 @@ komando host ssh exec web1 --sudo -- systemctl reload nginx   # bila sebuah serv
 
 Di server Windows `fs restore` belum berfungsi: salin backup kembali dengan `komando host ssh exec win1 -- Copy-Item ...` ([Server Windows](windows.md)).
 
-Tanpa `--backup` tidak ada salinan: `komando audit list` menyatakan apa yang berubah, kapan, dan di mana (`komando audit list --target web1 --since 2h`), sehingga perubahan bisa dikembalikan secara manual. Untuk perubahan database, pulihkan dari dump (`database KIND backup` sebelum perubahan, `database KIND restore` untuk kembali); untuk deployment Kubernetes, `cluster rollback`.
+Tanpa `--backup` tidak ada salinan: `komando audit list` menyatakan apa yang berubah, kapan, dan di mana (`komando audit list --target web1 --since 2h`), sehingga perubahan bisa dikembalikan secara manual. Untuk perubahan database, pulihkan dari backup (`database KIND backup` sebelum perubahan, `database KIND restore` untuk kembali); untuk deployment Kubernetes, `cluster kubernetes raw NAME --write -- rollout undo deployment/NAME`.
 
 ## Memindahkan, menghapus, dan mengubah file
 
@@ -276,9 +276,10 @@ komando copy backups:2026/ ./restore --sync                               # dari
 - `--exclude` melewati nama atau path (shell glob, bisa diulang).
 - `--delete` menghapus file untuk selamanya: di terminal, komando meminta Anda mengetik tujuannya (`web1:/var/www/site`); agen AI atau script menambahkan `--allow-dangerous` setelah seseorang setuju.
 - Sumber yang tidak ada adalah kesalahan (`PATH_NOT_FOUND`, exit 3), dan `--delete` tidak pernah berjalan dari sumber kosong, jadi salah ketik tidak bisa mengosongkan tujuan.
+- Key sumber yang tidak bisa disimpan komputer ini sebagai path yang sama (bagian kosong seperti `a//b/x`, `.` atau `..`, garis miring di salah satu ujung) menghentikan seluruh sync sebelum apa pun disalin atau dihapus (`UNSAFE_PATH`, exit 5). Ganti nama objeknya, atau sync sebuah prefix tanpa objek itu.
 - `--delete` juga berhenti sebelum mengosongkan folder yang dicantumkan sumber sebagai kosong sementara tujuan masih punya file di dalamnya (`EMPTY_FOLDER_CONFIRM_REQUIRED`, exit 6): daftar yang terpotong, misalnya oleh koneksi FTP yang putus, tampak persis seperti itu. Kesalahan mencantumkan setiap folder dan berapa banyak file yang akan hilang (`error.details.folders` di JSON).
   - Di terminal, komando meminta Anda mengetik folder itu.
-  - Agen AI menambahkan `--allow-dangerous` setelah seseorang setuju; komando lalu menyebut folder itu di jendelanya.
+  - Agen AI menambahkan `--allow-dangerous` setelah seseorang setuju; komando lalu menyebut folder itu di jendelanya. `--emptied` tidak menggantikan jendela itu untuk agen.
   - Script menyebut setiap folder yang dikosongkannya dengan sengaja: `--emptied old-assets` (bisa diulang). `--allow-dangerous` saja tidak cukup di sini: eksekusi tanpa pengawas adalah yang akan kehilangan file tanpa ada yang melihat. Nama folder yang tidak cocok dengan apa pun adalah kesalahan.
   - Cara lain: hapus folder di tujuan lebih dulu (`komando fs rm web1 /var/www/site/old-assets --recursive`, atau `komando storage s3 object delete CONN --prefix old-assets/`), lalu sync.
 - Symbolic link di dalam folder tidak disalin; dicantumkan sebagai `skipped`. Folder sumber yang diberikan sebagai link di-sync sebagai folder yang disebutnya.

@@ -55,4 +55,4 @@ Tidak ada undo. Untuk mengembalikannya, tambahkan lagi; kata sandinya masih ada 
 
 ## Di command line
 
-`komando host ssh edit`, `komando database postgres edit` (atau kata jenis lain, misalnya `komando cache redis edit`), `komando vpn wireguard edit`, dan `komando host ssh rename` melakukan hal yang sama, dan `komando host ssh remove` menghapus server.
+`komando host ssh edit`, `komando database postgres edit` (dan hal yang sama untuk setiap jenis lain), `komando vpn KIND edit`, dan `komando host ssh rename` melakukan hal yang sama, dan `komando host ssh remove` menghapus server.

@@ -9,7 +9,7 @@ Halaman ini membahas server Windows yang dikelola komando. Untuk menjalankan kom
 ```bash
 komando host ssh add win1 Administrator@10.0.0.9 --os windows --ask-password
 komando test win1                                   # bisakah komando login? apakah user ini administrator?
-komando host ssh exec win1 --read-only -- Get-ComputerInfo   # versi Windows dan perangkat kerasnya
+komando snippet exec facts win1                     # versi Windows, dukungan, update, port
 ```
 
 Jika diketik tanpa argumen di terminal, `komando host ssh add` menanyakan setiap bagian, termasuk apa yang dijalankan server dan, untuk Windows, apakah komando menjangkaunya lewat OpenSSH atau WinRM.
@@ -65,7 +65,7 @@ Di server, `winrm quickconfig -transport:https` (sebagai administrator) menyalak
 Untuk memilih hanya server Windows, atau semua yang lain, pakai `os:windows` dan `os:linux`:
 
 ```bash
-komando host ssh exec os:windows --read-only -- Get-ComputerInfo
+komando snippet exec facts os:windows
 komando host ssh exec 'all,!os:windows' --read-only -- uptime
 ```
 
@@ -160,26 +160,24 @@ komando copy 'win1:C:\app\app.log' ./logs/
 
 ## Service
 
-Kelola service Windows dengan PowerShell lewat `host ssh exec`:
-
 ```bash
-komando host ssh exec win1 --read-only -- 'Get-Service | Where-Object Status -eq Running'
-komando host ssh exec win1 --read-only -- 'Get-Service W3SVC, sshd'
+komando snippet exec svc-list win1                          # setiap service, berjalan atau tidak
+komando snippet exec svc-status win1 --var unit=W3SVC,sshd
 komando host ssh exec win1 -- 'Restart-Service W3SVC'
 komando host ssh exec win1 -- 'Set-Service MyApp -StartupType Automatic; Start-Service MyApp'
 ```
 
-Namanya adalah nama service (`W3SVC`) atau display name-nya. Menghentikan `sshd` atau WinRM butuh `--allow-dangerous`.
+Namanya adalah nama service (`W3SVC`) atau display name-nya. `svc-status` menerima beberapa nama, dipisahkan koma. Memulai, menghentikan, me-restart, dan menyalakan adalah PowerShell lewat `exec`.
 
 ## Yang berfungsi di Windows
 
 | Berfungsi | Belum |
 |-----------|-------|
-| `test`, `host ssh exec` (juga `--script`), `shell` | `pkg`, `logs`, `docker`, `snippet exec` |
+| `test`, `exec` (juga `--script`), `shell`, snippet `facts`, `svc-list`, dan `svc-status` | `pkg`, `logs`, `docker`, snippet lainnya |
 | `fs list`, `stat`, `cat`, `write` | `fs replace`, `fs restore`, `fs rm`, `mkdir`, `mv`, `chmod`, `copy --sync` |
 | `copy` (satu file) | sesi exec (run di Windows tidak punya), `copy -r` |
-| `--via` lewat server Windows (hanya SSH) | `--sudo`, `--pty`, `--mode`, `--owner` |
-| `host ssh trust`, login yang disimpan `test`, tunnel | `shell`, tunnel, `host ssh trust` lewat WinRM |
+| PowerShell lewat `exec` untuk service (`Start-Service`, `Stop-Service`, `Restart-Service`, `Set-Service`) | `--sudo`, `--pty`, `--mode`, `--owner` |
+| `host ssh trust`, login yang disimpan `test`, `tunnel`, `--via` lewat server Windows (hanya SSH) | `shell`, tunnel, `host ssh trust` lewat WinRM |
 
 Perintah yang belum tersedia berhenti dengan `NOT_SUPPORTED` sebelum apa pun berjalan; `fs restore` berhenti dengan kesalahan penggunaan (`USAGE`) yang menyebut `Copy-Item`. Sebagai gantinya, jalankan PowerShell dengan `host ssh exec`, misalnya `Get-WinEvent -LogName System -MaxEvents 50` untuk log, atau `Restart-Computer` (dengan `--allow-dangerous`) untuk restart.
 
@@ -208,4 +206,5 @@ Perintah yang belum tersedia berhenti dengan `NOT_SUPPORTED` sebelum apa pun ber
 | `AUTH_FAILED` lewat WinRM | user atau kata sandi salah, atau user tidak boleh memakai WinRM | periksa keduanya; login Basic hanya untuk akun lokal, dan user wajib administrator atau anggota Remote Management Users |
 | `USAGE` dari `fs restore` | `fs restore` tidak berfungsi di Windows | `komando host ssh exec SERVER -- Copy-Item ...` |
 
+- **`pending updates unknown`** di `facts`: Windows tidak membiarkan banyak login jarak jauh mencari di Windows Update. Update terakhir yang terpasang tetap ditampilkan.
 - **Perintah berfungsi di PowerShell sendiri tetapi tidak lewat komando**: komando menjalankan PowerShell tanpa profil (`-NoProfile`), jadi alias dan modul dari profil tidak ada di sana.

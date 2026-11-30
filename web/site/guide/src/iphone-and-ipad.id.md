@@ -34,8 +34,8 @@ Dengan komando 0.15.0 dan yang lebih baru, read key juga dijauhkan dari jaringan
 
 ### Yang butuh Network checks
 
-- **Certificates** dan pemeriksaan jaringan, yang menjangkau jaringan dari server dan di komputer dijalankan dengan `komando host ssh exec`.
-- Menjalankan resep selain health dan disk dari Shortcuts.
+- Network checks, seperti `curl` atau `nc` yang dijalankan di server, yang menjangkau jaringan dari sana.
+- Menjalankan recipe selain health dan disk dari Shortcuts.
 
 Tanpa Network checks, pemeriksaan seperti itu berhenti dan memberi tahu, dengan pesan dari komando sendiri. Tidak ada yang berjalan.
 
@@ -114,7 +114,7 @@ Di iPad, tab menjadi sidebar, dengan **Jobs** di dalamnya, dan Targets menampilk
 
 Terminal, editor SQL, Files, Protect, dan apa pun yang melewati batas keamanan komando sendiri tetap di Mac. Perubahan pada server yang dilindungi menulis "change it from Komando on your Mac".
 
-Files di ponsel {coming:phone-files} dan resep di ponsel {coming:phone-recipes} akan hadir.
+Files di ponsel {coming:phone-files} dan recipe di ponsel {coming:phone-recipes} akan hadir.
 
 ## Bila ada yang salah
 

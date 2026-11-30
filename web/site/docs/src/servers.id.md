@@ -51,7 +51,7 @@ Flag yang paling sering dipakai:
 
 komando memeriksa apa yang disimpan: port (1-65535), nama user, bahwa alamat tidak diawali `-` (ssh akan membacanya sebagai opsi), bahwa setiap langkah `--via` ada dan tidak berputar kembali, dan bahwa file `--identity` ada. Jalur yang menyebut satu langkah dua kali (`--via a,b,a`) berhenti dengan `VIA_CYCLE`. Server di alamat dan port yang sama dengan yang dilindungi (dengan huruf besar atau kecil lain, dengan `.` di akhir, atau nama yang di-resolve ke IP yang sama) juga dilindungi, dengan peringatan. `komando doctor` memeriksa seluruh daftar dengan cara yang sama.
 
-`komando test` menyatakan, per server, user yang dipakai login dan apakah sudo bekerja tanpa kata sandi (`SUDO`). Pemeriksaan kesehatan yang lebih luas ada di [Kesehatan](health.md).
+`komando test` menyatakan, per server, user yang dipakai login dan apakah sudo bekerja tanpa kata sandi (`SUDO`). `komando snippet exec facts` melaporkan pemeriksaan sudo yang sama, ditambah banyak hal lain ([Kesehatan](health.md)).
 
 Server di belakang host `--via` yang sama berbagi satu koneksi ke host itu dalam satu perintah: `komando host ssh exec @db -P 10` login ke bastion sekali dan menjangkau sepuluh server lewatnya, seperti ControlMaster milik OpenSSH. Batas koneksi bastion (`MaxStartups`) dan log loginnya melihat satu klien.
 
@@ -86,7 +86,7 @@ Perintah ini tidak menunggu host key yang berubah (`HOSTKEY_MISMATCH`) atau logi
 Menyiapkan sepuluh atau dua puluh server? Tulis di spreadsheet, simpan sebagai CSV, dan impor sekaligus. Baris pertama menamai kolomnya:
 
 ```csv
-name,address,user,port,groups,tags,sudo-ref,via,protected,notes
+name,address,user,port,groups,tags,sudo-credential,via,protected,notes
 bastion,203.0.113.10,ubuntu,,edge,prod,credential:ubuntu-sudo,,no,
 web1,10.0.0.11,ubuntu,2222,"web,ubuntu",prod,credential:ubuntu-sudo,bastion,yes,front end
 web2,10.0.0.12,ubuntu,,"web,ubuntu",prod,credential:ubuntu-sudo,bastion,yes,
@@ -97,9 +97,9 @@ komando import csv servers.csv --dry-run      # periksa setiap baris, tidak meng
 komando import csv servers.csv --group fleet  # tambahkan semuanya (dan ke grup fleet)
 ```
 
-Hanya `name` dan `address` yang dibutuhkan. Kolomnya adalah `name`, `address` (atau `ip`), `user`, `port`, `key`, `identity`, `password-ref`, `sudo-ref`, `via`, `groups` (atau `role`), `tags`, `protected` (yes atau no), dan `notes`; sel dengan beberapa grup atau tag memisahkannya dengan koma, `;`, atau spasi. Setiap baris diperiksa seperti `host add`, dan baris boleh saling memakai di `via`. komando memeriksa setiap baris sebelum menulis apa pun: satu baris yang buruk (kolom yang tidak dikenal, port yang buruk, `via` ke server yang tidak ada) menghentikan seluruh impor dan mencantumkan setiap masalah. Server yang sudah ada dilewati; `--overwrite` menggantikannya (yang dilindungi bertanya dulu dan tetap dilindungi). Baris yang diawali `#` adalah komentar.
+Hanya `name` dan `address` yang dibutuhkan. Kolomnya adalah `name`, `address` (atau `ip`), `user`, `port`, `key`, `identity`, `credential`, `sudo-credential`, `via`, `groups` (atau `role`), `tags`, `protected` (yes atau no), dan `notes`; sel dengan beberapa grup atau tag memisahkannya dengan koma, `;`, atau spasi. Setiap baris diperiksa seperti `host add`, dan baris boleh saling memakai di `via`. komando memeriksa setiap baris sebelum menulis apa pun: satu baris yang buruk (kolom yang tidak dikenal, port yang buruk, `via` ke server yang tidak ada) menghentikan seluruh impor dan mencantumkan setiap masalah. Server yang sudah ada dilewati; `--overwrite` menggantikannya (yang dilindungi bertanya dulu dan tetap dilindungi). Baris yang diawali `#` adalah komentar.
 
-Kata sandi tidak pernah masuk ke file: arahkan `password-ref` dan `sudo-ref` ke vault (`komando credential password add ubuntu-sudo` dulu).
+Kata sandi tidak pernah masuk ke file: arahkan `credential` dan `sudo-credential` ke vault (`komando credential password add ubuntu-sudo` dulu).
 
 ## Mengubah server
 
@@ -465,7 +465,6 @@ Key lain berhenti dengan `HOSTKEY_MISMATCH` (exit 4) dan tidak ada yang di-pin; 
 - Nama server memakai huruf, angka, `.`, `_`, dan `-` (lihat [Target](targets.md#limits)). Server tidak boleh bernama `aws`, `gcp`, atau `azure`: `komando login aws` adalah login AWS.
 - `--address` di `host ssh edit` hanya berfungsi pada satu server.
 - File key yang ditambahkan dengan `credential key add` tidak pernah dipindahkan atau dihapus komando.
-- Sertifikat host (`@cert-authority` di known_hosts) belum dibaca: komando mem-pin host key setiap server sendiri.
 - `--ask-password`, login yang disimpan `komando test`, dan mengganti host key yang di-pin (`host ssh trust --reset`) butuh orang di terminal.
 - Kata sandi server `--login ask` diketik oleh seseorang: script, cron, atau job CI menjangkaunya hanya lewat `komando test` yang dijalankan seseorang, dan koneksi pertamanya butuh orang di terminal. Server WinRM tidak punya login yang disimpan. Hanya orang yang mengubah ke mana kata sandi menuju, atau server atau VPN di jalannya, atau `default_user` selama server login-ask tidak punya user sendiri.
 - Apa yang tidak bisa dihentikan `--login ask`. komando mengenal agen AI hanya dari lingkungannya (`CLAUDECODE`, `KOMANDO_AGENT`, dan sejenisnya); program yang menyembunyikannya diperlakukan sebagai orang. Program apa pun milik user yang sama bisa menggambar jendela yang tampak seperti milik komando, mengganti binary komando, atau membaca memori komando yang sedang berjalan. Ketik kata sandi hanya ke jendela yang dibuka oleh perintah yang Anda harapkan, dan jauhkan agen dari file akun bila itu penting. Di Windows, jendela kata sandi komando adalah jendela persetujuannya, jadi tombolnya bertuliskan Deny dan "Allow once", dan spasi di sekitar kata sandi dibuang. Di Linux dan BSD teksnya tampil di jendela tersendiri, dengan jendela kedua untuk kata sandi; keduanya membawa tag permintaan yang sama di judulnya, menutup jendela teks membatalkan, dan permintaan kedua menunggu sampai jendela permintaan pertama tertutup.

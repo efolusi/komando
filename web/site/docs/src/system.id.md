@@ -4,43 +4,44 @@ Administrasi server sehari-hari, dengan hasil terstruktur sebagai ganti output t
 
 ## Memeriksa dan me-restart service
 
-Kebanyakan server Linux memulai dan mengawasi service-nya dengan systemd. systemd menyebut setiap service sebuah unit (`nginx`, `php8.2-fpm`). komando tidak punya perintah khusus untuk service: jalankan `systemctl` lewat `host ssh exec`.
+Kebanyakan server Linux memulai dan mengawasi service-nya dengan systemd. systemd menyebut setiap service sebuah unit (`nginx`, `php8.2-fpm`).
+
+Dua snippet membaca sebuah service, dan `systemctl` lewat `host ssh exec` mengubahnya:
 
 ```bash
-komando host ssh exec @web --read-only -- systemctl status nginx          # status, PID utama, memori
-komando host ssh exec @web --sudo -- systemctl restart nginx              # restart satu service
+komando snippet exec svc-status @web --var unit=nginx          # keadaan, PID utama, restart, memori
+komando host ssh exec @web --sudo -- systemctl restart nginx
+komando snippet exec svc-status @web --var unit=nginx          # sudah aktif lagi?
 ```
 
-Jika diketik tanpa argumen di terminal, `komando host ssh exec` menanyakan server (dari daftar), lalu perintahnya.
+Jika diketik tanpa argumen di terminal, `komando snippet exec` menanyakan snippet-nya (dari daftar), lalu servernya.
 
 ```bash
-komando host ssh exec web1 --read-only -- systemctl list-units --state=failed   # atau --state=running
-komando host ssh exec web1 --sudo -- systemctl enable --now nginx               # aktifkan dan mulai
+komando snippet exec svc-list web1                             # setiap service, dengan keadaannya
+komando host ssh exec web1 --sudo -- systemctl enable --now nginx
 komando host ssh exec web1 --sudo -- systemctl stop old-worker
 komando host ssh exec web1 --sudo -- systemctl start worker
-komando host ssh exec web1 --sudo -- systemctl disable --now old-worker         # jangan mulai saat boot, dan hentikan sekarang
-komando logs web1 --unit nginx                                                  # journal unit itu (lihat Log)
+komando host ssh exec web1 --sudo -- systemctl disable --now old-worker
+komando logs web1 --unit nginx                                 # journal unit itu (lihat Log)
 ```
 
-`start`, `stop`, `restart`, `reload`, `enable`, dan `disable` mengubah sesuatu: butuh `--sudo` (lihat [Sudo](#sudo)), dan server yang dilindungi bertanya dulu. `status` dan `list-units` hanya membaca, jadi `--read-only` cukup.
+- `systemctl` berjalan sebagai program milik server sendiri, jadi tidak ada `--wait`: baca `svc-status` sesudahnya untuk melihat bahwa service-nya aktif.
+- Perubahan lewat `host ssh exec` adalah perubahan seperti yang lain: server yang dilindungi bertanya dulu. `--dry-run` menampilkan barisnya tanpa menjalankannya.
+- Menghentikan, menonaktifkan, atau me-mask server SSH (`ssh`, `sshd`, `ssh.socket`) berhenti dengan `POLICY_BLOCKED` sampai seseorang menambahkan `--allow-dangerous`: Anda akan terkunci di luar.
 
-- Menghentikan, menonaktifkan, atau me-mask server SSH (`ssh`, `sshd`, `ssh.socket`) butuh `--allow-dangerous`: Anda akan terkunci di luar.
-- Sebuah run tidak menunggu service aktif. Periksa sesudahnya dengan `systemctl status` atau `systemctl is-active`.
-
-Setelah file unit ditulis atau diubah, muat ulang systemd agar membacanya:
+Setelah Anda menulis atau mengubah file unit, muat ulang systemd agar membacanya:
 
 ```bash
 komando host ssh exec web1 --sudo -- systemctl daemon-reload
 ```
 
-Unit milik user sendiri (`~/.config/systemd/user`, `systemctl --user`) berjalan sebagai user yang login, tanpa sudo:
+Unit milik user sendiri (`~/.config/systemd/user`) memakai `systemctl --user`, sebagai user yang login dan tanpa sudo:
 
 ```bash
-komando host ssh exec web1 -- systemctl --user list-units
 komando host ssh exec web1 -- systemctl --user restart syncthing
 ```
 
-Manager user hanya berjalan selama user login, kecuali lingering menyala. Seseorang dengan sudo menyalakannya sekali: `komando host ssh exec web1 --sudo -- loginctl enable-linger USER`.
+Manager user hanya berjalan selama user login, kecuali lingering menyala. Seseorang dengan sudo menyalakannya sekali: `loginctl enable-linger USER` di server.
 
 ## Log
 
@@ -84,10 +85,11 @@ komando docker compose web1 --dir /srv/shop -- up -d --pull always
 
 - Membaca (`ps`, `stats`, `images`, `inspect`, `logs`) tidak butuh tambahan apa pun.
 - `start`, `stop`, `restart`, `pull`, `compose up`, dan `docker run` lewat `docker raw` mengubah sesuatu, jadi server yang dilindungi bertanya dulu.
+- Sebelum `compose up` (atau `create`, `run`, `start`, `restart`, `pull`, `build`), komando membaca file compose di server (`--file`, atau nama bawaan compose di `--dir`; paling banyak 1 MiB, tanpa sudo). Service yang mendapat server (privileged, capability atau device tambahan, jaringan atau proses host, bind `/` atau socket docker) butuh `--allow-dangerous`, begitu juga file yang tidak bisa dibaca komando atau yang menarik file lain yang tidak diperiksanya (file override ikut dibaca; lihat [Cluster](cluster.md) untuk daftar lengkap dan jeda antara pembacaan komando dan pembacaan docker).
 - `rm`, `prune`, `compose down -v`, dan penghapusan lainnya menghapus untuk selamanya: di terminal, komando meminta Anda mengetik nama server; agen AI atau script menambahkan `--allow-dangerous` setelah seseorang setuju ([Keamanan](safety.md)).
 - `docker exec` meneruskan kata-kata perintah apa adanya, tanpa shell, jadi image tidak butuh `sh`. Untuk pipe atau `&&`, tulis shell-nya sendiri: `-- sh -c 'ls /data | wc -l'`. Tambahkan `--read-only` bila hanya melihat; perintah diperiksa seperti untuk `exec`: hanya perintah yang diketahui komando hanya membaca yang berjalan.
 - `docker raw TARGET -- ARGS...` menjalankan sub-perintah docker lainnya, dengan aturan yang sama.
-- `--sudo` menjalankan docker lewat sudo, bila user tidak ada di grup `docker`.
+- `--sudo` menjalankan docker lewat sudo, bila user Anda tidak ada di grup `docker`.
 
 ### Membebaskan ruang disk (docker prune)
 
@@ -102,7 +104,7 @@ komando docker prune web1 --older-than 30d                   # jalankan (meminta
 - `--dry-run` tidak mengubah apa pun. Perintah ini bertanya ke docker di server (hanya perintah yang mendaftar) dan menampilkan setiap container, image, dan volume yang akan hilang, build cache yang bisa dibebaskan docker, dan total. Ukuran image menghitung layer bersama di setiap image, jadi ruang yang benar-benar dibebaskan bisa lebih kecil.
 - `--older-than 30d` mempertahankan semua yang dibuat dalam 30 hari terakhir (filter `until` milik docker).
 - `--all` menghapus setiap image yang tidak dipakai container, bukan hanya yang dangling; deploy berikutnya menariknya lagi.
-- `--volumes` juga menghapus volume anonim yang tidak terpakai. Itu data: lihat dry run dulu. Tidak bisa digabung dengan `--older-than` (docker tidak punya filter usia untuk volume).
+- `--volumes` juga menghapus volume anonim yang tidak terpakai. Itu data: lihat dry run dulu. Bersama `--older-than`, docker tidak punya filter usia untuk volume, jadi komando membaca kapan setiap volume anonim yang tidak terpakai dibuat dan hanya menghapus yang lebih tua, menurut namanya (`docker volume rm`), sesudah prune; volume yang usianya tidak bisa dibaca tetap ada. Jawabannya mencantumkannya di `volumes_removed`.
 - Eksekusi sungguhan menghapus, jadi dikonfirmasi seperti `docker rm`.
 
 ## Package
@@ -140,61 +142,74 @@ komando pkg upgrade @web --security              # patch, satu server sekali wak
 komando pkg upgrade @web --security --keep-going # jangan berhenti di server yang berubah
 ```
 
-- `pkg security` hanya melihat. Perintah ini mencantumkan update keamanan (apt: package dari pocket `-security`; dnf dan yum: update dengan pemberitahuan keamanan) dan keadaan server: container yang berjalan, unit yang gagal, update yang menunggu, apakah reboot dibutuhkan, dan service yang masih menjalankan kode lama (dari `needrestart` atau `needs-restarting`). 
-- Perintah ini juga menilai OS (`os_support`). Pada OS yang sudah lewat end of life, daftar bisa kosong sementara server tidak aman: repository tidak menerbitkan perbaikan baru untuknya. komando lalu menyatakannya di `warnings`.
-- `pkg upgrade --security` hanya menginstal update itu. Di server apt komando memakai `unattended-upgrade` bila terinstal (memilih origin keamanan dan mengikuti pengaturan server sendiri), kalau tidak `apt-get install --only-upgrade` untuk package yang tercantum; file konfigurasi yang berubah dipertahankan. Bila unattended-upgrades server diatur untuk reboot sendiri, komando memakai apt-get sebagai gantinya. dnf dan yum menjalankan `upgrade --security`.
+- `pkg security` hanya melihat. Perintah ini mencantumkan update keamanan (apt: package dari pocket `-security`; dnf dan yum: update dengan pemberitahuan keamanan; zypper: patch keamanan; pacman: yang disebut `arch-audit`, bila terinstal) dan keadaan server: container yang berjalan, unit yang gagal, update yang menunggu, apakah reboot dibutuhkan, dan service yang masih menjalankan kode lama (dari `needrestart` atau `needs-restarting`). Semuanya berasal dari pemeriksaan yang sama dengan snippet `facts`, jadi keduanya menyatakan hal yang sama.
+- Sebagian repository tidak menyebut update mana yang menambal lubang keamanan: apk, pacman tanpa `arch-audit`, dan repository dnf/yum tanpa pemberitahuan keamanan (misalnya CentOS). Di sana `security_notices` bernilai false, `unclassified_updates` mencantumkan setiap update yang menunggu, dan `warnings` menyebut mengapa daftar keamanannya kosong.
+- Perintah ini juga menilai OS (`os_support`, seperti di snippet `facts`). Pada OS yang sudah lewat end of life, daftar bisa kosong sementara server tidak aman: repository tidak menerbitkan perbaikan baru untuknya. komando lalu menyatakannya di `warnings`.
+- `pkg upgrade --security` hanya menginstal update itu. Di server apt komando memakai `unattended-upgrade` bila terinstal (memilih origin keamanan dan mengikuti pengaturan server sendiri), kalau tidak `apt-get install --only-upgrade` untuk package yang tercantum; file konfigurasi yang berubah dipertahankan. Bila unattended-upgrades server diatur untuk reboot sendiri, komando memakai apt-get sebagai gantinya. dnf dan yum menjalankan `upgrade --security`, zypper `patch --category security`. Di server tanpa pemberitahuan keamanan, dan di pacman (Arch tidak mendukung upgrade sebagian), perintah berhenti dengan `SECURITY_UNSUPPORTED` dan tidak mengubah apa pun: pakai `komando pkg upgrade`.
 - needrestart tidak me-restart service selama eksekusi. Hasilnya mencantumkan service yang perlu di-restart (`services_need_restart`): restart dengan `komando host ssh exec TARGET --sudo -- systemctl restart UNIT` saat waktunya cocok.
 - Setelah setiap server, komando membandingkan keadaannya dengan sebelumnya. Container yang berjalan berkurang, unit yang baru gagal, atau package esensial yang dihapus menghentikan putaran dengan `UNEXPECTED_CHANGE` (exit 8); server lain tetap seperti semula dan dicantumkan di `not_run`. komando menunggu sampai semenit agar container kembali lebih dulu. `--keep-going` melanjutkan setelah kegagalan atau perubahan.
-- komando tidak pernah mereboot. `reboot_required` menyatakan kapan server butuh reboot; reboot sendiri ([Reboot](#reboot)).
+- komando tidak pernah mereboot. `reboot_required` menyatakan kapan server butuh reboot; lihat [Reboot](#reboot).
 - Upgrade berjalan terlepas di server, jadi koneksi yang putus tidak merusaknya di tengah jalan. `--security` menunggu sampai 30 menit per server; `--timeout` mengubahnya. Setelah `TIMEOUT` upgrade tetap berjalan: jalankan `pkg security` lagi nanti untuk melihat apa yang tersisa.
 - Ini perubahan seperti `pkg upgrade`: server yang dilindungi bertanya dulu. Update yang akan menghapus package esensial berhenti dengan `POLICY_BLOCKED` sebelum apa pun berubah (server apt).
 - Indeks package yang usang menyembunyikan perbaikan baru: komando memperingatkan bila lebih dari sehari; tambahkan `--refresh`.
 
 ## Reboot
 
-komando tidak punya perintah reboot. Reboot server dengan `host ssh exec`, satu server sekali waktu:
+Reboot adalah `systemctl reboot` lewat `host ssh exec`. Perintah ini merusak, jadi aturan daya menghentikannya dengan `POLICY_BLOCKED` sampai seseorang setuju dan menambahkan `--allow-dangerous`.
 
 ```bash
 komando host ssh exec web1 --sudo --dry-run -- systemctl reboot   # apa yang akan berjalan, dan apakah akan diblokir
-komando host ssh exec web1 --sudo -- systemctl reboot
+komando host ssh exec web1 --sudo --allow-dangerous -- systemctl reboot
+komando test web1 --wait 10m                                      # menunggu sampai SSH menjawab lagi
 ```
 
-- Reboot dihentikan kebijakan sebagai perintah yang merusak (`POLICY_BLOCKED`): di terminal, komando meminta Anda mengetik nama server; agen AI atau script menambahkan `--allow-dangerous` setelah seseorang setuju.
-- Koneksi putus saat server mati. Tunggu sampai SSH menjawab lagi, lalu periksa dengan `komando test web1`, sebelum Anda melanjutkan ke server berikutnya.
+- Reboot satu server per perintah. komando tidak lagi menelusuri grup satu per satu atau memeriksa boot ID: jalankan reboot di server pertama, tunggu dengan `komando test SERVER --wait 10m`, lalu ambil server berikutnya.
+- Reboot memutus koneksi, jadi perintah bisa berhenti dengan `CONNECTION_LOST` (exit 4) meskipun server menyala lagi.
 
 ## User
 
-komando tidak punya perintah user. Kelola akun dengan perintah server sendiri lewat `host ssh exec`:
+komando tidak punya perintah untuk akun: `useradd`, `usermod`, dan `userdel` berjalan lewat `host ssh exec`, dan aturan untuk mengunci akun dan menghapusnya tetap berlaku.
 
 ```bash
-komando host ssh exec web1 -- getent passwd                               # daftar akun
-komando host ssh exec web1 --sudo -- useradd -m -s /bin/bash alice
-komando host ssh exec web1 --sudo -- usermod -aG sudo alice               # admin (Debian: sudo; RHEL, Alpine: wheel)
-komando host ssh exec web1 --sudo -- passwd -l alice                      # kunci kata sandi
-komando host ssh exec web1 --sudo --dry-run -- userdel -r alice
+komando host ssh exec web1 -- getent passwd                   # NAME:x:UID:GID:comment:HOME:SHELL
+komando host ssh exec web1 --sudo -- useradd --create-home --shell /bin/bash alice
+komando host ssh exec web1 --sudo -- usermod --append --groups sudo alice   # wheel di RHEL dan Alpine
+komando host ssh exec web1 --sudo -- usermod --lock --expiredate 1 alice    # key SSH juga berhenti berfungsi
+komando host ssh exec web1 --sudo -- usermod --unlock --expiredate '' alice
+komando host ssh exec web1 --sudo --dry-run -- userdel --remove alice
 ```
 
-- Key SSH untuk user dipasang dengan `komando credential key install SERVER --user NAME --public-key-file FILE` (seseorang di terminal).
-- `userdel` menghapus untuk selamanya: di terminal, komando meminta Anda mengetik nama server; agen AI atau script menambahkan `--allow-dangerous` setelah seseorang setuju. Coba `--dry-run` dulu.
-- Mengunci atau menghapus `root`, atau user yang dipakai komando untuk login, membuat komando tidak bisa login sesudahnya untuk membatalkannya. Lakukan hanya bila ada jalan masuk lain.
-- Di Alpine, `useradd`, `usermod`, dan `userdel` butuh package `shadow`.
+- Tulis key seorang user sebagai user itu (`su alice -c '...'`), bukan sebagai root: link di folder home tidak bisa mengarahkan tulisan ke file milik root.
+- Mengunci atau menghapus `root` atau user yang dipakai komando untuk login berhenti dengan `POLICY_BLOCKED` sampai seseorang menambahkan `--allow-dangerous`: komando tidak bisa login sesudahnya untuk membatalkannya, dan root adalah akun yang memperbaiki server.
+- `userdel` menghapus untuk selamanya: aturan menghentikannya dengan cara yang sama. Coba `--dry-run` dulu.
+- `getent passwd` mencantumkan akun sistem juga; saring pada kolom UID.
 
 ## Pekerjaan terjadwal (cron)
 
-komando tidak punya perintah cron. Baca dan ubah crontab lewat `host ssh exec`:
+Pekerjaan terjadwal adalah satu baris crontab. Baca entrinya dengan snippet `cron-all` atau `crontab`:
 
 ```bash
-komando host ssh exec db1 -- crontab -l                                  # crontab user yang login
-komando host ssh exec db1 --sudo -- crontab -l -u www-data              # crontab user lain
-komando snippet exec cron-all db1                                         # semua entri cron dan timer
+komando snippet exec cron-all db1                           # sistem dan user, setiap entri
+komando host ssh exec db1 -- crontab -l                     # crontab user yang login
+komando host ssh exec db1 --sudo -- crontab -l -u www-data  # crontab user lain
 ```
 
-- Mengubah crontab adalah perubahan: pasang file crontab dengan `crontab FILE` lewat `host ssh exec`, dan server yang dilindungi bertanya dulu.
-- `%` di dalam perintah crontab harus di-escape (`\%`).
+Untuk menambah satu, tulis file di `/etc/cron.d` dengan `fs write`. `--if-changed` membuatnya aman dijalankan lagi, dan `--backup` menyimpan salinan lama:
+
+```bash
+komando fs write db1 /etc/cron.d/nightly-backup --sudo --mode 0644 --if-changed \
+  --content '0 2 * * * root /usr/local/bin/backup.sh >> /var/log/backup.log 2>&1
+'
+komando fs rm db1 /etc/cron.d/nightly-backup --sudo         # hapus lagi (penghapusan: seseorang mengonfirmasi)
+```
+
+- File di `/etc/cron.d` punya kolom user setelah lima kolom waktu dan diakhiri baris baru.
+- `%` di dalam perintah harus ditulis `\%`: cron membaca `%` tanpa escape sebagai baris baru.
+- `crontab -l -u USER` butuh sudo untuk user lain.
 
 ## Sudo
 
-Perintah yang mengubah sesuatu butuh `--sudo` (`host ssh exec`) atau berjalan dengan sudo kecuali ditambahkan `--no-sudo` (`pkg`, `snippet exec`): tambahkan `--no-sudo` saat login sebagai root. Perintah yang membaca memakai sudo hanya bila diminta: `--sudo` untuk `logs` dan `docker`.
+Perintah yang mengubah sesuatu memakai sudo kecuali Anda menambahkan `--no-sudo` (`pkg`, `snippet exec`): tambahkan saat Anda login sebagai root. `host ssh exec` dan perintah yang membaca memakai sudo hanya bila Anda memintanya: `--sudo` untuk `host ssh exec`, `logs`, dan `docker`.
 
 Bila sudo meminta kata sandi yang tidak dimiliki komando, atau user yang dipakai login tidak boleh memakai sudo, perintah berhenti dengan `PERMISSION_DENIED` dan hint yang menyebut perbaikannya (`komando host ssh edit web1 --sudo-credential web1-sudo`, lihat [Kata sandi sudo](servers.md#sudo-passwords-and-the-vault)). Server tanpa sudo sama sekali memberi `TOOL_MISSING` (tambahkan `--no-sudo` sebagai root). Hal yang sama berlaku untuk `pkg`, setiap perintah `docker` dengan `--sudo` (sebagai root, hilangkan `--sudo`), dan snippet yang memakai sudo.
 
@@ -204,12 +219,12 @@ Setiap langkah adalah sebuah perintah; orang dan agen AI mengetik perintah yang 
 
 ```bash
 # sebuah service bermasalah
-komando host ssh exec web1 --read-only -- systemctl list-units --state=failed   # apa yang rusak?
+komando snippet exec svc-list web1                   # apa yang rusak?
 komando logs web1 --unit nginx --since 30m --grep error
 komando fs replace web1 /etc/nginx/nginx.conf --old A --new B --backup --dry-run
 komando host ssh exec web1 --sudo --dry-run -- systemctl restart nginx
 komando host ssh exec web1 --sudo -- systemctl restart nginx
-komando host ssh exec web1 --read-only -- systemctl is-active nginx            # sudah aktif lagi?
+komando snippet exec svc-status web1 --var unit=nginx   # sudah aktif lagi?
 
 # satu putaran patch
 komando pkg security @web --refresh                  # apa yang menunggu, dan keadaan tiap server
@@ -218,12 +233,15 @@ komando pkg upgrade @web --security                  # satu server sekali waktu
 komando host ssh exec web1 --sudo --dry-run -- systemctl reboot   # saat reboot_required menyatakannya
 
 # seseorang bergabung, lalu pergi
-komando host ssh exec web1 --sudo -- useradd -m alice
-komando host ssh exec web1 --sudo -- passwd -l alice                  # menghentikan login, menyimpan file
-komando host ssh exec web1 --sudo --dry-run -- userdel -r alice
+komando host ssh exec web1 --sudo -- useradd --create-home --shell /bin/bash alice
+komando host ssh exec web1 --sudo -- usermod --lock --expiredate 1 alice   # menghentikan login, menyimpan file
+komando host ssh exec web1 --sudo --dry-run -- userdel --remove alice
 
 # pekerjaan malam hari
-komando host ssh exec db1 -- crontab -l
+komando fs write db1 /etc/cron.d/nightly-backup --sudo --mode 0644 --if-changed --content '0 2 * * * root /usr/local/bin/backup.sh
+'
+komando snippet exec cron-all db1
+komando fs rm db1 /etc/cron.d/nightly-backup --sudo
 
 # disk penuh di server Docker
 komando snippet exec disk web1
@@ -232,12 +250,13 @@ komando docker prune web1 --older-than 30d --dry-run # apa yang akan hilang, dan
 
 ## Batasan
 
-- `systemctl` lewat `host ssh exec` butuh systemd; server tanpanya (kebanyakan container) berhenti dengan `NO_SYSTEMD`, begitu juga `logs --unit`.
+- Snippet `svc-list` dan `svc-status` serta `logs --unit` butuh systemd; server tanpanya (kebanyakan container) berhenti dengan `NO_SYSTEMD`.
 - Hanya di server apt, `pkg rm` dan `pkg upgrade --security` memeriksa apakah package esensial akan ikut hilang bersama package lain; package manager lain tidak diperiksa dengan cara ini.
-- `pkg security` tidak mencantumkan apa pun di dnf/yum untuk repository tanpa pemberitahuan keamanan (misalnya CentOS). Server apk, zypper, dan pacman dicantumkan di `meta.skipped`: pakai `pkg upgrade` di sana.
-- `pkg` hanya menerima nama package yang persis; untuk `.deb` atau `.rpm` lokal, pakai `copy` dan `host ssh exec`.
-- `docker prune --volumes` tidak bisa digabung dengan `--older-than`.
+- `pkg upgrade --security` tidak berjalan di apk, pacman, atau repository dnf/yum tanpa pemberitahuan keamanan: komando tidak bisa memilih hanya update keamanan di sana.
+- `pkg` hanya menerima nama package yang persis; untuk `.deb` atau `.rpm` lokal, pakai `copy` dan `exec`.
 - komando tidak pernah mereboot sebagai bagian dari putaran patch.
+- Di Alpine, `useradd`, `usermod`, dan `userdel` butuh package `shadow`.
+- `logs --unit` membaca journal sistem, bukan unit milik user sendiri.
 
 ## Pemecahan masalah
 
@@ -245,7 +264,6 @@ komando docker prune web1 --older-than 30d --dry-run # apa yang akan hilang, dan
 |------------|---------|----------------------|
 | `UNIT_NOT_FOUND` | tidak ada service dengan nama itu (exit 3) | periksa nama dengan `komando host ssh exec TARGET -- systemctl list-units` |
 | `NO_SYSTEMD` | server berjalan tanpa systemd (exit 3) | baca lognya dengan `--file` atau `komando docker logs` |
-| `NO_USER_MANAGER` | user yang login tidak punya manager systemd yang berjalan (exit 3) | nyalakan lingering: seseorang dengan sudo menjalankan `komando host ssh exec TARGET --sudo -- loginctl enable-linger USER` |
 | `PERMISSION_DENIED` | sudo meminta kata sandi yang tidak dimiliki komando, atau user tidak boleh memakai sudo | simpan kata sandi sudo: `komando host ssh edit SERVER --sudo-credential NAME` |
 | `TOOL_MISSING` | sudo, atau tool yang dibutuhkan perintah, tidak terinstal (exit 3) | sebagai root tambahkan `--no-sudo`; di Alpine, `komando pkg install TARGET shadow` untuk `useradd` |
 | `PACKAGE_NOT_FOUND` | tidak ada package seperti itu di indeks package server | periksa nama; `komando pkg update TARGET` bila package-nya baru |

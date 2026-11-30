@@ -44,4 +44,4 @@ Penyalinan dari satu server ke server lain, lewat Mac ini, akan hadir bersama te
 
 ## Di command line
 
-`komando copy SOURCE DESTINATION` (dengan `-r` untuk folder dan `--sync` untuk menyamakan folder) melakukan hal yang sama, dan `komando fs` menampilkan, membaca, dan mengedit file di server.
+`komando copy` (dengan `-r` untuk folder dan `--sync` untuk menyamakan folder) melakukan hal yang sama, dan `komando fs` menampilkan, membaca, dan mengedit file di server.

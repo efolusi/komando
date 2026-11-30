@@ -225,6 +225,7 @@ komando copy site:logs/error.log .
 - Unggahan menuju nama sementara dulu lalu di-rename ke tempatnya, jadi unggahan yang gagal tidak pernah meninggalkan setengah file di bawah nama sebenarnya. Folder yang hilang dibuat.
 - SFTP memeriksa identitas server seperti server SSH mana pun: diingat saat pertama kali, dan perubahan ditolak dengan `HOSTKEY_MISMATCH`. SFTP bisa memakai SSH key juga selain kata sandi.
 - WebDAV membuat folder yang hilang saat mengunggah. Untuk Nextcloud dan ownCloud, path-nya `remote.php/dav/files/USER`, dan app password (Settings, Security) lebih aman daripada kata sandi akun sendiri.
+- Unggahan WebDAV menuju nama sementara (`.komando-upload-…`) dan dipindahkan ke tempatnya dengan WebDAV `MOVE` hanya bila sudah tiba utuh, jadi unggahan yang terpotong tidak pernah menggantikan file di sana. Server wajib mengizinkan `MOVE` (nginx: `dav_methods PUT DELETE MKCOL COPY MOVE;`), dan proxy di depannya harus mempertahankan skema dan alamat URL. Bila server menghapus file lama lalu gagal memindahkan, isi baru tetap berada di bawah nama sementaranya (`UPLOAD_NOT_RENAMED` menyebutnya).
 
 ## Menambah share Windows (SMB)
 

@@ -41,7 +41,7 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, contoh pesan
 | `CONNECTION_REFUSED` | 4 | the server refused the connection: nothing listens on that port | periksa bahwa sshd berjalan di server dan mendengarkan port ini: `komando host ssh show …` |
 | `CONNECT_TIMEOUT` | 7 | connecting to … timed out | firewall menjatuhkan koneksi, atau server bersifat privat: periksa alamat dengan `komando host ssh show …`, jangkau lewat bastion atau VPN (`komando host ssh edit … --via NAME`), atau naikkan --connect-timeout pada tautan yang lambat |
 | `CONN_EXISTS` | 8 | … … already exists | pakai `komando …` atau beri --overwrite untuk menggantinya |
-| `CONN_UNREACHABLE` | 4 | cannot reach …: … | periksa alamat dan port; bila hanya terjangkau dari sebuah server, set `komando … --via SERVER` |
+| `CONN_UNREACHABLE` | 4 | cannot reach …: … | periksa alamat dan port dengan `komando test …`; bila hanya terjangkau dari sebuah server, set --via SERVER dengan `…` |
 | `CONSUMER_GROUP_NOT_FOUND` | 3 | no consumer group named … | daftar consumer group dengan `komando queue kafka consumer list NAME` |
 | `CONSUMER_NOT_FOUND` | 3 | no consumer named … | daftar consumer dengan `komando queue nats consumer list NAME`; tulis namanya sebagai STREAM/CONSUMER |
 | `CREDENTIAL_IN_USE` | 8 | …: changing … would change credential …, which these entries use: …; nothing was changed | beri entri ini credential sendiri: `komando credential password add NAME`, lalu beri --credential NAME |
@@ -213,7 +213,7 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, contoh pesan
 | `SESSION_RECORD_MISSING` | 3 | session … on … was not started from this computer | hanya komputer yang memulai jalannya yang bisa menghentikannya: jalankan `komando host ssh exec TARGET --attach ID --stop` di sana; `komando audit list` di sana menampilkan exec yang memulainya |
 | `SESSION_SPACE_DENIED` | 5 | …: the home file system has less free space than the log cap plus 5 percent of the disk; nothing ran | kosongkan ruang di folder home, atau beri batas log lebih kecil: `komando host ssh exec TARGET --log-max 100MiB -- COMMAND` |
 | `SESSION_START_FAILED` | 5 | …: the run in a session did not start (…) | server butuh nohup, ps, dan mkfifo: periksa dengan `komando host ssh exec TARGET -- command -v setsid nohup ps mkfifo` |
-| `SESSION_STILL_BUSY` | 8 | session … on …: the signal was sent, and the run still runs | proses itu menjebak atau mengabaikan TERM; hentikan paksa dengan `komando host ssh exec TARGET --attach ID --stop --signal KILL` |
+| `SESSION_STILL_BUSY` | 8 | session … on …: the signal was sent, and the run still runs | mungkin ia masih berakhir: `komando host ssh exec TARGET --attach ID --wait 1m` menunggu akhirnya; hentikan paksa dengan `komando host ssh exec TARGET --attach ID --stop --signal KILL` hanya bila ia menjebak atau mengabaikan TERM |
 | `SESSION_STOP_FAILED` | 5 | …: session … was not stopped (exit …): … | proses yang dimulai dengan --sudo dihentikan lewat sudo sebagai user yang sama; bila sudo meminta kata sandi di sana, beri server kata sandi sudo-nya: `komando host ssh edit TARGET --sudo-credential NAME` |
 | `SESSION_WAIT_TIMEOUT` | 7 | session … on … still running after … | proses masih berjalan: `komando host ssh exec … --attach … --offset …` membaca lanjutannya |
 | `SFTP_UNAVAILABLE` | 4 | sftp: … | aktifkan subsistem sftp di sshd_config |

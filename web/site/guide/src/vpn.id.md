@@ -35,4 +35,4 @@ Klik **Edit…** di ⋯ barisnya. WireGuard dan OpenVPN tetap memakai file-nya: 
 
 ## Di command line
 
-`komando vpn wireguard start office` dan `komando vpn wireguard stop office` melakukan hal yang sama.
+`komando vpn wireguard start office` dan `komando vpn wireguard stop office` melakukan hal yang sama (pakai jenis VPN Anda sebagai ganti `wireguard`).

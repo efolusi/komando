@@ -58,7 +58,7 @@ Pada conn yang dilindungi, `database postgres user edit` dan `database postgres 
 2. Kunci akun mereka sendiri di server (atau hapus nanti):
 
    ```bash
-   komando host ssh exec all --sudo -- usermod -L alice
+   komando host ssh exec all --sudo -- usermod --lock alice
    ```
 
 3. Ganti setiap kata sandi yang mereka tahu: `komando credential list` menunjukkan tiap secret dan apa yang memakainya; rotasi seperti di atas.

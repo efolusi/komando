@@ -153,7 +153,7 @@ Baik diketahui:
 - `--attach` bekerja pada satu server, yaitu server yang disebut exec yang memulai sesi.
 - Sesi yang sudah berakhir dan dibaca sampai akhir dihapus oleh yang memulainya; sesi lain dibersihkan setelah 7 hari.
 - `--stop` dan `--remove` adalah perubahan: server yang dilindungi bertanya dulu, dan key read-only tidak boleh memakainya, begitu juga `--read-only` (`USAGE`). `--stop` hanya berfungsi dari komputer yang memulai proses (di tempat lain `SESSION_RECORD_MISSING`); proses yang dimulai dengan `--sudo` dihentikan lewat sudo sebagai user yang sama. `--remove` menolak sesi yang berjalan (`SESSION_BUSY`): hentikan dulu.
-- Proses yang dihentikan menyimpan outputnya sampai penghentian, dan `--attach ID` menyatakan bahwa ia dihentikan dan dengan sinyal apa. `--signal KILL` tidak memberi proses kesempatan berakhir: output yang masih dipegang server bisa hilang. `--signal` menerima TERM atau KILL: proses dalam sesi mengabaikan INT dan QUIT (ia berjalan di latar belakang) dan HUP (nohup). Proses yang menjebak atau mengabaikan TERM dan masih berjalan 5 detik setelah penghentian memberi `SESSION_STILL_BUSY`: hentikan dengan `--signal KILL`.
+- Proses yang dihentikan menyimpan outputnya sampai penghentian, dan `--attach ID` menyatakan bahwa ia dihentikan dan dengan sinyal apa. `--signal KILL` tidak memberi proses kesempatan berakhir: output yang masih dipegang server bisa hilang. Setelah penghentian atau `--timeout`, bila sebuah proses dari run itu bertahan lebih lama dan masih memegang output terbuka, sampai 4 KiB output terakhir run itu bisa hilang: tidak ada yang menulis ke sesi setelah ia berakhir. `--signal` menerima TERM atau KILL: proses dalam sesi mengabaikan INT dan QUIT (ia berjalan di latar belakang) dan HUP (nohup). Proses yang masih berjalan 5 detik setelah penghentian memberi `SESSION_STILL_BUSY`: mungkin ia masih berakhir, jadi tunggu dengan `--attach ID --wait`; pakai `--signal KILL` hanya bila ia menjebak atau mengabaikan TERM.
 - Sesi menggabungkan stdout dan stderr menjadi satu output: hasil `exec` satu server tidak punya stderr terpisah.
 - `--sudo` memakai kata sandi `--sudo-credential` server bila ada. Kata sandi dikirim sebagai input (tidak pernah di command line) dan menunggu di file privat yang hanya bisa dibaca user sesi. Proses lebih dulu menanyakan ke sudo apakah butuh kata sandi: bila tidak, file dihapus tanpa dibaca; bila ya, sudo membacanya sebelum perintah dimulai. Bagaimanapun perintah tidak pernah bisa membacanya.
 - Folder sesi adalah `~/.komando/sessions/ID` di server, dimiliki user login (folder 0700, file 0600). Folder yang berupa link, atau yang bisa ditulis orang lain, ditolak (`SESSION_FOLDER_DENIED`).
@@ -162,7 +162,7 @@ Baik diketahui:
 
 ## Snippet (perintah siap pakai dan tersimpan)
 
-Snippet adalah perintah tersimpan. komando datang dengan yang siap pakai (`health`, `disk`, `memory`, dan lainnya; lihat [Kesehatan](health.md)), dan snippet sendiri bisa disimpan di sampingnya.
+Snippet adalah perintah tersimpan. komando datang dengan yang siap pakai (`health`, `disk`, `memory`, dan lainnya; lihat [Kesehatan](health.md)), dan recipe sendiri bisa disimpan di sampingnya.
 
 ```bash
 komando snippet list                                  # bawaan dan tersimpan
@@ -175,11 +175,11 @@ komando snippet remove disk-of
 ```
 
 - `{{app}}` adalah isian yang diisi dengan `--var app=...`. `{{path=/}}` punya nilai default.
-- komando memperlakukan snippet sebagai perubahan, jadi server yang dilindungi bertanya dulu, kecuali disimpan dengan `--read-only` karena hanya melihat. Snippet read-only diperiksa seperti `exec --read-only` saat disimpan. Bila, dengan isiannya terisi, snippet tidak lagi lolos pemeriksaan itu, snippet berjalan sebagai perubahan.
+- komando memperlakukan recipe sebagai perubahan, jadi server yang dilindungi bertanya dulu, kecuali disimpan dengan `--read-only` karena hanya melihat. Snippet read-only diperiksa seperti `exec --read-only` saat disimpan. Bila, dengan isiannya terisi, recipe tidak lagi lolos pemeriksaan itu, recipe berjalan sebagai perubahan.
 - Nilai `--var` tidak boleh diawali `-`, karena program akan membacanya sebagai opsi (`OPTION_LIKE_VAR`). Tulis path seperti itu sebagai `./-name`. Angka atau waktu relatif (`-5`, `-2h`) tidak masalah.
-- Nama bawaan (`disk`, `health`, ...) tidak bisa dipakai ulang. Ganti snippet buatan sendiri dengan `--overwrite`.
-- `--var` yang tidak punya isian di snippet ditolak (`UNKNOWN_VAR`), jadi salah ketik tidak pernah menjalankan snippet dengan nilai default-nya.
-- `snippet exec --no-sudo` melewati sudo bahkan saat snippet memintanya.
+- Nama bawaan (`disk`, `health`, ...) tidak bisa dipakai ulang. Ganti recipe buatan sendiri dengan `--overwrite`.
+- `--var` yang tidak punya isian di recipe ditolak (`UNKNOWN_VAR`), jadi salah ketik tidak pernah menjalankan recipe dengan nilai default-nya.
+- `snippet exec --no-sudo` melewati sudo bahkan saat recipe memintanya.
 
 ## Di terminal: komando menanyakan apa yang kurang
 
@@ -292,8 +292,8 @@ Perintah ini hanya membaca nomor proses yang disimpan komando di samping store-n
 - `--timeout` berlaku per server (default 5m); sesi adalah jalan untuk melewatinya (ia berlanjut setelah `--wait`).
 - `--read-only` hanya menjalankan perintah yang diketahui komando hanya membaca, di setiap target; argumen script (`--arg`, kata setelah `bash -s --`) ditolak di bawahnya.
 - `exec --script` tidak bisa digabung dengan `--stdin-file` atau `--pty`.
-- Nilai `--var` snippet tidak boleh diawali `-` (kecuali angka atau waktu mundur dari sekarang).
-- Nama snippet bawaan tidak bisa dipakai ulang untuk snippet sendiri.
+- Nilai `--var` recipe tidak boleh diawali `-` (kecuali angka atau waktu mundur dari sekarang).
+- Nama recipe bawaan tidak bisa dipakai ulang untuk recipe sendiri.
 - `shell` dan pertanyaan untuk argumen yang kurang butuh orang di terminal: tidak ada yang ditanyakan kepada agen AI, script, pipe, job CI (`CI` diatur), terminal dumb (`TERM=dumb`), atau output JSON.
 - `komando status` mencantumkan sesi exec dari catatan komando sendiri; hanya `host ssh exec TARGET --attach ID` yang bertanya ke server.
 
@@ -310,6 +310,7 @@ Perintah ini hanya membaca nomor proses yang disimpan komando di samping store-n
 | `HIDDEN_VALUE` | script atau `--stdin-file` memuat nilai yang disembunyikan komando (`[hidden]`) | taruh `credential:NAME` di `-e` sebagai gantinya |
 | `SESSION_WAIT_TIMEOUT` | proses dalam sesi masih berjalan setelah `--wait` (exit 7) | `komando host ssh exec TARGET --attach ID --offset N` membaca lanjutannya |
 | `SESSION_BUSY` | `--remove` pada sesi yang berjalan | `--attach ID --stop` dulu |
-| `OPTION_LIKE_VAR` | nilai `--var` snippet diawali `-` | tulis path seperti itu sebagai `./-name` |
-| `UNKNOWN_VAR` | snippet tidak punya isian dengan nama itu | periksa isiannya dengan `komando snippet list` |
+| `SESSION_NOT_FOUND` | tidak ada sesi dengan ID itu | ID adalah baris JSON pertama dari exec; `komando audit` menunjukkannya |
+| `OPTION_LIKE_VAR` | nilai `--var` recipe diawali `-` | tulis path seperti itu sebagai `./-name` |
+| `UNKNOWN_VAR` | recipe tidak punya isian dengan nama itu | periksa isiannya dengan `komando snippet list` |
 | `NEEDS_TERMINAL` | `shell` tanpa orang di terminal | pakai `komando host ssh exec` |

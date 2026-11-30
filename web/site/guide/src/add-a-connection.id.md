@@ -51,4 +51,4 @@ Database dan cache punya tab sendiri: lihat [Database](guide:databases) dan [Cac
 
 ## Di command line
 
-`komando database postgres add NAME URL` menambahkan koneksi (cache, queue, storage, dan lainnya memakai kata jenisnya sendiri, misalnya `komando cache redis add`), dan `komando test NAME` memeriksanya.
+`komando database postgres add NAME URL` menambahkan database, dan `komando test NAME` memeriksanya. Cache, queue, storage, cluster, dan registry ditambahkan dengan cara yang sama: `komando TYPE PROVIDER add NAME URL`, seperti `komando cache redis add` atau `komando queue kafka add`.

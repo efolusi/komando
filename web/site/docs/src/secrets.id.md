@@ -11,6 +11,8 @@ komando test web1
 komando credential list                                   # nama, kapan berubah, apa yang memakainya
 ```
 
+`komando credential list -o json` mencetak `data.credentials`: satu baris untuk setiap credential tersimpan, dengan `name`, `kind` (`password`, `token`, atau `key`), `updated_at`, dan `used_by`. Satu baris tidak pernah memuat nilai. `add` menyimpan nama baru sebagai jenis perintah yang Anda pakai (`credential password add` atau `credential token add`); nama yang sudah tersimpan tetap pada jenisnya, dan penggantian nama juga tidak mengubahnya.
+
 Jika diketik tanpa argumen, `komando credential password add` menanyakan nama, lalu nilainya (disembunyikan).
 
 ## Menyimpan satu secret

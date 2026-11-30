@@ -48,4 +48,4 @@ Jika keychain Anda terbuka dengan passphrase, **Change Passphrase…** di sampin
 
 ## Di command line
 
-`komando credential password add prod-db-pass` menyimpan kata sandi (`komando credential token add` menyimpan token), dan `komando credential key` membuat, menampilkan, memasang, dan mencabut key.
+`komando credential password add prod-db-pass` menyimpan kata sandi, dan `komando credential key` membuat, menampilkan, memasang, dan mencabut key (`create`, `list`, `install`, `uninstall`).

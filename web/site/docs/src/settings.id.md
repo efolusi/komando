@@ -27,7 +27,7 @@ Di JSON, `config show` memberi setiap pengaturan di `data.keys`.
 | Key | Yang dikendalikannya | Nilai | Default |
 |-----|----------------------|-------|---------|
 | `host_key_policy` | apa yang terjadi pada server yang belum pernah dilihat komando | `accept-new` (ingat dan tampilkan fingerprint-nya), `strict` (tolak sampai Anda menjalankan `komando host ssh trust`), `off` (mematikan sebuah pemeriksaan) | `accept-new` |
-| `default_user` | nama login saat server tidak punya | sebuah nama login; kosong = nama user lokal | (kosong) |
+| `default_user` | nama login saat server tidak punya | sebuah nama login; kosong = akun yang menjalankan komando (dari sistem, bukan `$USER`) | (kosong) |
 | `default_timeout` | berapa lama perintah boleh berjalan di setiap server | durasi di atas 0 (`30s`, `5m`, `1h`) | `5m` |
 | `connect_timeout` | berapa lama menunggu server menjawab | durasi di atas 0 | `15s` |
 | `parallel` | berapa server yang dikerjakan sekaligus | 1 atau lebih | `10` |
@@ -37,6 +37,7 @@ Di JSON, `config show` memberi setiap pengaturan di `data.keys`.
 | `audit_syslog` | juga mengirim setiap record audit ke server log pusat (SIEM) | `udp://HOST:514`, `tcp://HOST:514`, `tls://HOST:6514`, `off` (perubahan apa pun mematikan sebuah pemeriksaan) | `off` |
 | `mask_personal` | di mana agen AI melihat alamat email, nomor telepon, nomor kartu, dan IBAN disembunyikan (lihat [Data pribadi](safety.md#personal-data)) | `protected`, `all`, `off` (menampilkan lebih banyak mematikan sebuah pemeriksaan) | `protected` |
 | `login_for` | berapa lama `komando test TARGET` menyimpan login server untuk perintah berikutnya, termasuk milik agen AI | durasi, seperti `2h`; agen AI butuh jawaban ya dari seseorang untuk memperpanjangnya | `8h` |
+| `approval_language` | bahasa jendela persetujuan (lihat [Keamanan](safety.md#the-approval-window-in-indonesian)) | `auto` (Indonesia bila bahasa sistem Anda Indonesia, kalau tidak Inggris), `en`, `id` | `auto` |
 | `vpn_idle` | tutup VPN yang dimulai komando setelah selama ini tanpa perintah dan tanpa koneksi terbuka melaluinya | durasi; `0` = tidak pernah menutup. Memperpanjang, atau `0`, bertanya dulu (agen AI butuh jawaban ya dari seseorang) | `30m` |
 
 Perubahan yang mematikan sebuah pemeriksaan bertanya dulu kepada Anda di terminal (`This turns off a komando safety check: ... Continue? [y/N]`); agen AI atau script menambahkan `--yes` setelah seseorang setuju. Lihat [Apa yang butuh jawaban ya](safety.md#what-needs-a-yes).
@@ -59,6 +60,7 @@ Sebagian besar pengaturan juga punya flag untuk sekali jalan: `--timeout`, `--co
 ## Meminta kode sebelum perintah berisiko dari agen
 
 Saat agen AI menambahkan `--yes`, `--allow-dangerous`, atau `--reveal`, komando membuka jendela "Allow once" di layar (lihat [Keamanan](safety.md#when-you-are-at-the-terminal)). Agar butuh lebih dari satu klik, nyalakan kode persetujuan: jendela lalu juga meminta kode 6 digit dari aplikasi authenticator di ponsel. Di Linux dan BSD permintaan tampil di jendela tersendiri, dengan jendela kedua untuk kode; keduanya memuat tag permintaan yang sama di judulnya, menutup jendela permintaan berarti Deny, dan permintaan kedua menunggu sampai jendela yang pertama tertutup.
+Di macOS, jendela itu meminta Touch ID, Apple Watch, atau kata sandi login Anda sesudah **Allow once**, dan tidak memakai kode. Kodenya tetap berlaku untuk Linux, BSD, dan Windows bila memakai vault yang sama.
 
 ```bash
 komando config approval-code             # menampilkan secret untuk ditambahkan ke aplikasi authenticator Anda
@@ -67,11 +69,13 @@ komando config approval-code --off       # matikan lagi (komando bertanya dulu)
 
 Di desktop Linux atau BSD, kodenya wajib: program lain bisa menekan tombol jendela di sana, jadi tanpa kode komando tidak membuka jendela dan agen meminta Anda menjalankan perintahnya sendiri.
 
+Kode menghentikan agen yang hanya bekerja lewat komando atau dikurung dalam sandbox. Program yang berjalan bebas sebagai Anda bisa membaca vault dan menghitung kode sendiri; lihat [Batasan](safety.md#limits).
+
 Setiap kode hanya berlaku sekali. komando mengingat, di store tersegelnya, kode terakhir yang diterimanya; kode yang sama, atau yang lebih lama, tidak mengizinkan jendela kedua, bahkan dalam 30 detik yang sama. Tunggu kode berikutnya yang ditampilkan aplikasi. Kode yang diketik saat menyalakannya juga dihitung terpakai.
 
 Hanya orang di terminal yang bisa menyalakannya: secret ditampilkan sekali, di sana. Mematikannya adalah jawaban ya seperti perubahan keamanan lainnya, jadi untuk agen AI butuh jendela dan kodenya juga. `komando config show` menyatakan apakah kode itu menyala.
 
-Di Windows, jendela hanya menghitung klik atau penekanan tombol dari mouse atau keyboard sungguhan: program lain tidak bisa menekan "Allow once" untuk Anda. Ini juga berarti screen reader atau tool lain yang menekan tombol untuk Anda tidak bisa menekannya. Di macOS, program yang punya izin Accessibility (System Settings, Privacy & Security) bisa mengklik tombol di jendela mana pun, termasuk yang ini. Jangan berikan izin itu kepada terminal tempat agen bekerja, atau nyalakan kode persetujuan.
+Di Windows, jendela hanya menghitung klik atau penekanan tombol dari mouse atau keyboard sungguhan: program lain tidak bisa menekan "Allow once" untuk Anda. Ini juga berarti screen reader atau tool lain yang menekan tombol untuk Anda tidak bisa menekannya. Di macOS, program yang punya izin Accessibility (System Settings, Privacy & Security) bisa mengklik tombol di jendela mana pun, termasuk yang ini. Jadi "Allow once" di macOS dihitung hanya sesudah Touch ID, Apple Watch, atau kata sandi login Anda, yang tidak bisa diberikan program mana pun untuk Anda, dan terminal yang punya izin itu juga mendapat jendelanya. Hanya bila pemeriksaan itu tidak bisa berjalan, terminal seperti itu tidak mendapat jendela: agen meminta Anda menjalankan perintahnya sendiri (lihat [Keamanan](safety.md#seatbelts-for-ai-agents)).
 
 ## Variabel lingkungan
 
@@ -80,7 +84,7 @@ Di Windows, jendela hanya menghitung klik atau penekanan tombol dari mouse atau 
 | `KOMANDO_HOME` | tempat komando menyimpan datanya (default `~/.komando`, di Windows `%USERPROFILE%\.komando`). Untuk agen AI, setiap perintah dengan folder lain berhenti, dry run juga (lihat [Keamanan](safety.md#seatbelts-for-ai-agents)); bila data disimpan di tempat lain, jadikan `~/.komando` sebuah link ke sana |
 | `KOMANDO_VAULT_PASS` | opsional: passphrase vault, sebagai ganti key di keychain atau di `store.key`. Vault baru memakainya saat secret pertama; `komando config vault passphrase` menambah atau mengubahnya nanti (lihat [di bawah](#a-passphrase-instead-of-the-keychain)) |
 | `KOMANDO_KEYCHAIN` | `off`: komando tidak memakai keychain, dan vault baru menyimpan key-nya di `store.key` (runner CI, container, test). Di Mac, path ke file keychain yang dipakai sebagai ganti keychain login, untuk key store dan hitungan perubahannya. Agen AI tidak bisa memindahkan keychain: `off` miliknya tidak memindahkan hitungan perubahan (pemeriksaan salinan lama), dan path-nya tidak dipakai sama sekali, jadi panggilan agen menyimpan key dan hitungan di keychain login. Store yang key-nya ada di file keychain sendiri hanya dibuka oleh perintah Anda, bukan agen. Sebaliknya, store yang dibuat agen menyimpan key-nya di keychain login, jadi perintah Anda dengan `KOMANDO_KEYCHAIN` yang diatur ke sebuah file tidak menemukannya di sana |
-| `KOMANDO_ACTOR` | nama yang dicatat di `komando audit list` (misalnya `claude`) |
+| `KOMANDO_ACTOR` | nama yang dicatat di `komando audit list` (misalnya `claude`); tanpanya dipakai `USER` (`USERNAME` di Windows), lalu akun komputer Anda (launchd, cron) |
 | `KOMANDO_OUTPUT` | output default: `json` atau `text` |
 | `KOMANDO_AGENT`, `AI_AGENT` | menandai pemanggil sebagai agen AI, untuk agen yang tidak dikenal komando lewat variabelnya sendiri: output menyembunyikan secret dan `--yes`, `--allow-dangerous`, serta `--reveal` butuh seseorang yang mengizinkan (lihat [Keamanan](safety.md#seatbelts-for-ai-agents)). Nilai apa pun dihitung, juga `0` atau kosong |
 | `KOMANDO_NO_DIALOG` | nilai apa pun: jangan pernah menampilkan jendela persetujuan, seperti lewat SSH. `--yes`, `--allow-dangerous`, atau `--reveal` dari agen AI lalu ditolak, dan agen meminta Anda menjalankan perintah di terminal Anda sendiri |
@@ -88,6 +92,7 @@ Di Windows, jendela hanya menghitung klik atau penekanan tombol dari mouse atau 
 | `KOMANDO_EXPERIMENTAL` | nyalakan fitur yang masih diuji, menurut namanya (`ssm`: klien AWS Session Manager milik komando sendiri, lihat [Server](servers.md)) |
 | `KOMANDO_EXPERIMENTAL_VPN` | nyalakan jenis VPN yang masih diuji (`fortinet,pulse`, atau `all`; lihat [VPN](vpn.md)) |
 | `KOMANDO_IPSEC_DEBUG` | `1` menulis pertukaran IPsec ke log VPN, untuk mencari tahu mengapa server tidak menjawab |
+| `KOMANDO_APPROVAL_DEBUG` | nilai apa pun: setiap jendela persetujuan macOS menambahkan apa yang dilihatnya ke `approval-debug.log` di `~/Library/Application Support/komando/run/` (mode 0600): setiap tombol yang diterimanya (disebut namanya hanya selama tombol atau script milik jendela itu sendiri memegang fokus; di kolom teks hanya digit, huruf, Tab, panah, atau lainnya), kontrol mana yang memegang fokus, kesalahan handler, bagaimana jendela berakhir dan bagaimana `osascript` keluar, beserta output kesalahannya. Teks yang ditampilkan jendela diganti dengan `[panel text]` |
 | `NO_COLOR` | matikan warna di status line |
 
 Variabel untuk password manager dan login cloud dicantumkan di [Server](servers.md).
@@ -105,7 +110,7 @@ komando menyimpan data tersegel dalam satu file:
 
 | File | Isinya |
 |------|--------|
-| `store.db` | server, conn, VPN, key, snippet, pengaturan, secret, fingerprint server yang diingat, dan riwayat setiap tindakan, tiap record tersegel (AES-256-GCM). Hanya ID acak, jenis, versi, dan waktu perubahan yang bisa dibaca tanpa key |
+| `store.db` | server, conn, VPN, key, recipe, pengaturan, secret, fingerprint server yang diingat, dan riwayat setiap tindakan, tiap record tersegel (AES-256-GCM). Hanya ID acak, jenis, versi, dan waktu perubahan yang bisa dibaca tanpa key |
 | `store.key` | key store, hanya bila tidak ada keychain (tidak ada bila key ada di keychain atau `KOMANDO_VAULT_PASS` dipakai) |
 | `store.made` | catatan bahwa folder ini pernah punya store. komando menulisnya bersama store dan menyimpannya, sehingga `store.db` yang hilang diketahui (di bawah). Tidak berisi secret |
 | `runtime.json` | sesi exec, tunnel, login server, dan sesi VPN yang dimulai komando (disegel dengan key store; hanya terbuka dengan tanda yang disimpan store.db untuknya, sehingga salinan lama yang dikembalikan terbaca kosong) |
@@ -192,7 +197,7 @@ Bila keychain tidak menjawab dalam beberapa detik, komando tetap membaca store t
 
 ### Passphrase sebagai ganti keychain
 
-`KOMANDO_VAULT_PASS` adalah cara lain melindungi vault, terutama untuk komputer tanpa keychain (server Linux tanpa `secret-tool`). Vault baru menentukan modenya saat secret pertama: dengan variabel diatur sepanjang 15 karakter atau lebih, vault mendapat passphrase itu. Mengatur atau mengubah variabel saja tidak berpengaruh pada vault yang sudah ada; `komando secret passphrase` yang melakukannya. Vault dengan passphrase butuh passphrase yang sama di setiap shell dan proses latar belakang.
+`KOMANDO_VAULT_PASS` adalah cara lain melindungi vault, terutama untuk komputer tanpa keychain (server Linux tanpa `secret-tool`). Vault baru menentukan modenya saat secret pertama: dengan variabel diatur sepanjang 15 karakter atau lebih, vault mendapat passphrase itu. Mengatur atau mengubah variabel saja tidak berpengaruh pada vault yang sudah ada; `komando config vault passphrase` yang melakukannya. Vault dengan passphrase butuh passphrase yang sama di setiap shell dan proses latar belakang.
 
 Untuk mengubah passphrase, atau memberi passphrase pada vault yang key-nya ada di `store.key` atau keychain, jalankan `komando config vault passphrase` di terminal. Perintah menanyakan passphrase baru dua kali (disembunyikan, 15 karakter atau lebih) dan mengenkripsi ulang setiap secret dengannya; bila ada yang tidak bisa didekripsi, tidak ada yang berubah. Bila `KOMANDO_VAULT_PASS` sudah berisi nilai yang baru, perintah menanyakan yang sekarang. `store.key` atau item keychain yang lama dihapus hanya setelah vault baru disimpan dan dibaca kembali. Lalu taruh passphrase baru di `KOMANDO_VAULT_PASS` di setiap tempat yang mengaturnya, dan mulai ulang tunnel dan sesi VPN latar belakang: keduanya masih memegang key lama. `--off` kembali ke key acak baru di `store.key` (komando bertanya dulu). Hanya orang di terminal yang bisa menjalankannya, tidak pernah agen AI. `KOMANDO_VAULT_PASS` yang diubah tanpanya tidak membuka secret apa pun (tidak ada yang hilang: atur lagi nilai yang lama); `komando doctor` menyatakannya.
 
@@ -218,6 +223,7 @@ Untuk memperbarui komando itu sendiri, lihat [Instal, update, hapus](install.md#
 | `SAFETY_SETTING` (exit 6) | perubahan mematikan salah satu pemeriksaan komando | di terminal, komando bertanya dulu; agen AI atau script menambahkan `--yes` setelah seseorang setuju |
 | `STORE_OLD_COPY` (exit 6) | salinan `store.db` yang lebih lama dikembalikan, `store.db` hilang sementara keychain mengingat hitungan perubahannya, atau keychain tidak bisa menyatakan apakah ia mengingatnya | bila dipulihkan dengan sengaja, jalankan `komando doctor --accept-old-copy` di terminal Anda sendiri; kalau tidak, cari tahu siapa yang mengembalikannya |
 | `STATE_CORRUPT` (exit 1) | `store.db` hilang di folder yang pernah punya store, atau tidak terbuka dengan key, atau baris pengaturannya diubah di luar komando; atau `runtime.json` tidak terbuka | untuk `store.db`: kembalikan folder dari backup, lalu `komando doctor --accept-old-copy` di terminal Anda sendiri; untuk `runtime.json`: pindahkan dan sambungkan lagi (isinya hanya VPN, login, sesi exec, dan tunnel yang berjalan); untuk baris pengaturan yang diubah: `komando doctor --reseal-meta` di terminal Anda sendiri (lihat [Pindah ke komando](import.md)) |
+| `POLICY_MAC_FAILED` (exit 1) | sebuah baris keamanan (perlindungan, aturan tolak, pengaturan keamanan, host key yang di-pin, host CA, atau salinan tersegel baris pengaturan) diubah di luar komando, atau store kehilangan MAC kebijakannya; pesannya menyebut barisnya | cari tahu apa yang mengubahnya, lalu kembalikan folder dari backup yang dibuat sebelum perubahan (lihat [Baris keamanan](#safety-rows)) |
 | `KEYCHAIN_SLOW` (exit 1) | keychain tidak menjawab tepat waktu, jadi tidak ada yang diubah | jalankan lagi sebentar lagi; `komando doctor` bila terus terjadi |
 | `VAULT_LOCKED`, `VAULT_DECRYPT`, `VAULT_KEY` (exit 1) | vault tidak terbuka | lihat [Secret](secrets.md#troubleshooting) |
 | `AUDIT_UNAVAILABLE` (exit 1) | audit log tidak bisa ditulis, jadi tidak ada yang berjalan | `komando doctor` menunjukkan alasannya |

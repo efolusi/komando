@@ -22,7 +22,7 @@ Cara lain:
 
 Jika ada server di grup yang dilindungi dan recipe itu mengubah server, komando bertanya dulu, "This target is protected", dengan perintah persisnya dan **Run Anyway**. Ia bertanya sebelum mulai, jadi recipe berjalan di semua server atau tidak sama sekali. **Cancel** menghentikan seluruh run. Recipe bertanda **Only reads** tidak bertanya.
 
-> Satu jawaban ya berlaku untuk seluruh run: setiap perintah di recipe, dengan isiannya, di setiap server dalam grup. Pertanyaannya mungkin tidak menyebut semuanya satu per satu. Jadi baca seluruh recipe sebelum Anda klik **Run Anyway**: buka dengan **Edit…** (atau **Duplicate…** untuk recipe siap pakai), atau jalankan `komando recipe show restart-nginx` di Terminal. `komando recipe run restart-nginx @production --dry-run` menunjukkan apa yang akan berjalan, tanpa mengubah apa pun.
+> Satu jawaban ya berlaku untuk seluruh run: setiap perintah di recipe, dengan isiannya, di setiap server dalam grup. Pertanyaannya mungkin tidak menyebut semuanya satu per satu. Jadi baca seluruh recipe sebelum Anda klik **Run Anyway**: buka dengan **Edit…** (atau **Duplicate…** untuk recipe siap pakai), atau jalankan `komando snippet show restart-nginx` di Terminal. `komando snippet exec restart-nginx @production --dry-run` menunjukkan apa yang akan berjalan, tanpa mengubah apa pun.
 
 ## Menyimpan recipe sendiri
 

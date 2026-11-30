@@ -35,6 +35,7 @@ Tulis `komando import SOURCE [FILE]`. Tanpa file, komando membaca tempat yang la
 | `filezilla` | `sitemanager.xml` milik FileZilla | server (situs SFTP; situs FTP dicantumkan, tidak ditambahkan) |
 | `rclone` | `rclone.conf` | server (remote SFTP) |
 | `mobaxterm` | sesi MobaXterm yang diekspor (`.mxtsessions`; tanpa default: berikan file-nya) | server (sesi SSH; folder sebuah sesi menjadi grup; jenis sesi lain dicantumkan) |
+| `securecrt` | pengaturan SecureCRT yang diekspor (file `.xml`) atau folder `Sessions`-nya (tanpa default: berikan file atau folder-nya) | server (sesi SSH2; folder sebuah sesi menjadi grup; jenis sesi lain, firewall, dan key `.ppk` dicantumkan) |
 | `putty` | sesi PuTTY yang diekspor dari registry Windows (tanpa default: berikan file-nya, lihat di bawah) | server (sesi SSH; key `.ppk`, proxy, dan sesi telnet atau serial dicantumkan beserta apa yang dilakukan) |
 | `aws` | `~/.aws/config` (dan `credentials`) | satu conn storage S3 per bucket dari setiap profil; conn memakai profilnya, jadi tidak ada key yang disalin ([Login cloud](cloud.md#add-a-conn-for-every-s3-bucket)) |
 | `aws-ec2` | `~/.aws/config` (dan `credentials`) | satu server per instance EC2 yang berjalan dari setiap profil, di region profil itu, dibaca dengan login profil (tidak ada yang diubah di AWS): dinamai menurut tag `Name`, dalam grup bernama region, berlabel `aws-instance`. Instance tanpa alamat publik, yang Windows, dan key pair-nya dicantumkan beserta apa yang dilakukan |
@@ -59,6 +60,7 @@ Kata sandi yang ditemukan di file-file ini masuk ke vault sebagai `<name>-pass`.
 
 - Mengimpor file yang sama lagi tidak mengubah apa pun. Database lain yang kebetulan bernama sama mendapat nama kosong berikutnya (`shop-2`).
 - Conn mendapat default TLS yang sama dengan perintah add: URL database yang tidak menyebut TLS mendapat TLS yang memeriksa sertifikat (misalnya `sslmode=verify-full`, disebutkan dalam sebuah catatan), dan URL `redis://`, `amqp://`, atau URL teks polos lainnya ke komputer lain dilewati kecuali berakhir dengan `?insecure=1`.
+- Pengaturan atau opsi URL sebuah conn yang menyebut secret (`?creds=credential:NAME`, `?ca=credential:NAME`) dipertahankan hanya bila secret itu belum ada di sini, dari sumber mana pun. Credential yang membaca nilainya dari store luar sudah ada di sini. Selain itu pengaturan itu dikeluarkan dengan sebuah catatan, sehingga file tidak bisa mengirim secret yang sudah Anda punya ke alamat yang disebutnya. Atur sendiri dengan perintah `edit` milik conn itu.
 - Dengan `--overwrite`, hasilnya mencantumkan apa yang diganti. Tanpa jawaban ya, server, conn, atau VPN yang dilindungi dilewati, di dry run juga. Dengan jawaban ya, entri itu diganti dan tetap dilindungi; hanya `edit`-nya dengan `--protected=false` yang mencabut tandanya.
 - File tidak bisa menyalakan apa yang diminta `host ssh edit` dan `vpn KIND edit` dari seseorang: `forward_agent` pada server yang sebelumnya tidak meminjamkan ssh-agent, `legacy_crypto` atau `allow_pap` pada VPN, dan, untuk VPN yang digantikannya, CA yang tidak lagi dipakai untuk memeriksa server atau `mfa` yang dimatikan. Masing-masing berhenti dengan `SAFETY_SETTING` (exit 6) sampai Anda menjawab ya: di terminal, komando bertanya, script menambahkan `--yes`, dan jawaban ya dari agen AI datang dari Anda di jendela komando. VPN dilindungi yang digantikannya bertanya seperti setiap perubahan pada VPN dilindungi. Pengaturan di dalam file tidak pernah diterapkan; hasilnya mencantumkannya di `settings_differ` beserta perintah yang dijalankan.
 - Hasilnya menyebut perintah yang memeriksa apa yang masuk di `data.next`, dan seseorang melihatnya di stderr: `Next: komando test @shop`.
@@ -140,10 +142,22 @@ komando host ssh edit db1 --key deploy
 File ekspor bisa berasal dari orang lain, jadi komando mengimpornya dengan batasan ini:
 
 - `ProxyCommand` dibuang, karena akan berjalan di komputer ini. Atur sendiri dengan `komando host ssh edit NAME --proxy-command ...`.
-- Rujukan kata sandi dipertahankan hanya bila menyebut `credential:` yang belum ada di sini. Yang lain dibuang, sehingga file tidak bisa mengarahkan kata sandi yang sudah ada ke server miliknya.
+- Rujukan kata sandi dipertahankan hanya bila menyebut `credential:` yang belum ada di sini, di vault atau sebagai credential yang membaca store luar. Yang lain dibuang, sehingga file tidak bisa mengarahkan kata sandi yang sudah ada ke server miliknya. Pengaturan dan opsi URL sebuah conn mendapat aturan yang sama (lihat Apa yang diperiksa komando). Rujukan dengan ejaan v0.17 (`secret:NAME`) menghentikan seluruh file (bagian berikutnya).
 - Recipe yang ditandai read-only diimpor sebagai perubahan. Tandai lagi sebagai read-only sendiri dengan `komando snippet create NAME ... --read-only --overwrite`.
 
 Setiap pengaturan yang dibuang dicantumkan di hasilnya.
+
+### File ekspor dari v0.17
+
+File ekspor yang ditulis komando v0.17 atau lebih lama, polos maupun tersegel, menamai kata sandinya dengan cara lama (`secret:NAME`). komando ini tidak bisa menautkan nama-nama itu: pemindahan store mengubah masing-masing menjadi credential dari seluruh store (kata sandi yang dipakai bersama oleh dua user menjadi satu credential untuk tiap user), dan satu file tidak memuat itu. Karena itu impor menolak file seperti itu seluruhnya dengan `REFERENCE_UNSUPPORTED`. Kesalahannya menyebut field-nya, tidak pernah nilainya, dan tidak ada yang diimpor. Setiap nama seperti itu dihitung, termasuk kata sandi server yang masuk dengan key, yang akan dibiarkan tidak terpakai oleh pemindahan itu. File v0.17 tanpa nama seperti itu diimpor seperti biasa, begitu juga nilai rilis ini yang hanya diawali `secret:` tetapi tidak memuat nama seperti itu (`secret:a b`).
+
+Untuk memasukkannya, impor dengan rilis v0.17 terakhir ke folder tersendiri, pindahkan folder itu, lalu ekspor lagi:
+
+1. Unduh arsip rilis yang disebut hint kesalahan itu dari [Releases](https://github.com/sgnd/komando/releases) dan buka ke folder baru `komando-v0-17`.
+2. Di folder itu: `KOMANDO_HOME=~/komando-old ./komando import komando FILE`. Untuk file tersegel, komando meminta passphrase file itu.
+3. Dengan komando ini, di terminal Anda sendiri: `KOMANDO_HOME=~/komando-old komando doctor`, lalu jawab `y`.
+4. `KOMANDO_HOME=~/komando-old komando export --sealed --to new.kmdseal`, lalu `komando import komando new.kmdseal`.
+5. Hapus folder `komando-v0-17` dan `~/komando-old`, serta `new.kmdseal`.
 
 ### Ekspor tersegel (semuanya, dengan kata sandi)
 
@@ -174,7 +188,7 @@ komando import komando move.kmdseal
 komando import komando move.kmdseal --overwrite   # juga menggantikan secret yang ada di sini dengan nilai lain (bertanya dulu)
 ```
 
-Impor mempertahankan batasan file ekspor mana pun (di bawah). Kata sandi dari file masuk ke vault bila nama itu belum ada di sini. Bila vault punya nama itu dengan nilai lain, vault mempertahankan miliknya, dan server dari file tidak mendapatkannya, kecuali ditambahkan `--overwrite` dan menjawab ya. Key dari file disimpan di store komando, seperti yang dibuat `credential key create`; key dengan nama yang sudah ada di sini dikeluarkan.
+Impor mempertahankan batasan file ekspor mana pun (di bawah). Kata sandi dari file masuk ke vault bila nama itu belum ada di sini. Bila vault punya nama itu dengan nilai lain, atau nama itu adalah credential yang membaca store luar, komando mempertahankan miliknya, dan server dari file tidak mendapatkannya, kecuali ditambahkan `--overwrite` dan menjawab ya. Key dari file disimpan di store komando, seperti yang dibuat `credential key create`; key dengan nama yang sudah ada di sini dikeluarkan.
 
 Passphrase yang salah, atau file yang diubah setelah disegel, berhenti dengan `WRONG_PASSPHRASE`; file yang rusak dengan `SEALED_FILE_INVALID`. Tidak ada yang diimpor saat itu.
 
@@ -231,6 +245,14 @@ komando doctor --accept-old-copy
 
 Lalu periksa apa yang berubah sejak backup: server atau aturan yang ditambahkan kemudian, dan host key yang di-pin sejak itu (`komando host ssh trust` bertanya lagi untuk server yang tidak lagi dikenalnya).
 
+Baris pengaturan store (mode key, salt, dan biaya scrypt-nya) harus tetap terbaca tanpa key, jadi komando juga menyimpan salinan tersegelnya. Perubahan pada baris itu yang dibuat di luar komando menghentikan setiap perintah dengan `STATE_CORRUPT`; `komando doctor` melaporkan mode key dan biaya scrypt hanya setelah key membuka store. Untuk memulihkannya, di terminal Anda sendiri (agen AI tidak bisa):
+
+```bash
+komando doctor --reseal-meta
+```
+
+Perintah itu membuka store dengan key Anda, memeriksa bahwa key membuka setiap record, menampilkan mode key dan biaya scrypt yang disimpannya, lalu menyegel baris itu lagi. Bila key Anda tidak membuka store, perintah itu tidak mengubah apa pun: pulihkan folder dari backup. Salinan yang lebih lama dari yang diingat keychain tidak disegel lagi (`STORE_OLD_COPY`): terima dulu, bila Anda memulihkannya dengan sengaja. Store buatan komando yang lebih lama mendapat salinan tersegel itu saat Anda pertama kali menjalankan perintah komando apa pun di terminal Anda sendiri (sebuah catatan di stderr menyebutnya); perintah agen AI atau script tidak pernah menulisnya, dan sampai saat itu `komando doctor` memberi peringatan.
+
 ## Batasan
 
 - Kata sandi, file private key, dan key yang dibuat komando tidak pernah ikut dalam file ekspor biasa; atur atau salin di komputer lain, atau pakai [ekspor tersegel](#a-sealed-export-everything-with-passwords).
@@ -250,4 +272,5 @@ Lalu periksa apa yang berubah sejak backup: server atau aturan yang ditambahkan 
 | `PROTECTED_TARGET`, `PROTECTED_TARGET` (exit 6) | `--overwrite` pada entri yang dilindungi | di terminal, komando bertanya; script menambahkan `--yes` |
 | `SAFETY_SETTING` (exit 6) | file menyalakan agent forwarding, cipher VPN lama, atau PAP, atau melemahkan VPN yang digantikannya | periksa file; di terminal, komando bertanya, script menambahkan `--yes` |
 | `STORE_OLD_COPY` (exit 6) | backup folder dikembalikan; keychain mengingat store yang lebih baru | bila dipulihkan dengan sengaja, jalankan `komando doctor --accept-old-copy` di terminal Anda sendiri; kalau tidak, cari tahu siapa yang mengembalikannya |
+| `STATE_CORRUPT` (exit 1), "settings row was changed outside komando" | baris pengaturan yang terbaca dari `store.db` tidak lagi cocok dengan salinan tersegelnya | jalankan `komando doctor --reseal-meta` di terminal Anda sendiri; bila key Anda tidak membuka store, pulihkan backup |
 | `VAULT_LOCKED` (exit 1) | folder yang disalin yang vault-nya punya passphrase, tanpa `KOMANDO_VAULT_PASS` | atur `KOMANDO_VAULT_PASS`; lihat [Secret](secrets.md#troubleshooting) |
