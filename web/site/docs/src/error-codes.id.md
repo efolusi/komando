@@ -28,6 +28,7 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, contoh pesan
 | `CACHE_ERROR` | 5 | this memcached cannot list keys: … | jalankan memcached dengan LRU crawler menyala (bawaan sejak 1.5); `komando cache memcached raw NAME -- get KEY` bekerja tanpanya |
 | `CACHE_KEY_NOT_FOUND` | 3 | no cache key named … | daftar key dengan `komando cache redis raw NAME -- SCAN 0 MATCH 'pattern*'` |
 | `CANCELLED` | 1 | interrupted | berhenti sebelum selesai (Ctrl-C atau sinyal); periksa apa yang tertinggal, lalu jalankan lagi |
+| `CASE_NAME_CONFLICT` | 8 | … holds … and …, names that differ only by case, accent spelling or a dot or space at the end of a part; … does not tell them apart, so one would replace the o… | ganti nama salah satunya di sumber, atau lewati salah satunya dengan --exclude, lalu jalankan `komando copy SOURCE DESTINATION --sync --dry-run` lagi |
 | `CA_EXISTS` | 8 | server CA … already exists | pilih nama lain, atau jalankan `komando credential certificate remove …` dulu |
 | `CA_HOSTS_INVALID` | 2 | a server CA needs the server names it may vouch for | jalankan `komando credential certificate add NAME --key FILE --hosts '*.corp.example'`, dengan domain yang boleh dijamin CA itu |
 | `CA_NOT_FOUND` | 3 | no server CA named … | lihat CA dengan `komando credential certificate list` |
