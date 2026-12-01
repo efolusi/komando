@@ -31,4 +31,4 @@ Bila server punya lebih banyak baris daripada yang Anda minta, status bar member
 
 ## Di command line
 
-`komando logs web-1` membaca hal yang sama, dengan `--unit nginx` untuk service, `--file PATH` untuk file, dan `-f` untuk mengikuti.
+`komando snippet exec logs web-1 --var unit=nginx` membaca journal sebuah service, `komando host ssh exec web-1 --sudo -- tail -n 200 PATH` membaca sebuah file, dan `journalctl -f` di `komando host ssh shell web-1` mengikuti log yang terus bertambah.

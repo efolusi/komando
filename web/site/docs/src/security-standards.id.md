@@ -36,7 +36,7 @@ make fuzz               # fuzz parser yang membaca teks tak tepercaya
 |---|---|---|
 | LLM01 Prompt injection | Aturan agen menyatakan output server adalah data, bukan instruksi; tindakan berisiko butuh klik dari seseorang, yang tidak bisa diberikan oleh teks yang disisipkan | Sebagian terpenuhi: tidak ada tool yang bisa menghentikan injection itu sendiri, hanya membatasi apa yang dijangkaunya |
 | LLM02 Sensitive information disclosure | Penyamaran untuk agen, `SENSITIVE_FILE`, guard di komputer ini (Claude Code, Cursor, Gemini CLI, Codex), `credential password show --reveal` hanya untuk manusia | Sebagian terpenuhi: penyamaran hanya bekerja untuk agen yang dikenali komando: Claude Code, Codex, Cursor, Gemini CLI, atau agen apa pun dengan `KOMANDO_AGENT=1` |
-| LLM05 Improper output handling | Teks yang disamarkan tidak pernah ditulis kembali (`HIDDEN_VALUE`); setiap perintah yang dikirim agen melewati filter kebijakan | Terpenuhi |
+| LLM05 Improper output handling | Teks yang disamarkan ditolak oleh `copy`, `database`, `cache`, dan `exec --script` / `--stdin-file` (`HIDDEN_VALUE`), tetapi tidak pada kata-kata yang diketik setelah `--` di `exec`; setiap perintah yang dikirim agen melewati filter kebijakan | Terpenuhi sebagian |
 | LLM06 Excessive agency | Membaca secara default (`--read-only`, `--write`), target yang dilindungi, seseorang yang mengizinkan `--yes`, `--allow-dangerous`, dan `--reveal`, audit log menyebut nama agennya | Sebagian terpenuhi: jendela persetujuan untuk `--yes`, `--allow-dangerous`, dan `--reveal` hanya bekerja untuk agen yang dikenali komando (lihat LLM02); agen lain dianggap script |
 | LLM10 Unbounded consumption | Timeout, batas output per host, batas paralelisme, pekerjaan panjang sebagai sesi exec | Terpenuhi |
 

@@ -4,7 +4,6 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, contoh pesan
 
 | Kode | Exit | Contoh pesan | Langkah berikutnya yang lazim |
 |------|------|--------------|-------------------------------|
-| `AMBIGUOUS_MATCH` | 8 | --old matches … times in … | tambahkan konteks di sekitar --old agar unik (baca file dengan `komando fs cat SERVER PATH`), atau berikan --all |
 | `APPROVAL_WINDOW_FAILED` | 1 |  | baca pesannya; `komando doctor` memeriksa pengaturan komputer ini |
 | `AUDIT_TAMPERED` | 1 | the audit log chain is broken at line … | simpan salinan file dan cari tahu siapa yang mengubahnya; komando terus menambahkan record setelahnya |
 | `AUDIT_UNAVAILABLE` | 1 | the audit log cannot be written (…), so the key's command does not run | perbaiki izin file atau folder (`komando doctor` memeriksanya) |
@@ -14,13 +13,10 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, contoh pesan
 | `AWS_PROFILE_NOT_FOUND` | 3 | there is no AWS profile … | tambahkan profil ke ~/.aws/config (atau perbaiki --option aws_profile) |
 | `AZURE_FAILED` | 4 | …: … | periksa bahwa komputer ini menjangkau login.microsoftonline.com |
 | `AZURE_LOGIN_REQUIRED` | 4 | …: … | atur AZURE_TENANT_ID, AZURE_CLIENT_ID, dan AZURE_CLIENT_SECRET untuk service principal, jalankan komando di Azure dengan managed identity, atau seseorang menjalankan `az login` |
-| `BACKUP_FAILED` | 5 | could not make a backup of …: …; the file was not changed | periksa ruang kosong dengan `komando host ssh exec TARGET --read-only -- df -h`, atau jalankan tanpa --backup |
-| `BACKUP_NOT_FOUND` | 3 | no backup of … found (looked for ….bak) | komando menyimpan backup hanya saat mengedit dengan --backup; berikan salinan lain dengan --copy PATH |
 | `BAD_CA` | 2 | registry CA …: … | simpan sertifikat CA registry (PEM) dengan `komando credential token add NAME < ca.crt` |
 | `BAD_FILE` | 2 | not a backup komando can read: … | beri cadangan yang bisa dibaca komando: teks SQL biasa atau arsip custom pg_dump (-Fc) |
 | `BAD_RELEASE` | 1 | … is … bytes, more than komando accepts; nothing was changed | laporkan di …/issues |
 | `BAD_SECRET` | 2 | the password for … contains a line break | simpan kata sandi lagi tanpa jeda baris (`komando credential password add NAME`) |
-| `BINARY_FILE` | 1 | … is a binary file; fs cat shows text only | simpan dengan `komando copy …:… .` |
 | `BUCKET_NOT_FOUND` | 3 | container does not exist | periksa nama container di URL conn (`komando storage azblob show NAME`) |
 | `BUILTIN_RULE` | 2 | … is a built-in rule and cannot be removed | aturan bawaan tidak bisa dihapus; matikan dengan `komando policy edit RULE --off` |
 | `CACHE_AUTH` | 4 | memcached refused the login: … | periksa user di URL dan referensi kata sandi (`komando cache memcached show NAME`) |
@@ -61,8 +57,8 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, contoh pesan
 | `DNS_ERROR` | 4 | the server's name does not resolve on this computer | nama itu tidak bisa diselesaikan di sini: periksa dengan `komando host ssh show …` dan perbaiki dengan `komando host ssh edit … --address ADDRESS`; nama yang hanya diselesaikan sebuah VPN butuh --via VPN itu |
 | `DOCKER_ERROR` | 5 | docker on the server answered with an error | periksa bahwa Docker berjalan di sana: `komando host ssh exec TARGET --read-only -- docker info` |
 | `DOCKER_MISSING` | 3 | docker not found | instal Docker di server, atau pilih server lain |
-| `DOCKER_OBJECT_NOT_FOUND` | 3 |  | lihat yang ada dengan `komando docker ps TARGET --all` atau `komando cluster swarm raw NAME -- service ls` |
-| `DOCKER_PERMISSION` | 5 | the login user may not use docker on the server (add --sudo, or the docker group) | tambahkan --sudo, atau tambahkan user yang dipakai login ke grup docker |
+| `DOCKER_OBJECT_NOT_FOUND` | 3 |  | lihat yang ada dengan `komando host ssh exec TARGET --read-only -- docker ps -a` atau `komando cluster swarm raw NAME -- service ls` |
+| `DOCKER_PERMISSION` | 5 | the login user may not use docker on the server | jalankan sebagai root dengan `komando host ssh exec TARGET --sudo -- docker ...`, atau tanyakan kepada seseorang apakah user ini perlu akses docker |
 | `DOCTOR_FAILED` | 1 | some checks failed | perbaiki pemeriksaan yang ditandai ✗ (ok: false di -o json), lalu jalankan `komando doctor` lagi |
 | `DRY_RUN_UNSUPPORTED` | 2 | this change cannot be previewed; run it without --dry-run to make it | jalankan lagi tanpa --dry-run untuk membuat perubahannya |
 | `DUMP_FAILED` | 5 | the backup stopped before the end; no partial file is left | periksa conn dengan `komando test …`; dengan --run-on HOST, pg_dump atau mysqldump di server itu yang dijalankan |
@@ -84,7 +80,7 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, contoh pesan
 | `GUARD_PATH_MISSING` | 3 | komando cannot tell where its own program is, so it writes no guard hook | jalankan komando dengan path lengkapnya, seperti `/usr/local/bin/komando agent skill install`; tanpa guard: `komando agent skill install --no-guard` |
 | `HELM_RELEASE_NOT_FOUND` | 3 | no Helm release named … in namespace … | lihat release dengan `komando snippet exec helm-list TARGET`, dan sebut namespace dengan --var namespace=NAME |
 | `HELM_REVISION_NOT_FOUND` | 3 | … has no revision … | lihat revisi dengan `komando snippet exec helm-release TARGET --var release=NAME` |
-| `HIDDEN_VALUE` | 2 | stdin holds a value komando hid ([hidden] or [credential:NAME]); uploading it would destroy the real value | ubah file di server dengan `komando fs replace` (--old yang berisi [hidden] cocok dengan nilai tersembunyi), dan masukkan secret dengan {{credential:NAME}} |
+| `HIDDEN_VALUE` | 2 | stdin holds a value komando hid ([hidden] or [credential:NAME]); uploading it would destroy the real value | ubah hanya baris yang Anda perlukan di server dengan `komando host ssh exec`, dan jangan pernah mengirim [hidden] kembali; secret dimasukkan ke file oleh seseorang |
 | `HOSTKEY_MISMATCH` | 4 | host key for … changed: the server was rebuilt, or someone is intercepting the connection | kemungkinan man-in-the-middle: laporkan kepada pengguna dan jangan percayai ulang key sendiri; setelah mereka memeriksa sidik jari baru lewat jalur lain, mereka bisa menjalankan `komando host ssh trust … --reset` |
 | `HOSTKEY_REVOKED` | 4 | … shows the revoked host key …; nothing was sent | key ini ada di daftar host key yang dicabut komando: anggap server telah diretas, beri tahu pemiliknya, dan jangan percayai ulang dengan `komando host ssh trust` |
 | `HOSTKEY_UNKNOWN` | 4 | host key for … is not trusted yet (host keys are strict) | bandingkan sidik jari dengan yang dilihat pemilik server, lalu jalankan `komando host ssh trust …` (agen AI bertanya kepada pengguna: pin-nya butuh persetujuan mereka) |
@@ -95,8 +91,8 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, contoh pesan
 | `IMPORT_INCOMPLETE` | 1 | … not imported (see skipped) | perbaiki di sumbernya dan impor lagi: sisanya sudah masuk, dan mengimpor lagi melewatinya |
 | `INSECURE_PROTOCOL` | 2 | …:// crosses the network to … without TLS, so the password and the data travel unencrypted | pakai bentuk TLS dari URL bila server punya TLS (rediss://, memcacheds://, amqps://, nats tls://, kafka tls=true, endpoint https://, ftps://, webdavs://), atau jangkau --via server SSH (`--via HOST`); kalau tidak, tambahkan ?insecure=1 untuk menerima bahwa login dan data berjalan tanpa enkripsi |
 | `IS_A_DIRECTORY` | 2 | …:… is a folder, not a file | salin folder dan seluruh isinya dengan -r: `komando copy -r … …` |
-| `IS_A_SYMLINK` | 8 | … is a symbolic link (--no-follow) | hilangkan --no-follow untuk menulis file yang ditunjuknya |
-| `JOURNAL_PERMISSION` | 5 | this user may not read the system journal | tambahkan --sudo, atau tambahkan user yang dipakai login ke grup systemd-journal |
+| `IS_A_SYMLINK` | 8 | … is, or leads through, a link made by another user than root, or one that leads into a folder root does not own: as root, komando does not follow it | lihat ke mana link itu menuju (`komando host ssh exec TARGET --read-only -- stat PATH`), lalu tulis file itu lewat path-nya sendiri, atau tulis tanpa --sudo |
+| `JOURNAL_PERMISSION` | 5 | this user may not read the system journal | baca sebagai root dengan `komando host ssh exec TARGET --sudo -- journalctl -u UNIT`, atau tanyakan kepada seseorang apakah user ini boleh membaca seluruh journal |
 | `K8S_CONFLICT` | 8 | the object changed or exists already (the cluster's words follow) | objek berubah sementara itu atau sudah ada: lihat dengan `komando cluster kubernetes raw NAME -- get TYPE/NAME -o yaml`, lalu jalankan lagi |
 | `K8S_CONTAINER_NOT_FOUND` | 3 |  | lihat container pod dengan `komando cluster kubernetes raw NAME -- describe pod NAME` |
 | `K8S_ERROR` | 5 | the Kubernetes API answered with an error (its words follow) | baca kata-kata cluster; `komando cluster kubernetes raw NAME -- get events` menunjukkan yang baru saja salah |
@@ -131,13 +127,12 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, contoh pesan
 | `NOT_WRITABLE` | 8 | cannot replace …: …: …; nothing was changed | buat … bisa ditulis, atau instal komando di folder lain dengan baris instal (KOMANDO_INSTALL_DIR=DIR) |
 | `NO_AUTH` | 4 | no authentication method available for …: it has no key or password, and … | jalankan ssh-agent, lalu jalankan … |
 | `NO_FOLDER` | 1 | cannot find the folder: … | atur HOME, atau jalankan dari folder proyek |
-| `NO_JOURNAL` | 3 | journald has no log files on this server | service mungkin mencatat log ke file: `komando logs TARGET --file /var/log/...` |
-| `NO_MATCH` | 8 | --old text not found in … | baca file dengan `komando fs cat TARGET …` dan salin teks persisnya (spasi berpengaruh) |
+| `NO_JOURNAL` | 3 | journald has no log files on this server | service mungkin mencatat log ke file: baca dengan `komando host ssh exec TARGET -- tail -n 200 /var/log/...` |
 | `NO_MATCHING_TARGETS` | 3 | target … picked no …, only: … | periksa namanya; `komando list` menampilkan server, conn, dan VPN yang dikenal komando |
 | `NO_PACKAGE_MANAGER` | 3 | no supported package manager on this server | komando mengenal apt, dnf, yum, apk, zypper, dan pacman |
 | `NO_PASSPHRASE` | 2 | the vault has no passphrase to take away | vault sudah menyimpan key-nya di store.key atau keychain OS; hint menyebut yang mana |
 | `NO_PUBLIC_KEY` | 2 | komando does not have the public key of … | taruh ….pub di samping key, lalu `komando credential key remove …` dan tambahkan lagi |
-| `NO_SYSTEMD` | 3 | systemd is not running on this server | server ini berjalan tanpa systemd (container?); baca log dengan `komando logs TARGET --file PATH` atau `komando docker logs` |
+| `NO_SYSTEMD` | 3 | systemd is not running on this server | server ini berjalan tanpa systemd (container?); baca log dengan `komando host ssh exec TARGET -- tail -n 200 /var/log/...` atau snippet docker-logs |
 | `NO_TUNNEL_NEEDED` | 2 | … has no --via, so it is reachable without a tunnel | sambungkan ke … secara langsung |
 | `NO_USER_MANAGER` | 3 | the login user has no systemd user manager running on this server | manager systemd user login hanya berjalan selama mereka login, kecuali lingering menyala: seseorang dengan sudo menjalankan `komando host ssh exec TARGET --sudo -- loginctl enable-linger USER` |
 | `OBJECT_NOT_FOUND` | 3 | … not found | daftar file dengan `komando storage s3 object list NAME [PREFIX]` |
@@ -145,15 +140,14 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, contoh pesan
 | `OPTION_LIKE_VAR` | 2 | the value of … may not start with '-' (… would be read as an option) | untuk path yang diawali -, tulis ./… |
 | `OUTPUT_TRUNCATED` | 1 | the rows are more than the output size cap (--max-output) allows; nothing was printed | naikkan --max-output (byte, misalnya --max-output 104857600), atau persempit SQL dengan WHERE atau LIMIT; seluruh database disalin dengan `komando database … backup …` |
 | `OVPN_UNSUPPORTED` | 2 | the OpenVPN profile has an option komando's own client does not support (the message names it) | ubah profilnya, atau laporkan opsi yang dibutuhkan di …/issues |
-| `PACKAGE_NOT_FOUND` | 3 | …: no such package in the server's package index | periksa namanya; segarkan indeks dengan `komando pkg update TARGET` bila package-nya baru |
 | `PARTIAL_FAILURE` | 1 | some targets failed and some worked (see each result) | hasil tiap server punya exit code dan output kesalahannya sendiri (data.results di -o json) |
 | `PARTIAL_TRANSFER` | 5 | … could not be copied; the other files were copied | perbaiki yang tercantum (izin?) dan jalankan lagi |
 | `PARTITION_NOT_FOUND` | 3 | topic … has no partition … (it has …) | partisi bernomor mulai dari 0; lihat dengan `komando queue kafka topic show NAME …` |
 | `PASSPHRASE_MISMATCH` | 2 | the two passphrases you typed differ; nothing was changed | jalankan lagi |
 | `PATH_NOT_FOUND` | 3 | … does not exist; nothing was changed | periksa path sumber |
-| `PERMISSION_DENIED` | 5 | cannot read … | tambahkan --sudo |
+| `PERMISSION_DENIED` | 5 | …: access denied | login sebagai user yang punya haknya (Windows tidak punya sudo) |
 | `PHONE_KEY_INVALID` | 2 | the key does not match the key check the phone shows; nothing was written | periksa bahwa file key berasal dari ponsel, lalu jalankan `komando export --for-phone --to FILE` lagi dan ketik key check yang ditampilkannya |
-| `PKG_FAILED` | 5 | pkg … failed (exit …) | baca output kesalahan (stderr) untuk pesan dari package manager |
+| `PKG_FAILED` | 5 | … failed (exit …) | baca output kesalahan (stderr) untuk pesan dari package manager |
 | `POLICY_BLOCKED` | 6 | the command matches destructive rules [rm-rf]: deletes files recursively | periksa dengan --dry-run, tanyakan kepada pengguna; setelah mereka setuju, jalankan lagi dengan --allow-dangerous (komando lalu bertanya kepada mereka di jendela di layar mereka) |
 | `POLICY_MAC_FAILED` | 1 | …: …, so komando does not run (the safety rows no longer match their policy MAC) | sesuatu selain komando mengubah perlindungan, aturan, pengaturan, atau host key yang dipin; seseorang mencari tahu apa, lalu memulihkan folder komando dari cadangan yang dibuat sebelumnya (`komando doctor` lalu menyebut apakah salinan itu lebih lama daripada yang diingat keychain) |
 | `PORT_IN_USE` | 8 | cannot listen on 127.0.0.1:…: … | pilih port LOCAL lain (`komando host ssh tunnel list` menampilkan port yang dipegang komando) |
@@ -168,9 +162,9 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, contoh pesan
 | `QUEUE_ERROR` | 5 | …: could not give back the messages peek pulled: …; nothing is lost | Pub/Sub memberikan lagi pesan itu setelah ack deadline subscription lewat |
 | `QUEUE_EXISTS` | 8 | queue … already exists | pilih nama lain, atau lihat dengan `komando queue rabbitmq topic show NAME …` |
 | `QUEUE_NOT_FOUND` | 3 | no queue named … | daftar queue dengan `komando queue rabbitmq topic list NAME` (butuh ?management=PORT di URL conn); vhost adalah path URL |
-| `READ_FAILED` | 5 | cannot read …: … | jalankan lagi; output terpotong (naikkan --max-output?) |
-| `READ_ONLY_VIOLATION` | 6 | --read-only, but the command is not known to only read (…) | --read-only hanya menjalankan yang diketahui komando hanya membaca: untuk keadaan server pakai komando logs, fs cat, atau exec --read-only dengan perintah baca; selain itu beri tahu pengguna apa yang dilakukan perintah itu, lalu jalankan tanpa --read-only (server terlindungi juga butuh --yes) |
-| `REFERENCE_UNSUPPORTED` | 2 | … holds the old marker of a secret, which komando no longer reads; nothing was written | tulis … sebagai gantinya; `komando credential list` menyebut credential yang tersimpan |
+| `READ_FAILED` | 5 | cannot read …: … | periksa path-nya dengan `komando host ssh exec … --read-only -- Get-Item PATH` |
+| `READ_ONLY_VIOLATION` | 6 | --read-only, but the command is not known to only read (…) | --read-only hanya menjalankan yang diketahui komando hanya membaca: untuk keadaan server pakai exec --read-only dengan perintah baca; selain itu beri tahu pengguna apa yang dilakukan perintah itu, lalu jalankan tanpa --read-only (server terlindungi juga butuh --yes) |
+| `REFERENCE_UNSUPPORTED` | 2 | … uses the old reference spelling, which komando no longer reads | tulis …: komando membaca rujukan hanya sebagai credential:NAME; `komando credential list` menyebut credential yang tersimpan |
 | `REGISTRY_AUTH` | 4 | the registry refused to list its repositories: … | login boleh membaca image tetapi tidak membuat daftar semua repositori: sebut satu dengan `komando registry oci image list NAME REPO`; selain itu periksa user di URL conn dan --credential-nya |
 | `REGISTRY_ERROR` | 5 | the registry did not say the image's digest | jalankan lagi; bila terus gagal, registry mungkin tidak mendukung format image ini |
 | `REGISTRY_RATE_LIMIT` | 5 | the registry turned the request down: too many requests (Docker Hub's pull limit) | registry membatasi jumlah permintaan yang diterimanya (Docker Hub: pull per 6 jam, lebih sedikit tanpa login); tunggu dan jalankan lagi |
@@ -179,7 +173,7 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, contoh pesan
 | `RELEASE_SIGNATURE_INVALID` | 2 | komando … is not signed with the komando project's key; nothing was changed | jangan instal dengan cara lain, mungkin ada yang mengganti file rilis: laporkan secara privat di …/security, dan periksa lagi nanti dengan `komando update --dry-run` |
 | `RELEASE_SIGNATURE_NOT_FOUND` | 3 | komando … has no signature, so komando cannot tell it comes from the komando project; nothing was changed | rilis sampai … tidak bertanda tangan: untuk tetap kembali ke salah satunya, pakai baris instal dengan KOMANDO_VERSION=… (…#install); untuk tetap di rilis bertanda tangan, jalankan `komando update` |
 | `REMOTE_ERROR` | 1 | an error from outside komando with no more specific code (its words follow) | jalankan lagi dengan -o json untuk detailnya; `komando doctor` memeriksa pengaturan komputer ini |
-| `REMOTE_WRITE_FAILED` | 5 | cannot write …: …; the file was not changed | periksa bahwa user boleh menulis ke folder dan disk punya ruang kosong: `komando fs stat SERVER PATH` |
+| `REMOTE_WRITE_FAILED` | 5 | cannot write …: …; the file was not changed | periksa bahwa user boleh menulis ke folder dan disk punya ruang kosong: `komando host ssh exec TARGET --read-only -- Get-PSDrive` |
 | `RENAME_FAILED` | 1 | the vault cannot rename the VPN's secrets: …; nothing was renamed | periksa bahwa vault terbuka (`komando credential list`, KOMANDO_VAULT_PASS) |
 | `REPOSITORY_NOT_FOUND` | 3 | no repository named … | daftar repositori dengan `komando registry oci image list NAME` |
 | `RESERVED_SECRET` | 2 | secret … belongs to komando's approval code | seseorang mengelolanya dengan `komando config approval-code` |
@@ -191,7 +185,7 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, contoh pesan
 | `REVEAL_NEEDS_PERSON` | 6 | --reveal needs the user's yes | nilai tetap [hidden] di dry run; jalankan tanpa --dry-run untuk bertanya kepada pengguna di jendela di layar mereka |
 | `REVEAL_NEEDS_TERMINAL` | 6 | --reveal only works for a person at a terminal | minta seseorang menjalankan `komando … … --reveal` di terminal; untuk memakai secret dalam perintah, rujuk (credential:…) saja |
 | `REVISION_NOT_FOUND` | 3 | no earlier revision to go back to | lihat revisi dengan `komando cluster kubernetes raw NAME -- rollout history TYPE/NAME` |
-| `REVOKE_FAILED` | 5 | the key could not be removed from a server's authorized_keys | jalankan lagi; untuk melihat file: `komando fs cat SERVER ~/.ssh/authorized_keys` |
+| `REVOKE_FAILED` | 5 | the key could not be removed from a server's authorized_keys | jalankan lagi; untuk melihat file: `komando host ssh exec TARGET --read-only -- cat ~/.ssh/authorized_keys` |
 | `ROLLOUT_FAILED` | 5 | pods stuck for … | lihat sebabnya dengan `komando cluster kubernetes raw NAME -- describe …`; `-- rollout undo` kembali ke sebelumnya |
 | `ROLLOUT_TIMEOUT` | 7 | not rolled out after …: … | lihat sebabnya dengan `komando cluster kubernetes raw NAME -- describe …`; `-- rollout undo` kembali ke sebelumnya |
 | `RULE_NOT_FOUND` | 3 | no rule named … | lihat setiap aturan dan id-nya dengan `komando policy list` |
@@ -264,7 +258,7 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, contoh pesan
 | `SUBSCRIPTION_EXISTS` | 8 | subscription … already exists | pilih nama lain, atau lihat dengan `komando queue pubsub topic show NAME subscriptions/…` |
 | `SUBSCRIPTION_NOT_FOUND` | 3 | no subscription named … | daftar subscription dengan `komando queue pubsub consumer list NAME`; `komando queue pubsub topic show NAME TOPIC` menampilkan milik sebuah topic |
 | `SWARM_MANAGER_NOT_FOUND` | 3 | swarm service …: its manager server … is not in your list | tambahkan server manager lagi (`komando host ssh add NAME ADDRESS`), atau hapus servis swarm |
-| `SYMLINK_LOOP` | 8 | …: too many levels of symbolic links | sebuah link menunjuk kembali ke dirinya sendiri; lihat dengan `komando fs stat SERVER PATH` |
+| `SYMLINK_LOOP` | 8 | …: too many levels of symbolic links | sebuah link menunjuk kembali ke dirinya sendiri; lihat dengan `komando host ssh exec TARGET --read-only -- stat PATH` |
 | `TABLE_NOT_FOUND` | 3 | no table named … | daftar tabel dengan `komando database KIND query NAME` pada katalog |
 | `TARGET_EMPTY` | 3 | target … matched nothing | jalankan `komando list` untuk melihat server, conn, grup, dan tag |
 | `TARGET_NOT_FOUND` | 3 | no server named … | lihat dengan `komando list` |
@@ -279,7 +273,6 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, contoh pesan
 | `TUNNEL_FAILED` | 4 | the server refused the port forwarding (AllowTcpForwarding, address) | periksa bahwa server mengizinkan forwarding (AllowTcpForwarding di sshd_config) dan bahwa alamatnya benar |
 | `TUNNEL_NOT_FOUND` | 3 | no tunnel named … | lihat dengan `komando host ssh tunnel list` |
 | `TUNNEL_TIMEOUT` | 7 | tunnel did not become ready… | periksa bahwa … menjawab: `komando test …`; seseorang membaca seluruh log di … |
-| `UNEXPECTED_CHANGE` | 8 | … changed after patching: … | periksa server (`komando docker ps …`, `komando host ssh exec … -- systemctl --failed`); server sesudahnya tidak ditambal: jalankan lagi dengan --keep-going untuk menambalnya juga |
 | `UNIT_NOT_FOUND` | 3 | no unit named … | periksa namanya dengan `komando host ssh exec TARGET -- systemctl list-units` |
 | `UNKNOWN_SETTING` | 2 | komando has no setting named … | lihat pengaturan dengan `komando config show`: … |
 | `UNKNOWN_VAR` | 2 | recipe … has no blank named … (…) | lihat snippet dengan `komando snippet list` |
@@ -289,7 +282,6 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, contoh pesan
 | `UPLOAD_NOT_RENAMED` | 5 | could not rename the upload into place: …; the old file was removed | isi baru ada di server sebagai …: ganti namanya secara manual |
 | `URL_HAS_PASSWORD` | 2 | a conn URL holds no password | hapus kata sandi dari URL, simpan dengan `komando credential password add NAME`, lalu beri --credential NAME |
 | `USAGE` | 2 | --… and --unset … contradict each other | berikan salah satunya |
-| `VALIDATION_FAILED` | 8 | --validate rejected the new file: …; the file was not changed | perbaiki isinya dan jalankan lagi |
 | `VAULT_CHANGED` | 8 | …; nothing was changed | jalankan lagi |
 | `VAULT_DECRYPT` | 1 | …; nothing was lost | KOMANDO_VAULT_PASS bukan passphrase yang dipakai saat vault ini disimpan: atur yang benar (`komando doctor` menyebut mode vault mana yang dipakai) |
 | `VAULT_KEY` | 1 | password for … (…): … | pulihkan ~/.komando/store.key dari cadangan, atau pindahkan kembali key dengan `komando config vault keychain` di komputer yang keychain-nya menyimpannya; `komando doctor` memeriksa vault |

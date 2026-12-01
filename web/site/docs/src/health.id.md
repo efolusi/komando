@@ -23,7 +23,7 @@ field berikut:
 | Field | Artinya |
 |-------|---------|
 | `os_support` | `status` (`supported`, `extended`, `unsupported`, atau `unknown`: `extended` berarti Ubuntu Pro ESM atau Debian LTS), `standard_support_until`, `extended_support_until`, `extended_by` (`ubuntu-pro-esm`, `debian-lts`), `past_standard_support`, `esm_enabled` (Ubuntu), `dates_checked` |
-| `updates` | `total`, `security`, `source`, `index_age_days`: update yang menunggu, dibaca dari indeks package server apa adanya (komando tidak menyegarkannya; `komando pkg update` yang melakukannya) |
+| `updates` | `total`, `security`, `source`, `index_age_days`: update yang menunggu, dibaca dari indeks package server apa adanya (komando tidak menyegarkannya; snippet `pkg-security-refresh` yang melakukannya) |
 | `reboot_required`, `reboot_packages` | reboot dibutuhkan, dan untuk package mana (Debian dan Ubuntu; `kernel` bila needrestart melihat kernel yang lebih baru dari yang berjalan); di dnf/yum dari `needs-restarting -r` |
 | `services_need_restart` | service yang menjalankan kode lama, dari `needrestart` (atau `needs-restarting -s` di dnf/yum); `null` tanpa keduanya, atau tanpa sudo |
 | `sudo_nopasswd`, `login_user` | user yang dipakai login, dan apakah sudo bekerja tanpa kata sandi: pemeriksaan yang sama dengan `komando test` |
@@ -116,14 +116,14 @@ Pemeriksaan yang punya perintah sendiri tidak ada di tabel di atas:
 | sebuah URL menjawab | `komando host ssh exec TARGET -- curl -sS -o /dev/null -w '%{http_code}\n' URL` |
 | service, unit yang gagal | `komando snippet exec svc-list TARGET` |
 | satu service | `komando snippet exec svc-status TARGET --var unit=nginx` |
-| kesalahan di journal | `komando logs TARGET -p err --since 1h --sudo` |
-| update yang menunggu | `komando pkg upgradable TARGET` |
-| update keamanan | `komando pkg security TARGET` |
-| container | `komando docker ps TARGET --all` |
+| kesalahan di journal | `komando host ssh exec TARGET --sudo -- journalctl --no-pager -p err --since '1h ago'` |
+| update yang menunggu | `komando snippet exec pkg-upgradable TARGET` |
+| update keamanan | `komando snippet exec pkg-security TARGET` |
+| container | `komando snippet exec docker-ps TARGET` |
 | cluster Kubernetes | `komando test CLUSTER` |
 | sesi database | `komando database KIND query NAME` pada tampilan sesi server |
 | sebuah cache | `komando test CONN` |
-| pembersihan Docker | `komando docker prune TARGET --dry-run` |
+| pembersihan Docker | `komando snippet exec docker-prune-preview TARGET` |
 
 Untuk menyimpan pemeriksaan sendiri, lihat [Snippet](commands.md#recipes-ready-made-and-saved-commands).
 

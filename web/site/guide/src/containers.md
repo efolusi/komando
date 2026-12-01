@@ -32,4 +32,4 @@ The same ⋯ holds **Docker Compose…**. Type the project folder on the server,
 
 ## On the command line
 
-`komando docker` checks containers, reads their logs, runs compose and cleans up.
+`komando snippet exec docker-ps web-1` lists the running containers and `komando snippet exec docker-logs web-1 --var container=api` reads one's log; compose, restarts and clean-up run through `komando host ssh exec web-1 -- docker ...`.

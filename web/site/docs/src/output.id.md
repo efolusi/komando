@@ -27,14 +27,14 @@ Teks dari server, database, dan pod lebih dulu dibuat aman untuk terminal: warna
     "summary": { "total": 1, "ok": 0, "failed": 1, "failed_hosts": ["web1"] }
   },
   "error": { "code": "FAILED", "message": "server web1 failed", "hint": "…" },
-  "meta": { "contract": 2, "version": "…", "duration_ms": 211 }
+  "meta": { "contract": 3, "version": "…", "duration_ms": 211 }
 }
 ```
 
 | Field | Artinya |
 |-------|---------|
 | `ok` | `true` hanya bila semuanya berhasil |
-| `command` | ID perintah: kata-katanya digabung dengan titik (`exec`, `db.query`, `fs.list`, `secret.show`). `komando audit list --command` menerima ID yang sama, juga ID milik v0.17 |
+| `command` | ID perintah: kata-katanya digabung dengan titik (`exec`, `db.query`, `copy`, `secret.show`). `komando audit list --command` menerima ID yang sama, juga ID milik v0.17 |
 | `data` | hasilnya. Perintah yang berjalan di banyak server memakai `data.results[]` (satu per server) dan `data.summary`. Setiap hasil menyebut servernya di `host` (`exec`, `facts`, `test`, `copy` ...) |
 | `error` | `{code, message, hint}` bila `ok` bernilai false. `data` masih bisa ada saat server gagal (`PARTIAL_FAILURE`) |
 | `error.suggestion` | untuk salah ketik: nama yang menurut komando dimaksudkan (perintah, server, flag). Hint-nya lalu berisi seluruh baris perintah dengan nama itu di tempatnya. Kata dari tool lain (`ps`, `kubectl`, `psql`) mendapat perintah komando yang mengerjakan tugas itu. Tidak ada bila tidak relevan |
@@ -54,7 +54,7 @@ Teks dari server, database, dan pod lebih dulu dibuat aman untuk terminal: warna
 | 5 | perintah gagal di server | `FAILED`, `ROLLOUT_FAILED` |
 | 6 | diblokir demi keamanan | `POLICY_BLOCKED`, `PROTECTED_TARGET`, `WRITE_REQUIRES_FLAG`, `DECLINED` |
 | 7 | waktu habis | `TIMEOUT`, `CONNECT_TIMEOUT` (server tidak menjawab dalam `--connect-timeout`), `ROLLOUT_TIMEOUT` |
-| 8 | prasyarat gagal atau ada yang menghalangi | `NO_MATCH` dan `AMBIGUOUS_MATCH` (teks `fs replace` tidak ditemukan atau tidak unik), `PORT_IN_USE`, `FILE_TOO_LARGE`, `KEY_EXISTS` |
+| 8 | prasyarat gagal atau ada yang menghalangi | `PORT_IN_USE`, `FILE_TOO_LARGE`, `KEY_EXISTS` |
 
 Saat beberapa server gagal, exit code-nya adalah yang terburuk. Referensi lengkap yang bisa dibaca mesin adalah `komando schema`.
 
@@ -64,7 +64,34 @@ Saat beberapa server gagal, exit code-nya adalah yang terburuk. Referensi lengka
 
 ## Apakah script saya tetap berfungsi?
 
-Setiap jawaban JSON punya `meta.contract`. Di dalam satu contract, komando hanya menambah field, kode kesalahan, dan exit code ke envelope JSON; komando tidak pernah mengganti nama atau menghapusnya. Nama perintah dan flag bukan bagian dari contract: komando sementara ini dipakai secara internal, jadi perintah atau flag yang diganti namanya tidak menyimpan nama lama, dan changelog mencantumkan setiap perubahan. Jika envelope suatu hari perlu berubah, `meta.contract` naik dan [changelog](../../CHANGELOG.md) menjelaskan apa yang berubah.
+Setiap jawaban JSON punya `meta.contract`, dan `komando schema` memilikinya sebagai `contract`. Nilainya 3 sejak v0.19.0. Di dalam satu contract, komando hanya menambah; komando tidak pernah mengganti nama atau menghapus:
+
+| Bagian contract | Di mana terlihat |
+|---|---|
+| Field envelope, `meta`, dan `error` | setiap jawaban JSON |
+| Nama field di dalam `data` | setiap jawaban JSON |
+| Kode kesalahan dan exit code | `error.code`, exit code proses, `komando schema` |
+| ID perintah | `command` di setiap jawaban, `commands[].path` di `komando schema` |
+| Flag global (`--dry-run`, `-o`, `--allow-dangerous`, …) | `global_flags` di `komando schema` |
+| Nama field `komando schema` sendiri | `komando schema` |
+
+Bukan bagian dari contract: flag sebuah perintah (baca dari `komando schema` setiap kali), output teks, dan nilai di dalam sebuah field. komando sementara ini dipakai secara internal, jadi perintah atau flag yang diganti namanya tidak menyimpan nama lama, dan changelog mencantumkan setiap perubahan.
+
+Aturan untuk nomornya:
+
+- Rilis yang menghapus atau mengganti nama bagian mana pun dari contract menaikkan `meta.contract` satu angka. Mengganti nama dihitung: nama lama hilang.
+- Nomor hanya bergerak di rilis minor (seperti v0.19.0), tidak pernah di patch.
+- Changelog mencantumkan setiap bagian yang dihapus atau diganti namanya di bawah Breaking, beserta penggantinya.
+- Sebuah bagian boleh hilang tanpa nomor baru hanya bila tidak pernah berfungsi; tes yang menjaga nomor itu mencantumkannya beserta alasannya.
+- Sebuah tes menjaga nomor itu terhadap rilis terbaru: apa yang dicantumkan `komando schema`, field `meta` dan `error`, dan nama field di dalam `data` pada jawaban yang direkam tes bentuk (sekitar 50 perintah). Tes gagal bila sesuatu yang dimiliki rilis hilang dan nomornya tidak bergerak, dan bila rilis tidak merekam daftarnya sendiri. Field di dalam `data` pada perintah lain diperiksa saat review ([command standard](../design/command-standard.md)).
+
+Script atau aplikasi memeriksa `meta.contract` terhadap nomor yang menjadi acuan penulisannya: nomor yang sama berarti semua yang dibacanya masih ada; nomor yang lebih tinggi berarti baca changelog dulu.
+
+| Contract | Sejak | Apa yang berubah |
+|---|---|---|
+| 3 | v0.19.0 | perintah `fs`, `pkg`, `docker`, dan `logs` sudah tidak ada |
+| 2 | v0.15.0 | satu kode kesalahan untuk setiap kasus; `error.thing` sudah tidak ada |
+| 1 | v0.2.0 | contract pertama |
 
 ## Referensi: `komando schema`
 
@@ -111,12 +138,12 @@ Untuk penghentian demi keamanan (exit 6): di terminal, komando bertanya dulu; ag
 | `POLICY_BLOCKED` | perintah tampak merusak | periksa ulang; di terminal Anda mengetik nama apa yang akan hilang, script menambahkan `--allow-dangerous` |
 | `PROTECTED_TARGET`, `PROTECTED_TARGET` | perubahan pada sesuatu yang ditandai dilindungi | di terminal, komando bertanya; script menambahkan `--yes` |
 | `SAFETY_SETTING` | perubahan yang mematikan sebuah sabuk pengaman | di terminal, komando bertanya; script menambahkan `--yes` |
-| `SECRET_DESTINATION` | agen AI meminta mengirim secret ke tempat baru (`{{credential:NAME}}`, `--env K=credential:NAME`, kata sandi di alamat baru) | beri tahu pengguna secret mana yang pergi ke mana; setelah mereka setuju, tambahkan `--yes` |
+| `SECRET_DESTINATION` | agen AI meminta mengirim secret ke tempat baru (`--env K=credential:NAME`, kata sandi di alamat baru) | beri tahu pengguna secret mana yang pergi ke mana; setelah mereka setuju, tambahkan `--yes` |
 | `NEEDS_PERSON` | sesuatu yang hanya bisa dilakukan seseorang: mengetik kata sandi (`credential password add`, `--ask-password`, server `--login ask`), login (`komando test NAME`), mengatur kode persetujuan. Agen AI dan script mendapatkannya sama saja | minta pengguna menjalankan perintah di terminalnya sendiri; tidak ada flag yang membuat program bisa melakukannya |
 | `DECLINED` | seseorang menjawab tidak pada pertanyaan komando | tidak ada yang diubah; jalankan lagi untuk ditanya lagi |
 | `WRITE_REQUIRES_FLAG` | perintah database, cache, atau cluster yang mengubah data | `--write --dry-run`, lalu `--write` |
-| `SENSITIVE_FILE` | agen AI mencoba menyalin file rahasia (`.env`, private key) ke sini | bacalah dengan `komando fs cat` (nilai disembunyikan); seseorang boleh mengizinkan `--reveal` |
-| `HIDDEN_VALUE` | teks berisi `[hidden]` atau `[credential:NAME]` | ubah satu baris dengan `fs replace`; atur secret dengan `{{credential:NAME}}` |
+| `SENSITIVE_FILE` | agen AI mencoba menyalin file rahasia (`.env`, private key) ke sini | bacalah dengan `komando host ssh exec TARGET --read-only -- cat PATH` (nilai disembunyikan); seseorang boleh mengizinkan `--reveal` |
+| `HIDDEN_VALUE` | teks berisi `[hidden]` atau `[credential:NAME]` | ubah hanya baris yang Anda perlukan; seseorang mengatur secret |
 | `NO_MATCHING_TARGETS` | target hanya memilih hal yang tidak bisa dipakai perintah ini | ikuti hint (misalnya, pakai `komando database KIND` untuk database) |
 | `TARGET_NOT_FOUND` | salah ketik pada nama server, conn, atau VPN, apa pun perintahnya | hint menyarankan yang paling mirip; `komando list` |
 | `TARGET_EMPTY` | grup, tag, atau pola tidak memilih apa pun | `komando list GROUP` menunjukkan apa yang dipilihnya |

@@ -50,4 +50,4 @@ Bila komando tidak bisa membacanya, barisnya menulis "Not read", dengan satu bar
 
 ## Di command line
 
-`komando pkg security web-1`, `komando pkg upgradable web-1`, `komando pkg upgrade web-1 --security` melakukan hal yang sama, dan reboot adalah `komando host ssh exec web-1 --sudo -- systemctl reboot`.
+`komando snippet exec pkg-security web-1` dan `komando snippet exec pkg-upgradable web-1` membaca hal yang sama, memasang lewat `komando host ssh exec web-1 --sudo -- apt-get install -y --only-upgrade PACKAGE`, dan reboot adalah `komando host ssh exec web-1 --sudo -- systemctl reboot`.

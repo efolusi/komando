@@ -50,4 +50,4 @@ If komando cannot read it, the row says "Not read", with one line under the card
 
 ## On the command line
 
-`komando pkg security web-1`, `komando pkg upgradable web-1`, `komando pkg upgrade web-1 --security` do the same, and a reboot is `komando host ssh exec web-1 --sudo -- systemctl reboot`.
+`komando snippet exec pkg-security web-1` and `komando snippet exec pkg-upgradable web-1` read the same, installing goes through `komando host ssh exec web-1 --sudo -- apt-get install -y --only-upgrade PACKAGE`, and a reboot is `komando host ssh exec web-1 --sudo -- systemctl reboot`.

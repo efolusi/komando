@@ -44,4 +44,4 @@ Penyalinan dari satu server ke server lain, lewat Mac ini, akan hadir bersama te
 
 ## Di command line
 
-`komando copy` (dengan `-r` untuk folder dan `--sync` untuk menyamakan folder) melakukan hal yang sama, dan `komando fs` menampilkan, membaca, dan mengedit file di server.
+`komando copy` (dengan `-r` untuk folder dan `--sync` untuk menyamakan folder) melakukan hal yang sama, dan `komando host ssh exec web-1 --read-only -- ls -la PATH` (atau `cat PATH`) mencantumkan dan membaca file di server.

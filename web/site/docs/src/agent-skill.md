@@ -25,8 +25,7 @@ Scripts, and you at your own terminal, are not treated as an agent. An agent tha
 
 - Run komando commands. When an agent runs komando through a pipe, it gets one JSON object instead of text ([Results and errors](output.md#read-a-result)).
 - Read by default. `database KIND query`, `cache redis raw` and `cluster kubernetes raw` only read unless `--write` is added ([Safety](safety.md#the-seatbelts)).
-- Read a file that is secret by its name, such as `.env`, with `fs cat`. The secret values komando recognises show as `[hidden]`.
-- Put a secret on a server without seeing it. `fs replace` with `{{credential:NAME}}` in `--new` writes the vault value, once you allow it in the window below.
+- Read a file that is secret by its name, such as `.env`, with `komando host ssh exec TARGET --read-only -- cat PATH`. The secret values komando recognises show as `[hidden]`.
 - Rename a saved password with `credential password rename`, without seeing it. Every reference follows.
 
 ## What always asks you first
