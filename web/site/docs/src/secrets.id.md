@@ -52,7 +52,6 @@ komando host ssh edit web1 --sudo-credential web1-sudo
 komando database postgres add prod-db postgres://app@10.0.0.5/shop --credential prod-db-pass
 komando credential key add work ~/.ssh/id_work --passphrase-credential work-pass
 komando host ssh exec web1 --env DB_PASS=credential:prod-db-pass -- ./migrate.sh
-komando fs replace web1 /srv/app/.env --old 'DB_PASSWORD=[hidden]' --new 'DB_PASSWORD={{credential:prod-db-pass}}' --backup
 ```
 
 Flag credential hanya menerima nama credential yang tersimpan: rujukan ke penyimpanan lain (`env:VAR`, `op://`) di sana ditolak dengan `USAGE`, dan nilainya tidak diulang. Untuk satu perintah (`--env`), rujukan juga bisa membaca kata sandi yang disimpan tim di tempat lain: `env:VAR`, `file:PATH`, HashiCorp Vault atau OpenBao (`vault:PATH#FIELD`), secret manager AWS, Google, dan Azure (`aws-sm:`, `gcp-sm:`, `azure-kv:`), 1Password Connect (`op://`), Bitwarden atau Vaultwarden (`bw://`), dan file KeePass (`kdbx:`). Lihat [Kata sandi dari password manager](servers.md#passwords-from-your-password-manager) untuk masing-masing dan login yang dipakainya. komando membaca nilai seperti itu hanya saat membutuhkannya dan tidak pernah menyimpannya.

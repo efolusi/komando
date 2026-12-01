@@ -32,4 +32,4 @@ Tombol ⋯ yang sama berisi **Docker Compose…**. Ketik folder proyek di server
 
 ## Di command line
 
-`komando docker` memeriksa container, membaca log-nya, menjalankan compose, dan membersihkan.
+`komando snippet exec docker-ps web-1` menampilkan container yang berjalan dan `komando snippet exec docker-logs web-1 --var container=api` membaca log sebuah container; compose, restart, dan pembersihan berjalan lewat `komando host ssh exec web-1 -- docker ...`.

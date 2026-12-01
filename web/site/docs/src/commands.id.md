@@ -16,7 +16,7 @@ Jika diketik tanpa argumen di terminal, `komando host ssh exec` menanyakan serve
 
 Semua yang ada setelah `--` adalah perintahnya. Perintah berjalan lewat login shell server, di semua server terpilih secara paralel. Flag komando sendiri ditulis sebelum `--`: `exec web1 -- uptime --dry-run` ditolak, karena `--dry-run` di sana akan menjadi bagian dari perintah dan perintahnya benar-benar berjalan. Bila perintah di server menerima flag seperti itu sendiri (`apt-get upgrade --dry-run`), berikan sebagai satu string dengan `-c`.
 
-`--` wajib ada: `komando host ssh exec web1 apt-get install -y nginx` adalah kesalahan penggunaan (exit 2) dan tidak menjalankan apa pun, karena komando akan membaca `-y` sebagai `--yes` miliknya sendiri. Hal yang sama berlaku untuk setiap perintah yang menyerahkan kata-kata ke program lain: `docker exec`, `docker compose`, `docker raw`, `cluster kubernetes exec`, `cluster kubernetes shell`, `cluster kubernetes raw`, dan `cache redis raw`.
+`--` wajib ada: `komando host ssh exec web1 apt-get install -y nginx` adalah kesalahan penggunaan (exit 2) dan tidak menjalankan apa pun, karena komando akan membaca `-y` sebagai `--yes` miliknya sendiri. Hal yang sama berlaku untuk setiap perintah yang menyerahkan kata-kata ke program lain: `cluster kubernetes exec`, `cluster kubernetes shell`, `cluster kubernetes raw`, dan `cache redis raw`.
 
 ```bash
 komando host ssh exec @web -P 20 -- 'df -h / | tail -1'           # sampai 20 server sekaligus
@@ -94,7 +94,7 @@ Di server yang dilindungi, perintah bertanya dulu (di terminal, komando bertanya
 - Perintah dengan sub-perintah, dalam bentuk yang membaca: `systemctl status`, `is-active`, `list-units`, `show`; `docker ps`, `logs`, `inspect`, `stats`; `kubectl get`, `describe`, `logs`, `top`; `ip addr`, `ip route`; `iptables -L`/`-S`; `apt list`, `dpkg -l`, `rpm -q`; `nginx -t`, `sshd -T`. Sub-perintah yang tidak dikenal komando ditolak, tidak diloloskan.
 - `sudo -n`, `sudo -u USER`, `timeout 10`, `nice`, `env NAME=VALUE`, `time`, dan `xargs` (dengan tool baca biasa) di depan perintah seperti itu, serta `set -e`, `-u`, dan `-o pipefail`.
 
-Yang tidak lolos, selain perubahan yang jelas (`rm`, `tee`, `> file`, `sed -i`, `systemctl restart`, `apt install`): program yang tidak dikenal komando (tool buatan sendiri, `curl`, `wget`, `nc`), `git` (konfigurasi repository sendiri bisa menjalankan program pada `git status` atau `git diff`), opsi atau sub-perintah yang belum dikenalnya, `kubectl --kubeconfig` dan pengaturan klien lainnya, `sudo -E`, kurung kurawal tanpa kutip (`{a,b}`), `${x@P}` dan expansion lain yang dievaluasi bash, `let`, `printf -v`, `test -v`, `set -x`, `psql` dan `mysql` (tidak ada yang menahannya pada transaksi read-only; pakai `komando database KIND query`, yang menahannya), dan mengatur variabel dengan nama huruf besar (`PATH`, `PS4`, `TAR_OPTIONS`, `KUBECONFIG` ...: program membaca nama seperti itu sebagai pengaturan atau kode) dengan `NAME=`, `export`, `read`, `for`, atau `-e`. Pakai nama dengan huruf kecil (`-e dir=/var/log -- 'du -sh $dir'`); `LANG`, `LC_*`, `TZ`, `TERM`, dan `COLUMNS` tidak masalah. Perintah yang memakai nilai `-e` tidak punya tanda kutip ganda: di `"$dir"` nilainya satu kata yang tidak bisa diperiksa komando. Nilai dengan `*`, `?`, `[`, `{`, `~`, atau backslash ditolak: bash akan meng-expand-nya menjadi nama yang tidak terlihat komando. `kubectl config view --raw` juga ditolak: perintah itu mencetak kredensial kubeconfig. Untuk keadaan server, pembacaan komando sendiri tidak butuh perintah shell sama sekali: `komando logs`, `fs cat`, `docker ps`. `docker exec` dan `cluster kubernetes exec` memeriksa `--read-only` mereka dengan cara yang sama.
+Yang tidak lolos, selain perubahan yang jelas (`rm`, `tee`, `> file`, `sed -i`, `systemctl restart`, `apt install`): program yang tidak dikenal komando (tool buatan sendiri, `curl`, `wget`, `nc`), `git` (konfigurasi repository sendiri bisa menjalankan program pada `git status` atau `git diff`), opsi atau sub-perintah yang belum dikenalnya, `kubectl --kubeconfig` dan pengaturan klien lainnya, `sudo -E`, kurung kurawal tanpa kutip (`{a,b}`), `${x@P}` dan expansion lain yang dievaluasi bash, `let`, `printf -v`, `test -v`, `set -x`, `psql` dan `mysql` (tidak ada yang menahannya pada transaksi read-only; pakai `komando database KIND query`, yang menahannya), dan mengatur variabel dengan nama huruf besar (`PATH`, `PS4`, `TAR_OPTIONS`, `KUBECONFIG` ...: program membaca nama seperti itu sebagai pengaturan atau kode) dengan `NAME=`, `export`, `read`, `for`, atau `-e`. Pakai nama dengan huruf kecil (`-e dir=/var/log -- 'du -sh $dir'`); `LANG`, `LC_*`, `TZ`, `TERM`, dan `COLUMNS` tidak masalah. Perintah yang memakai nilai `-e` tidak punya tanda kutip ganda: di `"$dir"` nilainya satu kata yang tidak bisa diperiksa komando. Nilai dengan `*`, `?`, `[`, `{`, `~`, atau backslash ditolak: bash akan meng-expand-nya menjadi nama yang tidak terlihat komando. `kubectl config view --raw` juga ditolak: perintah itu mencetak kredensial kubeconfig. Untuk keadaan server, pembacaan komando sendiri tidak butuh perintah shell sama sekali: `komando snippet exec logs`, `snippet exec docker-ps`. `cluster kubernetes exec` memeriksa `--read-only`-nya dengan cara yang sama.
 
 Perintah yang tidak bisa diikuti komando ditolak dengan cara yang sama: `eval`, `source`, nama perintah di dalam variabel (`$X file`), shell atau python yang membaca script yang tidak terlihat (`... | sh`, `python3 -c`). Teks setelah `sh -c` atau `bash -lc` diperiksa seperti perintahnya. Dengan `--stdin-file`, inputnya juga diperiksa, jadi `--read-only --stdin-file check.sh -- 'bash -s'` berfungsi bila script hanya melihat. `exec --script --read-only` membutuhkan shell sebagai interpreter (`sh`, `bash -eu`). Argumen script (`--arg`, atau kata setelah `bash -s --`) ditolak di bawah `--read-only`: taruh nilainya di dalam script. Argumen yang tidak terlihat pemeriksaan (`find /data $X`) ditolak untuk perintah yang argumennya menentukan apa yang dilakukannya (`find`, `sed`, `sort`, `kubectl` ...); nilai `-e` diisi lebih dulu. Input lain (CSV untuk `wc`) adalah data dan tidak dibaca sebagai perintah.
 
@@ -114,7 +114,7 @@ Flag KEY=VALUE (`--env`, `--label`, `--option`) menerima satu pasangan setiap ka
 
 ### Berapa banyak: `--limit`
 
-Setiap perintah daftar menerima `-n/--limit N`, jumlah item paling banyak yang ditampilkan (di perintah `cluster` hanya `--limit`, karena `-n` di sana adalah namespace). Pembaca log menampilkan N baris terakhir. Perintah yang berjalan di beberapa server menghitung per server. Tanpa `--limit`, daftar menampilkan seperti biasanya: semuanya, atau default yang disebut help-nya (`fs list` 1000, `logs` 200). `--limit 0` menampilkan semuanya di tempat help menyatakannya. Saat daftar berhenti di batasnya, JSON punya `meta.truncated: true` dan `-o text` mencetak di stderr `Note: showing the first N; --limit 0 shows all` (sebagian perintah menaruh catatan potongnya sendiri di outputnya).
+Setiap perintah daftar menerima `-n/--limit N`, jumlah item paling banyak yang ditampilkan (di perintah `cluster` hanya `--limit`, karena `-n` di sana adalah namespace). Perintah yang berjalan di beberapa server menghitung per server. Tanpa `--limit`, daftar menampilkan seperti biasanya: semuanya, atau default yang disebut help-nya (`audit` 50). `--limit 0` menampilkan semuanya di tempat help menyatakannya. Saat daftar berhenti di batasnya, JSON punya `meta.truncated: true` dan `-o text` mencetak di stderr `Note: showing the first N; --limit 0 shows all` (sebagian perintah menaruh catatan potongnya sendiri di outputnya).
 
 ### Nama lain
 
@@ -186,13 +186,13 @@ komando snippet remove disk-of
 Hanya ada satu cara memakai komando: `komando NOUN VERB [TARGET] [FLAGS]`. Di terminal Anda sendiri, hilangkan sesuatu dan komando menanyakannya, satu baris sekali waktu, di layar biasa (scrollback menyimpannya):
 
 ```text
-$ komando logs
+$ komando host ssh show
    1  web1  ubuntu@10.0.0.5
    2  web2  ubuntu@10.0.0.6
 TARGET: 1
-$ komando logs web1
+$ komando host ssh show web1
 ...
-Next time: komando logs web1
+Next time: komando host ssh show web1
 ```
 
 - Komando hanya menanyakan apa yang dibutuhkan perintah: argumen yang kurang, flag yang wajib, dan beberapa nilai yang membuat perintah tidak berguna tanpanya (SQL dari `database KIND query`, perintah dari `exec`). Labelnya adalah nama sebenarnya: `CONN (database):`, `TARGET:`, `--old:`. `?` menjelaskan pertanyaannya; Enter mengambil default di dalam kurung siku.
@@ -215,7 +215,7 @@ komando host ssh shell web1 --dry-run   # menampilkan server, alamat, user, dan 
 
 ### Di mana saya? (status line)
 
-Saat perintah diketik sendiri, komando mencetak satu baris yang menyatakan di mana Anda bekerja, sebelum tersambung. Ini dilakukan untuk perintah yang Anda tetap di dalamnya: `shell`, `database KIND shell`, `cluster kubernetes shell`, `cluster kubernetes tunnel start`, `logs --follow`, dan `cluster kubernetes raw -- logs -f`.
+Saat perintah diketik sendiri, komando mencetak satu baris yang menyatakan di mana Anda bekerja, sebelum tersambung. Ini dilakukan untuk perintah yang Anda tetap di dalamnya: `shell`, `database KIND shell`, `cluster kubernetes shell`, `cluster kubernetes tunnel start`, dan `cluster kubernetes raw -- logs -f`.
 
 ```text
 komando: shell on web1 (deploy@10.0.1.5) via vpn office → bastion

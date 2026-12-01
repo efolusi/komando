@@ -44,4 +44,4 @@ Copying from one server to another, through this Mac, is coming with the new Fil
 
 ## On the command line
 
-`komando copy` (with `-r` for a folder, and `--sync` to keep a folder in step) does the same, and `komando fs` lists, reads and edits files on a server.
+`komando copy` (with `-r` for a folder, and `--sync` to keep a folder in step) does the same, and `komando host ssh exec web-1 --read-only -- ls -la PATH` (or `cat PATH`) lists and reads files on a server.

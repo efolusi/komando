@@ -31,4 +31,4 @@ When the server had more lines than you asked for, the status bar says so, for e
 
 ## On the command line
 
-`komando logs web-1` reads the same, with `--unit nginx` for a service, `--file PATH` for a file, and `-f` to follow.
+`komando snippet exec logs web-1 --var unit=nginx` reads a service's journal, `komando host ssh exec web-1 --sudo -- tail -n 200 PATH` a file, and `journalctl -f` in `komando host ssh shell web-1` follows one.

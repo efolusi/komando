@@ -2,132 +2,32 @@
 
 Baca, edit, dan salin file di server dengan aman.
 
-## Membaca file
+## Membaca, mengedit, memindahkan, dan menghapus file
 
-```bash
-komando fs cat web1 /etc/nginx/nginx.conf --tail 50
-```
+komando tidak punya perintah sendiri untuk satu file di server. Jalankan program yang mengerjakannya lewat [`komando host ssh exec`](system.md), yang memeriksa perintahnya, menyembunyikan secret dari agen AI, dan menyimpan audit log. Kata-kata perintahnya ditaruh setelah `--`.
 
-Jika diketik tanpa argumen di terminal, `komando fs cat` menanyakan server (dari daftar), lalu filenya.
+| Untuk | Jalankan |
+|---|---|
+| membaca file | `komando host ssh exec web1 --read-only -- cat /etc/nginx/nginx.conf` |
+| membaca akhir sebuah log | `komando host ssh exec web1 --read-only -- tail -n 50 /var/log/syslog` |
+| membaca file yang hanya bisa dibaca root | `komando host ssh exec web1 --sudo -- cat /var/log/auth.log` |
+| mencantumkan folder | `komando host ssh exec web1 --read-only -- ls -la /var/www` |
+| pemilik, mode, ukuran, hash | `komando host ssh exec web1 --read-only -- stat /etc/hosts` (dan `sha256sum /etc/hosts`) |
+| menulis seluruh file | `komando copy ./app.env web1:/etc/app/.env --sudo --mode 0640` |
+| mengubah satu baris | `komando host ssh exec web1 --sudo -- sed -i.bak 's/worker_connections 768;/worker_connections 4096;/' /etc/nginx/nginx.conf` |
+| membatalkan perubahan itu | `komando host ssh exec web1 --sudo -- mv /etc/nginx/nginx.conf.bak /etc/nginx/nginx.conf` |
+| membuat, memindahkan, atau mengubah mode | `komando host ssh exec web1 --sudo -- mkdir -p /srv/app/releases` (`mv -n`, `chmod 0640`) |
+| menghapus | `komando host ssh exec web1 -- rm /tmp/old.tar.gz` |
 
-```bash
-komando fs cat web1 /var/log/syslog --head 20 --line-numbers
-komando fs cat web1 /var/log/auth.log --sudo          # file yang hanya bisa dibaca root
-komando fs cat web1 '~/app/.env'
-```
+Beri tanda kutip pada `~` (`'~/app/.env'`) agar shell Anda sendiri tidak meng-expand-nya. Di server Windows jalankan bentuk PowerShell, misalnya `Get-Content`, `Get-ChildItem`, dan `Copy-Item` ([Server Windows](windows.md)).
 
-`~` di sebuah path adalah folder home user yang dipakai login, seperti pada `scp`. Beri tanda kutip (`'~/app/.env'`) agar shell lokal tidak meng-expand-nya.
+Yang perlu diketahui:
 
-`fs cat` menampilkan teks. Di `-o text`, file biner ditolak, sehingga `fs cat ... > file` tidak pernah menulis salinan yang rusak; simpan dengan `komando copy` sebagai gantinya. File yang lebih panjang dari `--max-bytes` (1 MiB) dipotong: output menyatakannya, dan hash-nya adalah `sha256_read` (dari bagian yang dibaca), bukan `sha256`. `--tail` saja membaca akhir file, jadi baris terakhir adalah baris terakhir file yang sebenarnya; untuk file sepanjang itu `--line-numbers` tidak bisa mengetahui nomornya dan menghilangkannya (`note` menyatakannya).
-
-Untuk agen AI, `fs cat` menyamarkan seluruh file lebih dulu lalu mengambil `--head`/`--tail`, sehingga pemotongan tidak pernah membuka sebagian secret. Private key yang disembunyikan tampil sebagai satu baris, dan `lines` serta nomor baris lalu menghitung file seperti yang ditampilkan (output punya `note`). Saat ada yang disembunyikan, hash dihilangkan: hash akan membiarkan nilai yang lemah ditebak dari sisa file.
-
-## Mencantumkan folder
-
-```bash
-komando fs list web1 /var/www
-```
-
-```text
-MODE        SIZE    MODIFIED          NAME
-drwxr-xr-x  -       2026-11-12 09:14  assets/
--rw-r--r--  4.2 KB  2026-11-12 09:14  index.html
-```
-
-```bash
-komando fs list web1 -a                       # tanpa PATH: folder home Anda; -a menampilkan dotfile
-komando fs list web1 /srv -r --limit 200      # telusuri folder (sampai 1000 entri secara default)
-komando fs stat web1 /etc/hosts --sha256      # exists:false sebagai ganti error bila tidak ada
-```
-
-## Mengedit file
-
-`fs replace` adalah cara paling aman untuk mengubah file konfigurasi. Perintah ini mengubah file hanya bila teks lama ditemukan tepat satu kali, dan `--backup` menyimpan versi sebelumnya sebagai `PATH.bak`:
-
-```bash
-komando fs replace web1 /etc/nginx/nginx.conf \
-  --old 'worker_connections 768;' --new 'worker_connections 4096;' --sudo --backup
-```
-
-```text
-replaced 1 match(es) in /etc/nginx/nginx.conf
-backup: /etc/nginx/nginx.conf.bak
-Changed /etc/nginx/nginx.conf on web1. To undo: komando fs restore web1 /etc/nginx/nginx.conf --sudo
-```
-
-Jika diketik tanpa argumen, `komando fs replace` menanyakan server, file, teks yang diubah, dan menjadi apa.
-
-```bash
-komando fs replace web1 /etc/ssh/sshd_config --regex \
-  --old '(?m)^#?PasswordAuthentication .*$' --new 'PasswordAuthentication no' --sudo
-```
-
-`--all` mengganti setiap kecocokan. `--regex` memperlakukan `--old` sebagai regular expression Go; `$1` di `--new` menyisipkan sebuah group.
-
-Pada sebuah grup, `fs replace` membuat edit yang sama di setiap server (`komando fs replace @web ... --dry-run` lebih dulu menampilkan diff tiap server), dan `fs restore @web PATH` mengembalikan backup terbaru milik tiap server. Setiap server punya hasilnya sendiri; server yang `--old`-nya tidak ditemukan gagal sendiri (`NO_MATCH`) sementara yang lain diubah. `fs write` mengubah file satu server; untuk menaruh satu file di banyak server pakai `komando copy`.
-
-### Menulis seluruh file
-
-`fs write` menulis seluruh file. File baru ditulis di samping yang lama lalu dipindahkan ke tempatnya, sehingga server tidak pernah melihat setengah file:
-
-```bash
-komando fs write web1 /etc/app/.env --from ./app.env --sudo --mode 0640 --if-changed
-komando fs write web1 /etc/app/env --content 'PORT=8080' --sudo --backup
-komando fs write web1 '~/notes.txt' --content 'checked' --append
-```
-
-Isinya datang dari `--content`, `--from FILE`, atau stdin (`--from -`). `--if-changed` melewati penulisan bila isinya sudah sama. Flag yang dipakai bersama kedua perintah ada di [Referensi](#reference).
-
-Secara default, path yang berupa symbolic link (misalnya `sites-enabled/app` yang menunjuk ke `sites-available/app`) diikuti: file yang ditunjuknya yang ditulis, mode dan pemiliknya dipertahankan, dan link tetap menjadi link. Hasilnya menampilkan `followed:`. `--no-follow` menolak menulis lewat link.
-
-### Memeriksa sebelum berlaku
-
-`--dry-run` menampilkan perubahan sebagai diff. `--validate` memeriksa file baru sebelum dipasang; `%s` adalah path-nya. Bila pemeriksaan gagal, file lama tetap seperti semula (`VALIDATION_FAILED`), sehingga salah ketik tidak bisa mengunci Anda di luar:
-
-```bash
-komando fs write web1 /etc/sudoers.d/deploy --from ./deploy.sudoers --sudo --validate 'visudo -cf %s'
-komando fs replace web1 /etc/ssh/sshd_config --old 'PermitRootLogin yes' --new 'PermitRootLogin no' --sudo --validate 'sshd -t -f %s'
-```
-
-### Secret di dalam file
-
-Untuk agen AI, `fs replace` bekerja pada file seperti yang dilihat agen, dengan `[hidden]` sebagai ganti setiap secret. `--old 'DB_PASSWORD=[hidden]'` cocok dengan barisnya apa pun nilainya. Kecocokan yang memotong ke dalam nilai tersembunyi, atau `$1` yang akan menyalin satu nilai, ditolak (`HIDDEN_VALUE`), dan apakah `--old` cocok tidak pernah bergantung pada nilai tersembunyi. Edit yang akan membuka nilai tersembunyi juga ditolak (`HIDDEN_VALUE`): mengganti `DB_PASSWORD=` menjadi nama yang tidak tampak rahasia, atau memotong `postgres://` atau `Bearer `, sementara nilainya tetap. Apakah `--new` kebetulan sama dengan nilai tersembunyi tidak pernah terlihat: edit seperti itu dihitung sebagai perubahan (file ditulis lagi), dan tidak ada hash file yang dilaporkan. `fs write --if-changed` dan `would_change`-nya melakukan hal yang sama untuk file dengan nilai tersembunyi. Penyamaran tetap upaya terbaik.
-
-`{{credential:NAME}}` di `--new` atau di teks yang ditulis `fs write` menjadi nilai vault di server. Saat agen AI memintanya, komando berhenti dengan `SECRET_DESTINATION` sampai seseorang mengizinkan: agen menambahkan `--yes` dan jendela menyebut secret serta server dan file tujuannya. `--dry-run` agen tidak membaca secret apa pun dan menampilkan `{{credential:NAME}}` apa adanya.
-
-## Membatalkan perubahan
-
-`fs replace` dan `fs write` dengan `--backup` menyimpan versi sebelumnya di samping file dan menyebutnya di hasil (`backup`). Di terminal keduanya juga mencetak perintah pembatalan (lihat contoh di atas).
-
-`fs restore` mengembalikan backup terbaru. Tambahkan `--dry-run` dulu untuk melihat perubahannya. File yang sekarang menjadi backup baru, sehingga restore juga bisa dibatalkan. `--copy PATH` memilih backup yang lebih lama.
-
-```bash
-komando fs restore web1 /etc/nginx/nginx.conf --sudo --dry-run
-komando fs restore web1 /etc/nginx/nginx.conf --sudo
-komando host ssh exec web1 --sudo -- systemctl reload nginx   # bila sebuah service membaca file itu
-```
-
-Di server Windows `fs restore` belum berfungsi: salin backup kembali dengan `komando host ssh exec win1 -- Copy-Item ...` ([Server Windows](windows.md)).
-
-Tanpa `--backup` tidak ada salinan: `komando audit list` menyatakan apa yang berubah, kapan, dan di mana (`komando audit list --target web1 --since 2h`), sehingga perubahan bisa dikembalikan secara manual. Untuk perubahan database, pulihkan dari backup (`database KIND backup` sebelum perubahan, `database KIND restore` untuk kembali); untuk deployment Kubernetes, `cluster kubernetes raw NAME --write -- rollout undo deployment/NAME`.
-
-## Memindahkan, menghapus, dan mengubah file
-
-```bash
-komando fs mkdir web1 /srv/app/releases                 # selalu membuat induk, seperti mkdir -p
-komando fs mv web1 /srv/app/new.conf /srv/app/app.conf
-komando fs chmod web1 0640 /etc/app/.env
-komando fs rm web1 /tmp/old.tar.gz --dry-run
-komando fs rm web1 /tmp/old.tar.gz
-```
-
-Perintah-perintah ini berperilaku seperti perintah yang sudah dikenal, dengan perbedaan keamanan berikut:
-
-- `fs mv` tidak pernah menggantikan file yang sudah ada (`FILE_EXISTS`, exit 8) kecuali ditambahkan `--overwrite`. Memindahkan ke folder yang sudah ada menaruh file di dalamnya.
-- `fs rm` menghapus untuk selamanya. Di terminal, komando meminta Anda mengetik path (beberapa path: jumlahnya); agen AI atau script menambahkan `--allow-dangerous` setelah seseorang setuju (kalau tidak, `POLICY_BLOCKED`; `--dry-run` menampilkan apa yang akan hilang). Lihat [Keamanan](safety.md). Pada path yang tidak ada, perintah menyatakan `not found` dan tetap berhasil, seperti `rm -f`.
-- Folder butuh `--recursive` juga, dengan pertanyaan yang sama (dan `--allow-dangerous` yang sama untuk agen atau script).
-- Path diambil secara harfiah: `'/tmp/*.log'` bukan pola. Pakai `komando host ssh exec` untuk itu.
-- Semuanya menerima `--sudo`; `fs chmod -r` mengubah seluruh folder. `fs chmod --sudo` tidak mengikuti link yang dibuat user server lain (`IS_A_SYMLINK`).
+- Seluruh file dikirim dengan `komando copy`, di bawah: file ditulis di samping file lama lalu dipindahkan ke tempatnya, sehingga server tidak pernah melihat setengah file. `--mode` mengatur mode; file yang sudah ada mempertahankan modenya sendiri. Salinan ke folder yang tidak ada berhenti dengan `FOLDER_NOT_FOUND`: tambahkan `-p` (`--parents`).
+- Perubahan dengan `sed -i.bak` menyimpan file lama sebagai `PATH.bak` (perubahan kedua menimpanya). `sed -i` milik GNU mengganti link dengan file biasa: tambahkan opsi `sed` GNU yang mengikuti symbolic link bila path-nya berupa link. Sebagai root (`--sudo`), perintah itu mengikuti link yang dibuat user lain, sedangkan `komando copy --sudo` menolaknya. Periksa perubahan sebelum berlaku dengan `--dry-run` (menampilkan perintahnya dan tidak menjalankan apa pun), dan file konfigurasi dengan pemeriksaan bawaan programnya (`nginx -t`, `sshd -t`, `visudo -cf`).
+- `rm` menghapus untuk selamanya: agen AI atau script menambahkan `--allow-dangerous` setelah seseorang setuju (kalau tidak, `POLICY_BLOCKED`; `--dry-run` menampilkan perintahnya). Lihat [Keamanan](safety.md).
+- Untuk agen AI, file yang dibaca lewat `exec` menampilkan setiap secret sebagai `[hidden]`. `komando copy`, dan `exec` dengan `--script` atau `--stdin-file`, menolak teks yang memuat `[hidden]` atau `[credential:NAME]` (`HIDDEN_VALUE`), karena itu akan merusak nilai sebenarnya. `exec` tidak membaca kata-kata yang Anda ketik setelah `--`: perintah yang menulis teks seperti itu sendiri, misalnya dengan `printf` atau `sed`, tidak dihentikan. Ubah hanya baris yang Anda perlukan, jangan pernah mengetik `[hidden]` ke dalam perintah, dan minta seseorang mengatur secret.
+- Untuk menaruh satu file di banyak server pakai `komando copy`.
 
 ## Menyalin file
 
@@ -182,7 +82,8 @@ pg_dump app | komando copy - backups:dumps/app.sql
 - **Unggahan dari stdin** menuju satu server atau conn, ke DEST, yang wajib menyebut file-nya (stdin tidak punya nama). Di server, isinya menuju file sementara yang dipindahkan ke tempatnya hanya di akhir; object store menyelesaikan unggahan hanya di akhir aliran. Hasilnya punya `"file": "-"`, `bytes`, dan `sha256`.
 - `--size N` menyatakan berapa byte yang dikirim stdin. Aliran yang berakhir lebih awal, atau mengirim lebih banyak, berhenti dengan `SIZE_CONFLICT` (exit 8) dan tidak mengganti apa pun. Tanpanya, apa pun yang tiba sampai stdin menutup adalah filenya: berikan `--size` setiap kali pengirim bisa terputus.
 - Isi yang memuat nilai yang disembunyikan komando (`[hidden]`, `[credential:NAME]`) ditolak (`HIDDEN_VALUE`): salinan yang disamarkan akan merusak nilai sebenarnya.
-- `--continue`, `-r`, dan beberapa server tidak cocok dengan `-` (`USAGE`). Aliran dari server dibaca sebagai user SSH; baca file yang hanya bisa dibaca root dengan `fs cat --sudo`. Unggahan dari stdin menerima `--sudo`, `-p`, dan `--mode` seperti unggahan mana pun.
+- Untuk agen AI, komando membaca seluruh aliran sebelum bertanya, sampai 16 MiB (lebih dari itu ditolak dengan `FILE_TOO_LARGE`: tulis ke file dan unggah file itu). Jendela persetujuan menampilkan teks yang akan ditulis, seperti pada `exec --stdin-file -`. Teks yang terlalu panjang untuk jendela, bukan teks, atau memuat sesuatu yang tampak seperti secret ditolak di tempat komando akan bertanya; server yang tidak butuh persetujuan menerimanya seperti unggahan mana pun. Byte yang dikirim adalah byte yang ditampilkan.
+- `--continue`, `-r`, dan beberapa server tidak cocok dengan `-` (`USAGE`). Aliran dari server dibaca sebagai user SSH; baca file yang hanya bisa dibaca root dengan `komando host ssh exec TARGET --sudo -- cat PATH`. Unggahan dari stdin menerima `--sudo`, `-p`, dan `--mode` seperti unggahan mana pun.
 - `--dry-run` menyatakan apa yang akan terjadi dan tidak membaca apa pun, dari stdin atau dari server; ia menjawab di stdout, seperti setiap dry run.
 - Untuk agen AI, aliran mempertahankan apa yang dipertahankan unduhan ke file, sebelum satu byte pun ditulis: teks dengan nilai secret sebagai `[hidden]` (hasilnya menyatakan `masked`, tanpa `sha256`), file biner yang memuat nilai vault, secret, atau data pribadi yang disembunyikan komando ditolak (`SENSITIVE_FILE`), dan apa pun di atas 16 MiB ditolak (`FILE_TOO_LARGE`), karena byte di stdout tidak bisa ditarik kembali.
 
@@ -285,7 +186,7 @@ komando copy backups:2026/ ./restore --sync                               # dari
   - Di terminal, komando meminta Anda mengetik folder itu.
   - Agen AI menambahkan `--allow-dangerous` setelah seseorang setuju; komando lalu menyebut folder itu di jendelanya. `--emptied` tidak menggantikan jendela itu untuk agen.
   - Script menyebut setiap folder yang dikosongkannya dengan sengaja: `--emptied old-assets` (bisa diulang). `--allow-dangerous` saja tidak cukup di sini: eksekusi tanpa pengawas adalah yang akan kehilangan file tanpa ada yang melihat. Nama folder yang tidak cocok dengan apa pun adalah kesalahan.
-  - Cara lain: hapus folder di tujuan lebih dulu (`komando fs rm web1 /var/www/site/old-assets --recursive`, atau `komando storage s3 object delete CONN --prefix old-assets/`), lalu sync.
+  - Cara lain: hapus folder di tujuan lebih dulu (`komando host ssh exec web1 -- rm -r /var/www/site/old-assets`, atau `komando storage s3 object delete CONN --prefix old-assets/`), lalu sync.
 - Symbolic link di dalam folder tidak disalin; dicantumkan sebagai `skipped`. Folder yang diberikan sebagai link, di komputer ini atau di server (`current -> releases/42`), di-sync sebagai folder yang disebutnya.
 - Ctrl-C menghentikannya dalam sekejap; file yang sudah disalin tetap, dan eksekusi berikutnya mengirim sisanya.
 - `--sudo` menulis di server sebagai root, untuk folder yang tidak bisa ditulis user SSH (`komando copy ./conf.d web1:/etc/nginx/conf.d --sync --sudo`): setiap file masuk seperti `copy --sudo` menaruhnya, ditahan di `/tmp` milik user SSH (hanya mereka yang bisa membacanya), diperiksa oleh root dan dipasang dengan mode file sumber, mempertahankan pemilik file yang sudah ada. Folder yang bisa diubah user lain menghentikannya (`SHARED_FOLDER_CONFLICT`). Folder wajib bisa dibaca user SSH, dan `--sudo` untuk folder yang menuju server (untuk membaca file yang hanya bisa dibaca root, pakai `copy --sudo`).
@@ -294,32 +195,24 @@ Untuk satu file, pakai `komando copy` tanpa `--sync`.
 
 ## Batasan
 
-- `fs write` bekerja pada satu server per eksekusi; target yang memilih beberapa berhenti dengan kesalahan (pakai `komando copy` untuk banyak).
-- `fs cat` membaca paling banyak `--max-bytes` (1 MiB secara default) dan menolak file biner di `-o text`.
-- `fs list` menampilkan sampai 1000 entri kecuali `--limit` menyatakan lain.
-- `fs rm` dan `fs chmod` menerima path secara harfiah: tanpa pola.
 - `--sudo` pada salinan hanya berfungsi untuk satu file (unduhan sampai 512 MiB). Untuk folder milik root, unggah ke tempat milik sendiri dan pindahkan dengan `komando host ssh exec web1 --sudo -- cp -r /tmp/site/. /var/www/site/`.
 - Symbolic link di dalam folder tidak disalin oleh `copy -r` atau `copy --sync`.
 - Penulisan `--sudo` ditolak ke folder yang bisa diubah user server lain (menurut pemilik, grup, mode, atau access list: `SHARED_FOLDER_CONFLICT`); tulis file seperti itu sebagai user tersebut.
-- Backup tetap di samping file dan bertambah, satu per edit.
-- Di server Windows, `fs restore`, `fs replace`, `fs rm`, `mkdir`, `mv`, `chmod`, `copy --sync`, dan salinan folder belum berfungsi ([Server Windows](windows.md)).
+- Di server Windows, `copy --sync` dan salinan folder belum berfungsi ([Server Windows](windows.md)).
 - Penyamaran secret untuk agen AI adalah upaya terbaik.
 
 ## Pemecahan masalah
 
 | Kode kesalahan | Artinya | Yang perlu dilakukan |
 |------------|---------|----------------------|
-| `NO_MATCH` | `fs replace` tidak menemukan teks `--old` | baca file dengan `komando fs cat` dan salin teks persisnya (spasi berpengaruh) |
-| `VALIDATION_FAILED` | `--validate` menolak file baru; file tidak diubah | perbaiki isinya dan jalankan lagi |
-| `HIDDEN_VALUE` | edit akan memotong ke dalam, menyalin, atau membuka nilai yang disembunyikan komando dari agen AI | cocokkan seluruh `NAME=[hidden]`, atau tulis `{{credential:NAME}}` |
-| `SECRET_DESTINATION` | agen AI meminta menulis nilai vault ke sebuah file | seseorang mengizinkannya di jendela komando |
+| `HIDDEN_VALUE` | teks atau file memuat nilai yang disembunyikan komando dari agen AI (`[hidden]`, `[credential:NAME]`) | ubah hanya baris yang Anda perlukan di server dengan `komando host ssh exec`; seseorang mengatur secret |
 | `FOLDER_NOT_FOUND` | folder untuk file baru tidak ada | tambahkan `-p` (`--parents`) |
-| `FILE_EXISTS` | `fs mv` atau unduhan akan menggantikan file | tambahkan `--overwrite` bila memang bermaksud begitu |
+| `FILE_EXISTS` | unduhan akan menggantikan file | tambahkan `--overwrite` bila memang bermaksud begitu |
 | `PATH_NOT_FOUND` | sumber salinan atau sync tidak ada | periksa path-nya |
 | `PERMISSION_DENIED` | user yang dipakai login tidak boleh membaca atau menulis file | tambahkan `--sudo` |
 | `SHARED_FOLDER_CONFLICT` | `--sudo` ke folder yang bisa diubah user server lain | tulis file sebagai user itu, tanpa `--sudo` |
 | `CHMOD_FAILED` | server SFTP tidak mengizinkan pengaturan mode, dan file barunya lebih terbuka daripada yang diminta | tulis tanpa `--mode`, atau di server yang mengizinkannya |
-| `POLICY_BLOCKED` | `fs rm`, `rm -r`, atau `copy --sync --delete` dari agen AI atau script tanpa `--allow-dangerous` | periksa dengan `--dry-run`, tanyakan kepada seseorang, lalu tambahkan `--allow-dangerous` |
+| `POLICY_BLOCKED` | `rm`, `rm -r`, atau `copy --sync --delete` dari agen AI atau script tanpa `--allow-dangerous` | periksa dengan `--dry-run`, tanyakan kepada seseorang, lalu tambahkan `--allow-dangerous` |
 | `EMPTY_FOLDER_CONFIRM_REQUIRED` | `copy --sync --delete` akan mengosongkan folder yang dicantumkan sumber sebagai kosong | periksa sumbernya; script menambahkan `--emptied FOLDER`, agen AI bertanya kepada seseorang dan menambahkan `--allow-dangerous` |
 | `CASE_NAME_CONFLICT` | `copy --sync` ke folder di macOS atau Windows, dari sumber dengan dua nama yang hanya berbeda dalam huruf besar dan kecil, ejaan aksen, atau (di Windows) titik atau spasi di akhir sebuah bagian | ganti nama salah satunya di sumber, atau `--exclude` salah satunya |
 | `CANCELLED` | Ctrl-C menghentikan salinan atau sync | jalankan perintah yang sama lagi untuk menyelesaikan |
@@ -327,17 +220,3 @@ Untuk satu file, pakai `komando copy` tanpa `--sync`.
 | `RESUME_CONFLICT` | `--continue` menemukan tujuan yang lebih panjang dari sumber, atau yang berbeda darinya, sebelum salinan atau lewat jumlahnya sesudahnya | salin lagi tanpa `--continue` |
 | `FILE_CHANGED` | file berubah saat `--continue` menyalinnya | jalankan perintah yang sama lagi |
 | `RESUME_UNSUPPORTED` | `--continue` ke S3, Google Cloud Storage, Azure Blob, atau WebDAV, yang tidak bisa menambah ke file | salin lagi tanpa `--continue` |
-
-## Referensi
-
-Flag yang dipakai bersama `fs write` dan `fs replace`:
-
-| Flag | Fungsinya |
-|------|-----------|
-| `-s`, `--sudo` | Menulis file milik root (menulis file sementara, lalu `sudo install`). Tidak ke folder yang bisa diubah user server lain (menurut pemilik, grup, mode, atau access list): itu berhenti dengan `SHARED_FOLDER_CONFLICT`; tulis file seperti itu sebagai user tersebut. |
-| `--backup` | Menyimpan versi sebelumnya sebagai `PATH.bak`. Backup tidak pernah ditimpa: bila `PATH.bak` sudah ada, yang baru adalah `PATH.bak.<waktu UTC>` (misalnya `nginx.conf.bak.20261105T031500Z`). `backup` di hasil menyebut filenya. Dengan `--sudo`, backup milik root, mode 0600. Backup tetap di samping file dan bertambah, satu per edit: hapus yang lama dengan `fs rm`, dan jauhkan dari folder yang setiap file-nya dimuat (`sites-enabled/`, `conf.d/*.conf`). |
-| `--mode 0640` | Mode file (default: pertahankan mode lama, atau 0644 untuk file baru). Server SFTP yang tidak mengizinkan pengaturan mode (storage box, akun yang hanya SFTP) tidak masalah bila file barunya tidak lebih terbuka dari yang diminta: `mode` di hasil adalah yang didapat file. Kalau tidak, penulisan gagal dengan `CHMOD_FAILED`. |
-| `--owner USER:GROUP` | Pemilik file (butuh `--sudo`; grup opsional). |
-| `-p`, `--parents` | Membuat folder induk yang hilang; tanpanya, folder yang hilang adalah `FOLDER_NOT_FOUND`. |
-| `--no-follow` | Menolak menulis lewat symbolic link. |
-| `--validate 'CMD %s'` | Memeriksa file baru sebelum dipasang. |

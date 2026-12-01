@@ -25,8 +25,7 @@ Script, dan Anda di terminal sendiri, tidak diperlakukan sebagai agen. Agen yang
 
 - Menjalankan perintah komando. Saat agen menjalankan komando lewat pipe, agen mendapat satu objek JSON, bukan teks ([Hasil dan kesalahan](output.md#read-a-result)).
 - Membaca secara bawaan. `database KIND query`, `cache redis raw`, dan `cluster kubernetes raw` hanya membaca kecuali `--write` ditambahkan ([Keamanan](safety.md#the-seatbelts)).
-- Membaca file yang merupakan secret menurut namanya, seperti `.env`, dengan `fs cat`. Nilai secret yang dikenali komando tampil sebagai `[hidden]`.
-- Menaruh secret di server tanpa melihatnya. `fs replace` dengan `{{credential:NAME}}` di `--new` menulis nilai dari vault, setelah Anda mengizinkannya di jendela di bawah.
+- Membaca file yang merupakan secret menurut namanya, seperti `.env`, dengan `komando host ssh exec TARGET --read-only -- cat PATH`. Nilai secret yang dikenali komando tampil sebagai `[hidden]`.
 - Mengganti nama secret dengan `credential password rename`, tanpa melihatnya. Setiap rujukan ikut berganti.
 
 ## Yang selalu bertanya dulu

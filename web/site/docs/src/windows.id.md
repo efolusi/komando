@@ -146,17 +146,16 @@ Aturan keamanan punya bentuk Windows: `Remove-Item -Recurse C:\`, `Format-Volume
 Path adalah path Windows: `C:\inetpub\app.config` atau `C:/inetpub/app.config`. `~` dan path kosong adalah folder profil user yang dipakai login. Taruh path dengan backslash di dalam tanda kutip tunggal di shell.
 
 ```bash
-komando fs list win1 'C:\inetpub\logs' -r --limit 200
-komando fs stat win1 'C:\app\web.config' --sha256
-komando fs cat win1 'C:\app\app.log' --tail 50
-komando fs write win1 'C:\app\web.config' --from ./web.config --backup --if-changed
+komando host ssh exec win1 --read-only -- Get-ChildItem 'C:\inetpub\logs'
+komando host ssh exec win1 --read-only -- Get-FileHash 'C:\app\web.config'
+komando host ssh exec win1 --read-only -- Get-Content 'C:\app\app.log' -Tail 50
 komando copy ./tool.exe 'os:windows:C:\tools\'
 komando copy 'win1:C:\app\app.log' ./logs/
 ```
 
-- `fs list` tidak menampilkan file tersembunyi kecuali `--all`.
-- `fs write` menulis file baru di samping yang lama, lalu menukarnya dalam satu langkah, sehingga file mempertahankan izinnya (ACL). `--backup`, `-p`, `--append`, `--if-changed`, `--no-follow`, dan `--validate` berfungsi. `--validate` menerima PowerShell, dengan `%s` untuk file baru, dan berjalan di PowerShell tersendiri: `--validate 'Test-Json (Get-Content %s -Raw)'`. Untuk membatalkan, salin `.bak` kembali dengan `komando host ssh exec win1 -- Copy-Item ...`; `fs restore` belum berfungsi di Windows.
-- `copy` menyalin satu file. Folder (`-r`), `--sudo`, `--mode`, dan `--owner` belum berfungsi di Windows.
+- `copy` menulis file baru di samping yang lama, lalu menukarnya dalam satu langkah, sehingga file mempertahankan izinnya (ACL). `-p` membuat folder yang hilang.
+- Untuk menyimpan file lama lebih dulu, salin ke samping dengan `komando host ssh exec win1 -- Copy-Item 'C:\app\web.config' 'C:\app\web.config.bak'`.
+- `copy` menyalin satu file. Folder (`-r`), `--sudo`, dan `--mode` belum berfungsi di Windows.
 
 ## Service
 
@@ -173,19 +172,18 @@ Namanya adalah nama service (`W3SVC`) atau display name-nya. `svc-status` meneri
 
 | Berfungsi | Belum |
 |-----------|-------|
-| `test`, `exec` (juga `--script`), `shell`, snippet `facts`, `svc-list`, dan `svc-status` | `pkg`, `logs`, `docker`, snippet lainnya |
-| `fs list`, `stat`, `cat`, `write` | `fs replace`, `fs restore`, `fs rm`, `mkdir`, `mv`, `chmod`, `copy --sync` |
+| `test`, `exec` (juga `--script`), `shell`, snippet `facts`, `svc-list`, dan `svc-status` | snippet lainnya |
+| membaca dan mengubah file dengan PowerShell lewat `exec` (`Get-Content`, `Copy-Item`, `Remove-Item`) | `copy --sync` |
 | `copy` (satu file) | sesi exec (run di Windows tidak punya), `copy -r` |
-| PowerShell lewat `exec` untuk service (`Start-Service`, `Stop-Service`, `Restart-Service`, `Set-Service`) | `--sudo`, `--pty`, `--mode`, `--owner` |
+| PowerShell lewat `exec` untuk service (`Start-Service`, `Stop-Service`, `Restart-Service`, `Set-Service`) | `--sudo`, `--pty`, `--mode` |
 | `host ssh trust`, login yang disimpan `test`, `tunnel`, `--via` lewat server Windows (hanya SSH) | `shell`, tunnel, `host ssh trust` lewat WinRM |
 
-Perintah yang belum tersedia berhenti dengan `NOT_SUPPORTED` sebelum apa pun berjalan; `fs restore` berhenti dengan kesalahan penggunaan (`USAGE`) yang menyebut `Copy-Item`. Sebagai gantinya, jalankan PowerShell dengan `host ssh exec`, misalnya `Get-WinEvent -LogName System -MaxEvents 50` untuk log, atau `Restart-Computer` (dengan `--allow-dangerous`) untuk restart.
+Perintah yang belum tersedia berhenti dengan `NOT_SUPPORTED` sebelum apa pun berjalan. Sebagai gantinya, jalankan PowerShell dengan `host ssh exec`, misalnya `Get-WinEvent -LogName System -MaxEvents 50` untuk log, atau `Restart-Computer` (dengan `--allow-dangerous`) untuk restart.
 
 ## Batasan
 
 - Script PowerShell komando diuji dengan PowerShell 7 di Linux, bukan di server Windows sungguhan: Windows PowerShell 5.1, OpenSSH Windows, WinRM dengan NTLM, service, dan Windows Update belum dijalankan di sana. Laporkan apa pun yang tidak berfungsi.
 - WinRM hanya login dengan kata sandi: `--key`, `--identity`, dan `--proxy-command` ditolak. Pakai `--via` untuk lewat bastion.
-- `fs write --backup` menyimpan backup, tetapi `fs restore` tidak berfungsi di Windows: salin backup kembali dengan `komando host ssh exec SERVER -- Copy-Item ...`.
 - Kerberos, CredSSP, sertifikat klien, dan enkripsi pesan milik WinRM sendiri lewat HTTP polos tidak didukung.
 - WinRM hanya membawa perintah: `shell`, tunnel, `host ssh trust`, dan login yang disimpan `test` butuh OpenSSH.
 - Windows tidak punya sudo: `--sudo` dan `--pty` ditolak.
@@ -204,7 +202,6 @@ Perintah yang belum tersedia berhenti dengan `NOT_SUPPORTED` sebelum apa pun ber
 | `WINRM_TLS` | sertifikat WinRM server tidak tepercaya | dari CA perusahaan: tambahkan `?ca=credential:NAME` ke alamat |
 | `WINRM_INSECURE` | login Basic lewat HTTP polos akan mengirim kata sandi tanpa enkripsi | pakai HTTPS, atau NTLM (hilangkan `auth=basic`) |
 | `AUTH_FAILED` lewat WinRM | user atau kata sandi salah, atau user tidak boleh memakai WinRM | periksa keduanya; login Basic hanya untuk akun lokal, dan user wajib administrator atau anggota Remote Management Users |
-| `USAGE` dari `fs restore` | `fs restore` tidak berfungsi di Windows | `komando host ssh exec SERVER -- Copy-Item ...` |
 
 - **`pending updates unknown`** di `facts`: Windows tidak membiarkan banyak login jarak jauh mencari di Windows Update. Update terakhir yang terpasang tetap ditampilkan.
 - **Perintah berfungsi di PowerShell sendiri tetapi tidak lewat komando**: komando menjalankan PowerShell tanpa profil (`-NoProfile`), jadi alias dan modul dari profil tidak ada di sana.
