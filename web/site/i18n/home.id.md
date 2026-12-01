@@ -21,7 +21,7 @@ The Indonesian copy of `index.html`, in its order. Each block names the English 
 - User guide, "How to use Komando, one page per task": Panduan, "Cara memakai Komando, satu halaman per tugas"
 - Safety / Agent / Editions / Guide / Docs: Keamanan / Agen / Edisi / Panduan / Dokumentasi
 - Install komando: Instal komando
-- Latest komando release: v0.15.0: Rilis komando terbaru: v0.15.0
+- Latest komando release: v0.19.0: Rilis komando terbaru: v0.19.0
 
 ## Hero
 
@@ -76,7 +76,7 @@ The Indonesian copy of `index.html`, in its order. Each block names the English 
 ## Install
 
 - h2: Instal komando di macOS, Linux, atau Windows
-- p: Satu baris menginstal rilis v0.18.0. Datang dari v0.17? Baca dulu Update ke v0.18.0 di halaman instal: pemindahan ke format store baru dimulai dengan dry run.
+- p: Satu baris menginstal rilis v0.19.0. Datang dari v0.17? Baca dulu Update ke v0.18.0 di halaman instal: pemindahan ke format store baru dimulai dengan dry run.
 - h3: macOS, Linux, dan Windows
 - p: Buka terminal dan jalankan baris ini. Di Windows, komando berjalan lewat WSL: buka terminal WSL dan jalankan baris yang sama.
 - button: Salin perintah

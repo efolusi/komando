@@ -1,3 +1,5 @@
+> Tab Updates saat ini hanya membaca. Memasang update dan tombol Reboot belum ada di aplikasi.
+
 Tab **Updates** menampilkan update yang sedang ditunggu server, yang security lebih dulu, dan memasangnya saat Anda izinkan. Tab ini juga memberi tahu saat server perlu reboot untuk menyelesaikan update.
 
 ## Lihat yang sedang menunggu

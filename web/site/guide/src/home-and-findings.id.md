@@ -54,10 +54,10 @@ komando host ssh tunnel stop --all
 ```
 
 ```bash
-komando test NAME --end
+komando test SERVER --end
 ```
 
-Jalankan baris pertama sekali untuk setiap VPN yang tercantum di `komando status`, dan baris terakhir sekali untuk setiap server yang Anda masuki dengan `komando test NAME`. Lalu update:
+Jalankan baris pertama sekali untuk setiap VPN yang tercantum di `komando status`, dengan jenisnya di tempat `KIND` (`komando vpn wireguard stop office`), dan baris terakhir sekali untuk setiap server yang Anda masuki dengan `komando test NAME`. Lalu update:
 
 ```bash
 komando update

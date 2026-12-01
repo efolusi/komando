@@ -1,3 +1,5 @@
+> The Services screen is not in the app yet. Nothing on this page is on screen today, except the command line at the end.
+
 A service is a program a server keeps running in the background, such as a web server (`nginx`) or a database. The **Services** tab lists them, says which are running, and lets you restart one.
 
 ## See the services
@@ -30,4 +32,4 @@ On a protected server, komando asks "This target is protected" before anything r
 
 ## On the command line
 
-`komando snippet exec svc-list web-1` lists services and `komando snippet exec svc-status web-1 --var unit=nginx` checks one. Start, stop and restart go through `komando host ssh exec web-1 --sudo -- systemctl restart nginx`, and `komando logs web-1 --unit nginx` reads one service's log.
+`komando snippet exec svc-list web-1` lists services and `komando snippet exec svc-status web-1 --var unit=nginx` checks one. Start, stop and restart go through `komando host ssh exec web-1 --sudo -- systemctl restart nginx`, and `komando snippet exec logs web-1 --var unit=nginx` reads one service's log.

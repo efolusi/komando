@@ -1,3 +1,5 @@
+> The Updates tab only reads today. Installing updates and the Reboot button are not in the app yet.
+
 The **Updates** tab shows the updates a server is waiting for, the security ones first, and installs them when you say so. It also tells you when a server needs a reboot to finish an update.
 
 ## See what is waiting

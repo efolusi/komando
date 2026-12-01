@@ -1,3 +1,5 @@
+> Layar Services belum ada di aplikasi. Isi halaman ini belum tampil di layar, kecuali bagian command line di bagian akhir.
+
 Service adalah program yang terus dijalankan server di latar belakang, misalnya web server (`nginx`) atau database. Tab **Services** menampilkan daftarnya, menunjukkan mana yang berjalan, dan memungkinkan Anda me-restart salah satunya.
 
 ## Lihat service
@@ -30,4 +32,4 @@ Di server yang dilindungi, komando bertanya "This target is protected" sebelum a
 
 ## Di command line
 
-`komando snippet exec svc-list web-1` menampilkan service dan `komando snippet exec svc-status web-1 --var unit=nginx` memeriksa satu. Menjalankan, menghentikan, dan me-restart lewat `komando host ssh exec web-1 --sudo -- systemctl restart nginx`, dan `komando logs web-1 --unit nginx` membaca log satu service.
+`komando snippet exec svc-list web-1` menampilkan service dan `komando snippet exec svc-status web-1 --var unit=nginx` memeriksa satu. Menjalankan, menghentikan, dan me-restart lewat `komando host ssh exec web-1 --sudo -- systemctl restart nginx`, dan `komando snippet exec logs web-1 --var unit=nginx` membaca log satu service.
