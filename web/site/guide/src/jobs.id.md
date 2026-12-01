@@ -1,3 +1,5 @@
+> Layar Jobs belum ada di aplikasi. Isi halaman ini belum tampil di layar.
+
 Job adalah perintah panjang, misalnya backup, yang terus berjalan di servernya setelah Anda memutus koneksi atau menutup Komando. Halaman **Jobs** menampilkan daftarnya dan mengikuti log-nya.
 
 ## Lihat job Anda

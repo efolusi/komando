@@ -57,7 +57,7 @@ komando host ssh tunnel stop --all
 komando test SERVER --end
 ```
 
-Run the first line once for each VPN, with its kind in place of `KIND` (`komando vpn wireguard stop office`), and the last line once for each server you logged in to with `komando test`. Then update:
+Run the first line once for each VPN that `komando status` lists, with its kind in place of `KIND` (`komando vpn wireguard stop office`), and the last line once for each server you logged in to with `komando test`. Then update:
 
 ```bash
 komando update

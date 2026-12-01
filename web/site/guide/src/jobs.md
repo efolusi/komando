@@ -1,3 +1,5 @@
+> The Jobs screen is not in the app yet. Nothing on this page is on screen today.
+
 A job is a long command, such as a backup, that keeps running on its server after you disconnect or close Komando. The **Jobs** page lists them and follows their logs.
 
 ## See your jobs
