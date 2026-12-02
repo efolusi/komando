@@ -133,7 +133,7 @@ komando host ssh edit web1 --protected
 
 Di server yang dilindungi, setiap perubahan pada server butuh jawaban ya. Untuk entrinya sendiri, begitu juga: mengubah cara komando login (alamat, port, user, key, kata sandi, `--via`), mengganti secret yang dipakainya, mematikan perlindungan, mengganti namanya, dan menghapusnya. Tag, grup, label, dan catatan berubah tanpa itu.
 
-Di terminal, komando bertanya dulu (`web1 (protected): this command changes it. Continue? [y/N]`); agen AI atau script menambahkan `--yes` setelah seseorang setuju, dan `--yes` milik agen membuka jendela persetujuan komando. Lihat [Keamanan](safety.md) untuk detailnya.
+Di terminal, komando bertanya dulu (``web1 (protected): about to run `komando ...`, which can change it. Continue? [y/N]``); agen AI atau script menambahkan `--yes` setelah seseorang setuju, dan `--yes` milik agen membuka jendela persetujuan komando. Lihat [Keamanan](safety.md) untuk detailnya.
 
 ## Mengganti nama server
 
