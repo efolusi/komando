@@ -16,7 +16,7 @@ Muncul `command not found`? Installer menaruh komando di folder yang belum dicar
 
 ## 2. Tambah server
 
-Ketik `komando host ssh add` dan jawab satu pertanyaan per baris: nama, alamat, user, port, cara komando login, dan apakah ini production. Setelah itu komando menampilkan perintah lengkapnya, jadi lain kali bisa diketik sendiri:
+Ketik `komando` saja dan pilih Servers, atau ketik `komando host ssh add`, lalu jawab pertanyaannya di satu layar: nama, alamat, user, port, cara komando login, dan apakah ini production. Isi pengaturan `prompt_style` dengan `lines` bila Anda ingin satu pertanyaan per baris. komando menampilkan perintah lengkapnya sebelum menjalankannya, jadi lain kali bisa diketik sendiri:
 
 ```bash
 komando host ssh add web1 ubuntu@203.0.113.10

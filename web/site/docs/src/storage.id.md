@@ -1,6 +1,6 @@
 # Storage: bucket dan file server
 
-Telusuri, unduh, unggah, dan bagikan file di bucket yang kompatibel dengan S3, Google Cloud Storage, Azure Blob Storage, di server WebDAV, FTPS, SFTP, dan FTP, serta di share Windows (SMB), semuanya dengan perintah yang sama.
+Telusuri, salin, pindahkan, hapus, dan bagikan file di bucket yang kompatibel dengan S3, Google Cloud Storage, Azure Blob Storage, di server WebDAV, FTPS, SFTP, dan FTP, serta di share Windows (SMB), semuanya dengan perintah yang sama.
 
 ## Menambah bucket
 

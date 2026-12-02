@@ -40,7 +40,7 @@ Tulis `komando import SOURCE [FILE]`. Tanpa file, komando membaca tempat yang la
 | `aws` | `~/.aws/config` (dan `credentials`) | satu conn storage S3 per bucket dari setiap profil; conn memakai profilnya, jadi tidak ada key yang disalin ([Login cloud](cloud.md#add-a-conn-for-every-s3-bucket)) |
 | `aws-ec2` | `~/.aws/config` (dan `credentials`) | satu server per instance EC2 yang berjalan dari setiap profil, di region profil itu, dibaca dengan login profil (tidak ada yang diubah di AWS): dinamai menurut tag `Name`, dalam grup bernama region, berlabel `aws-instance`. Instance tanpa alamat publik, yang Windows, dan key pair-nya dicantumkan beserta apa yang dilakukan |
 | `dbeaver` | `data-sources.json` milik DBeaver | conn database (atur kata sandinya sesudahnya) |
-| `komando` | file dari `komando export` | server, conn, VPN, dan recipe |
+| `komando` | file dari `komando export` | server, conn, VPN, dan snippet |
 | `csv` | spreadsheet yang disimpan sebagai CSV (tanpa default: berikan file-nya) | server, satu per baris; lihat [Menambah banyak server dari spreadsheet](servers.md#add-many-servers-from-a-spreadsheet) |
 
 ```bash
@@ -109,15 +109,15 @@ Termius dan TablePlus tidak punya format ekspor terbuka. Dari Termius, ekspor ho
 
 ## Pindah ke komputer lain
 
-Ada tiga cara. Ekspor memindahkan server, conn, VPN, recipe, aturan deny sendiri, dan pengaturan, tetapi tanpa kata sandi dan tanpa file key: Anda mengaturnya lagi. [Ekspor tersegel](#a-sealed-export-everything-with-passwords) memindahkan hal yang sama dengan kata sandi dalam satu file yang hanya terbuka dengan passphrase pilihan sendiri. Menyalin folder memindahkan semuanya, termasuk kata sandi, setelah vault punya passphrase.
+Ada tiga cara. Ekspor memindahkan server, conn, VPN, snippet, aturan deny sendiri, dan pengaturan, tetapi tanpa kata sandi dan tanpa file key: Anda mengaturnya lagi. [Ekspor tersegel](#a-sealed-export-everything-with-passwords) memindahkan hal yang sama dengan kata sandi dalam satu file yang hanya terbuka dengan passphrase pilihan sendiri. Menyalin folder memindahkan semuanya, termasuk kata sandi, setelah vault punya passphrase.
 
 ### Ekspor dan impor (tanpa kata sandi)
 
-`export` menyimpan server, conn, dan VPN, dan saat mengekspor semuanya juga recipe tersimpan, aturan deny sendiri (`policy create`), dan pengaturan:
+`export` menyimpan server, conn, dan VPN, dan saat mengekspor semuanya juga snippet tersimpan, aturan deny sendiri (`policy create`), dan pengaturan:
 
 ```bash
 komando export --to komando-backup.json       # semuanya; tanpa kata sandi
-komando export @prod --to prod.json           # hanya yang dipilih sebuah target (tanpa recipe)
+komando export @prod --to prod.json           # hanya yang dipilih sebuah target (tanpa snippet)
 komando export                                # cetak, bukan tulis ke file
 ```
 
@@ -143,7 +143,7 @@ File ekspor bisa berasal dari orang lain, jadi komando mengimpornya dengan batas
 
 - `ProxyCommand` dibuang, karena akan berjalan di komputer ini. Atur sendiri dengan `komando host ssh edit NAME --proxy-command ...`.
 - Rujukan kata sandi dipertahankan hanya bila menyebut `credential:` yang belum ada di sini, di vault atau sebagai credential yang membaca store luar. Yang lain dibuang, sehingga file tidak bisa mengarahkan kata sandi yang sudah ada ke server miliknya. Pengaturan dan opsi URL sebuah conn mendapat aturan yang sama (lihat Apa yang diperiksa komando). Rujukan dengan ejaan v0.17 (`secret:NAME`) menghentikan seluruh file (bagian berikutnya).
-- Recipe yang ditandai read-only diimpor sebagai perubahan. Tandai lagi sebagai read-only sendiri dengan `komando snippet create NAME ... --read-only --overwrite`.
+- Snippet yang ditandai read-only diimpor sebagai perubahan. Tandai lagi sebagai read-only sendiri dengan `komando snippet create NAME ... --read-only --overwrite`.
 
 Setiap pengaturan yang dibuang dicantumkan di hasilnya.
 

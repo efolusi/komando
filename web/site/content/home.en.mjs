@@ -2,7 +2,7 @@
 // A field named *Html holds a little inline markup (code, links, strong); every other field is plain text.
 // The Indonesian twin is home.id.mjs (from i18n/home.id.md); build.mjs renders both.
 
-export const release = 'v0.19.0';
+export const release = 'v0.20.0';
 export const installSha = '1cc33f33ea8397f726e091d1689e2d53f14f58ec5baf8bd2259833e056f2f073';
 
 export const meta = {

@@ -217,11 +217,11 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, contoh pesan
 | `SHORTER_SCRIPT_REQUIRED` | 6 |  | pecah menjadi bagian lebih pendek (hint menyebut perintah untuk skrip, SQL, atau file) atau minta pengguna menjalankannya di terminalnya sendiri; misalnya `komando host ssh exec TARGET --script FILE` untuk skrip |
 | `SIZE_CONFLICT` | 8 | --size said … bytes, and stdin sent …; nothing was put into place | kirim seluruh file lagi: `komando copy - DESTINATION --size N` |
 | `SKIPPED` | 1 | skipped: another server failed first, and --fail-fast is on | jalankan tanpa --fail-fast untuk menjangkau setiap server |
-| `SNIPPET_BUILTIN` | 8 | … is a built-in recipe | pilih nama lain; lihat `komando snippet list` |
-| `SNIPPET_CHANGED` | 8 | recipe … changed while komando was starting | jalankan lagi |
-| `SNIPPET_EXISTS` | 8 | recipe … exists | lihat dengan `komando snippet show NAME`, atau beri --overwrite untuk menggantinya |
-| `SNIPPET_NAME_CONFLICT` | 8 | the saved recipe … has the name of a built-in snippet, so it cannot run | simpan snippet Anda dengan nama lain lewat `komando snippet create NAME COMMAND`, lalu `komando snippet remove …`; yang bawaan dijalankan dengan `komando snippet exec … TARGET` |
-| `SNIPPET_NOT_FOUND` | 3 | no recipe named … | lihat dengan `komando snippet list` |
+| `SNIPPET_BUILTIN` | 8 | … is a built-in snippet | pilih nama lain; lihat `komando snippet list` |
+| `SNIPPET_CHANGED` | 8 | snippet … changed while komando was starting | jalankan lagi |
+| `SNIPPET_EXISTS` | 8 | snippet … exists | lihat dengan `komando snippet show NAME`, atau beri --overwrite untuk menggantinya |
+| `SNIPPET_NAME_CONFLICT` | 8 | the saved snippet … has the name of a built-in snippet, so it cannot run | simpan snippet Anda dengan nama lain lewat `komando snippet create NAME COMMAND`, lalu `komando snippet remove …`; yang bawaan dijalankan dengan `komando snippet exec … TARGET` |
+| `SNIPPET_NOT_FOUND` | 3 | no snippet named … | lihat dengan `komando snippet list` |
 | `SNIPPET_OS_UNSUPPORTED` | 2 | snippet … has no body for … | baca sebagai teks dengan `komando host ssh exec TARGET -- COMMAND`; snippet tidak punya JSON untuk itu |
 | `SNIPPET_PARSE_FAILED` | 5 | the output of snippet … did not read as … | baca sebagai teks dengan `komando host ssh exec TARGET -- COMMAND`; snippet tidak punya JSON untuk itu |
 | `SNIPPET_TYPE_UNSUPPORTED` | 2 | … is a …, not a … | jalankan pada entri …; lihat dengan `komando list` |
@@ -275,7 +275,7 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, contoh pesan
 | `TUNNEL_TIMEOUT` | 7 | tunnel did not become ready… | periksa bahwa … menjawab: `komando test …`; seseorang membaca seluruh log di … |
 | `UNIT_NOT_FOUND` | 3 | no unit named … | periksa namanya dengan `komando host ssh exec TARGET -- systemctl list-units` |
 | `UNKNOWN_SETTING` | 2 | komando has no setting named … | lihat pengaturan dengan `komando config show`: … |
-| `UNKNOWN_VAR` | 2 | recipe … has no blank named … (…) | lihat snippet dengan `komando snippet list` |
+| `UNKNOWN_VAR` | 2 | snippet … has no blank named … (…) | lihat snippet dengan `komando snippet list` |
 | `UNSAFE_BACKUP` | 6 | line … is a client command, not SQL: … | file berisi perintah klien yang bisa menjalankan program atau membaca file di tempat restore berjalan; hapus baris itu bila file bukan dari dump yang tepercaya |
 | `UNSAFE_PATH` | 5 | path … leads outside …; nothing outside the folder was written | ganti nama file agar tidak ada .. di path-nya |
 | `UNSUPPORTED_PLATFORM` | 8 | there is no komando release for … | build komando dari source: https://github.com/sgnd/komando#install |

@@ -30,11 +30,11 @@ Kata-kata yang dipakai di dokumentasi ini, dalam bahasa sehari-hari.
 | Object storage | Layanan yang menyimpan file sebagai objek di dalam bucket, dijangkau lewat internet: S3, MinIO, R2. |
 | Pod | Unit terkecil yang dijalankan Kubernetes: satu container atau lebih bersama-sama. |
 | Protected (dilindungi) | Server, conn, atau VPN yang ditandai dengan `--protected`, untuk production. Sebelum ada perubahan di sana, komando bertanya kepada Anda; agen AI atau script butuh `--yes`, yang disetujui oleh seseorang. Lihat [Keamanan](safety.md). |
-| Recipe | Perintah siap pakai atau tersimpan, dijalankan dengan `komando snippet exec NAME TARGET`. |
 | Secret | Kata sandi, token, atau key yang disimpan di vault terenkripsi milik komando, dirujuk sebagai `credential:NAME`. |
 | Selector / target | Apa yang dikerjakan sebuah perintah: nama, grup (`@web`), tag (`tag:prod`), glob (`web-*`), atau `all`. Lihat [Target](targets.md). |
 | Server | Komputer (sering di cloud) yang menjalankan aplikasi. |
 | Service | Program latar belakang, seperti nginx, yang dikelola oleh systemd (atau Windows). Dikelola dengan `komando snippet exec` atau `komando host ssh exec`. |
+| Snippet | Perintah siap pakai atau tersimpan, dijalankan dengan `komando snippet exec NAME TARGET`. |
 | SSH | Cara aman untuk login dan mengendalikan server Linux dari jauh. |
 | SSH key | Sepasang file yang membuktikan siapa Anda; lebih aman daripada kata sandi. |
 | sudo | Menjalankan perintah sebagai administrator (root). |

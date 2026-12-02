@@ -34,7 +34,7 @@ Teks dari server, database, dan pod lebih dulu dibuat aman untuk terminal: warna
 | Field | Artinya |
 |-------|---------|
 | `ok` | `true` hanya bila semuanya berhasil |
-| `command` | ID perintah: kata-katanya digabung dengan titik (`exec`, `db.query`, `copy`, `secret.show`). `komando audit list --command` menerima ID yang sama, juga ID milik v0.17 |
+| `command` | ID perintah: kata-katanya digabung dengan titik (`host.ssh.exec`, `database.postgres.query`, `copy`, `credential.password.show`). `komando audit list --command` menerima ID yang sama, juga ID milik v0.17 |
 | `data` | hasilnya. Perintah yang berjalan di banyak server memakai `data.results[]` (satu per server) dan `data.summary`. Setiap hasil menyebut servernya di `host` (`exec`, `facts`, `test`, `copy` ...) |
 | `error` | `{code, message, hint}` bila `ok` bernilai false. `data` masih bisa ada saat server gagal (`PARTIAL_FAILURE`) |
 | `error.suggestion` | untuk salah ketik: nama yang menurut komando dimaksudkan (perintah, server, flag). Hint-nya lalu berisi seluruh baris perintah dengan nama itu di tempatnya. Kata dari tool lain (`ps`, `kubectl`, `psql`) mendapat perintah komando yang mengerjakan tugas itu. Tidak ada bila tidak relevan |

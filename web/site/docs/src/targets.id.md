@@ -17,7 +17,7 @@ komando host ssh exec @web -- uptime            # jalankan di setiap server dala
 | `@prod` | semua yang ada di grup `prod` |
 | `tag:prod` | semua yang diberi tag `prod` |
 | `label:dc=jkt` | semua yang berlabel `dc=jkt` (`label:dc` memilih semua yang punya label `dc`) |
-| `kind:database` | setiap database (juga `kind:db`, `kind:host`, `kind:vpn`, `kind:cache`, `kind:queue`, `kind:storage`, `kind:cluster`, `kind:registry`, `kind:postgres`, dan jenis lainnya) |
+| `kind:database` | setiap database (juga `kind:host`, `kind:vpn`, `kind:cache`, `kind:queue`, `kind:storage`, `kind:cluster`, `kind:registry`, `kind:postgres`, dan jenis lainnya) |
 | `os:windows` | setiap server Windows (`os:linux`: setiap server lainnya) |
 | `all` | semuanya |
 | `@prod,!web2` | gabungkan dengan `,`; kecualikan dengan `!` |
@@ -50,7 +50,7 @@ komando test @prod           # jangkau dan login ke masing-masing
 
 ## Apa yang dilakukan setiap perintah dengan sebuah target
 
-Setiap perintah memakai apa yang bisa dikerjakannya dan memberi tahu apa yang dilewatinya. Misalnya, `komando host ssh exec @prod -- uptime` berjalan di server dalam `prod` dan mencantumkan database di bawah "skipped". `komando database KIND query @prod "..."` melakukan sebaliknya: perintah ini memakai satu database di `@prod` (perintah `db` butuh tepat satu) dan melewati server. Jika target tidak memilih apa pun yang bisa dipakai perintah itu, kesalahan menyebut perintah yang sebaiknya dipakai. Target yang tidak memilih apa pun adalah kesalahan, bukan hasil kosong.
+Setiap perintah memakai apa yang bisa dikerjakannya dan memberi tahu apa yang dilewatinya. Misalnya, `komando host ssh exec @prod -- uptime` berjalan di server dalam `prod` dan mencantumkan database di bawah "skipped". `komando database KIND query @prod "..."` melakukan sebaliknya: perintah ini memakai satu database di `@prod` (perintah `database` butuh tepat satu) dan melewati server. Jika target tidak memilih apa pun yang bisa dipakai perintah itu, kesalahan menyebut perintah yang sebaiknya dipakai. Target yang tidak memilih apa pun adalah kesalahan, bukan hasil kosong.
 
 ## Grup, tag, dan label
 
@@ -83,7 +83,7 @@ Menghapus grup dengan lebih dari 3 anggota bertanya dulu: di terminal, komando b
 - Nama grup, tag, dan label memakai karakter yang sama, sehingga semuanya bisa ditulis dalam target.
 - `all` tidak boleh menjadi nama, karena sebagai target artinya semuanya.
 - Server, conn, dan VPN berbagi satu daftar nama, dan `Web1` serta `web1` adalah nama yang sama.
-- Perintah `db`, `cache`, atau conn lain butuh tepat satu conn dari jenisnya di dalam target.
+- Perintah `database`, `cache`, atau conn lain butuh tepat satu conn dari jenisnya di dalam target.
 
 ## Pemecahan masalah
 

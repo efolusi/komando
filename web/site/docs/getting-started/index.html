@@ -57,7 +57,7 @@
 <pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando version</code></pre>
 <p>It says <code>command not found</code>? The installer put komando in a folder your terminal does not look in yet. Run the <code>export PATH=...</code> line it printed, and add that line to <code>~/.zshrc</code> (macOS) or <code>~/.bashrc</code> (Linux) so it stays.</p>
 <h2 id="2-add-a-server">2. Add a server</h2>
-<p>Type <code>komando host ssh add</code> and answer one question per line: a name, the address, the user, the port, how komando logs in, and whether it is production. komando then shows the full command, so next time you can type it yourself:</p>
+<p>Type <code>komando</code> alone and pick Servers, or type <code>komando host ssh add</code>, and answer the questions on one screen: a name, the address, the user, the port, how komando logs in, and whether it is production. Set <code>prompt_style</code> to <code>lines</code> if you want one question per line. komando shows the full command before it runs, so next time you can type it yourself:</p>
 <pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando host ssh add web1 ubuntu@203.0.113.10</code></pre>
 <p>If <code>ssh</code> already works on this computer, komando usually works too: it uses the same keys and the same ssh-agent. More about logins in <a href="../servers/">Servers</a>.</p>
 <p>Already have a list of servers in <code>~/.ssh/config</code>? Bring them all in at once. The dry run shows what would be added first:</p>

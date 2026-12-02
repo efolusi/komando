@@ -41,7 +41,7 @@ Key yang sudah berjalan dengan `ssh` di komputer ini juga berjalan dengan komand
 |------|------------|
 | Buka terminal di server | `komando host ssh shell web1` |
 | Jalankan satu perintah di banyak server | `komando host ssh exec @web -- uptime` |
-| Simpan perintah dan jalankan lagi | `komando snippet create` dan `komando snippet exec` ([Menjalankan perintah](commands.md#recipes-ready-made-and-saved-commands)) |
+| Simpan perintah dan jalankan lagi | `komando snippet create` dan `komando snippet exec` ([Menjalankan perintah](commands.md#snippets-ready-made-and-saved-commands)) |
 | Salin file ke dan dari server | `komando copy` ([File](files.md#copy-files)) |
 | Salin dari satu server ke server lain | `komando copy web1:/var/backups/db.sql.gz web2:/var/backups/` |
 | Forward port | `komando host ssh tunnel start db1 -L 15432:localhost:5432` ([Server privat dan tunnel](tunnels.md#forward-any-port)) |
