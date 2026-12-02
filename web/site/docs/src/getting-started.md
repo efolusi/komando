@@ -16,7 +16,7 @@ It says `command not found`? The installer put komando in a folder your terminal
 
 ## 2. Add a server
 
-Type `komando host ssh add` and answer one question per line: a name, the address, the user, the port, how komando logs in, and whether it is production. komando then shows the full command, so next time you can type it yourself:
+Type `komando` alone and pick Servers, or type `komando host ssh add`, and answer the questions on one screen: a name, the address, the user, the port, how komando logs in, and whether it is production. Set `prompt_style` to `lines` if you want one question per line. komando shows the full command before it runs, so next time you can type it yourself:
 
 ```bash
 komando host ssh add web1 ubuntu@203.0.113.10

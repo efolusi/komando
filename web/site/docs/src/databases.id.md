@@ -57,8 +57,8 @@ Di terminal, perintah yang tidak menyebut database atau SQL akan menanyakannya, 
 ### Memeriksa, mengubah, mengganti nama, atau menghapus conn database
 
 ```bash
-komando list kind:db                         # database Anda
-komando test kind:db                         # terjangkau? apakah kata sandi berfungsi?
+komando list kind:database                   # database Anda
+komando test kind:database                   # terjangkau? apakah kata sandi berfungsi?
 komando database postgres show prod-db       # pengaturannya (kata sandi tetap berupa rujukan)
 komando database postgres edit prod-db --add-tag critical
 komando database postgres edit prod-db --protected # setiap perubahan lalu butuh jawaban ya dari seseorang

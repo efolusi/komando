@@ -125,7 +125,7 @@ Pemeriksaan yang punya perintah sendiri tidak ada di tabel di atas:
 | sebuah cache | `komando test CONN` |
 | pembersihan Docker | `komando snippet exec docker-prune-preview TARGET` |
 
-Untuk menyimpan pemeriksaan sendiri, lihat [Snippet](commands.md#recipes-ready-made-and-saved-commands).
+Untuk menyimpan pemeriksaan sendiri, lihat [Snippet](commands.md#snippets-ready-made-and-saved-commands).
 
 ## Memeriksa jaringan dari server
 
@@ -161,7 +161,7 @@ komando host ssh exec web1 -- dig +short MX example.com   # MX, TXT, CNAME, NS .
   Amazon Linux; rilis lain adalah `unknown`.
 - `facts` hanya menyimpan nama, tidak pernah command line atau lingkungan.
 - Snippet dengan isian menolak nilai `--var` yang diawali `-`, kecuali angka atau
-  waktu mundur dari sekarang (lihat [Snippet](commands.md#recipes-ready-made-and-saved-commands)).
+  waktu mundur dari sekarang (lihat [Snippet](commands.md#snippets-ready-made-and-saved-commands)).
 
 ## Pemecahan masalah
 

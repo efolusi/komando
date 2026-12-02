@@ -41,7 +41,7 @@ Keys that already work with `ssh` on this computer work with komando too. More i
 |------|------------|
 | Open a terminal on a server | `komando host ssh shell web1` |
 | Run one command on many servers | `komando host ssh exec @web -- uptime` |
-| Save a command and run it again | `komando snippet create` and `komando snippet exec` ([Running commands](commands.md#recipes-ready-made-and-saved-commands)) |
+| Save a command and run it again | `komando snippet create` and `komando snippet exec` ([Running commands](commands.md#snippets-ready-made-and-saved-commands)) |
 | Copy files to and from a server | `komando copy` ([Files](files.md#copy-files)) |
 | Copy from one server to another | `komando copy web1:/var/backups/db.sql.gz web2:/var/backups/` |
 | Forward a port | `komando host ssh tunnel start db1 -L 15432:localhost:5432` ([Private servers and tunnels](tunnels.md#forward-any-port)) |

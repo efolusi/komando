@@ -38,7 +38,7 @@ Di JSON, `config show` memberi setiap pengaturan di `data.keys`.
 | `mask_personal` | di mana agen AI melihat alamat email, nomor telepon, nomor kartu, dan IBAN disembunyikan (lihat [Data pribadi](safety.md#personal-data)) | `protected`, `all`, `off` (menampilkan lebih banyak mematikan sebuah pemeriksaan) | `protected` |
 | `login_for` | berapa lama `komando test TARGET` menyimpan login server untuk perintah berikutnya, termasuk milik agen AI | durasi, seperti `2h`; agen AI butuh jawaban ya dari seseorang untuk memperpanjangnya | `8h` |
 | `approval_language` | bahasa jendela persetujuan (lihat [Keamanan](safety.md#the-approval-window-in-indonesian)) | `auto` (Indonesia bila bahasa sistem Anda Indonesia, kalau tidak Inggris), `en`, `id` | `auto` |
-| `prompt_style` | cara komando bertanya kepada orang. `komando` punya layar keyboard untuk orang di terminal (belum aktif); `lines` mempertahankan pertanyaan komando satu baris demi satu baris, yang dibaca screen reader berurutan | `auto` (layar terbuka bila terminal sanggup membawanya), `lines` (tidak pernah layar) | `auto` |
+| `prompt_style` | cara komando bertanya kepada orang. `komando` yang diketik sendiri membuka menu keyboard untuk orang di terminal (tidak pernah untuk agen AI, script, pipe, atau CI); `lines` mempertahankan pertanyaan komando satu baris demi satu baris, yang dibaca screen reader berurutan | `auto` (layar terbuka bila terminal sanggup membawanya), `lines` (tidak pernah layar) | `auto` |
 | `vpn_idle` | tutup VPN yang dimulai komando setelah selama ini tanpa perintah dan tanpa koneksi terbuka melaluinya | durasi; `0` = tidak pernah menutup. Memperpanjang, atau `0`, bertanya dulu (agen AI butuh jawaban ya dari seseorang) | `30m` |
 
 Perubahan yang mematikan sebuah pemeriksaan bertanya dulu kepada Anda di terminal (`This turns off a komando safety check: ... Continue? [y/N]`); agen AI atau script menambahkan `--yes` setelah seseorang setuju. Lihat [Apa yang butuh jawaban ya](safety.md#what-needs-a-yes).
@@ -111,7 +111,7 @@ komando menyimpan data tersegel dalam satu file:
 
 | File | Isinya |
 |------|--------|
-| `store.db` | server, conn, VPN, key, recipe, pengaturan, secret, fingerprint server yang diingat, dan riwayat setiap tindakan, tiap record tersegel (AES-256-GCM). Hanya ID acak, jenis, versi, dan waktu perubahan yang bisa dibaca tanpa key |
+| `store.db` | server, conn, VPN, key, snippet, pengaturan, secret, fingerprint server yang diingat, dan riwayat setiap tindakan, tiap record tersegel (AES-256-GCM). Hanya ID acak, jenis, versi, dan waktu perubahan yang bisa dibaca tanpa key |
 | `store.key` | key store, hanya bila tidak ada keychain (tidak ada bila key ada di keychain atau `KOMANDO_VAULT_PASS` dipakai) |
 | `store.made` | catatan bahwa folder ini pernah punya store. komando menulisnya bersama store dan menyimpannya, sehingga `store.db` yang hilang diketahui (di bawah). Tidak berisi secret |
 | `runtime.json` | sesi exec, tunnel, login server, dan sesi VPN yang dimulai komando (disegel dengan key store; hanya terbuka dengan tanda yang disimpan store.db untuknya, sehingga salinan lama yang dikembalikan terbaca kosong) |

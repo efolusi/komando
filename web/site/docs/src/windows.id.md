@@ -12,7 +12,7 @@ komando test win1                                   # bisakah komando login? apa
 komando snippet exec facts win1                     # versi Windows, dukungan, update, port
 ```
 
-Jika diketik tanpa argumen di terminal, `komando host ssh add` menanyakan setiap bagian, termasuk apa yang dijalankan server dan, untuk Windows, apakah komando menjangkaunya lewat OpenSSH atau WinRM.
+Jika diketik tanpa argumen di terminal, `komando host ssh add` menanyakan setiap bagian, termasuk apa yang dijalankan server (Linux, atau Windows lewat OpenSSH: komando menjalankan perintah di PowerShell pada Windows). `komando host winrm add` yang diketik sendiri menanyakan bagian WinRM: alamat, user, cara WinRM mengenkripsi, dan port.
 
 komando menjangkau Windows lewat OpenSSH atau WinRM. Keduanya memberi perintah yang sama; pilih WinRM bila server sudah menyalakannya, misalnya untuk Ansible.
 

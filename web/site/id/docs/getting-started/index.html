@@ -57,7 +57,7 @@
 <pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando version</code></pre>
 <p>Muncul <code>command not found</code>? Installer menaruh komando di folder yang belum dicari oleh terminal. Jalankan baris <code>export PATH=...</code> yang dicetaknya, lalu tambahkan baris itu ke <code>~/.zshrc</code> (macOS) atau <code>~/.bashrc</code> (Linux) agar tetap berlaku.</p>
 <h2 id="2-add-a-server">2. Tambah server</h2>
-<p>Ketik <code>komando host ssh add</code> dan jawab satu pertanyaan per baris: nama, alamat, user, port, cara komando login, dan apakah ini production. Setelah itu komando menampilkan perintah lengkapnya, jadi lain kali bisa diketik sendiri:</p>
+<p>Ketik <code>komando</code> saja dan pilih Servers, atau ketik <code>komando host ssh add</code>, lalu jawab pertanyaannya di satu layar: nama, alamat, user, port, cara komando login, dan apakah ini production. Isi pengaturan <code>prompt_style</code> dengan <code>lines</code> bila Anda ingin satu pertanyaan per baris. komando menampilkan perintah lengkapnya sebelum menjalankannya, jadi lain kali bisa diketik sendiri:</p>
 <pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando host ssh add web1 ubuntu@203.0.113.10</code></pre>
 <p>Kalau <code>ssh</code> sudah berjalan di komputer ini, biasanya komando juga berjalan: komando memakai key yang sama dan ssh-agent yang sama. Selengkapnya tentang login ada di <a href="../servers/">Server</a>.</p>
 <p>Sudah punya daftar server di <code>~/.ssh/config</code>? Bawa semuanya sekaligus. Dry run menampilkan dulu apa yang akan ditambahkan:</p>
