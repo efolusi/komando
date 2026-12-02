@@ -18,7 +18,7 @@ Jika diketik tanpa argumen, `komando host ssh edit` menanyakan server, lalu apa 
 Saat web1 diubah nanti, komando bertanya dulu:
 
 ```text
-web1 (protected): this command changes it. Continue? [y/N]
+web1 (protected): about to run `komando host ssh exec web1 -- systemctl restart nginx`, which can change it. Continue? [y/N]
 ```
 
 Agen AI atau script tidak ditanya: mereka menambahkan `--yes` setelah seseorang setuju (lihat [Saat Anda di terminal](#when-you-are-at-the-terminal)).
@@ -50,7 +50,7 @@ Siapa yang ditanya bergantung pada siapa yang menjalankan perintah:
 
 Di terminal komando bertanya dengan salah satu dari tiga cara:
 
-- Perubahan pada server, conn, atau VPN yang dilindungi: `web1 (protected): this command changes it. Continue? [y/N]`.
+- Perubahan pada server, conn, atau VPN yang dilindungi: ``web1 (protected): about to run `komando host ssh exec web1 -- systemctl restart nginx`, which can change it. Continue? [y/N]``.
 - Langkah yang tidak bisa dibatalkan: `This <what it does>.`, dan Anda mengetik nama apa yang akan hilang: key, file, secret, topic, atau image bila satu yang hilang (`Type the name session:42 to continue`), jumlahnya bila beberapa yang hilang (`Type 37 (objects under daily/ in backups) to continue`), atau nama server atau conn untuk langkah pada seluruh target (reboot, restore, perintah yang diblokir filter). Tidak pernah kata yes. Pada target yang dilindungi, pertanyaan yang sama menyatakannya, dan jawaban Anda mencakup perlindungan juga: komando bertanya sekali.
 - Perubahan yang mematikan salah satu pemeriksaan komando sendiri (`config set audit off`, `host_key_policy off`, menghapus aturan deny, kembali ke komando yang lebih lama): `This turns off a komando safety check: <what>. Continue? [y/N]`.
 
@@ -179,7 +179,7 @@ Bila folder terlindungi berupa link, upgrade. Dotfiles manager (stow, chezmoi, f
 
 ### Yang belum dihentikan guard
 
-Per v0.20.0, hal-hal ini belum dihentikan, dan masing-masing tetap ada di daftar ini sampai sebuah rilis menyatakannya tertutup:
+Per v0.20.1, hal-hal ini belum dihentikan, dan masing-masing tetap ada di daftar ini sampai sebuah rilis menyatakannya tertutup:
 
 - Kode yang diberikan agen ke interpreter di command line (`python3 -c`, `perl -e`, `node -e`), dan script yang ditulis agen lalu dijalankannya, tidak dibaca sebagai penulisan; hanya kode yang menyebut komando, pengaturan hook agen, atau variabel yang memindahkan folder pengaturan agen yang ditolak.
 - Perintah yang mencetak token tersimpan (`gh auth token`, `git credential fill`, `kubectl config view --raw`, dan sejenisnya).
