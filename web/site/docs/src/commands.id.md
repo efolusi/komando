@@ -14,7 +14,7 @@ komando host ssh exec web1 -- uptime
 
 Jika diketik tanpa argumen di terminal, `komando host ssh exec` menanyakan server (dari daftar), lalu perintahnya.
 
-Semua yang ada setelah `--` adalah perintahnya. Perintah berjalan lewat login shell server, di semua server terpilih secara paralel. Flag komando sendiri ditulis sebelum `--`: `exec web1 -- uptime --dry-run` ditolak, karena `--dry-run` di sana akan menjadi bagian dari perintah dan perintahnya benar-benar berjalan. Bila perintah di server menerima flag seperti itu sendiri (`apt-get upgrade --dry-run`), berikan sebagai satu string dengan `-c`.
+Semua yang ada setelah `--` adalah perintahnya: komando menggabungkan kata-katanya dengan satu spasi menjadi satu baris, seperti `ssh`, lalu login shell server membaca baris itu, di semua server terpilih secara paralel. Tanda kutip yang Anda ketik hilang, jadi `-- echo 'a   b' 'c;d'` menjalankan `echo a b c` lalu `d`: berikan perintah dengan tanda kutip, spasi di dalam satu argumen, `;`, `|`, atau `$` sebagai satu string dengan `-c` (`-c "echo 'a   b' 'c;d'"`). Flag komando sendiri ditulis sebelum `--`: `exec web1 -- uptime --dry-run` ditolak, karena `--dry-run` di sana akan menjadi bagian dari perintah dan perintahnya benar-benar berjalan. Bila perintah di server menerima flag seperti itu sendiri (`apt-get upgrade --dry-run`), berikan sebagai satu string dengan `-c`.
 
 `--` wajib ada: `komando host ssh exec web1 apt-get install -y nginx` adalah kesalahan penggunaan (exit 2) dan tidak menjalankan apa pun, karena komando akan membaca `-y` sebagai `--yes` miliknya sendiri. Hal yang sama berlaku untuk setiap perintah yang menyerahkan kata-kata ke program lain: `cluster kubernetes exec`, `cluster kubernetes shell`, `cluster kubernetes raw`, dan `cache redis raw`.
 
@@ -22,6 +22,7 @@ Semua yang ada setelah `--` adalah perintahnya. Perintah berjalan lewat login sh
 komando host ssh exec @web -P 20 -- 'df -h / | tail -1'           # sampai 20 server sekaligus
 komando host ssh exec tag:prod --sudo -- systemctl is-active nginx
 komando host ssh exec db1 --read-only -- 'df -h /var/lib/postgresql'   # SQL sendiri: komando database postgres query
+komando host ssh exec web1 -c "grep -c -F -x 'a b' /tmp/list.txt"       # tanda kutip di dalamnya: satu string dengan -c
 ```
 
 | Flag | Fungsinya |

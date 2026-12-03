@@ -14,7 +14,7 @@ komando tidak punya perintah sendiri untuk satu file di server. Jalankan program
 | mencantumkan folder | `komando host ssh exec web1 --read-only -- ls -la /var/www` |
 | pemilik, mode, ukuran, hash | `komando host ssh exec web1 --read-only -- stat /etc/hosts` (dan `sha256sum /etc/hosts`) |
 | menulis seluruh file | `komando copy ./app.env web1:/etc/app/.env --sudo --mode 0640` |
-| mengubah satu baris | `komando host ssh exec web1 --sudo -- sed -i.bak 's/worker_connections 768;/worker_connections 4096;/' /etc/nginx/nginx.conf` |
+| mengubah satu baris | `komando host ssh exec web1 --sudo -c "sed -i.bak 's/worker_connections 768;/worker_connections 4096;/' /etc/nginx/nginx.conf"` |
 | membatalkan perubahan itu | `komando host ssh exec web1 --sudo -- mv /etc/nginx/nginx.conf.bak /etc/nginx/nginx.conf` |
 | membuat, memindahkan, atau mengubah mode | `komando host ssh exec web1 --sudo -- mkdir -p /srv/app/releases` (`mv -n`, `chmod 0640`) |
 | menghapus | `komando host ssh exec web1 -- rm /tmp/old.tar.gz` |
@@ -26,7 +26,7 @@ Yang perlu diketahui:
 - Seluruh file dikirim dengan `komando copy`, di bawah: file ditulis di samping file lama lalu dipindahkan ke tempatnya, sehingga server tidak pernah melihat setengah file. `--mode` mengatur mode; file yang sudah ada mempertahankan modenya sendiri. Salinan ke folder yang tidak ada berhenti dengan `FOLDER_NOT_FOUND`: tambahkan `-p` (`--parents`).
 - Perubahan dengan `sed -i.bak` menyimpan file lama sebagai `PATH.bak` (perubahan kedua menimpanya). `sed -i` milik GNU mengganti link dengan file biasa: tambahkan opsi `sed` GNU yang mengikuti symbolic link bila path-nya berupa link. Sebagai root (`--sudo`), perintah itu mengikuti link yang dibuat user lain, sedangkan `komando copy --sudo` menolaknya. Periksa perubahan sebelum berlaku dengan `--dry-run` (menampilkan perintahnya dan tidak menjalankan apa pun), dan file konfigurasi dengan pemeriksaan bawaan programnya (`nginx -t`, `sshd -t`, `visudo -cf`).
 - `rm` menghapus untuk selamanya: agen AI atau script menambahkan `--allow-dangerous` setelah seseorang setuju (kalau tidak, `POLICY_BLOCKED`; `--dry-run` menampilkan perintahnya). Lihat [Keamanan](safety.md).
-- Untuk agen AI, file yang dibaca lewat `exec` menampilkan setiap secret sebagai `[hidden]`. `komando copy`, dan `exec` dengan `--script` atau `--stdin-file`, menolak teks yang memuat `[hidden]` atau `[credential:NAME]` (`HIDDEN_VALUE`), karena itu akan merusak nilai sebenarnya. `exec` tidak membaca kata-kata yang Anda ketik setelah `--`: perintah yang menulis teks seperti itu sendiri, misalnya dengan `printf` atau `sed`, tidak dihentikan. Ubah hanya baris yang Anda perlukan, jangan pernah mengetik `[hidden]` ke dalam perintah, dan minta seseorang mengatur secret.
+- Untuk agen AI, file yang dibaca lewat `exec` menampilkan setiap secret sebagai `[hidden]` (upaya terbaik: lihat [Keamanan](safety.md#limits)). `komando copy`, dan `exec` dengan `--script` atau `--stdin-file`, menolak teks yang memuat `[hidden]` atau `[credential:NAME]` (`HIDDEN_VALUE`), karena itu akan merusak nilai sebenarnya. `exec` tidak membaca kata-kata yang Anda ketik setelah `--`: perintah yang menulis teks seperti itu sendiri, misalnya dengan `printf` atau `sed`, tidak dihentikan. Ubah hanya baris yang Anda perlukan, jangan pernah mengetik `[hidden]` ke dalam perintah, dan minta seseorang mengatur secret.
 - Untuk menaruh satu file di banyak server pakai `komando copy`.
 
 ## Menyalin file

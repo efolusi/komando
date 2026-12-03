@@ -51,7 +51,7 @@ Flag yang paling sering dipakai:
 
 komando memeriksa apa yang disimpan: port (1-65535), nama user, bahwa alamat tidak diawali `-` (ssh akan membacanya sebagai opsi), bahwa setiap langkah `--via` ada dan tidak berputar kembali, dan bahwa file `--identity` ada. Jalur yang menyebut satu langkah dua kali (`--via a,b,a`) berhenti dengan `VIA_CYCLE`. Server di alamat dan port yang sama dengan yang dilindungi (dengan huruf besar atau kecil lain, dengan `.` di akhir, atau nama yang di-resolve ke IP yang sama) juga dilindungi, dengan peringatan. `komando doctor` memeriksa seluruh daftar dengan cara yang sama.
 
-`komando test` menyatakan, per server, user yang dipakai login dan apakah sudo bekerja tanpa kata sandi (`SUDO`). `komando snippet exec facts` melaporkan pemeriksaan sudo yang sama, ditambah banyak hal lain ([Kesehatan](health.md)).
+`komando test` menyatakan, per server, user yang dipakai login dan apakah sudo bekerja tanpa kata sandi (`SUDO`). `komando snippet exec facts` melaporkan pemeriksaan sudo yang sama, ditambah banyak hal lain ([Kesehatan](health.md)). Perintah itu juga menyebut pertukaran key yang dipilih server (`key_exchange` di JSON), dan di bawah tabel, bila belum pasca-kuantum, apa yang perlu diubah di server ([Standar keamanan](security-standards.md#post-quantum)). Database, cache, queue, atau registry mendapat hal yang sama untuk grup TLS-nya.
 
 Server di belakang host `--via` yang sama berbagi satu koneksi ke host itu dalam satu perintah: `komando host ssh exec @db -P 10` login ke bastion sekali dan menjangkau sepuluh server lewatnya, seperti ControlMaster milik OpenSSH. Batas koneksi bastion (`MaxStartups`) dan log loginnya melihat satu klien.
 
@@ -193,6 +193,28 @@ komando credential password add work-pass
 komando credential key add work ~/.ssh/id_work --passphrase-credential work-pass
 komando credential key edit work --passphrase-credential new-pass      # ubah nanti (--unset passphrase-credential mengosongkannya)
 ```
+
+Key yang hanya Anda punya sebagai teks (disalin dari password manager, konsol cloud, atau chat dengan tim) tidak butuh file. Berikan nama saja kepada `credential key add`, lalu tempel key itu di pertanyaan tersembunyi, atau kirim lewat pipe:
+
+```bash
+komando credential key add deploy               # tempel; tidak ada yang ditampilkan
+komando credential key add deploy < deploy.key  # atau lewat pipe
+pbpaste | komando credential key add deploy
+```
+
+komando menyimpan key seperti itu di store tersegel, sama seperti key yang dibuatnya (`credential key show NAME --reveal` mengembalikannya kepada seseorang, `--delete-file` pada `credential key remove` menghapusnya). Key itu tetap di komputer ini: komando tidak mengirimnya ke perangkat lain. Yang ditampilkan hanya jenis, fingerprint, dan bagian publiknya, tidak pernah teks privatnya.
+
+- Pertanyaan selesai sendiri setelah baris `-----END ... PRIVATE KEY-----`, tanpa Enter. Esc, Ctrl-C, atau Ctrl-D sebelum ada isi menghentikannya dan tidak menyimpan apa pun.
+- Yang ikut tertempel setelah key dibuang. Bila itu teks (lebih dari baris baru terakhir tempelan), satu baris menyebut berapa byte, tidak pernah isinya. komando menyalakan bracketed paste terminal (lewat stderr, tempat pertanyaan tampil), jadi ia tahu di mana tempelan berakhir dan membaca sampai akhir itu. Ctrl-C selama itu menghentikannya, dan tidak ada yang disimpan; bila tempelan belum berakhir, peringatan menyebut bahwa sisanya masuk ke shell Anda.
+- Penantian itu dibatasi 5 detik dan 1 MiB setelah key. Tempelan yang lebih panjang (koneksi yang sangat lambat, clipboard yang sangat besar) tidak lagi dibuang: komando menyimpan key, dan peringatan menyebut bahwa shell Anda menjalankan setiap baris sisanya begitu tiba, langsung, tanpa Enter. Tekan Ctrl-C saat itu atau tutup terminal, lalu periksa apa yang berjalan.
+- Terminal yang tidak menandai tempelan, atau stderr yang bukan terminal, tidak memberi akhir: komando lalu membuang yang datang sampai tidak ada yang baru selama 0,3 detik (paling lama 5 detik). Lewat koneksi lambat, sisanya bisa tiba belakangan dan dijalankan shell, jadi di sana tempel key itu saja.
+- Teks lewat pipe berisi satu key: key kedua ditolak dengan `KEY_INVALID`, dan teks setelah baris END key tidak diikutkan, dengan peringatan. Sertifikat setelah key juga ditolak: berikan sebagai file dengan `--cert`.
+- Akhir baris Windows dan baris baru terakhir yang hilang tidak masalah. Public key (`.pub`), sertifikat, key PuTTY (`.ppk`), atau security key (FIDO2) ditolak dengan `KEY_INVALID`, dan penolakannya tidak mengulang teksnya. Paling banyak 32 KiB.
+- Key dengan passphrase disimpan seperti diberikan, tetap terenkripsi. Dengan `--passphrase-credential NAME`, kata sandi itu wajib bisa membukanya. Bila ditempel di pertanyaan tanpa opsi itu, komando menanyakan passphrase (tersembunyi, paling banyak tiga kali) dan menyimpannya sebagai `NAME-passphrase`, bersama key-nya atau tidak sama sekali. Bila `NAME-passphrase` sudah dipakai, komando berhenti sebelum bertanya (`SECRET_EXISTS`). Lewat pipe tanpa opsi itu, key OpenSSH disimpan dengan peringatan; key PEM lama yang terenkripsi ditolak.
+- Key yang diketik di command line (`credential key add NAME "$(cat key)"`) ditolak dengan `SECRET_IN_ARGS`, tanpa mengulangnya: key itu sudah ada di riwayat shell Anda, jadi hapus dari sana.
+- Agen AI tidak pernah memberikan teks private key, juga tidak lewat pipe (berbeda dengan `credential password add`, yang menerima nilai buatan program lewat pipe): agen mendapat `NEEDS_PERSON` dan meminta Anda menjalankan perintahnya sendiri.
+
+Form tambah server di menu menawarkan **A key I paste** di samping **A key file**: form itu menambahkan key dengan namanya sendiri (`SERVER-key`), lalu server dengan `--key`, lalu mengujinya.
 
 `komando credential key remove NAME` mengeluarkan key dari daftar key komando; perintah menolak selama server masih memakainya (`KEY_IN_USE`). `--delete-file` juga menghapus key itu sendiri, tetapi hanya untuk key yang dibuat komando (menghapus record tersegel; key yang ditambahkan dengan `credential key add` tetap di disk). Key seperti itu tidak punya salinan, jadi di terminal Anda mengetik nama key; agen AI atau script menambahkan `--allow-dangerous` setelah seseorang setuju.
 

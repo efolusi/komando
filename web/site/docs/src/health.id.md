@@ -27,6 +27,7 @@ field berikut:
 | `reboot_required`, `reboot_packages` | reboot dibutuhkan, dan untuk package mana (Debian dan Ubuntu; `kernel` bila needrestart melihat kernel yang lebih baru dari yang berjalan); di dnf/yum dari `needs-restarting -r` |
 | `services_need_restart` | service yang menjalankan kode lama, dari `needrestart` (atau `needs-restarting -s` di dnf/yum); `null` tanpa keduanya, atau tanpa sudo |
 | `sudo_nopasswd`, `login_user` | user yang dipakai login, dan apakah sudo bekerja tanpa kata sandi: pemeriksaan yang sama dengan `komando test` |
+| `key_exchange` | pertukaran key SSH yang dipakai koneksi: `protocol` (`ssh`), `name`, `post_quantum`, dan `hint` berisi yang perlu diubah di server bila belum pasca-kuantum ([Standar keamanan](security-standards.md#post-quantum)); tidak ada lewat WinRM |
 | `disks` | setiap file system sungguhan: `mount`, `device`, `size_mb`, `used_mb`, `avail_mb`, dan `used_pct` |
 | `docker` | `installed`, `version`, `daemon_reachable`, `server_version`, `swarm` (perannya: manager, worker, none), `containers_running` |
 | `pm2` | aplikasi Node.js yang dijalankan PM2, di luar container: `daemon_users` (setiap user yang menjalankan PM2), `apps` milik user login (`name`, `status`, `pid`, `restarts`, `cpu_pct`, `memory_mb`), `other_users` |
@@ -113,10 +114,10 @@ Pemeriksaan yang punya perintah sendiri tidak ada di tabel di atas:
 |-------------|----------|
 | port yang mendengarkan | `komando host ssh exec TARGET --sudo --read-only -- ss -tlnp` |
 | sebuah nama di DNS | `komando host ssh exec TARGET -- getent hosts NAME` |
-| sebuah URL menjawab | `komando host ssh exec TARGET -- curl -sS -o /dev/null -w '%{http_code}\n' URL` |
+| sebuah URL menjawab | `komando host ssh exec TARGET -c "curl -sS -o /dev/null -w '%{http_code}\n' URL"` |
 | service, unit yang gagal | `komando snippet exec svc-list TARGET` |
 | satu service | `komando snippet exec svc-status TARGET --var unit=nginx` |
-| kesalahan di journal | `komando host ssh exec TARGET --sudo -- journalctl --no-pager -p err --since '1h ago'` |
+| kesalahan di journal | `komando host ssh exec TARGET --sudo -c "journalctl --no-pager -p err --since '1h ago'"` |
 | update yang menunggu | `komando snippet exec pkg-upgradable TARGET` |
 | update keamanan | `komando snippet exec pkg-security TARGET` |
 | container | `komando snippet exec docker-ps TARGET` |
@@ -134,7 +135,7 @@ lihat:
 
 ```bash
 komando host ssh exec @web -- nc -z -w 5 10.0.0.5 5432    # bisakah tiap server membuka koneksi TCP?
-komando host ssh exec web1 -- curl -sS -o /dev/null -w '%{http_code}\n' https://example.com
+komando host ssh exec web1 -c "curl -sS -o /dev/null -w '%{http_code}\n' https://example.com"
 komando host ssh exec web1 --sudo --read-only -- ss -tlnp  # PROTO ... ADDRESS PROCESS
 komando host ssh exec web1 -- getent hosts api.example.com
 komando host ssh exec web1 -- dig +short MX example.com   # MX, TXT, CNAME, NS ... (butuh dig di server)

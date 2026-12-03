@@ -98,7 +98,8 @@ Script atau aplikasi memeriksa `meta.contract` terhadap nomor yang menjadi acuan
 ```bash
 komando schema exec                      # setiap flag exec, bisa dibaca mesin
 komando schema secret.show               # sebuah perintah menurut ID-nya, seperti nama di JSON
-komando schema                           # juga setiap exit code dan kode error
+komando schema --compact host            # satu baris per perintah dari satu grup (tanpa grup: semuanya, sekitar 130 KB)
+komando schema                           # semuanya, juga setiap exit code dan kode kesalahan (sekitar 600 KB)
 ```
 
 Setiap perintah di `komando schema` punya `kind` (`read`, `change`, atau `depends`) dan daftar `confirm` dari tabel aturan komando: lebih dulu tingkat yang selalu dimilikinya, lalu setiap tingkat yang hanya kadang dicapainya, dengan flag yang ditambahkan agen atau script dan kapan, misalnya `[{"tier":"change"},{"tier":"dangerous","flag":"--allow-dangerous","when":"with --remove-home"}]`. Tingkatnya adalah `read`, `change`, `dangerous` (`--allow-dangerous`), `safety` (`--yes`), dan `person` (tanpa flag: seseorang di terminal yang menjalankannya). Perubahan di server atau conn yang dilindungi juga butuh jawaban ya; targetnya yang menentukan, jadi tidak dicantumkan. Lihat [Apa yang butuh jawaban ya](safety.md#what-needs-a-yes).
