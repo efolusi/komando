@@ -66,8 +66,9 @@ const MARK_PATH = readFileSync(join(HERE, 'brand', 'komando.svg'), 'utf8').match
 const LOGO = `<svg class="site-logo" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="${MARK_PATH}"/></svg>`;
 const brand = h(React.Fragment, null, raw('span', LOGO, { className: 'site-logo-wrap' }), 'Komando');
 
-// the icons site.js swaps in when marketing.js changes a button's state; the theme button holds its two icons itself
-const SWAP_ICONS = ['menu', 'x', 'play', 'pause'];
+// the icons site.js swaps in when marketing.js changes the Marquee pause button's state; the menu button and the theme
+// button hold their own icons (SiteHeader draws the menu and close glyphs both, and the theme button its two)
+const SWAP_ICONS = ['play', 'pause'];
 
 // Meridian's plain theme button (guidelines/theming.md, Plain HTML sites): two choices, light and dark. marketing.js wires
 // it and the CSS shows the icon of data-theme-shown. The React ThemeToggle marks itself data-ef-react and marketing.js
@@ -117,12 +118,11 @@ function languageSwitch(c, switchHref) {
 function header(c, root, home, switchHref) {
   const lang = c.meta.lang;
   const links = c.shell.nav.map((l) => ({ href: target(l, root, home, lang), label: l.label, 'data-nav': l.id }));
-  const actions = h(React.Fragment, null,
-    themeToggle(lang),
-    h('a', { className: 'ef-btn ef-btn--primary ef-btn--md', href: target({ section: 'install' }, root, home, lang) }, c.shell.install));
+  // the theme button has its own prop (Meridian 2.11.0): the bar shows it, and the phone menu draws it in its Settings group
+  const actions = h('a', { className: 'ef-btn ef-btn--primary ef-btn--md', href: target({ section: 'install' }, root, home, lang) }, c.shell.install);
   let html = renderToStaticMarkup(h(SiteHeader, {
     brand, brandHref: home ? './' : `${root}${BASE[lang]}index.html`, brandLabel: c.shell.brandLabel, links, actions,
-    languageSwitch: languageSwitch(c, switchHref), labels: { skip: c.shell.skip },
+    languageSwitch: languageSwitch(c, switchHref), themeToggle: themeToggle(lang), labels: { skip: c.shell.skip },
     lang, skipHref: '#top',
   }));
   // SiteHeader names its menu panel with React's useId; give it a stable name
@@ -311,12 +311,12 @@ ${footer(c, root, true, twin)}
 }
 
 /**
- * The not-found page (rows W43 and W68). It is Meridian 2.6.0's shared 404.html (MD110, guidelines/frameworks.md "A 404
+ * The not-found page (rows W43 and W68). It is Meridian's shared 404.html (MD110, guidelines/frameworks.md "A 404
  * page on a static site"), both languages in it as the shared file has them: the mark, the product name in the title and
  * the home links are the things changed. The page's own language comes first (h1), the other second (h2). One language
  * alone is not used: Meridian's grid is two columns from 880 px, so a single section sits off centre (found in W68).
  * Cloudflare serves it for any unknown address, at any depth, and takes the nearest 404.html up the path, so /id/... gets
- * id/404.html. Every address in it is therefore from the site's root. It holds one stylesheet, no script, no <style>
+ * id/404.html. Every address in it is therefore from the site's root. It holds two stylesheets (styles.css and, since Meridian 2.8.0, not-found.css), no script, no <style>
  * and no style attribute, and follows the system's light or dark (a saved theme needs the theme script).
  */
 export function renderNotFound(c = en) {
@@ -341,6 +341,7 @@ export function renderNotFound(c = en) {
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/meridian/styles.css">
+<link rel="stylesheet" href="/assets/meridian/not-found.css">
 <!-- built by web/site/build.mjs from content/; edit the source, not this file. Shape: Meridian 404.html (MD110) -->
 </head>
 <body>
@@ -365,7 +366,7 @@ function copyMeridian() {
   const out = join(HERE, 'assets', 'meridian');
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
-  for (const f of ['styles.css', 'components.css', 'landing.css', 'tokens']) cpSync(join(pkg, f), join(out, f), { recursive: true });
+  for (const f of ['styles.css', 'components.css', 'landing.css', 'not-found.css', 'tokens']) cpSync(join(pkg, f), join(out, f), { recursive: true });
   cpSync(join(pkg, 'assets', 'fonts'), join(out, 'assets', 'fonts'), { recursive: true });
   mkdirSync(join(out, 'browser'));
   for (const f of ['theme-init.js', 'theme.js', 'marketing.js']) cpSync(join(pkg, 'browser', f), join(out, 'browser', f));
