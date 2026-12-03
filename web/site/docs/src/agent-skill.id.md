@@ -39,6 +39,8 @@ Saat agen menambahkan `--yes`, `--allow-dangerous`, atau `--reveal`, komando mem
 
 Beberapa perintah hanya dijalankan orang, di terminalnya sendiri: `credential password add` dan `credential token add` untuk agen, `config vault keychain`, `config vault passphrase`, menyiapkan `config approval-code`, dan mengganti host key yang di-pin dengan `host ssh trust --reset`. Agen menerima `NEEDS_PERSON` dan meminta Anda menjalankannya.
 
+Agen tidak pernah memberikan teks private key, juga tidak lewat pipe: `komando credential key add NAME` tanpa file Anda sendiri yang menjalankannya, dan agen menerima `NEEDS_PERSON`.
+
 Selengkapnya di [Keamanan](safety.md#seatbelts-for-ai-agents).
 
 ## Yang tidak didapat agen

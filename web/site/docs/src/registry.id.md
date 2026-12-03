@@ -157,6 +157,8 @@ myorg/api:1.4.2
 
 Tag atau repository yang tidak ada adalah "not found" (exit 3), dan pesan menyebut apa yang ada: `mirror/busybox:latest not found; tags: stable`.
 
+Registry lewat https yang menyajikan layer-nya dari storage lewat http polos (registry:2 dengan MinIO http) tidak diikuti ke sana: komando tidak meninggalkan https setelah sebuah permintaan berjalan di atasnya. `image show` tetap mencetak isi manifest, dengan peringatan bahwa tanggal build, label, dan platform tidak ada beserta alasannya; `image copy` berhenti dengan `REGISTRY_STORAGE_DENIED`. Sajikan storage itu lewat https, atau biarkan registry menyajikan layer-nya sendiri (registry:2: `storage.redirect.disable: true`; Harbor: `storage_service.redirect.disable`). Jawaban lain yang meninggalkan https (layanan token, proxy di depan registry) menghentikan perintah dengan `REGISTRY_ERROR`.
+
 `list` menampilkan paling banyak 1000 entri (`--limit` mengubahnya). Daftar yang terpotong punya `"truncated": true` di JSON dan baris `(the first 1000 tags in shop/api; there are more: raise -n)` di terminal.
 
 Nama mengikuti aturan OCI: repository berupa huruf kecil, angka, `.`, `_`, `-`, dan `/` di antara bagian (`shop/api`); tag paling banyak 128 huruf, angka, `.`, `_`, dan `-`; digest adalah `sha256:` dan 64 digit heksadesimal. Selain itu ditolak dengan `USAGE` sebelum komando mengirim permintaan.

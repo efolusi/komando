@@ -32,7 +32,7 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, contoh pesan
 | `CHMOD_FAILED` | 5 | cannot set mode … on …: …; the file was not changed | server SFTP ini tidak mengizinkan pengaturan mode file, dan file barunya lebih terbuka daripada yang diminta; bila server punya shell dan sudo, coba lagi dengan --sudo |
 | `CODE_WRONG` | 2 | that code does not match; nothing was changed | periksa jam ponsel dan jalankan lagi |
 | `COMMAND_FAILED` | 5 | exit code … | baca output kesalahan (stderr) untuk alasannya |
-| `COMMAND_NOT_FOUND` | 3 | no command … | jalankan `komando schema --compact` untuk melihat setiap perintah |
+| `COMMAND_NOT_FOUND` | 3 | no command … | jalankan `komando --help` untuk daftar grup, atau `komando schema --compact cluster` untuk perintah satu grup |
 | `CONFIRM_REQUIRED` | 6 | deleting group … takes … entries out of it | periksa dengan --dry-run, tanyakan kepada pengguna; setelah mereka setuju, jalankan lagi dengan --yes (komando lalu bertanya kepada mereka di jendela di layar mereka) |
 | `CONNECTION_LOST` | 4 | the connection to … was lost before the command started…; it did not run | periksa tautan dengan `komando test …`, lalu jalankan lagi |
 | `CONNECTION_REFUSED` | 4 | the server refused the connection: nothing listens on that port | periksa bahwa sshd berjalan di server dan mendengarkan port ini: `komando host ssh show …` |
@@ -168,6 +168,7 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, contoh pesan
 | `REGISTRY_AUTH` | 4 | the registry refused to list its repositories: … | login boleh membaca image tetapi tidak membuat daftar semua repositori: sebut satu dengan `komando registry oci image list NAME REPO`; selain itu periksa user di URL conn dan --credential-nya |
 | `REGISTRY_ERROR` | 5 | the registry did not say the image's digest | jalankan lagi; bila terus gagal, registry mungkin tidak mendukung format image ini |
 | `REGISTRY_RATE_LIMIT` | 5 | the registry turned the request down: too many requests (Docker Hub's pull limit) | registry membatasi jumlah permintaan yang diterimanya (Docker Hub: pull per 6 jam, lebih sedikit tanpa login); tunggu dan jalankan lagi |
+| `REGISTRY_STORAGE_DENIED` | 5 | the registry sends a layer on to storage over plain http, which komando does not follow: … | sajikan storage itu lewat https, atau biarkan registry menyajikan layer-nya sendiri (registry:2: storage.redirect.disable: true; Harbor: storage_service.redirect.disable); lalu periksa dengan `komando registry oci image show NAME IMAGE` |
 | `REGISTRY_TLS` | 4 | the registry's TLS certificate is for another name: … | pakai nama host yang dituju sertifikat di URL conn; dengan --via, server di jalur yang mencari nama itu (/etc/hosts miliknya berlaku) |
 | `REGISTRY_UNSUPPORTED` | 5 | … has no list of every repository | sebut repositorinya: `komando registry oci image list NAME REPO` (di Docker Hub, nginx berarti library/nginx) |
 | `RELEASE_SIGNATURE_INVALID` | 2 | komando … is not signed with the komando project's key; nothing was changed | jangan instal dengan cara lain, mungkin ada yang mengganti file rilis: laporkan secara privat di …/security, dan periksa lagi nanti dengan `komando update --dry-run` |
@@ -212,7 +213,7 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, contoh pesan
 | `SESSION_STOP_FAILED` | 5 | …: session … was not stopped (exit …): … | proses yang dimulai dengan --sudo dihentikan lewat sudo sebagai user yang sama; bila sudo meminta kata sandi di sana, beri server kata sandi sudo-nya: `komando host ssh edit TARGET --sudo-credential NAME` |
 | `SESSION_WAIT_TIMEOUT` | 7 | session … on … still running after … | proses masih berjalan: `komando host ssh exec … --attach … --offset …` membaca lanjutannya |
 | `SFTP_UNAVAILABLE` | 4 | sftp: … | aktifkan subsistem sftp di sshd_config |
-| `SHARED_FOLDER_CONFLICT` | 8 | … can be changed by …, not only by root and the SSH user: as root, komando does not write … there (that user could swap it for a link while root writes) | tulis sebagai … sebagai gantinya, misalnya `komando host ssh exec TARGET --sudo-user … --stdin-file FILE -- sh -c 'cat > "$0"' …` |
+| `SHARED_FOLDER_CONFLICT` | 8 | … can be changed by …, not only by root and the SSH user: as root, komando does not write … there (that user could swap it for a link while root writes) | tulis sebagai … sebagai gantinya, misalnya `komando host ssh exec TARGET --sudo-user … --stdin-file FILE -c …` |
 | `SHELL_IDLE_TIMEOUT` | 7 | the shell on … ended after … with no input and no output | sambung lagi (ssh -t HOST komando host ssh shell …); jalankan pekerjaan panjang dalam sesi: `komando host ssh exec … -- COMMAND` terus berjalan di sana saat koneksi putus |
 | `SHORTER_SCRIPT_REQUIRED` | 6 |  | pecah menjadi bagian lebih pendek (hint menyebut perintah untuk skrip, SQL, atau file) atau minta pengguna menjalankannya di terminalnya sendiri; misalnya `komando host ssh exec TARGET --script FILE` untuk skrip |
 | `SIZE_CONFLICT` | 8 | --size said … bytes, and stdin sent …; nothing was put into place | kirim seluruh file lagi: `komando copy - DESTINATION --size N` |

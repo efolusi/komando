@@ -39,6 +39,8 @@ When an agent adds `--yes`, `--allow-dangerous` or `--reveal`, komando opens a w
 
 Some commands only a person runs, at their own terminal: `credential password add` and `credential token add` for an agent, `config vault keychain`, `config vault passphrase`, setting up `config approval-code`, and replacing a pinned host key with `host ssh trust --reset`. The agent gets `NEEDS_PERSON` and asks you to run it.
 
+An agent never gives the text of a private key, also not in a pipe: `komando credential key add NAME` without a file is yours to run, and the agent gets `NEEDS_PERSON`.
+
 More in [Safety](safety.md#seatbelts-for-ai-agents).
 
 ## What an agent does not get

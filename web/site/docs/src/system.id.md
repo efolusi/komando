@@ -55,7 +55,7 @@ komando snippet exec docker-logs web1 --var container=api --var limit=50
 Setiap pembacaan log yang lain lewat `host ssh exec`, dengan opsi milik toolnya sendiri:
 
 ```bash
-komando host ssh exec web1 --sudo -- journalctl --no-pager -u nginx --since '30m ago' -p err
+komando host ssh exec web1 --sudo -c "journalctl --no-pager -u nginx --since '30m ago' -p err"
 komando host ssh exec @web --sudo -- tail -n 50 /var/log/nginx/error.log
 komando host ssh exec web1 -- docker logs --since 10m --timestamps api
 ```
@@ -159,7 +159,7 @@ komando host ssh exec web1 -- getent passwd                   # NAME:x:UID:GID:c
 komando host ssh exec web1 --sudo -- useradd --create-home --shell /bin/bash alice
 komando host ssh exec web1 --sudo -- usermod --append --groups sudo alice   # wheel di RHEL dan Alpine
 komando host ssh exec web1 --sudo -- usermod --lock --expiredate 1 alice    # key SSH juga berhenti berfungsi
-komando host ssh exec web1 --sudo -- usermod --unlock --expiredate '' alice
+komando host ssh exec web1 --sudo -c "usermod --unlock --expiredate '' alice"
 komando host ssh exec web1 --sudo --dry-run -- userdel --remove alice
 ```
 
@@ -202,7 +202,7 @@ Setiap langkah adalah sebuah perintah; orang dan agen AI mengetik perintah yang 
 ```bash
 # sebuah service bermasalah
 komando snippet exec svc-list web1                   # apa yang rusak?
-komando host ssh exec web1 --sudo -- journalctl --no-pager -u nginx --since '30m ago'
+komando host ssh exec web1 --sudo -c "journalctl --no-pager -u nginx --since '30m ago'"
 komando host ssh exec web1 --sudo --dry-run -- sed -i.bak 's/A/B/' /etc/nginx/nginx.conf
 komando host ssh exec web1 --sudo --dry-run -- systemctl restart nginx
 komando host ssh exec web1 --sudo -- systemctl restart nginx

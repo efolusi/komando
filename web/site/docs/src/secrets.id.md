@@ -103,7 +103,7 @@ komando credential key show deploy --reveal > deploy.key     # private key dari 
 - **Agen AI tidak pernah mendapat nilai atau private key**, bahkan dengan jawaban ya dari Anda: komando menolak dengan `REVEAL_NEEDS_TERMINAL` dan tidak membuka jendela. Agen memakai `credential:NAME` dalam sebuah perintah. Key lewat `ssh-gate` (aplikasi iPhone dan iPad) juga ditolak.
 - Dry run tidak menampilkan nilai dan tidak bertanya kepada siapa pun.
 - Setiap nilai yang ditampilkan masuk ke audit log, sebagai `credential.password.reveal`, `credential.token.reveal`, atau `credential.key.reveal`, dengan cara Anda mengizinkannya (`via`: `terminal` atau `window`) dan program yang memulai komando (`started_from`); setiap penolakan juga masuk ke sana, dengan nama secret atau key-nya. Nilainya tidak pernah.
-- `credential key show --reveal` hanya mencetak key yang dibuat komando (`credential key create`), yang disimpannya di store tersegel; untuk key yang ditambahkan dari file, komando menyebut file itu.
+- `credential key show --reveal` hanya mencetak key yang disimpan komando di store tersegelnya (dibuat dengan `credential key create`, atau ditempel atau dikirim lewat pipe dengan `credential key add NAME`); untuk key yang ditambahkan dari file, komando menyebut file itu.
 
 ## Mengganti nama dan menghapus
 
@@ -139,22 +139,23 @@ komando mengeluarkan `KOMANDO_VAULT_PASS` dan variabel unlock password manager d
 
 ## Untuk agen AI
 
-Agen tidak pernah melihat nilai: output menampilkan `[credential:NAME]` atau `[hidden]`.
+Tidak ada perintah yang menampilkan nilai tersimpan kepada agen: output menampilkan `[credential:NAME]` atau `[hidden]`. Penyembunyian itu upaya terbaik, bukan tembok (lihat [Batasan](#limits)): komando menyembunyikan nilai tersimpan sebagaimana nilai itu ditulis, juga yang di-encode base64 atau URL, dan nilai yang juga ada di server atau tabel yang bisa dibaca agen bisa muncul kembali dalam bentuk lain. Agar nilai tidak sampai ke agen, jauhkan dari server tempat agen bekerja, sebut kolom data pribadi di `mask_columns`, dan batasi hak user database.
 
 | Agen ingin | Agen menjalankan | Atau mendapat |
 |---|---|---|
 | menyimpan kata sandi yang diketahui pengguna | meminta pengguna menjalankan `komando credential password add NAME` | `NEEDS_PERSON` |
 | menyimpan token yang dibuat sebuah program | `echo "$TOKEN" \| komando credential token add NAME` atau `--from-env VAR` | |
+| menambahkan SSH key | `komando credential key add NAME FILE` untuk file key; untuk teks key, meminta pengguna menjalankan `komando credential key add NAME` dan menempelnya | `NEEDS_PERSON`, juga lewat pipe |
 | melihat pratinjau perubahan | perintah yang sama dengan `--dry-run` | `meta.would_be_blocked` menyebut apa yang dibutuhkan eksekusi sungguhan |
 | memakai secret | `credential:NAME` di sebuah flag | `SECRET_DESTINATION`: seseorang mengizinkan ke mana secret itu pergi |
 | mengganti nama, menghapus | `credential password rename`, `credential password remove` | |
 | membaca nilai | bertanya kepada pengguna (`credential password show --reveal`, `credential key show --reveal`) | `REVEAL_NEEDS_TERMINAL`, `NEEDS_PERSON` |
 
-Agen tidak pernah meminta kata sandi di chat: hint menyebut perintah yang dijalankan pengguna di terminalnya sendiri.
+Agen tidak pernah meminta kata sandi di chat: hint menyebut perintah yang dijalankan pengguna di terminalnya sendiri. Teks private key tidak melewati agen, bahkan lewat pipe, berbeda dengan token: agen akan mengirimnya dari konteksnya sendiri (lalu key itu ada di transkrip) atau dari file (lalu `credential key add NAME FILE` yang menambahkan file itu).
 
 ## Batasan
 
-- Menyembunyikan nilai di output server adalah upaya terbaik (lihat [Keamanan](safety.md#limits)).
+- Menyembunyikan nilai di output server adalah upaya terbaik (lihat [Keamanan](safety.md#limits)); nilai yang tidak boleh pernah dilihat agen tempatnya di luar server dan tabel yang bisa dibacanya.
 - Nilai vault yang berupa kata umum (seperti `shared`) disembunyikan di mana pun kata itu muncul, termasuk di catatan komando sendiri. Itu sisi yang aman: nilainya tidak pernah tampil. `credential password add`, `import`, `vpn KIND add`, dan `doctor` memperingatkan nilai yang hanya berisi huruf dan lebih pendek dari 10 karakter, atau kata sandi yang umum; pakai nilai yang lebih panjang, atau tambahkan angka atau simbol.
 - Secret dari password manager (`vault:`, `op://` ...) dibaca saat dibutuhkan dan tidak pernah disimpan, jadi manager itu wajib bisa dijangkau setiap kali.
 - Vault yang key-nya ada di keychain hanya terbuka di tempat keychain itu tidak terkunci. Folder yang disalin hanya membuka secret-nya dengan passphrase (lihat [Pindah ke komputer lain](import.md#copy-the-folder-everything-with-passwords)).
