@@ -1,4 +1,4 @@
-// The site's own browser script: the menu and Marquee icons, the Copy buttons and the guide's folding page list.
+// The site's own browser script: the Marquee pause icons, the Copy buttons and the guide's folding page list.
 // The theme button, the header menu and the Marquee pause are Meridian's plain browser/marketing.js (loaded before
 // this file); it also sets data-theme on <html> to light or dark and never removes it.
 
@@ -14,8 +14,8 @@ const LABELS = {
 };
 
 // marketing.js changes the state attribute of these buttons; the icon follows it. The icons are the <template>s of the footer.
+// The header menu button is not here: SiteHeader draws both of its glyphs and the CSS shows the one of the state.
 const ICON_BUTTONS = [
-  { selector: '.ef-site-header__menu', attribute: 'aria-expanded', icon: (value) => (value === 'true' ? 'x' : 'menu') },
   { selector: '.ef-marquee__pause', attribute: 'aria-pressed', icon: (value) => (value === 'true' ? 'play' : 'pause') },
 ];
 

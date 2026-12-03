@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@efolusi/meridian':
-        specifier: 2.6.0
-        version: 2.6.0(react-dom@18.3.1(react@18.3.1))(react-is@19.3.1)(react@18.3.1)(redux@5.0.1)
+        specifier: 2.11.0
+        version: 2.11.0(react-dom@18.3.1(react@18.3.1))(react-is@19.3.1)(react@18.3.1)(redux@5.0.1)
       react:
         specifier: 18.3.1
         version: 18.3.1
@@ -20,8 +20,8 @@ importers:
 
 packages:
 
-  '@efolusi/meridian@2.6.0':
-    resolution: {integrity: sha512-kdIS1a4YcnPXClojKC06R+wepQe2mES8ziPF9zplMMH1Sz3ZWZUA1hjCUkAk3YMcbcI8v1/GeArQaiOXjRut4Q==}
+  '@efolusi/meridian@2.11.0':
+    resolution: {integrity: sha512-lwr1wnxEdiY+EBJz7f4Ud+O1UP5tgjy1tsl7GaqTfkNn6p1Gb7NiNkOXfnxM7lDERcPdd+vBiUfDZzwx2W1muA==}
     peerDependencies:
       react: '>=18'
       react-dom: '>=18'
@@ -210,7 +210,7 @@ packages:
 
 snapshots:
 
-  '@efolusi/meridian@2.6.0(react-dom@18.3.1(react@18.3.1))(react-is@19.3.1)(react@18.3.1)(redux@5.0.1)':
+  '@efolusi/meridian@2.11.0(react-dom@18.3.1(react@18.3.1))(react-is@19.3.1)(react@18.3.1)(redux@5.0.1)':
     dependencies:
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)

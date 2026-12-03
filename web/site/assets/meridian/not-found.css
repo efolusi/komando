@@ -1,0 +1,31 @@
+/* Meridian not-found layer (MD110, moved out of tokens/base.css by MD210) - OPT-IN: only the 404 page loads it.
+ *
+ * The markup is the root 404.html, which products copy. Plain HTML, no script and no style attribute, so a strict
+ * CSP lets it render. It needs two stylesheets, in this order: styles.css (the tokens and base rules), then this
+ * file. One mark, the status code, then the same message in English and Indonesian side by side, stacked on a
+ * phone. The link is drawn like a primary Button because the static stylesheet does not carry the component CSS.
+ *
+ * Why a file of its own: tokens/base.css is inlined as critical CSS by apps that use the library, and the 404
+ * rules (about 2 KB) are read by no page except the 404. The rules sit in @layer meridian, as they did in
+ * base.css, so a product's own unlayered rule still wins and the page cascades as before.
+ *
+ *   <link rel="stylesheet" href="/styles.css">
+ *   <link rel="stylesheet" href="/not-found.css">
+ *   or, from the npm package:  @import "@efolusi/meridian/not-found.css";
+ */
+@layer meridian{
+.ef-notfound{box-sizing:border-box;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-4);padding:var(--space-16) var(--space-6);text-align:center}
+.ef-notfound__mark{display:block;width:40px;height:40px}
+.ef-notfound__code{margin:0;font-family:var(--font-mono);font-size:var(--text-sm);color:var(--text-muted)}
+.ef-notfound__langs{display:grid;gap:var(--space-8);width:100%;max-width:56rem;margin-block-start:var(--space-4)}
+.ef-notfound__lang{display:flex;flex-direction:column;align-items:center;gap:var(--space-4)}
+.ef-notfound .ef-page-title{font-size:var(--text-3xl)}
+.ef-notfound__lang p{margin:0;max-width:34ch;font-size:var(--text-lg);line-height:var(--leading-relaxed);color:var(--text-secondary)}
+.ef-notfound__lang+.ef-notfound__lang{padding-block-start:var(--space-8);border-block-start:1px solid var(--border-default)}
+.ef-notfound__home{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:var(--tap-min);margin-block-start:var(--space-2);padding:0 var(--space-5);border:1px solid var(--accent-edge);border-radius:var(--press-radius,var(--radius-sm));background:var(--accent);color:var(--accent-contrast);font-family:var(--font-sans);font-size:var(--text-md);font-weight:var(--weight-semibold);line-height:var(--leading-normal);text-decoration:none;white-space:nowrap;transition:background var(--dur-fast) var(--ease-enter)}
+@media (prefers-reduced-motion:no-preference){.ef-notfound__home{transition:background var(--dur-fast) var(--ease-enter),transform var(--dur-fast) var(--ease-enter)}}
+@media (hover:hover){.ef-notfound__home:hover{background:var(--accent-hover);text-decoration:none}}
+.ef-notfound__home:active{background:var(--accent-active);transform:scale(var(--motion-press))}
+.ef-notfound__home:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+@media (min-width:880px){.ef-notfound__langs{grid-auto-flow:column;grid-auto-columns:1fr;gap:var(--space-8)}.ef-notfound__lang+.ef-notfound__lang{padding-block-start:0;padding-inline-start:var(--space-8);border-block-start:0;border-inline-start:1px solid var(--border-default)}}
+}

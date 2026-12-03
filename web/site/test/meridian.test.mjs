@@ -25,9 +25,9 @@ function pagesIn(dir, out = []) {
 }
 const pages = pagesIn('.');
 
-test('the package is pinned to exactly 2.6.0 and only that version is excluded from the release age', () => {
-  assert.equal(JSON.parse(read('package.json')).dependencies['@efolusi/meridian'], '2.6.0');
-  assert.match(read('pnpm-workspace.yaml'), /^minimumReleaseAgeExclude:\n {2}- '@efolusi\/meridian@2\.6\.0'\n$/);
+test('the package is pinned to exactly 2.11.0 and only that version is excluded from the release age', () => {
+  assert.equal(JSON.parse(read('package.json')).dependencies['@efolusi/meridian'], '2.11.0');
+  assert.match(read('pnpm-workspace.yaml'), /^minimumReleaseAgeExclude:\n {2}- '@efolusi\/meridian@2\.11\.0'\n$/);
 });
 
 test('every generator and every committed page sets data-shape="pill" on the html element', () => {

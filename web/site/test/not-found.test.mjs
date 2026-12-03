@@ -50,9 +50,9 @@ test('every local address in a not-found page starts at the root, so it works at
   }
 });
 
-test('the not-found pages hold one stylesheet, no script, no style and no em dash (a strict CSP renders them)', () => {
+test('the not-found pages hold two stylesheets (styles.css and not-found.css), no script, no style and no em dash (a strict CSP renders them)', () => {
   for (const lang of Object.keys(pages)) {
-    assert.equal(notFound[lang].match(/<link rel="stylesheet"/g).length, 1, `${lang}: one stylesheet`);
+    assert.equal(notFound[lang].match(/<link rel="stylesheet"/g).length, 2, `${lang}: two stylesheets`);
     assert.ok(!/<script/.test(notFound[lang]), `${lang}: script`);
     assert.ok(!/<style|\sstyle="/.test(notFound[lang]), `${lang}: inline style`);
     assert.ok(!notFound[lang].includes('—'), `${lang}: em dash`);
