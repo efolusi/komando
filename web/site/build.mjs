@@ -47,7 +47,9 @@ const DRAFTS_ON = JSON.parse(readFileSync(join(HERE, 'content', 'drafts', 'confi
 
 /** A drawn app screen. Indonesian swaps in its screen-reader description and the lines home.id.mjs names. */
 function screen(name, c) {
-  let html = readFileSync(join(HERE, 'content', 'screens', `${name}.html`), 'utf8').trim();
+  // {{mark}} is the product mark (three chevrons, brand/komando.svg), the same path the header draws, in the text colour
+  let html = readFileSync(join(HERE, 'content', 'screens', `${name}.html`), 'utf8').trim()
+    .replaceAll('{{mark}}', () => `<svg class="kc" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="${MARK_PATH}"/></svg>`);
   const over = c.screens?.[name];
   if (!over) return html;
   html = html.replace(/aria-label="[^"]*"/, () => `aria-label="${over.label}"`);
