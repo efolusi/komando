@@ -85,9 +85,16 @@ Setelah update, jalankan `komando agent skill install` lagi (tanpa `sudo`), agar
 
 Diinstal dengan `sudo` dan baris instal? Update dengan cara yang sama, dengan baris instal rilis yang Anda inginkan: `curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/sgnd/komando/v0.23.0/install.sh | sudo KOMANDO_VERSION=v0.23.0 sh`. Tanpa `sudo`, installer tidak bisa menulis di sana, menaruh versi baru di `~/.local/bin`, dan terminal mungkin tetap menjalankan yang lama. `komando version` menunjukkan mana yang berjalan.
 
+## Update ke v0.23.1
+
+v0.23.1 memperbaiki `host ssh exec` di satu server Linux atau Unix: sejak v0.18.0, run dalam sesi bisa mengembalikan output yang kosong atau terpotong, dengan exit code-nya dan tanpa peringatan, saat output itu masih ditulis. Sekarang komando menunggu sampai 20 detik lagi untuk server yang lambat, dan bila output masih bisa bertambah, komando menyebutnya dalam peringatan (`meta.warnings` di JSON) beserta baris `--attach ID --offset N` yang membaca sisanya. Versi ini tidak menghapus atau mengganti nama perintah, flag, kode kesalahan, field JSON, atau exit code, dan tidak memindahkan store, jadi `komando update v0.23.0` mengembalikannya. Yang baru: field `partial` di log audit, pada run yang outputnya mungkin masih bertambah.
+
+- **Script dan agen AI Anda:** `next_from` sekarang juga datang dengan exit 0, di samping peringatan itu: baca exit code lebih dulu. Run yang meninggalkan proses yang memegang output di grup proses lain (`setsid server &`) baru kembali setelah sekitar 23 detik, bukan 3. Jalankan `komando agent skill install` (tanpa `sudo`) agar agen AI Anda mendapat skill versi ini.
+- **Output dari v0.18.0 sampai v0.23.0:** komando tidak bisa mengetahui run mana yang terpotong. Bila output itu penting, jalankan lagi perintahnya.
+
 ## Update ke v0.23.0
 
-v0.23.0 menghentikan lebih banyak baris yang merusak. Program yang seluruhnya berasal dari variabel atau keluaran perintah, dengan argumen panggilan yang merusak (`$RM -rf /srv/data`), berhenti pada aturan baru `unknown-program`, dan baris merusak di belakang `busybox`, `toybox`, `rtk`, `taskset`, `chrt`, atau `caffeinate` berhenti sama seperti tanpa program itu. Simulasi apt (`apt-get -s upgrade` dan ejaan lainnya) berjalan tanpa flag dalam bentuk yang dikenal aturan `pkg-implicit-remove`. Versi ini tidak menghapus atau mengganti nama perintah, flag, kode error, field JSON, atau exit code dan tidak memindahkan store, jadi `komando update v0.22.0` mengembalikannya.
+v0.23.0 menghentikan lebih banyak baris yang merusak. Program yang seluruhnya berasal dari variabel atau keluaran perintah, dengan argumen panggilan yang merusak (`$RM -rf /srv/data`), berhenti pada aturan baru `unknown-program`, dan baris merusak di belakang `busybox`, `toybox`, `rtk`, `taskset`, `chrt`, atau `caffeinate` berhenti sama seperti tanpa program itu. Simulasi apt (`apt-get -s upgrade` dan ejaan lainnya) berjalan tanpa flag dalam bentuk yang dikenal aturan `pkg-implicit-remove`. Versi ini tidak menghapus atau mengganti nama perintah, flag, kode kesalahan, field JSON, atau exit code dan tidak memindahkan store, jadi `komando update v0.22.0` mengembalikannya.
 
 - **Script dan agen AI Anda:** script yang menjalankan baris seperti itu menambahkan `--allow-dangerous` setelah seseorang setuju; untuk agen AI, flag itu membuka jendela di layar Anda. `komando policy check -- LINE` menyebut apa yang dihadapi sebuah baris sebelum Anda menjalankannya.
 - **`VAULT_LOCKED`:** hint-nya memakai kata-kata baru; kode dan exit code tetap.
