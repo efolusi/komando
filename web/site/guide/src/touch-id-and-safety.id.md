@@ -2,7 +2,7 @@ Komando dibuat supaya Anda tidak bisa mengubah server tanpa sengaja. Membaca sel
 
 ## Allow changes
 
-Halaman yang bisa mengubah sesuatu (Services, Updates, Containers, tab Query database, tab Keys cache, dan agen) punya satu kotak: ☐ **Allow changes**.
+Halaman yang bisa mengubah sesuatu (tab Query database dan agen) punya satu kotak: ☐ **Allow changes**. Services, Updates, Containers, dan Keys milik cache akan punya satu bila perubahannya sudah ada di aplikasi. {coming:held-screens}
 
 - Selama kotak itu mati, tombol yang mengubah sesuatu diredupkan, dengan "Tick Allow changes first". Database menolak perubahan apa pun, bahkan yang Anda ketik sendiri.
 - Saat dicentang, halaman menjelaskan apa yang terjadi selanjutnya, misalnya "Allow changes is on: every change asks before it runs."
@@ -18,7 +18,7 @@ komando menghentikan perintah berisiko dan Komando bertanya kepada Anda, dengan 
 
 - "This changes data", dengan **Allow Writes**, saat query akan mengubah database sementara ☐ Allow changes mati.
 - "This target is protected", dengan **Run Anyway**.
-- "This command looks destructive", untuk perintah yang bisa merusak, misalnya menghapus package yang dibutuhkan server.
+- "This command looks destructive", untuk perintah yang menurut aturan komando bersifat merusak, dengan **Allow Once**.
 
 Setiap pertanyaan menunjukkan perintah persisnya dan menyebut satu flag yang ditambahkan oleh jawaban ya Anda (`--write`, `--yes`, atau `--allow-dangerous`). Jawaban ya Anda hanya berlaku untuk satu perintah itu; perintah berikutnya bertanya lagi. **Cancel** selalu tidak menjalankan apa pun.
 

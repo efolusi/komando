@@ -31,13 +31,13 @@ Type it under **Log in with**, on the **Password** tab, in **Set a new password*
 
 Every server and connection has the same menu in four places: its row's ⋯, a right-click on the row, its tab, and the ⋯ on its page. The menu has five groups, always in this order:
 
-1. Its own actions, by kind: **Open Terminal** and **Files** for a server, **Query** for a database, **Keys** for a cache, **Files** for storage, **Peek Messages** for a queue, **Images** for a registry, **Workloads** and **Events** for a cluster.
+1. Its own actions, by kind: **Open Terminal** and **Files** for a server, **Query** (and **Open SQL Shell** for an SQL database) for a database, **Files** for storage, **Peek Messages** for a queue, **Images** for a registry, **Connect** or **Disconnect** for a VPN. A cache's **Keys** and a cluster's **Workloads** and **Events** are left out: they are not in the app yet. {coming:held-screens}
 2. **Test Connection**.
 3. **Run Recipe** › and **New Forward…**. See [Recipes](guide:recipes) and [Port forwarding](guide:port-forwarding).
-4. **Copy Name**, **Copy Address** and **Show SSH Command**. A copy is always [one clean line](guide:touch-id-and-safety#copy-gives-one-clean-line).
+4. **Copy Name** and **Copy Address**. A copy is always [one clean line](guide:touch-id-and-safety#copy-gives-one-clean-line).
 5. **Edit Host…** (or **Edit…**) and **Remove Host…** (or **Remove…**).
 
-Each page also has one main button for its kind, such as **Open Terminal**, **Browse Files**, **Peek Messages**, **Show Images** or **Show Workloads**.
+Each page also has one main button for its kind, such as **Open Terminal**, **Browse Files**, **Peek Messages** or **Show Images**.
 
 ## Protect a target
 

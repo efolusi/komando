@@ -1,4 +1,4 @@
-Tab **Logs** membaca apa yang dicatat server selama berjalan: system journal-nya, log satu service, atau sebuah file log. Anda bisa membaca baris terakhir, atau mengikuti baris baru saat masuk.
+Tab **Logs** membaca apa yang dicatat server selama berjalan: system journal-nya, log satu service, atau sebuah file log. Anda bisa membaca baris terakhir. Mengikuti baris baru saat masuk belum ada di aplikasi. {coming:held-screens}
 
 ## Baca log
 
@@ -15,9 +15,7 @@ Setiap baris menampilkan waktu, program yang menulisnya, dan teksnya. Peringatan
 
 ## Ikuti baris baru
 
-Nyalakan **Follow**. Komando membaca yang Anda minta, lalu terus menambah baris baru di bawah saat server menulisnya. Status bar menulis "Following" dan jumlah baris yang ditampung. Aplikasi menyimpan 5.000 baris terakhir.
-
-Mematikan **Follow**, meninggalkan tab, atau memilih sumber lain akan menghentikannya. **Reload** (⌘R) membaca ulang.
+Mengikuti belum ada di aplikasi: status bar menulis "Follow: Belum ada di komando versi ini." Klik **Refresh** (⌘R) untuk membaca ulang, atau ikuti log lewat command line (lihat di bawah).
 
 ## "Cut short"
 
@@ -25,9 +23,8 @@ Bila server punya lebih banyak baris daripada yang Anda minta, status bar member
 
 ## Bila ada yang salah
 
-- Membaca butuh root: sebagian log hanya bisa dibaca administrator server. Banner lalu menawarkan **Read With sudo**, yang membaca ulang sumber itu lewat `sudo` di server.
-- Hanya entri milik Anda yang tampil: banner kuning memberi tahu, dengan **Read With sudo** yang sama.
-- komando gagal: banner merah dengan pesan dan sarannya, dan **Try Again**.
+- Hanya sebagian log yang tampil: banner kuning menulis "You see only what this login user may read. The log may hold more.", dengan **Read with sudo**. Tombol ini membaca ulang sumber itu lewat `sudo` di server.
+- komando gagal: banner merah dengan pesan dan sarannya, dan **Try Again**. Bila log butuh root, banner juga punya **Read with sudo**.
 
 ## Di command line
 
