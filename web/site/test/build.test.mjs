@@ -181,6 +181,18 @@ test('the header mark and the favicon are the system komando mark, and the K-car
   assert.ok((home.match(/<svg class="site-logo"/g) ?? []).length >= 2, 'the home page shows the mark in the header and in the flow');
 });
 
+test('the app windows drawn on the page carry the system mark, the same path as the header, and no K-caret', () => {
+  for (const page of [home, renderHome(id)]) {
+    const marks = page.match(/<svg class="kc"[^>]*>.*?<\/svg>/g) ?? [];
+    assert.ok(marks.length >= 2, 'the Home window and the Upgrade sheet each draw the mark');
+    for (const m of marks) {
+      assert.ok(m.includes(MARK_PATH), 'a drawn app mark is not the system mark');
+      assert.match(m, /viewBox="0 0 64 64"/);
+    }
+    assert.doesNotMatch(page, /6090ff|1659ff|kcg|M70\.5 31/i, 'the K-caret is still drawn on the page');
+  }
+});
+
 // W19, C277: light and dark only; the vendored copy is Meridian v2.11.0.
 test('the theme switch has two choices in both languages, and the vendored copy is 2.11.0', () => {
   for (const page of [home, renderHome(id), shell.header]) {
