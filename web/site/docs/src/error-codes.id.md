@@ -186,7 +186,7 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, contoh pesan
 | `REVEAL_NEEDS_PERSON` | 6 | --reveal needs the user's yes | nilai tetap [hidden] di dry run; jalankan tanpa --dry-run untuk bertanya kepada pengguna di jendela di layar mereka |
 | `REVEAL_NEEDS_TERMINAL` | 6 | --reveal only works for a person at a terminal | minta seseorang menjalankan `komando … … --reveal` di terminal; untuk memakai secret dalam perintah, rujuk (credential:…) saja |
 | `REVISION_NOT_FOUND` | 3 | no earlier revision to go back to | lihat revisi dengan `komando cluster kubernetes raw NAME -- rollout history TYPE/NAME` |
-| `REVOKE_FAILED` | 5 | the key could not be removed from a server's authorized_keys | jalankan lagi; untuk melihat file: `komando host ssh exec TARGET --read-only -- cat ~/.ssh/authorized_keys` |
+| `REVOKE_FAILED` | 5 | the key could not be removed from a server's authorized_keys | jalankan lagi; untuk melihat file: `komando host ssh exec TARGET --read-only -- 'cat ~/.ssh/authorized_keys'` |
 | `ROLLOUT_FAILED` | 5 | pods stuck for … | lihat sebabnya dengan `komando cluster kubernetes raw NAME -- describe …`; `-- rollout undo` kembali ke sebelumnya |
 | `ROLLOUT_TIMEOUT` | 7 | not rolled out after …: … | lihat sebabnya dengan `komando cluster kubernetes raw NAME -- describe …`; `-- rollout undo` kembali ke sebelumnya |
 | `RULE_NOT_FOUND` | 3 | no rule named … | lihat setiap aturan dan id-nya dengan `komando policy list` |
@@ -203,7 +203,7 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, contoh pesan
 | `SELF_NOT_FOUND` | 1 | cannot find the komando program that is running: … | jalankan komando dengan path lengkapnya, misalnya /usr/local/bin/komando update |
 | `SENSITIVE_FILE` | 6 | … is …, not … | pakai database sendiri; data komando hanya dibaca lewat perintah komando (`komando list`, `komando credential list`) |
 | `SESSION_BUSY` | 8 | session … on … is still running | hentikan dulu dengan `komando host ssh exec TARGET --attach ID --stop`, lalu hapus setelah selesai |
-| `SESSION_FOLDER_DENIED` | 5 | …: ~/.komando or its sessions folder is a link, a file, not the login user's, or others can write it | periksa dengan `komando host ssh exec TARGET -- ls -ld ~/.komando ~/.komando/sessions`: masing-masing wajib folder biasa milik user login yang hanya ia yang boleh menulis (chmod 700) |
+| `SESSION_FOLDER_DENIED` | 5 | …: ~/.komando or its sessions folder is a link, a file, not the login user's, or others can write it | periksa dengan `komando host ssh exec TARGET -- 'ls -ld ~/.komando ~/.komando/sessions'`: masing-masing wajib folder biasa milik user login yang hanya ia yang boleh menulis (chmod 700) |
 | `SESSION_FOLDER_MISSING` | 3 | no session … on … | periksa ID dan servernya: sesi dihapus setelah pemulainya membacanya sampai akhir, atau setelah 7 hari; `komando audit list` menampilkan exec yang memulainya |
 | `SESSION_PROCESS_MISSING` | 3 | session … on … is not running: its process ended, or its PID belongs to another process now | `komando host ssh exec TARGET --attach ID` membaca bagaimana sesi berakhir; `komando host ssh exec TARGET --attach ID --remove` menghapusnya |
 | `SESSION_RECORD_MISSING` | 3 | session … on … was not started from this computer | hanya komputer yang memulai jalannya yang bisa menghentikannya: jalankan `komando host ssh exec TARGET --attach ID --stop` di sana; `komando audit list` di sana menampilkan exec yang memulainya |
