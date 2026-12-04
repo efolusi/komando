@@ -1,4 +1,4 @@
-Copy files between this Mac and a server, and see each copy finish. Today Files opens for one server at a time. A bigger Files place, with copying between two servers, is coming. {coming:files-place}
+Copy files between this Mac and a server, or from one server to another, and see each copy finish.
 
 ## Open Files
 
@@ -17,8 +17,6 @@ A tab opens with this Mac on the left and the server on the right, each with its
 3. The copy shows under **Transfers**: which way, the file, a progress bar, and how much is left. A finished copy says **Done**.
 
 **Clear Finished** empties the list.
-
-Whole folders cannot be copied from Files yet; the app says "Folders: use komando copy -r". {coming:files-place}
 
 ## Edit a file on the server
 
@@ -40,7 +38,7 @@ The same ⋯ holds **New Folder…** (on the server), **Show web-1 Only** and **
 
 ## Copy between two servers
 
-Copying from one server to another, through this Mac, is coming with the new Files place. {coming:server-to-server} Today, download the file to this Mac, then open the other server's Files and upload it.
+Pick a server on each side and copy across: komando copies the file from one server to the other, through this Mac, and saves nothing here. **Only copy changed files** works when this Mac is one side.
 
 ## On the command line
 

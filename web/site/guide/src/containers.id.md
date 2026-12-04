@@ -1,4 +1,4 @@
-> Tab Containers saat ini hanya membaca. Me-restart, menghentikan, dan menjalankan container belum ada di aplikasi.
+> Tab Containers saat ini hanya membaca. Me-restart, menghentikan, dan menjalankan container belum ada di aplikasi. {coming:held-screens}
 
 Server yang menjalankan Docker punya tab **Containers**. Tab ini menampilkan container, status dan log tiap container, dan memungkinkan Anda me-restart, menghentikan, atau menjalankan salah satunya. Server tanpa Docker tidak punya tab Containers.
 

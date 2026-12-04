@@ -2,7 +2,7 @@ Port forwarding makes something on a server reachable on this Mac. For example, 
 
 ## Start a forward
 
-1. Open **Port Forwarding** in the sidebar. With nothing open it says "No forwards open".
+1. Open **Port forwarding** in the sidebar. With nothing open it says "No forwards open".
 2. Click **New Forward** in the header.
 3. Under **Through**, pick a server, a database or a cache.
 4. For a database or a cache, it asks only for a **Local port**. Leave it empty and komando picks a free one.

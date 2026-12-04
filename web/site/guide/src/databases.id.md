@@ -3,16 +3,14 @@ Komando memungkinkan Anda membaca database tanpa risiko mengubahnya tanpa sengaj
 ## Membuka database
 
 1. Buka **Connections** di sidebar, klik chip **Databases**, lalu database-nya, misalnya `prod-db`. Database terbuka sebagai tab di **Overview**-nya.
-2. Overview punya pemeriksaan cepat yang tidak mengubah apa pun: **Info**, **Sizes**, **Activity**, dan **Locks**. **About this connection** punya **Test** (⇧⌘T).
+2. **About this connection** di Overview punya **Test** (⇧⌘T). Pemeriksaan cepat **Info**, **Sizes**, **Activity**, dan **Locks** belum ada di aplikasi. {coming:held-screens}
 3. Klik tab **Query**.
 
-{shot:databases/query|Tab Query pada prod-db: tabel di samping, editor query, dan hasilnya.}
+{shot:databases/query|Tab Query pada prod-db: editor query dan hasilnya.}
 
 ## Menjalankan query
 
-Tab Query menampilkan tabel di samping (**Filter tables** mencarikan satu tabel), editor query, dan hasil di bawahnya.
-
-Di samping, tabel dikelompokkan menurut schema-nya. Schema pertama terbuka; klik sebuah schema, atau tekan → dan ←, untuk membuka atau menutupnya. **Filter tables** hanya menyisakan schema yang cocok. Komando mengingat schema mana yang terbuka dan tabel yang Anda pilih, untuk tiap database. Klik sebuah tabel untuk melihat kolomnya; view tidak menampilkan kolom.
+Tab Query menampilkan editor query, dan hasil di bawahnya. Tabel di samping belum ada di aplikasi.
 
 1. Tulis query, misalnya `select * from orders limit 20`.
 2. Klik **Run** (⌘↩). Selama berjalan, **Run** berubah menjadi **Stop**.
@@ -22,8 +20,7 @@ Di samping, tabel dikelompokkan menurut schema-nya. Schema pertama terbuka; klik
 
 - Klik judul kolom untuk mengurutkan baris menurut kolom itu. Angka diurutkan menurut nilainya, dan nilai kosong (NULL) ditaruh paling akhir. Klik lagi untuk membalik urutannya. Baris yang Anda pilih tetap terpilih.
 - Seret tepi kolom untuk melebarkan atau menyempitkannya. Klik dua kali tepinya untuk menyesuaikan lebar kolom lagi. Komando mengingat lebarnya untuk tiap jenis hasil.
-- Seret garis di antara tabel, editor, dan hasil untuk memberi salah satunya ruang lebih. Komando juga mengingatnya.
-- Panah bulat di bawah daftar tabel membaca ulang tabel-tabelnya.
+- Seret garis di antara editor dan hasil untuk memberi salah satunya ruang lebih. Komando juga mengingatnya.
 
 ### Perubahan dimatikan
 
@@ -50,7 +47,7 @@ Jika Anda menjalankan perubahan saat kotak itu mati, komando menghentikannya dan
 
 ## MongoDB
 
-Database MongoDB bekerja dengan dokumen, bukan SQL. Tab Query-nya menampilkan daftar collection dan menerima perintah JSON; tidak ada SQL shell.
+Database MongoDB bekerja dengan dokumen, bukan SQL. Tab Query-nya menerima perintah JSON; tidak ada SQL shell.
 
 ## Jika ada masalah
 

@@ -1,4 +1,4 @@
-Salin file antara Mac ini dan sebuah server, dan lihat setiap salinan selesai. Saat ini Files terbuka untuk satu server sekaligus. Tempat Files yang lebih besar, dengan penyalinan antara dua server, akan hadir. {coming:files-place}
+Salin file antara Mac ini dan sebuah server, atau dari satu server ke server lain, dan lihat setiap salinan selesai.
 
 ## Buka Files
 
@@ -17,8 +17,6 @@ Sebuah tab terbuka dengan Mac ini di kiri dan server di kanan, masing-masing den
 3. Salinan tampil di bawah **Transfers**: arahnya, filenya, progress bar, dan sisa yang belum tersalin. Salinan yang selesai bertulis **Done**.
 
 **Clear Finished** mengosongkan daftar.
-
-Folder utuh belum bisa disalin dari Files; aplikasi menulis "Folders: use komando copy -r". {coming:files-place}
 
 ## Edit file di server
 
@@ -40,7 +38,7 @@ Tombol ⋯ yang sama berisi **New Folder…** (di server), **Show web-1 Only**, 
 
 ## Salin antara dua server
 
-Penyalinan dari satu server ke server lain, lewat Mac ini, akan hadir bersama tempat Files yang baru. {coming:server-to-server} Saat ini, download file ke Mac ini, lalu buka Files server lain dan upload file itu.
+Pilih server di tiap sisi lalu salin silang: komando menyalin file dari satu server ke server lain, lewat Mac ini, dan tidak menyimpan apa pun di sini. **Only copy changed files** hanya bisa dipakai bila Mac ini ada di salah satu sisi.
 
 ## Di command line
 

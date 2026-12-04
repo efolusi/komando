@@ -1,3 +1,5 @@
+> The Keys tab and the Info check are not in the app yet. Nothing on this page is on screen today, except the command line at the end. {coming:held-screens}
+
 A cache is a fast store of keys and values, such as Redis or Valkey. Komando lets you find a key, read it, and change it only on purpose.
 
 ## Find a key

@@ -63,7 +63,7 @@
 
 <h2 id="make-or-import-a-key">Buat atau impor key</h2>
 <p>Jika <b>Saved Key</b> menampilkan "No keys yet", komando belum punya key sendiri.</p>
-<ol class="g-list g-list--ol"><li>Buka <b>Keychain</b> di bawah <b>More</b> di sidebar.</li><li>Klik <b>New Key…</b>. Sheet "New SSH Key" terbuka.</li><li>Pilih <b>Make a New Key</b> lalu beri <b>Name</b>, misalnya <code>deploy</code>. <b>Ed25519 (recommended)</b> pendek dan kuat; pilih RSA hanya untuk server lama yang memintanya. Atau pilih <b>Import a Key File</b> lalu klik <b>Choose…</b> untuk memilih key yang sudah Anda punya; file-nya tetap di tempatnya.</li><li>Klik <b>Make Key</b> atau <b>Import Key</b>.</li></ol>
+<ol class="g-list g-list--ol"><li>Buka <b>Keychain</b> di bawah <b>More</b> di sidebar.</li><li>Klik <b>New Key…</b>. Sheet "New SSH Key" terbuka.</li><li>Pilih <b>Make a New Key</b> lalu beri <b>Name</b>, misalnya <code>deploy</code>. <b>Ed25519 (recommended)</b> pendek dan kuat; pilih RSA hanya untuk server lama yang memintanya. Atau pilih <b>Import a Key File</b> lalu klik <b>Choose…</b> untuk memilih key yang sudah Anda punya; file-nya tetap di tempatnya. Atau pilih <b>Paste a Key</b> lalu tempel teks key itu ke <b>Key</b>: komando menyimpannya tertutup, dan tidak ada file yang dibuat. Jika key yang diimpor atau ditempel punya passphrase, ketik di <b>Passphrase</b>.</li><li>Klik <b>Make Key</b> atau <b>Import Key</b>.</li></ol>
 <p>Sekarang New Host menawarkan key dengan nama ini di <b>Saved Key</b>.</p>
 <h2 id="put-a-key-on-a-server">Pasang key di server</h2>
 <p>Server menerima key setelah bagian publik key itu ada di <code>~/.ssh/authorized_keys</code> di server.</p>

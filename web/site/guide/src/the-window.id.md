@@ -2,7 +2,7 @@ Jendela Komando punya sidebar berisi tempat-tempat di kiri, tempat yang Anda pil
 
 ## Enam tempat
 
-Sidebar punya enam tempat: **Home**, **Hosts**, **Connections**, **Files**, **Port Forwarding**, dan **Recipes**. Tekan ⌘1 sampai ⌘6 untuk membukanya. **Jobs**, **Keychain**, dan **Audit Log** ada di bawah **More**: tekan ⌥⌘1, ⌥⌘2, dan ⌥⌘3.
+Sidebar punya enam tempat: **Home**, **Hosts**, **Connections**, **Files**, **Port forwarding**, dan **Recipes**. Tekan ⌘1 sampai ⌘6 untuk membukanya. **Keychain** dan **Audit Log** ada di bawah **More**: tekan ⌥⌘1 dan ⌥⌘2.
 
 **Files** menampilkan Mac ini di samping satu server atau satu koneksi storage. Buka dari sidebar, dari **Files** di menu server, atau tekan ⌘K lalu ketik nama server ("Open Files on web-1"). Selama file sedang disalin, Files menampilkan angka kecil di sidebar: berapa penyalinan yang sedang berjalan. Lihat [File dan menyalin antar-server](guide:files).
 

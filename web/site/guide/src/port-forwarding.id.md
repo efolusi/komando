@@ -2,7 +2,7 @@ Port forwarding membuat sesuatu di server bisa dijangkau dari Mac ini. Misalnya,
 
 ## Memulai forward
 
-1. Buka **Port Forwarding** di sidebar. Jika belum ada yang terbuka, halaman menulis "No forwards open".
+1. Buka **Port forwarding** di sidebar. Jika belum ada yang terbuka, halaman menulis "No forwards open".
 2. Klik **New Forward** di header.
 3. Di **Through**, pilih server, database, atau cache.
 4. Untuk database atau cache, hanya **Local port** yang ditanyakan. Biarkan kosong dan komando memilih port yang bebas.
