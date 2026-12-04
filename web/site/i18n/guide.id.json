@@ -95,7 +95,7 @@
     },
     "held-screens": {
       "title": "Layar yang ditahan sampai komando punya perintahnya",
-      "what": "Services, Jobs, tab Keys dan pemeriksaan Info milik cache, pemeriksaan cepat database dan tabel di samping query-nya, pemeriksaan cluster, serta Start, Stop, dan Restart milik container.",
+      "what": "Services, Jobs, tab Keys dan pemeriksaan Info milik cache, pemeriksaan cepat database dan tabel di samping query-nya, pemeriksaan dan halaman pod serta deployment milik cluster, Start, Stop, dan Restart milik container, serta mengubah file server di Files.",
       "waits": "Aplikasi menahan layar ini di versi ini. Tiap layar masuk setelah komando punya perintah yang dijalankannya."
     },
     "phone-files": {

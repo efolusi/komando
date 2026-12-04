@@ -1,4 +1,4 @@
-Komando for iPhone and iPad is for when you are away from your desk: see what needs attention, fix it with Face ID, run quick checks, follow jobs and ask the agent. It is free, like the Mac app.
+Komando for iPhone and iPad is for when you are away from your desk: see what needs attention, fix it with Face ID, run quick checks and ask the agent. It is free, like the Mac app.
 
 The phone does not run komando itself. It talks to the machine where komando lives, over SSH: a server, or your Mac with Remote Login turned on.
 
@@ -27,10 +27,10 @@ With komando 0.15.0 and newer, the read key also stays off the network. It can r
 
 ### What works without Network checks
 
-- Home, Targets, Activity and Jobs.
-- **Right now** on a server: CPU, memory and disk.
-- The **Health** and **Disk** quick checks, in plain sentences. Health read this way does not list failed services: tap **Services** for those.
-- **Services** and **Test Connection**.
+- Home, Targets and Activity.
+- **Test Connection**.
+
+**Right now** on a server (CPU, memory and disk), the **Health** and **Disk** quick checks read this way, and the **Services** check are not in the app yet. {coming:held-screens}
 
 ### What needs Network checks
 
@@ -70,13 +70,13 @@ Home lists **Needs attention**, **Running now** and **Recent activity**, like th
 - A fix that acts on a server asks first. The dialog says "This runs:" and shows the exact komando command, each word as it will run, with any hidden character spelled out. Then Face ID.
 - A fix that needs komando's extra yes (`--yes` or `--allow-dangerous`), such as one on a protected target, has no **Fix** button on the phone. Do it in Komando on the Mac.
 - A fix that changes komando's own settings, such as Protect or Add Password, says to do it in Komando on the Mac.
-- **Running now** links to background jobs, with their state and log. **Stop Job** and **Remove Job** ask first, then Face ID.
+- **Running now** says how many background jobs are running. The Jobs screen, with each job's state and log and **Stop Job** and **Remove Job**, is not in the app yet. {coming:held-screens}
 - When Face ID is cancelled, or a change fails, the reason shows right under the button you tapped.
 - **All Activity**, and the **Activity** tab, open the audit log, with the **Changes**, **Failed** and **Agent** filters and **Check the Record**.
 
 ## Targets
 
-The **Targets** tab lists every target by family; **Find a target** searches. Touch and hold a target, or swipe its row, for **Test Connection** and Copy; a copy says "Copied". A server has quick checks such as **Disk** and **Services**, which only read. Queues have their own read-only checks.
+The **Targets** tab lists every target by family; **Find a target** searches. Touch and hold a target, or swipe its row, for **Test Connection** and Copy; a copy says "Copied". The quick checks of a target only read. A check whose komando command this version lacks, such as **Services** on a server, is left out, and the screen says "Not in this version of komando." {coming:held-screens} Queues have their own read-only checks.
 
 A very large answer, over 16 MB, is cut off so it does not fill the phone's memory. The screen says it was cut. Ask for less, such as fewer log lines, or read it on your Mac.
 
@@ -94,7 +94,7 @@ Settings has the komando machine's address and version, **Forget This Computer**
 
 ### Notifications
 
-Turn on **Notify Me** in Settings to hear when a background job finishes or a forward stops, while the app is open. A notification names the server and what happened, such as "A job on backup-1 finished.". It never shows the command. When the lock screen hides previews (**Show Previews** in the iPhone's Settings › Notifications), it says only "Open Komando to see what changed."
+Turn on **Notify Me** in Settings to hear when a forward stops, while the app is open. A notification names where it happened and what happened. It never shows a command. The notice for a finished background job comes with the Jobs screen. {coming:held-screens} When the lock screen hides previews (**Show Previews** in the iPhone's Settings › Notifications), it says only "Open Komando to see what changed."
 
 ### Bring your inventory over
 
@@ -108,7 +108,7 @@ To take it off the phone again, tap **Remove Imported Inventory** in Settings. I
 
 ## iPad
 
-On iPad, the tabs become a sidebar, with **Jobs** in it, and Targets shows the list beside the chosen target. Drag the edge of the Targets list to make it wider or narrower; the iPad remembers the width. With a keyboard: ⌘1 to ⌘4 open the places, ⌘R refreshes, ⌘F finds a target, and ⌘N starts a new conversation with the agent.
+On iPad, the tabs become a sidebar, and Targets shows the list beside the chosen target. Drag the edge of the Targets list to make it wider or narrower; the iPad remembers the width. With a keyboard: ⌘1 to ⌘5 open the places, ⌘R refreshes, ⌘F finds a target, and ⌘N starts a new conversation with the agent.
 
 ## What stays on the Mac
 

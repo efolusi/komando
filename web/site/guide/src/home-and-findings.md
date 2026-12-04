@@ -35,9 +35,9 @@ Click **View all** in Needs attention, or choose **Go** › **All Findings**. Th
 
 A card for servers with security updates waiting is coming to Home. {coming:home-updates} Today, open a server's [Updates](guide:updates) tab.
 
-## After komando updates to 0.15.0
+## After an update from an older komando
 
-komando 0.15.0 checks forwards, VPN connections and server logins more strictly. The ones an older komando started count as ended after the update.
+Since komando 0.15.0, a forward, a VPN connection and a server login are also known by when they started. The ones a komando older than 0.15.0 started count as ended after you update across that version.
 
 Once, after the update, Home shows a note at the top: "komando was updated. Forwards, VPN connections and server logins started before the update have ended. Start them again where you need them." Close it with ✕. On iPhone and iPad the note names the komando computer.
 
@@ -69,7 +69,7 @@ After the update, start your forwards and VPN connections again where you need t
 
 The old connections may still run in the background. A new VPN connection to the same network can then fail. Restart your Mac, or quit the old `komando` and `openconnect` processes in Activity Monitor, then connect again.
 
-This happens only once, for the update to 0.15.0. Later updates keep running connections.
+This happens only once, when you update across 0.15.0. Later updates keep running connections.
 
 ## On the command line
 

@@ -1,4 +1,4 @@
-Komando untuk iPhone dan iPad dipakai saat Anda jauh dari meja: lihat apa yang perlu perhatian, perbaiki dengan Face ID, jalankan pemeriksaan cepat, ikuti job, dan bertanya ke agen. Aplikasinya gratis, seperti aplikasi Mac.
+Komando untuk iPhone dan iPad dipakai saat Anda jauh dari meja: lihat apa yang perlu perhatian, perbaiki dengan Face ID, jalankan pemeriksaan cepat, dan bertanya ke agen. Aplikasinya gratis, seperti aplikasi Mac.
 
 Ponsel tidak menjalankan komando sendiri. Ponsel berbicara dengan mesin tempat komando berada, lewat SSH: sebuah server, atau Mac Anda dengan Remote Login menyala.
 
@@ -27,10 +27,10 @@ Dengan komando 0.15.0 dan yang lebih baru, read key juga dijauhkan dari jaringan
 
 ### Yang berjalan tanpa Network checks
 
-- Home, Targets, Activity, dan Jobs.
-- **Right now** di server: CPU, memori, dan disk.
-- Pemeriksaan cepat **Health** dan **Disk**, dalam kalimat biasa. Health yang dibaca dengan cara ini tidak menampilkan service yang gagal: ketuk **Services** untuk itu.
-- **Services** dan **Test Connection**.
+- Home, Targets, dan Activity.
+- **Test Connection**.
+
+**Right now** di server (CPU, memori, dan disk), pemeriksaan cepat **Health** dan **Disk** yang dibaca dengan cara ini, dan pemeriksaan **Services** belum ada di aplikasi. {coming:held-screens}
 
 ### Yang butuh Network checks
 
@@ -70,13 +70,13 @@ Home menampilkan **Needs attention**, **Running now**, dan **Recent activity**, 
 - Perbaikan yang bertindak di server bertanya dulu. Dialognya menulis "This runs:" dan menampilkan perintah komando yang persis, setiap kata seperti yang akan dijalankan, dengan karakter tersembunyi ditulis lengkap. Lalu Face ID.
 - Perbaikan yang butuh persetujuan tambahan komando (`--yes` atau `--allow-dangerous`), misalnya di target yang dilindungi, tidak punya tombol **Fix** di ponsel. Lakukan di Komando di Mac.
 - Perbaikan yang mengubah pengaturan komando sendiri, misalnya Protect atau Add Password, meminta Anda melakukannya di Komando di Mac.
-- **Running now** menautkan ke background job, dengan status dan log-nya. **Stop Job** dan **Remove Job** bertanya dulu, lalu Face ID.
+- **Running now** menyebut berapa background job yang sedang berjalan. Layar Jobs, dengan status dan log tiap job serta **Stop Job** dan **Remove Job**, belum ada di aplikasi. {coming:held-screens}
 - Saat Face ID dibatalkan, atau perubahan gagal, alasannya tampil tepat di bawah tombol yang Anda ketuk.
 - **All Activity**, dan tab **Activity**, membuka audit log, dengan filter **Changes**, **Failed**, dan **Agent**, serta **Check the Record**.
 
 ## Targets
 
-Tab **Targets** menampilkan setiap target per kelompok; **Find a target** mencari. Sentuh dan tahan sebuah target, atau geser barisnya, untuk **Test Connection** dan Copy; salinan bertulis "Copied". Server punya pemeriksaan cepat seperti **Disk** dan **Services**, yang hanya membaca. Queue punya pemeriksaan hanya-baca sendiri.
+Tab **Targets** menampilkan setiap target per kelompok; **Find a target** mencari. Sentuh dan tahan sebuah target, atau geser barisnya, untuk **Test Connection** dan Copy; salinan bertulis "Copied". Pemeriksaan cepat sebuah target hanya membaca. Pemeriksaan yang perintah komando-nya belum ada di versi ini, seperti **Services** di server, dilewati, dan layar menulis "Belum ada di komando versi ini." {coming:held-screens} Queue punya pemeriksaan hanya-baca sendiri.
 
 Jawaban yang sangat besar, di atas 16 MB, dipotong supaya tidak memenuhi memori ponsel. Layar memberi tahu bahwa jawaban itu dipotong. Minta lebih sedikit, misalnya lebih sedikit baris log, atau baca di Mac Anda.
 
@@ -94,7 +94,7 @@ Settings berisi alamat dan versi mesin komando, **Forget This Computer** (**Forg
 
 ### Notifikasi
 
-Nyalakan **Notify Me** di Settings untuk diberi tahu saat background job selesai atau forward berhenti, selama aplikasi terbuka. Notifikasi menyebut server dan kejadiannya, misalnya "A job on backup-1 finished.". Notifikasi tidak pernah menampilkan perintah. Saat lock screen menyembunyikan pratinjau (**Show Previews** di Settings › Notifications pada iPhone), notifikasi hanya menulis "Open Komando to see what changed."
+Nyalakan **Notify Me** di Settings untuk diberi tahu saat forward berhenti, selama aplikasi terbuka. Notifikasi menyebut di mana kejadiannya dan apa yang terjadi. Notifikasi tidak pernah menampilkan perintah. Pemberitahuan background job yang selesai hadir bersama layar Jobs. {coming:held-screens} Saat lock screen menyembunyikan pratinjau (**Show Previews** di Settings › Notifications pada iPhone), notifikasi hanya menulis "Open Komando to see what changed."
 
 ### Bawa inventaris Anda
 
@@ -108,7 +108,7 @@ Untuk menghapusnya lagi dari ponsel, ketuk **Remove Imported Inventory** di Sett
 
 ## iPad
 
-Di iPad, tab menjadi sidebar, dengan **Jobs** di dalamnya, dan Targets menampilkan daftar di samping target yang dipilih. Seret tepi daftar Targets untuk membuatnya lebih lebar atau lebih sempit; iPad mengingat lebarnya. Dengan keyboard: ⌘1 sampai ⌘4 membuka tiap tempat, ⌘R refresh, ⌘F mencari target, dan ⌘N memulai percakapan baru dengan agen.
+Di iPad, tab menjadi sidebar, dan Targets menampilkan daftar di samping target yang dipilih. Seret tepi daftar Targets untuk membuatnya lebih lebar atau lebih sempit; iPad mengingat lebarnya. Dengan keyboard: ⌘1 sampai ⌘5 membuka tiap tempat, ⌘R refresh, ⌘F mencari target, dan ⌘N memulai percakapan baru dengan agen.
 
 ## Yang tetap di Mac
 
