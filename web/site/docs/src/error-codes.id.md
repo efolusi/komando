@@ -286,7 +286,7 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, contoh pesan
 | `VAULT_CHANGED` | 8 | …; nothing was changed | jalankan lagi |
 | `VAULT_DECRYPT` | 1 | …; nothing was lost | KOMANDO_VAULT_PASS bukan passphrase yang dipakai saat vault ini disimpan: atur yang benar (`komando doctor` menyebut mode vault mana yang dipakai) |
 | `VAULT_KEY` | 1 | password for … (…): … | pulihkan ~/.komando/store.key dari cadangan, atau pindahkan kembali key dengan `komando config vault keychain` di komputer yang keychain-nya menyimpannya; `komando doctor` memeriksa vault |
-| `VAULT_LOCKED` | 1 | password for … (…): … | orang yang mengatur passphrase mengekspor KOMANDO_VAULT_PASS di shell yang menjalankan komando (agen AI bertanya kepada pengguna; agen tidak pernah melihat passphrase) |
+| `VAULT_LOCKED` | 1 | password for … (…): … | seseorang menjalankannya di terminal yang tidak dipakai agen AI, dengan KOMANDO_VAULT_PASS diatur hanya di sana (tidak di profil shell, yang dibaca setiap shell, termasuk shell agen); agen AI meminta pengguna menjalankannya dan tidak pernah meminta passphrase |
 | `VERSION_NOT_FOUND` | 3 | komando … has no download for … | pilih versi lain dari …/releases |
 | `VIA_CYCLE` | 2 | server … is in its own --via path | --via menyebut server (atau VPN) di depan server ini, bukan server itu sendiri |
 | `VIA_NOT_FOUND` | 3 | no server or VPN named … | --via menerima nama server dan VPN; lihat dengan `komando list` |

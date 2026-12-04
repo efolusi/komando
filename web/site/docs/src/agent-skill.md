@@ -8,7 +8,7 @@
 komando agent skill install
 ```
 
-This connects your agent (Claude Code, Codex, Cursor or Gemini CLI) to komando. It sets up komando's skill and a guard for the agents you use. Passwords stay in komando's vault, and the agent never gets them from it.
+This connects your agent (Claude Code, Codex, Cursor or Gemini CLI) to komando. It sets up komando's skill and a guard for the agents you use. Passwords stay in komando's vault, and no komando command shows them to the agent.
 
 An agent finds komando in two ways:
 
@@ -47,7 +47,7 @@ More in [Safety](safety.md#seatbelts-for-ai-agents).
 
 - Vault values are never shown to an agent.
 - In output from servers, files and databases, komando hides the passwords, keys and tokens it recognises as `[hidden]`. You and your scripts see the real values. Masking is a best effort: a secret under an unusual name, or a very short one, can still get through. See the [limits](safety.md#limits) on the Safety page.
-- `credential password show --reveal` is for a person. An AI agent never can.
+- `credential password show --reveal` is for a person. komando never shows a value to an AI agent.
 - An agent cannot copy a file that is secret by its name (`.env`, private keys, `credentials`) to this computer.
 - When a command takes a local file, komando does not read `~/.komando`, private keys, credential stores or files that are secret by name for an agent.
 

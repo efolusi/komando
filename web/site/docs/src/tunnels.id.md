@@ -41,7 +41,7 @@ Jika diketik tanpa argumen di terminal, `komando host ssh tunnel start` menanyak
 komando host ssh tunnel start prod-db --port 15432     # pilih port sendiri
 ```
 
-Arahkan aplikasi ke alamat itu, dengan nama user dan kata sandi database. Kata sandinya ada di vault komando: di terminal, `komando credential password show prod-db-pass --reveal | pbcopy` menyalinnya (macOS; `xclip` di Linux) tanpa menampilkannya. Agen AI tidak pernah mendapatkannya; mereka memakai `komando database KIND query`. Tunnel berjalan di latar belakang sampai dihentikan dengan `komando host ssh tunnel stop`.
+Arahkan aplikasi ke alamat itu, dengan nama user dan kata sandi database. Kata sandinya ada di vault komando: di terminal, `komando credential password show prod-db-pass --reveal | pbcopy` menyalinnya (macOS; `xclip` di Linux) tanpa menampilkannya. komando tidak pernah menunjukkannya kepada agen AI; agen memakai `komando database KIND query`. Tunnel berjalan di latar belakang sampai dihentikan dengan `komando host ssh tunnel stop`.
 
 ## Forward port apa pun
 

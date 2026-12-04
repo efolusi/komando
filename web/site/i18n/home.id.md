@@ -32,7 +32,7 @@ The Indonesian copy of `index.html`, in its order. Each block names the English 
 ## One command (statement)
 
 - h2: Command line komando menggabungkan sesi SSH, klien database, redis-cli, dan lainnya dalam satu perintah.
-- line: Agen AI Anda mendapat jangkauan yang sama tanpa pernah melihat satu kata sandi pun.
+- line: Agen AI Anda mendapat jangkauan yang sama, dan tidak ada perintah komando yang menunjukkan satu kata sandi pun kepadanya.
 - note (English: "AI agents komando recognises by itself. For any other agent, set KOMANDO_AGENT=1", printed under the list of agents): komando mengenali agen AI di atas dengan sendirinya. Untuk agen lain, setel KOMANDO_AGENT=1.
 
 ## Inventory
@@ -53,7 +53,7 @@ The Indonesian copy of `index.html`, in its order. Each block names the English 
 ## Features
 
 - h2: komando menangani rahasia, output, dan riwayat dengan cara yang sama di setiap mesin.
-- card 1, "komando's keychain holds every secret": Keychain komando menyimpan setiap rahasia. Kata sandi tetap di keychain terenkripsi milik komando atau di password manager Anda sendiri. Agen yang dikenali komando mendapat hasilnya, tidak pernah rahasianya.
+- card 1, "komando's keychain holds every secret": Keychain komando menyimpan setiap rahasia. Kata sandi tetap di keychain terenkripsi milik komando atau di password manager Anda sendiri. Agen yang dikenali komando mendapat hasilnya dari komando, bukan rahasianya. Program yang berjalan sebagai user Anda tetap bisa membaca key keychain itu: lihat [Batasan](docs/settings/#limits).
 - card 2, "Every komando answer as text or JSON": Setiap jawaban komando dalam teks atau JSON. Orang membaca teks biasa. Skrip, job CI, dan agen menambahkan -o json dan mendapat jawaban yang sama sebagai data yang bisa diolah.
 - card 3, "An audit log of every command": Log audit untuk setiap perintah. (command: komando audit list)
 - card 4, "One komando binary, clients built in": Satu binary komando, klien sudah di dalamnya. Klien SSH, database, dan VPN-nya sendiri sudah terpasang, dalam satu file.

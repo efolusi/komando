@@ -8,7 +8,7 @@
 komando agent skill install
 ```
 
-Perintah ini menghubungkan agen (Claude Code, Codex, Cursor, atau Gemini CLI) ke komando. Perintah itu memasang skill komando dan guard untuk agen yang dipakai. Kata sandi tetap di vault komando, dan agen tidak pernah mendapatkannya dari sana.
+Perintah ini menghubungkan agen (Claude Code, Codex, Cursor, atau Gemini CLI) ke komando. Perintah itu memasang skill komando dan guard untuk agen yang dipakai. Kata sandi tetap di vault komando, dan tidak ada perintah komando yang menunjukkannya kepada agen.
 
 Agen menemukan komando lewat dua cara:
 
@@ -47,7 +47,7 @@ Selengkapnya di [Keamanan](safety.md#seatbelts-for-ai-agents).
 
 - Nilai di vault tidak pernah ditampilkan ke agen.
 - Di output dari server, file, dan database, komando menyembunyikan kata sandi, key, dan token yang dikenalinya sebagai `[hidden]`. Anda dan script melihat nilai sebenarnya. Penyamaran ini bersifat upaya terbaik: secret dengan nama tak lazim, atau yang sangat pendek, masih bisa lolos. Lihat [batasannya](safety.md#limits) di halaman Keamanan.
-- `credential password show --reveal` hanya untuk orang. Agen AI tidak pernah bisa.
+- `credential password show --reveal` hanya untuk orang. komando tidak pernah menunjukkan nilai kepada agen AI.
 - Agen tidak bisa menyalin file yang merupakan secret menurut namanya (`.env`, private key, `credentials`) ke komputer ini.
 - Saat perintah menerima file lokal, komando tidak membaca `~/.komando`, private key, credential store, atau file yang merupakan secret menurut namanya untuk agen.
 

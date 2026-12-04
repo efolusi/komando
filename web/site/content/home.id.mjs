@@ -75,7 +75,7 @@ export const targets = {
 
 export const oneCommand = {
   titleHtml: 'Command line komando menggabungkan sesi SSH, klien database, <span class="nw">redis-cli</span>, dan lainnya dalam satu perintah.',
-  ledeHtml: 'Agen AI Anda mendapat jangkauan yang sama tanpa pernah melihat <strong>satu kata sandi pun</strong>.',
+  ledeHtml: 'Agen AI Anda mendapat jangkauan yang sama, dan tidak ada perintah komando yang menunjukkan <strong>satu kata sandi pun</strong> kepadanya.',
   swapLabel: 'Alat yang Anda pakai sekarang dan baris komando yang mengerjakan hal yang sama',
   swap: [
     ['ssh', 'komando host ssh exec web-1 -- uptime'],
@@ -132,7 +132,7 @@ export const features = {
   titleHtml: 'komando menangani rahasia, output, dan riwayat <span class="site-muted">dengan cara yang sama di setiap mesin.</span>',
   cards: [
     { icon: 'key', screen: 'keychain', title: 'Keychain komando menyimpan setiap rahasia',
-      bodyHtml: 'Kata sandi tetap di keychain terenkripsi milik komando atau di password manager Anda sendiri. Agen yang dikenali komando mendapat hasilnya, tidak pernah rahasianya.' },
+      bodyHtml: 'Kata sandi tetap di keychain terenkripsi milik komando atau di password manager Anda sendiri. Agen yang dikenali komando mendapat hasilnya dari komando, bukan rahasianya. Program yang berjalan sebagai user Anda tetap bisa membaca key keychain itu: lihat <a href="docs/settings/#limits">Batasan</a>.' },
     { icon: 'code', screen: 'output', title: 'Setiap jawaban komando dalam teks atau JSON',
       bodyHtml: 'Orang membaca teks biasa. Skrip, job CI, dan agen menambahkan -o json dan mendapat jawaban yang sama sebagai data yang bisa diolah.' },
     { icon: 'file-text', screen: 'audit', title: 'Log audit untuk setiap perintah',

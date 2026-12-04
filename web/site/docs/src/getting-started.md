@@ -67,7 +67,7 @@ komando host ssh edit web1 --protected
 komando agent skill install
 ```
 
-This connects your agent (Claude Code, Codex, Cursor or Gemini CLI) to komando. Passwords stay in komando's vault, and the agent never gets them from it. Run it again after each `komando update`. [Agent skill](agent-skill.md) says what it sets up and what still asks you first.
+This connects your agent (Claude Code, Codex, Cursor or Gemini CLI) to komando. Passwords stay in komando's vault, and no komando command shows them to the agent. Run it again after each `komando update`. [Agent skill](agent-skill.md) says what it sets up and what still asks you first.
 
 ## Where to go next
 
