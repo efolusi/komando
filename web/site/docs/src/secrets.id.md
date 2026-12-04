@@ -100,7 +100,7 @@ komando credential key show deploy --reveal > deploy.key     # private key dari 
 
 - **Di terminal**, komando mencetak nilainya: Anda sendiri yang mengetik perintahnya.
 - **Dari program tanpa terminal**, seperti aplikasi Komando untuk Mac, komando lebih dulu bertanya kepada Anda di jendelanya sendiri, menyebut secret, perintah, dan program yang memulainya ("Started from: Komando"). Nilai ditampilkan hanya setelah **Allow once**; dengan `komando config approval-code` menyala, jendela juga meminta kode 6 digit. Desktop Linux atau BSD hanya mendapat jendela itu bersama kode persetujuan, dan tanpa layar perintah berhenti dengan `REVEAL_NEEDS_TERMINAL`: jalankan di terminal.
-- **Agen AI tidak pernah mendapat nilai atau private key**, bahkan dengan jawaban ya dari Anda: komando menolak dengan `REVEAL_NEEDS_TERMINAL` dan tidak membuka jendela. Agen memakai `credential:NAME` dalam sebuah perintah. Key lewat `ssh-gate` (aplikasi iPhone dan iPad) juga ditolak.
+- **komando tidak pernah menunjukkan nilai atau private key kepada agen AI**, bahkan dengan jawaban ya dari Anda: komando menolak dengan `REVEAL_NEEDS_TERMINAL` dan tidak membuka jendela. Agen memakai `credential:NAME` dalam sebuah perintah. Key lewat `ssh-gate` (aplikasi iPhone dan iPad) juga ditolak.
 - Dry run tidak menampilkan nilai dan tidak bertanya kepada siapa pun.
 - Setiap nilai yang ditampilkan masuk ke audit log, sebagai `credential.password.reveal`, `credential.token.reveal`, atau `credential.key.reveal`, dengan cara Anda mengizinkannya (`via`: `terminal` atau `window`) dan program yang memulai komando (`started_from`); setiap penolakan juga masuk ke sana, dengan nama secret atau key-nya. Nilainya tidak pernah.
 - `credential key show --reveal` hanya mencetak key yang disimpan komando di store tersegelnya (dibuat dengan `credential key create`, atau ditempel atau dikirim lewat pipe dengan `credential key add NAME`); untuk key yang ditambahkan dari file, komando menyebut file itu.
@@ -120,7 +120,7 @@ komando credential password remove old-pass other-old-pass                      
 
 ## Tempat penyimpanan, dan key-nya
 
-Secret disegel dengan AES-256-GCM di `~/.komando/store.db`. Key yang membukanya ada di keychain OS (keychain macOS, Secret Service Linux, Credential Manager Windows), atau di `~/.komando/store.key` bila tidak ada keychain, atau berasal dari passphrase di `KOMANDO_VAULT_PASS`.
+Secret disegel dengan AES-256-GCM di `~/.komando/store.db`. Key yang membukanya ada di keychain OS (keychain macOS, Secret Service Linux, Credential Manager Windows), atau di `~/.komando/store.key` bila tidak ada keychain, atau berasal dari passphrase di `KOMANDO_VAULT_PASS`. Keychain dan passphrase menjauhkan vault dari salinan `~/.komando` (`store.key` ikut terbawa bersamanya). Tidak satu pun menjauhkannya dari program yang berjalan sebagai user Anda, termasuk shell agen AI: lihat [Pengaturan dan file](settings.md#limits) untuk siapa yang bisa membaca key dan apa yang bisa Anda lakukan.
 
 ```bash
 komando doctor                       # mana dari ketiganya yang dipakai, dan peringatan apa pun
@@ -131,7 +131,7 @@ komando config vault passphrase --off      # kembali ke key acak di store.key (k
 komando config vault passphrase --dry-run
 ```
 
-komando memakai keychain dengan sendirinya hanya saat store baru membuat key-nya, dan untuk menyimpan hitungan perubahan store di samping key yang ada di sana. komando membiarkan keychain dengan `KOMANDO_KEYCHAIN=off` (CI, container, test), di tempat yang tidak punya tool keychain, dan di Mac yang user-nya tidak punya keychain default (`HOME` yang diubah): key lalu masuk ke `store.key`, dan `komando doctor` menyatakannya. komando tidak pernah membuat macOS menanyakan di mana menyimpannya. `KOMANDO_KEYCHAIN=off` milik agen AI tetap membiarkan komando membaca dan menaikkan hitungan perubahan: agen tidak bisa mematikan pemeriksaan salinan lama dengan cara itu. Agen juga tidak bisa mengarahkan komando ke keychain lain: path `KOMANDO_KEYCHAIN` miliknya (file keychain di Mac) tidak dipakai, jadi panggilannya menyimpan key dan hitungan di keychain login. Store yang key-nya ada di file keychain sendiri hanya dibuka oleh perintah Anda.
+komando memakai keychain dengan sendirinya hanya saat store baru membuat key-nya, dan untuk menyimpan hitungan perubahan store di samping key yang ada di sana. komando membiarkan keychain dengan `KOMANDO_KEYCHAIN=off` (CI, container, test), di tempat yang tidak punya tool keychain, dan di Mac yang user-nya tidak punya keychain default (`HOME` yang diubah): key lalu masuk ke `store.key`, dan `komando doctor` menyatakannya. komando tidak pernah membuat macOS menanyakan di mana menyimpannya. `KOMANDO_KEYCHAIN=off` milik agen AI tetap membiarkan komando membaca dan menaikkan hitungan perubahan: agen tidak bisa mematikan pemeriksaan salinan lama dengan cara itu. Agen juga tidak bisa mengarahkan komando ke keychain lain: path `KOMANDO_KEYCHAIN` miliknya (file keychain di Mac) tidak dipakai, jadi panggilannya menyimpan key dan hitungan di keychain login. komando membuka store yang key-nya ada di file keychain Anda sendiri hanya untuk perintah Anda, tidak pernah untuk perintah agen; program lain milik Anda tetap bisa membaca item di file itu selama file itu tidak terkunci.
 
 Perintah-perintah ini mengubah tempat key berada, jadi hanya orang di terminal yang menjalankannya (`NEEDS_PERSON` untuk agen AI atau script); `--dry-run` menampilkan pratinjaunya untuk siapa pun. `--off` mematikan sebuah pemeriksaan, jadi komando bertanya dulu; script menambahkan `--yes`. Detail: [Pengaturan dan file](settings.md#where-the-vaults-key-lives).
 
@@ -159,7 +159,7 @@ Agen tidak pernah meminta kata sandi di chat: hint menyebut perintah yang dijala
 - Nilai vault yang berupa kata umum (seperti `shared`) disembunyikan di mana pun kata itu muncul, termasuk di catatan komando sendiri. Itu sisi yang aman: nilainya tidak pernah tampil. `credential password add`, `import`, `vpn KIND add`, dan `doctor` memperingatkan nilai yang hanya berisi huruf dan lebih pendek dari 10 karakter, atau kata sandi yang umum; pakai nilai yang lebih panjang, atau tambahkan angka atau simbol.
 - Secret dari password manager (`vault:`, `op://` ...) dibaca saat dibutuhkan dan tidak pernah disimpan, jadi manager itu wajib bisa dijangkau setiap kali.
 - Vault yang key-nya ada di keychain hanya terbuka di tempat keychain itu tidak terkunci. Folder yang disalin hanya membuka secret-nya dengan passphrase (lihat [Pindah ke komputer lain](import.md#copy-the-folder-everything-with-passwords)).
-- Apa pun yang berjalan sebagai user Anda sendiri bisa menjangkau key-nya; lihat [Pengaturan dan file](settings.md#limits).
+- Program yang berjalan sebagai user Anda sendiri, termasuk shell agen AI, bisa membaca key di setiap platform; lihat [Pengaturan dan file](settings.md#limits) untuk caranya dan apa yang bisa Anda lakukan.
 
 ## Pemecahan masalah
 
@@ -171,7 +171,7 @@ Agen tidak pernah meminta kata sandi di chat: hint menyebut perintah yang dijala
 | `SECRET_EXISTS` (exit 8) | `credential password rename` ke nama yang sudah dipakai, atau `credential password add --new` pada nama yang sudah tersimpan | pilih nama lain; untuk menggantikannya, tambahkan `--overwrite` (rename) atau jalankan `komando credential password add NAME` tanpa `--new` |
 | `SECRET_IN_USE` (exit 8) | `credential password remove` pada secret yang masih dipakai sesuatu | arahkan pemakainya ke secret lain, atau `credential password rename` |
 | `NEEDS_PERSON` (exit 6) | hanya orang yang bisa melakukan ini (`credential password add` untuk agen, `config vault keychain`, `config vault passphrase`) | orangnya menjalankannya di terminalnya sendiri |
-| `VAULT_LOCKED` (exit 1) | vault punya passphrase dan `KOMANDO_VAULT_PASS` belum diatur | atur `KOMANDO_VAULT_PASS` di shell yang menjalankan komando (agen AI bertanya kepada pengguna) |
+| `VAULT_LOCKED` (exit 1) | vault punya passphrase dan `KOMANDO_VAULT_PASS` belum diatur | jalankan perintahnya di terminal yang tidak dipakai agen AI, dengan `KOMANDO_VAULT_PASS` diatur hanya di sana dan tidak di profil shell (agen AI bertanya kepada pengguna) |
 | `VAULT_DECRYPT` (exit 1) | `KOMANDO_VAULT_PASS` bukan passphrase vault ini | atur yang benar; tidak ada yang hilang. `komando doctor` menyebut mode mana yang dipakai |
 | `VAULT_KEY` (exit 1) | key hilang: `store.key` tidak ada, atau item keychain ada di komputer lain | pulihkan `~/.komando/store.key` dari backup, atau jalankan `komando config vault keychain` di komputer yang keychain-nya menyimpan key itu |
 | `KEYCHAIN_SLOW` (exit 1) | keychain tidak menjawab tepat waktu, jadi tidak ada yang diubah | jalankan lagi sebentar lagi; `komando doctor` bila terus terjadi |

@@ -2,7 +2,7 @@
 // A field named *Html holds a little inline markup (code, links, strong); every other field is plain text.
 // The Indonesian twin is home.id.mjs (from i18n/home.id.md); build.mjs renders both.
 
-export const release = 'v0.22.0';
+export const release = 'v0.23.0';
 export const installSha = '1cc33f33ea8397f726e091d1689e2d53f14f58ec5baf8bd2259833e056f2f073';
 
 export const meta = {
@@ -76,7 +76,7 @@ export const targets = {
 
 export const oneCommand = {
   titleHtml: 'The komando command line puts SSH sessions, a database client, <span class="nw">redis-cli</span>, storage consoles, kubectl and VPNs behind one command.',
-  ledeHtml: 'It gives your AI agent the same reach without showing it a <strong>single password</strong>.',
+  ledeHtml: 'It gives your AI agent the same reach, and no komando command shows it a <strong>single password</strong>.',
   swapLabel: 'The tool you use today and the komando line that does the same job',
   swap: [
     ['ssh', 'komando host ssh exec web-1 -- uptime'],
@@ -134,7 +134,7 @@ export const features = {
   titleHtml: 'Secrets, output and history. <span class="site-muted">Handled the same way on every machine.</span>',
   cards: [
     { icon: 'key', screen: 'keychain', title: 'komando\'s keychain holds every secret',
-      bodyHtml: 'Passwords stay in komando\'s encrypted keychain or your own password manager. An agent komando recognises gets the result, never the secret.' },
+      bodyHtml: 'Passwords stay in komando\'s encrypted keychain or your own password manager. An agent komando recognises gets the result from komando, not the secret. A program that runs as your user can still read the keychain\'s key: see <a href="docs/settings/#limits">Limits</a>.' },
     { icon: 'code', screen: 'output', title: 'Every komando answer as text or JSON',
       bodyHtml: 'People read plain text. Scripts, CI jobs and agents add -o json and get the same answer as data they can parse.' },
     { icon: 'file-text', screen: 'audit', title: 'An audit log of every command',

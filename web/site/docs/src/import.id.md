@@ -213,7 +213,7 @@ Key vault wajib ikut berpindah, jadi beri vault passphrase dulu. Key di `store.k
 ```bash
 komando config vault passphrase                     # di komputer lama: ketik passphrase (15+ karakter)
 # salin ~/.komando ke komputer baru (flash disk, scp), lalu di sana:
-export KOMANDO_VAULT_PASS='the passphrase'    # atau ketik saat komando bertanya
+read -rs KOMANDO_VAULT_PASS && export KOMANDO_VAULT_PASS   # di terminal yang tidak dipakai agen AI: ketik passphrase (tidak ditampilkan, tidak tersimpan di riwayat)
 komando doctor                                # vault terbuka, server ada di sana
 ```
 
@@ -273,4 +273,4 @@ Perintah itu membuka store dengan key Anda, memeriksa bahwa key membuka setiap r
 | `SAFETY_SETTING` (exit 6) | file menyalakan agent forwarding, cipher VPN lama, atau PAP, atau melemahkan VPN yang digantikannya | periksa file; di terminal, komando bertanya, script menambahkan `--yes` |
 | `STORE_OLD_COPY` (exit 6) | backup folder dikembalikan; keychain mengingat store yang lebih baru | bila dipulihkan dengan sengaja, jalankan `komando doctor --accept-old-copy` di terminal Anda sendiri; kalau tidak, cari tahu siapa yang mengembalikannya |
 | `STATE_CORRUPT` (exit 1), "settings row was changed outside komando" | baris pengaturan yang terbaca dari `store.db` tidak lagi cocok dengan salinan tersegelnya | jalankan `komando doctor --reseal-meta` di terminal Anda sendiri; bila key Anda tidak membuka store, pulihkan backup |
-| `VAULT_LOCKED` (exit 1) | folder yang disalin yang vault-nya punya passphrase, tanpa `KOMANDO_VAULT_PASS` | atur `KOMANDO_VAULT_PASS`; lihat [Secret](secrets.md#troubleshooting) |
+| `VAULT_LOCKED` (exit 1) | folder yang disalin yang vault-nya punya passphrase, tanpa `KOMANDO_VAULT_PASS` | atur `KOMANDO_VAULT_PASS` di terminal yang tidak dipakai agen AI dan jalankan perintahnya di sana; lihat [Secret](secrets.md#troubleshooting) |
