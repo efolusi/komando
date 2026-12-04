@@ -63,7 +63,7 @@
 
 <h2 id="make-or-import-a-key">Make or import a key</h2>
 <p>If <b>Saved Key</b> says "No keys yet", komando has no keys of its own yet.</p>
-<ol class="g-list g-list--ol"><li>Open <b>Keychain</b> under <b>More</b> in the sidebar.</li><li>Click <b>New Key…</b>. The sheet "New SSH Key" opens.</li><li>Choose <b>Make a New Key</b> and give it a <b>Name</b>, such as <code>deploy</code>. <b>Ed25519 (recommended)</b> is short and strong; pick RSA only for an old server that asks for it. Or choose <b>Import a Key File</b> and click <b>Choose…</b> to pick a key you already have; the file stays where it is.</li><li>Click <b>Make Key</b> or <b>Import Key</b>.</li></ol>
+<ol class="g-list g-list--ol"><li>Open <b>Keychain</b> under <b>More</b> in the sidebar.</li><li>Click <b>New Key…</b>. The sheet "New SSH Key" opens.</li><li>Choose <b>Make a New Key</b> and give it a <b>Name</b>, such as <code>deploy</code>. <b>Ed25519 (recommended)</b> is short and strong; pick RSA only for an old server that asks for it. Or choose <b>Import a Key File</b> and click <b>Choose…</b> to pick a key you already have; the file stays where it is. Or choose <b>Paste a Key</b> and paste the key's text into <b>Key</b>: komando keeps it sealed, and no file is made. If an imported or pasted key has a passphrase, type it under <b>Passphrase</b>.</li><li>Click <b>Make Key</b> or <b>Import Key</b>.</li></ol>
 <p>New Host now offers the key by this name under <b>Saved Key</b>.</p>
 <h2 id="put-a-key-on-a-server">Put a key on a server</h2>
 <p>A server lets a key in once the key's public half is in <code>~/.ssh/authorized_keys</code> on the server.</p>

@@ -1,4 +1,4 @@
-> Layar Services belum ada di aplikasi. Isi halaman ini belum tampil di layar, kecuali bagian command line di bagian akhir.
+> Layar Services belum ada di aplikasi. Isi halaman ini belum tampil di layar, kecuali bagian command line di bagian akhir. {coming:held-screens}
 
 Service adalah program yang terus dijalankan server di latar belakang, misalnya web server (`nginx`) atau database. Tab **Services** menampilkan daftarnya, menunjukkan mana yang berjalan, dan memungkinkan Anda me-restart salah satunya.
 

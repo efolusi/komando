@@ -81,7 +81,7 @@
     "ask-each-time": {
       "title": "Tanya setiap kali, untuk server atau koneksi",
       "what": "Pilihan keempat di bawah Log in with pada New Host dan Edit Host, dan pada kata sandi koneksi: tidak ada yang disimpan, dan kata sandi ditanyakan di sebuah tab setiap kali Komando terhubung.",
-      "waits": "komando 0.15.0, yang menambahkan mode yang bertanya saat terhubung. Sampai saat itu formulirnya menawarkan SSH Agent, Saved Key, dan Password, dan kata sandi koneksi disimpan. Formulir VPN sudah punya Ask each time sendiri."
+      "waits": "Formulir New Host dan Edit Host milik aplikasi. komando sudah punya modenya (`--login ask`). Sampai saat itu formulirnya menawarkan SSH Agent, Saved Key, dan Password, dan kata sandi koneksi disimpan. Formulir VPN sudah punya Ask each time sendiri."
     },
     "edit-login": {
       "title": "Ubah kata sandi koneksi di lembar Edit-nya",
@@ -93,15 +93,10 @@
       "what": "Add Hosts to Group… (centang beberapa server), Change Login for Group… (satu login untuk setiap server dalam grup, dengan uji coba dulu), dan Add to group saat Anda mengimpor.",
       "waits": "Sudah dirancang, belum dibuat. Saat ini Anda mengatur grup server di Groups saat menambah atau mengeditnya."
     },
-    "files-place": {
-      "title": "Tempat Files yang baru",
-      "what": "Files menjadi tempat tersendiri di sidebar (⌘4). Setiap sisi memilih This Mac, sebuah server, atau sebuah storage bucket; Swap menukarnya. Copy to web-1 (⌥⌘→) dan Copy to This Mac (⌥⌘←), folder utuh, seret dari Finder, klik kanan untuk Rename…, Move…, Permissions…, dan Delete…, Retry pada transfer yang gagal, Only copy changed files, dan Copy to a Group….",
-      "waits": "Branch Files P1 milik aplikasi, yang menjadikan Files sebuah tempat. Saat ini Files adalah tab untuk satu server."
-    },
-    "server-to-server": {
-      "title": "Menyalin dari satu server ke server lain",
-      "what": "Pilih server di tiap sisi Files lalu salin silang. komando belum bisa menyalin langsung antara dua server, jadi Komando mengunduh ke Mac ini, mengunggah, lalu menghapus salinan di sini, dan memberi tahu Anda dulu.",
-      "waits": "Tempat Files yang baru."
+    "held-screens": {
+      "title": "Layar yang ditahan sampai komando punya perintahnya",
+      "what": "Services, Jobs, tab Keys dan pemeriksaan Info milik cache, pemeriksaan cepat database dan tabel di samping query-nya, pemeriksaan cluster, serta Start, Stop, dan Restart milik container.",
+      "waits": "Aplikasi menahan layar ini di versi ini. Tiap layar masuk setelah komando punya perintah yang dijalankannya."
     },
     "phone-files": {
       "title": "Files di iPhone dan iPad",

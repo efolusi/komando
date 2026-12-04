@@ -20,7 +20,7 @@ If **Saved Key** says "No keys yet", komando has no keys of its own yet.
 
 1. Open **Keychain** under **More** in the sidebar.
 2. Click **New Key…**. The sheet "New SSH Key" opens.
-3. Choose **Make a New Key** and give it a **Name**, such as `deploy`. **Ed25519 (recommended)** is short and strong; pick RSA only for an old server that asks for it. Or choose **Import a Key File** and click **Choose…** to pick a key you already have; the file stays where it is.
+3. Choose **Make a New Key** and give it a **Name**, such as `deploy`. **Ed25519 (recommended)** is short and strong; pick RSA only for an old server that asks for it. Or choose **Import a Key File** and click **Choose…** to pick a key you already have; the file stays where it is. Or choose **Paste a Key** and paste the key's text into **Key**: komando keeps it sealed, and no file is made. If an imported or pasted key has a passphrase, type it under **Passphrase**.
 4. Click **Make Key** or **Import Key**.
 
 New Host now offers the key by this name under **Saved Key**.

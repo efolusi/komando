@@ -1,4 +1,4 @@
-> Layar Jobs belum ada di aplikasi. Isi halaman ini belum tampil di layar.
+> Layar Jobs belum ada di aplikasi. Isi halaman ini belum tampil di layar. {coming:held-screens}
 
 Job adalah perintah panjang, misalnya backup, yang terus berjalan di servernya setelah Anda memutus koneksi atau menutup Komando. Halaman **Jobs** menampilkan daftarnya dan mengikuti log-nya.
 

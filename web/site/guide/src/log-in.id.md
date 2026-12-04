@@ -20,7 +20,7 @@ Jika **Saved Key** menampilkan "No keys yet", komando belum punya key sendiri.
 
 1. Buka **Keychain** di bawah **More** di sidebar.
 2. Klik **New Key…**. Sheet "New SSH Key" terbuka.
-3. Pilih **Make a New Key** lalu beri **Name**, misalnya `deploy`. **Ed25519 (recommended)** pendek dan kuat; pilih RSA hanya untuk server lama yang memintanya. Atau pilih **Import a Key File** lalu klik **Choose…** untuk memilih key yang sudah Anda punya; file-nya tetap di tempatnya.
+3. Pilih **Make a New Key** lalu beri **Name**, misalnya `deploy`. **Ed25519 (recommended)** pendek dan kuat; pilih RSA hanya untuk server lama yang memintanya. Atau pilih **Import a Key File** lalu klik **Choose…** untuk memilih key yang sudah Anda punya; file-nya tetap di tempatnya. Atau pilih **Paste a Key** lalu tempel teks key itu ke **Key**: komando menyimpannya tertutup, dan tidak ada file yang dibuat. Jika key yang diimpor atau ditempel punya passphrase, ketik di **Passphrase**.
 4. Klik **Make Key** atau **Import Key**.
 
 Sekarang New Host menawarkan key dengan nama ini di **Saved Key**.

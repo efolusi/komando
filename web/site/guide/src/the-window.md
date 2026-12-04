@@ -2,7 +2,7 @@ Komando's window has a sidebar of places on the left, the place you picked in th
 
 ## The six places
 
-The sidebar has six places: **Home**, **Hosts**, **Connections**, **Files**, **Port Forwarding** and **Recipes**. Press ⌘1 to ⌘6 to go to them. **Jobs**, **Keychain** and **Audit Log** are under **More**: press ⌥⌘1, ⌥⌘2 and ⌥⌘3.
+The sidebar has six places: **Home**, **Hosts**, **Connections**, **Files**, **Port forwarding** and **Recipes**. Press ⌘1 to ⌘6 to go to them. **Keychain** and **Audit Log** are under **More**: press ⌥⌘1 and ⌥⌘2.
 
 **Files** shows this Mac beside one server or one storage connection. Open it from the sidebar, from **Files** in a server's menu, or press ⌘K and type the server's name ("Open Files on web-1"). While files are being copied, Files shows a small number in the sidebar: how many copies are running. See [Files and copying between servers](guide:files).
 

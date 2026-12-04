@@ -103,8 +103,8 @@ COMING = {
         "Ask each time, for a server or connection",
         "A fourth choice under Log in with on New Host and Edit Host, and on a connection's password: nothing "
         "is saved, and the password is asked for in a tab each time Komando connects.",
-        "komando 0.15.0, which adds a mode that asks at connect. Until then the forms offer SSH Agent, Saved Key "
-        "and Password, and a connection's password is saved. VPN forms already have their own Ask each time."),
+        "The apps' New Host and Edit Host forms. komando has the mode (`--login ask`). Until then the forms offer "
+        "SSH Agent, Saved Key and Password, and a connection's password is saved. VPN forms already have their own Ask each time."),
     "edit-login": (
         "Change a connection's password in its Edit sheet",
         "Edit… on a database or cache gets a new-password field, as Edit Host… has: the saved one shows as a line, "
@@ -115,18 +115,11 @@ COMING = {
         "Add Hosts to Group… (tick several servers), Change Login for Group… (one login for every server in a "
         "group, with a practice run first), and Add to group when you import.",
         "Designed, not built yet. Today you set a server's groups under Groups when you add or edit it."),
-    "files-place": (
-        "The new Files place",
-        "Files becomes its own place in the sidebar (⌘4). Each side picks This Mac, a server or a storage "
-        "bucket; Swap trades them. Copy to web-1 (⌥⌘→) and Copy to This Mac (⌥⌘←), whole folders, "
-        "drag in from Finder, right-click for Rename…, Move…, Permissions… and Delete…, Retry on a failed "
-        "transfer, Only copy changed files, and Copy to a Group….",
-        "The apps' Files P1 branch, which makes Files a place. Today Files is a tab for one server."),
-    "server-to-server": (
-        "Copy from one server to another",
-        "Pick a server on each side of Files and copy across. komando cannot copy straight between two "
-        "servers yet, so Komando downloads to this Mac, uploads, then deletes the copy here, and says so first.",
-        "The new Files place."),
+    "held-screens": (
+        "Screens held until komando has their commands",
+        "Services, Jobs, a cache's Keys tab and Info check, a database's quick checks and the tables beside its "
+        "query, a cluster's checks, and a container's Start, Stop and Restart.",
+        "The apps hold these screens back in this build. Each one comes in when komando has the commands it runs."),
     "phone-files": (
         "Files on iPhone and iPad",
         "A Browse Files button on each server and storage bucket in the phone app.",

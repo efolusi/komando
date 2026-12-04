@@ -3,16 +3,14 @@ Komando lets you read a database with no chance of changing it by accident, and 
 ## Open a database
 
 1. Open **Connections** in the sidebar, click the **Databases** chip, then the database, such as `prod-db`. It opens as a tab on its **Overview**.
-2. Overview has quick checks that read and change nothing: **Info**, **Sizes**, **Activity** and **Locks**. **About this connection** has **Test** (⇧⌘T).
+2. **About this connection** on Overview has **Test** (⇧⌘T). The quick checks **Info**, **Sizes**, **Activity** and **Locks** are not in the app yet. {coming:held-screens}
 3. Click the **Query** tab.
 
-{shot:databases/query|The Query tab on prod-db: tables at the side, the query editor, and the results.}
+{shot:databases/query|The Query tab on prod-db: the query editor and the results.}
 
 ## Run a query
 
-The Query tab has the tables at the side (**Filter tables** finds one), the query editor, and the results below.
-
-At the side, tables are grouped under their schema. The first schema is open; click a schema, or press → and ←, to open or close it. **Filter tables** keeps only the schemas with a match. Komando remembers which schemas are open and the table you chose, for each database. Click a table to see its columns; a view shows none.
+The Query tab has the query editor, and the results below. The tables at the side are not in the app yet.
 
 1. Write a query, such as `select * from orders limit 20`.
 2. Click **Run** (⌘↩). While it runs, **Run** becomes **Stop**.
@@ -22,8 +20,7 @@ At the side, tables are grouped under their schema. The first schema is open; cl
 
 - Click a column's header to sort the rows by it. Numbers sort by value, and empty (NULL) values go last. Click again to turn the order around. The rows you selected stay selected.
 - Drag a column's edge to make it wider or narrower. Double-click the edge to fit the column again. Komando remembers the widths for each kind of result.
-- Drag the lines between the tables, the editor and the results to give one more room. Komando remembers them too.
-- The round arrow under the tables list reads the tables again.
+- Drag the line between the editor and the results to give one more room. Komando remembers it too.
 
 ### Changes are off
 
@@ -50,7 +47,7 @@ If you run a change with the box off, komando stops it and asks "This changes da
 
 ## MongoDB
 
-A MongoDB database speaks documents, not SQL. Its Query tab lists the collections and takes a JSON command; it has no SQL shell.
+A MongoDB database speaks documents, not SQL. Its Query tab takes a JSON command; it has no SQL shell.
 
 ## If something goes wrong
 
