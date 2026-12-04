@@ -22,7 +22,7 @@ Tombol ⋯ di toolbar terminal, dan menu **Terminal**, berisi sisanya:
 - **New Session** (⌘T) membuka sesi lain di server yang sama.
 - **Run a Recipe** menjalankan salah satu perintah tersimpan Anda di sini. Lihat [Recipe](guide:recipes).
 - **Files** membuka file server itu. Lihat [File](guide:files).
-- **Restart Session** memulai sesi dari awal.
+- **Reconnect** memulai sesi dari awal.
 - **Open in Terminal App** membuka sesi yang sama di aplikasi Terminal milik Mac.
 - **Bigger Text** (⌘+), **Smaller Text** (⌘−), dan **Actual Size** (⌘0), di menu **Terminal**, mengubah ukuran teks di semua pane, dari 11 sampai 28 poin. Komando menyimpan ukuran itu.
 

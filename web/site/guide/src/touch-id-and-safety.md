@@ -2,7 +2,7 @@ Komando is built so that you cannot change a server by accident. Reading is alwa
 
 ## Allow changes
 
-Pages that can change something (Services, Updates, Containers, the database Query tab, the cache Keys tab, and the agent) have one box: ☐ **Allow changes**.
+Pages that can change something (the database Query tab and the agent) have one box: ☐ **Allow changes**. Services, Updates, Containers and a cache's Keys will have one when their changes are in the app. {coming:held-screens}
 
 - While it is off, the buttons that change things are dimmed, with "Tick Allow changes first". A database refuses any change, even one you type by hand.
 - Ticked, the page says what happens next, such as "Allow changes is on: every change asks before it runs."
@@ -18,7 +18,7 @@ komando stops a risky command and Komando asks you, in plain words, once:
 
 - "This changes data", with **Allow Writes**, when a query would change a database while ☐ Allow changes is off.
 - "This target is protected", with **Run Anyway**.
-- "This command looks destructive", for a command that could do damage, such as removing a package the server needs.
+- "This command looks destructive", for a command komando's rules call destructive, with **Allow Once**.
 
 Each question shows the exact command and names the one flag your yes adds (`--write`, `--yes` or `--allow-dangerous`). Your yes covers that one command only; the next one asks again. **Cancel** always runs nothing.
 

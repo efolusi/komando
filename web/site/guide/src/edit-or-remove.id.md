@@ -31,13 +31,13 @@ Ketik di **Log in with**, pada tab **Password**, di **Set a new password**. Cara
 
 Setiap server dan koneksi punya menu yang sama di empat tempat: ⋯ pada barisnya, klik kanan pada baris, tab-nya, dan ⋯ di halamannya. Menu itu punya lima kelompok, selalu dalam urutan ini:
 
-1. Aksinya sendiri, menurut jenis: **Open Terminal** dan **Files** untuk server, **Query** untuk database, **Keys** untuk cache, **Files** untuk storage, **Peek Messages** untuk queue, **Images** untuk registry, **Workloads** dan **Events** untuk cluster.
+1. Aksinya sendiri, menurut jenis: **Open Terminal** dan **Files** untuk server, **Query** (dan **Open SQL Shell** untuk database SQL) untuk database, **Files** untuk storage, **Peek Messages** untuk queue, **Images** untuk registry, **Connect** atau **Disconnect** untuk VPN. **Keys** milik cache serta **Workloads** dan **Events** milik cluster dilewati: belum ada di aplikasi. {coming:held-screens}
 2. **Test Connection**.
 3. **Run Recipe** › dan **New Forward…**. Lihat [Recipe](guide:recipes) dan [Port forwarding](guide:port-forwarding).
-4. **Copy Name**, **Copy Address**, dan **Show SSH Command**. Salinan selalu [satu baris bersih](guide:touch-id-and-safety#copy-gives-one-clean-line).
+4. **Copy Name** dan **Copy Address**. Salinan selalu [satu baris bersih](guide:touch-id-and-safety#copy-gives-one-clean-line).
 5. **Edit Host…** (atau **Edit…**) dan **Remove Host…** (atau **Remove…**).
 
-Setiap halaman juga punya satu tombol utama untuk jenisnya, misalnya **Open Terminal**, **Browse Files**, **Peek Messages**, **Show Images**, atau **Show Workloads**.
+Setiap halaman juga punya satu tombol utama untuk jenisnya, misalnya **Open Terminal**, **Browse Files**, **Peek Messages**, atau **Show Images**.
 
 ## Melindungi target
 

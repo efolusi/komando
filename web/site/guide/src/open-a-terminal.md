@@ -22,7 +22,7 @@ The ⋯ in the terminal's toolbar, and the **Terminal** menu, hold the rest:
 - **New Session** (⌘T) opens another session on the same server.
 - **Run a Recipe** runs one of your saved commands here. See [Recipes](guide:recipes).
 - **Files** opens the server's files. See [Files](guide:files).
-- **Restart Session** starts the session again.
+- **Reconnect** starts the session again.
 - **Open in Terminal App** opens the same session in the Mac's Terminal app.
 - **Bigger Text** (⌘+), **Smaller Text** (⌘−) and **Actual Size** (⌘0), in the **Terminal** menu, change the text size in every pane, from 11 to 28 points. Komando keeps the size.
 

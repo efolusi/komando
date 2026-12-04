@@ -1,4 +1,4 @@
-The **Logs** tab reads what a server writes down as it runs: its system journal, one service's log, or a log file. You can read the last lines, or follow new ones as they arrive.
+The **Logs** tab reads what a server writes down as it runs: its system journal, one service's log, or a log file. You can read the last lines. Following new ones as they arrive is not in the app yet. {coming:held-screens}
 
 ## Read the logs
 
@@ -15,9 +15,7 @@ Each line shows the time, the program that wrote it, and its text. Warnings show
 
 ## Follow new lines
 
-Turn on **Follow**. Komando reads what you asked for, then keeps adding new lines at the bottom as the server writes them. The status bar says "Following" and how many lines it holds. The app keeps the last 5,000 lines.
-
-Turning **Follow** off, leaving the tab or picking another source stops it. **Reload** (⌘R) reads again.
+Following is not in the app yet: the status bar says "Follow: Not in this version of komando." Click **Refresh** (⌘R) to read again, or follow the log on the command line (see below).
 
 ## "Cut short"
 
@@ -25,9 +23,8 @@ When the server had more lines than you asked for, the status bar says so, for e
 
 ## If something goes wrong
 
-- Reading needs root: some logs can only be read by the server's administrator. The banner then has **Read With sudo**, which reads that source again through `sudo` on the server.
-- Only your own entries show: a yellow banner says so, with the same **Read With sudo**.
-- komando failed: a red banner with its message and hint, and **Try Again**.
+- Only part of the log shows: a yellow banner says "You see only what this login user may read. The log may hold more.", with **Read with sudo**. It reads that source again through `sudo` on the server.
+- komando failed: a red banner with its message and hint, and **Try Again**. When the log needs root, the banner also has **Read with sudo**.
 
 ## On the command line
 
