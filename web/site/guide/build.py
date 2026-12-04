@@ -118,7 +118,7 @@ COMING = {
     "held-screens": (
         "Screens held until komando has their commands",
         "Services, Jobs, a cache's Keys tab and Info check, a database's quick checks and the tables beside its "
-        "query, a cluster's checks, and a container's Start, Stop and Restart.",
+        "query, a cluster's checks and its pod and deployment pages, a container's Start, Stop and Restart, and changing a server's files in Files.",
         "The apps hold these screens back in this build. Each one comes in when komando has the commands it runs."),
     "phone-files": (
         "Files on iPhone and iPad",

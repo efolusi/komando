@@ -4,7 +4,7 @@ Jendela Komando punya sidebar berisi tempat-tempat di kiri, tempat yang Anda pil
 
 Sidebar punya enam tempat: **Home**, **Hosts**, **Connections**, **Files**, **Port forwarding**, dan **Recipes**. Tekan ⌘1 sampai ⌘6 untuk membukanya. **Keychain** dan **Audit Log** ada di bawah **More**: tekan ⌥⌘1 dan ⌥⌘2.
 
-**Files** menampilkan Mac ini di samping satu server atau satu koneksi storage. Buka dari sidebar, dari **Files** di menu server, atau tekan ⌘K lalu ketik nama server ("Open Files on web-1"). Selama file sedang disalin, Files menampilkan angka kecil di sidebar: berapa penyalinan yang sedang berjalan. Lihat [File dan menyalin antar-server](guide:files).
+**Files** menampilkan dua sisi, masing-masing This Mac, sebuah server, atau sebuah koneksi storage. Buka dari sidebar, dari **Files** di menu server, atau tekan ⌘K lalu ketik nama server ("Open Files on web-1"). Selama file sedang disalin, Files menampilkan angka kecil di sidebar: berapa penyalinan yang sedang berjalan. Lihat [File dan menyalin antar-server](guide:files).
 
 ## Beri ruang
 
@@ -42,4 +42,4 @@ Untuk menghapus set tab yang tersimpan, tekan ⌘K, klik kanan workspace lalu pi
 
 ## Di iPhone dan iPad
 
-Tidak ada yang berubah di sana. Ponsel punya lima tempat: **Home**, **Targets**, **Recipes**, **Agent**, dan **Settings**. Files di ponsel akan datang. {coming:phone-files}
+Tidak ada yang berubah di sana. Ponsel punya lima tempat: **Home**, **Targets**, **Activity**, **Agent**, dan **Settings**. Files di ponsel akan datang. {coming:phone-files}

@@ -4,7 +4,7 @@ Komando's window has a sidebar of places on the left, the place you picked in th
 
 The sidebar has six places: **Home**, **Hosts**, **Connections**, **Files**, **Port forwarding** and **Recipes**. Press ⌘1 to ⌘6 to go to them. **Keychain** and **Audit Log** are under **More**: press ⌥⌘1 and ⌥⌘2.
 
-**Files** shows this Mac beside one server or one storage connection. Open it from the sidebar, from **Files** in a server's menu, or press ⌘K and type the server's name ("Open Files on web-1"). While files are being copied, Files shows a small number in the sidebar: how many copies are running. See [Files and copying between servers](guide:files).
+**Files** shows two sides, each This Mac, a server or a storage connection. Open it from the sidebar, from **Files** in a server's menu, or press ⌘K and type the server's name ("Open Files on web-1"). While files are being copied, Files shows a small number in the sidebar: how many copies are running. See [Files and copying between servers](guide:files).
 
 ## Make room
 
@@ -42,4 +42,4 @@ To remove a saved set of tabs, press ⌘K, right-click the workspace and choose 
 
 ## On iPhone and iPad
 
-Nothing changes there. The phone has five places: **Home**, **Targets**, **Recipes**, **Agent** and **Settings**. Files on the phone comes later. {coming:phone-files}
+Nothing changes there. The phone has five places: **Home**, **Targets**, **Activity**, **Agent** and **Settings**. Files on the phone comes later. {coming:phone-files}
