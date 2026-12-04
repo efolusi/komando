@@ -7,10 +7,10 @@ komando adalah satu file program. Halaman ini menunjukkan cara menginstalnya di 
 Buka terminal (di macOS, aplikasi **Terminal**) dan tempel:
 
 ```bash
-curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/sgnd/komando/v0.21.0/install.sh | KOMANDO_VERSION=v0.21.0 sh
+curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/sgnd/komando/v0.22.0/install.sh | KOMANDO_VERSION=v0.22.0 sh
 ```
 
-Baris itu menjalankan installer rilis v0.21.0 dan menginstal persis rilis itu.
+Baris itu menjalankan installer rilis v0.22.0 dan menginstal persis rilis itu.
 
 Lalu periksa bahwa komando berjalan:
 
@@ -23,9 +23,9 @@ Muncul `command not found`? Installer menaruh komando di folder yang belum dicar
 Ingin membaca script-nya dulu? Unduh, baca, lalu jalankan:
 
 ```bash
-curl --proto '=https' --tlsv1.2 -fsSLO https://raw.githubusercontent.com/sgnd/komando/v0.21.0/install.sh
+curl --proto '=https' --tlsv1.2 -fsSLO https://raw.githubusercontent.com/sgnd/komando/v0.22.0/install.sh
 less install.sh
-KOMANDO_VERSION=v0.21.0 sh install.sh
+KOMANDO_VERSION=v0.22.0 sh install.sh
 ```
 
 Baris `install.sh` di `checksums.txt` sebuah rilis adalah hash salinan script milik rilis itu sendiri, yang ada di tag-nya (`.../komando/vX.Y.Z/install.sh`). Salinan di `main` terus berubah, jadi pin dengan hash itu mengambil salinan tag, tidak pernah salinan `main`.
@@ -71,19 +71,36 @@ Setelah update, jalankan `komando agent skill install` lagi (tanpa `sudo`), agar
 
 - komando ada di folder yang hanya bisa diubah root, seperti `/usr/local/bin`? Jalankan `sudo komando update`. Sebagai root, komando tidak menulis apa pun di `~/.komando`.
 - Di Windows, `komando.exe` yang sedang berjalan diganti namanya (Windows tidak mengizinkan program yang berjalan ditimpa) dan yang baru mengambil namanya.
-- `komando update v0.21.0` menginstal versi itu (hanya rilis setelah 0.13.0 yang bertanda tangan; lihat di bawah untuk yang lebih lama). Kembali ke versi yang lebih lama bertanya dulu kepada Anda, karena komando yang lebih lama mungkin tidak punya pemeriksaan keamanan yang dimiliki yang lebih baru. Agen AI butuh `--yes` dan "Allow once" dari Anda.
+- `komando update v0.22.0` menginstal versi itu (hanya rilis setelah 0.13.0 yang bertanda tangan; lihat di bawah untuk yang lebih lama). Kembali ke versi yang lebih lama bertanya dulu kepada Anda, karena komando yang lebih lama mungkin tidak punya pemeriksaan keamanan yang dimiliki yang lebih baru. Agen AI butuh `--yes` dan "Allow once" dari Anda.
 - `update` hanya menerima versi komando. `komando update web1` adalah kesalahan yang menunjuk ke `komando host ssh exec web1 --sudo -- COMMAND`, yang menjalankan package manager di server itu.
 - Tanpa versi, `update` tidak pernah mundur, bahkan saat rilis terbaru lebih lama daripada komando yang dijalankan.
-- komando hasil build sendiri dari commit di antara rilis tidak diganti (`SOURCE_BUILD`): build ulang saja. Yang dibuild pada tag rilis (`go install ...@v0.21.0`) dihitung sebagai rilis itu.
+- komando hasil build sendiri dari commit di antara rilis tidak diganti (`SOURCE_BUILD`): build ulang saja. Yang dibuild pada tag rilis (`go install ...@v0.22.0`) dihitung sebagai rilis itu.
 - Dijalankan sebagai Anda, update ditulis ke audit log seperti perubahan lainnya.
 - `update` hanya menginstal rilis yang ditandatangani dengan key proyek komando, yang tertanam di komando. Workflow rilis menandatangani `checksums.txt` (sebagai `checksums.txt.sig`), jadi orang yang mengganti file sebuah rilis tidak bisa membuat `update` menginstalnya. Rilis tanpa tanda tangan berhenti dengan `RELEASE_SIGNATURE_NOT_FOUND`, tanda tangan yang salah dengan `RELEASE_SIGNATURE_INVALID`; tidak ada yang diubah. Jangan mengakali keduanya untuk rilis baru: laporkan ([SECURITY.md](../../SECURITY.md)). Rilis sampai 0.13.0 tidak bertanda tangan, jadi `komando update v0.13.0` juga berhenti; untuk kembali ke salah satunya, pakai baris instal dengan `KOMANDO_VERSION=v0.13.0`.
-- Tanda tangan mencakup versinya juga. Mulai 0.15.0, baris pertama `checksums.txt` menyebut rilis dan hari pembuatannya (`komando-release v0.21.0 2026-12-03`). `update` dan baris instal hanya menginstal rilis sebagai versi yang disebut baris itu, sehingga file bertanda tangan milik rilis lama tidak bisa lolos sebagai rilis yang lebih baru (`RELEASE_SIGNATURE_INVALID`). 0.14.0 dan 0.14.1 ditandatangani sebelum adanya baris itu: keduanya hanya terinstal bila diminta dengan versi. Pemeriksaan manual dengan `sha256sum -c checksums.txt` memberi peringatan tentang satu baris ini; file-nya tetap lolos.
+- Tanda tangan mencakup versinya juga. Mulai 0.15.0, baris pertama `checksums.txt` menyebut rilis dan hari pembuatannya (`komando-release v0.22.0 2026-12-04`). `update` dan baris instal hanya menginstal rilis sebagai versi yang disebut baris itu, sehingga file bertanda tangan milik rilis lama tidak bisa lolos sebagai rilis yang lebih baru (`RELEASE_SIGNATURE_INVALID`). 0.14.0 dan 0.14.1 ditandatangani sebelum adanya baris itu: keduanya hanya terinstal bila diminta dengan versi. Pemeriksaan manual dengan `sha256sum -c checksums.txt` memberi peringatan tentang satu baris ini; file-nya tetap lolos.
 - Batasan yang diketahui: orang yang mengendalikan unduhan bisa menyajikan rilis asli yang lebih lama sebagai yang terbaru. `update` lalu menyatakan komando sudah terbaru (komando tidak pernah mundur sendiri), dan baris instal menginstal rilis itu dan mencetak versi serta tanggalnya. Cocokkan keduanya dengan [halaman rilis](https://github.com/sgnd/komando/releases).
 - Untuk memeriksa juga provenance build bertanda tangan dari sebuah unduhan, pakai `gh attestation verify` (lihat [Cara instal lainnya](#other-ways-to-install)).
 - `update` memakai `HTTPS_PROXY`. `sudo` membuang variabel itu; pertahankan dengan `sudo --preserve-env=HTTPS_PROXY komando update`.
 - `--timeout` (default 10 menit) membatasi seluruh update. Saat GitHub menjawab dengan kesalahan, komando mencoba dua kali lagi.
 
-Diinstal dengan `sudo` dan baris instal? Update dengan cara yang sama, dengan baris instal rilis yang Anda inginkan: `curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/sgnd/komando/v0.21.0/install.sh | sudo KOMANDO_VERSION=v0.21.0 sh`. Tanpa `sudo`, installer tidak bisa menulis di sana, menaruh versi baru di `~/.local/bin`, dan terminal mungkin tetap menjalankan yang lama. `komando version` menunjukkan mana yang berjalan.
+Diinstal dengan `sudo` dan baris instal? Update dengan cara yang sama, dengan baris instal rilis yang Anda inginkan: `curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/sgnd/komando/v0.22.0/install.sh | sudo KOMANDO_VERSION=v0.22.0 sh`. Tanpa `sudo`, installer tidak bisa menulis di sana, menaruh versi baru di `~/.local/bin`, dan terminal mungkin tetap menjalankan yang lama. `komando version` menunjukkan mana yang berjalan.
+
+## Update ke v0.22.0
+
+v0.22.0 mengubah cara `host ssh exec` dan `host winrm exec` mengirim dua kata atau lebih setelah `--`: setiap kata sampai ke program server seperti yang diberikan shell Anda, tidak lagi digabung menjadi satu baris yang dipecah lagi oleh shell server. Versi ini menyimpan perintah sebagai teksnya dengan secret disembunyikan, nama perintah yang berjalan, dan sebuah hash. Versi ini tidak menghapus atau mengganti nama perintah, flag, kode kesalahan, field JSON, atau exit code apa pun dan tidak memindahkan store, jadi `komando update v0.21.0` kembali ke versi sebelumnya.
+
+- **Script dan agen AI Anda:** cari setiap panggilan exec dengan dua kata atau lebih setelah `--` yang kata bertanda kutipnya memuat `*`, `?`, `[`, daftar kurung kurawal (`{a,b}`), `$`, backquote, `|`, `;`, `&`, `<`, atau `>`, atau diawali `~`, untuk dibaca shell server. Berikan perintah itu sebagai satu kata setelah `--`, atau dengan `-c`: `-- ls '/var/log/*.gz'` menjadi `-- 'ls /var/log/*.gz'`. Jangan menunggu kegagalan untuk menemukannya: sebuah perintah bisa berhasil pada teks harfiahnya (`-- rm -f '/tmp/*.log'` tidak menghapus apa pun dan keluar dengan 0). Sebelum perintah berjalan, komando menyebut setiap kata seperti itu menurut nomornya, di stderr dan di `meta.warnings`.
+- **Kini ditolak atau gagal:** kata yang diawali `~/` berhenti dengan `USAGE` sebelum perintah berjalan (`-- mkdir -p '~/backup'`), dan `~` tunggal hanya mendapat catatan; kata pertama `NAME=value` (`-- VAR=1 make`) adalah nama program dan gagal dengan exit 127, jadi berikan variabelnya dengan `--env NAME=VALUE`.
+- **Script yang membaca `data.command` dari JSON exec:** kini isinya adalah teks perintah yang disimpan, dengan secret disembunyikan, untuk setiap pembaca JSON, seperti sebelumnya untuk agen AI. Baca `commands` untuk nama perintah yang berjalan.
+- **Server Windows:** komando menjalankan Windows PowerShell (5.1). Program native (sebuah `.exe`) menerima kata-katanya menurut aturan PowerShell: kata kosong dibuang, dan kata yang memuat `"` bisa sampai terpecah dua.
+- Satu kata setelah `--`, `-c "COMMAND"`, dan kata-kata biasa (`-- systemctl restart nginx`) bekerja seperti sebelumnya, dan `meta.contract` tetap 3. Yang baru: `commands` dan `command_sha256` di exec, serta `remote_commands` dan `remote_sha256` di audit log.
+- **Skill agen AI Anda:** jalankan `komando agent skill install` (tanpa `sudo`) supaya agen AI Anda mendapat skill versi ini, yang menjelaskan cara kata-kata dikirim dan apa yang disimpan.
+
+Lalu, sesuai versi yang Anda jalankan sekarang:
+
+- **v0.21.0:** jalankan `komando update`, lalu `komando agent skill install` dan `komando doctor`.
+- **Rilis yang lebih lama:** baca [Update ke v0.21.0](#update-to-v0210) dulu, lalu jalankan tiga perintah yang sama.
+- **Kembali ke v0.21.0:** `komando update v0.21.0` (perintah ini bertanya dulu; agen AI butuh `--yes` dan "Allow once" dari Anda).
 
 ## Update ke v0.21.0
 
