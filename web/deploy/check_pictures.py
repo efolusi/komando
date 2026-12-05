@@ -10,6 +10,7 @@ web/site/pictures/pictures.json is the source list (see sync_pictures.py). This 
   (a copy that is older than, or edited apart from, its list: run sync_pictures.py again);
 - a "ready" picture is named by no page;
 - a file under assets/shots/ belongs to no ready picture (a leftover);
+- an entry with a "hold" is not pending;
 - an entry has no alt text in English or Indonesian, an unknown platform, a wrong size, or a status that is not ready or pending;
 - any entry is ready while the list names no apps build and commit.
 
@@ -54,6 +55,8 @@ def problems():
         entries[n] = e
         if e["status"] not in ("ready", "pending"):
             bad.append(f"{n}: status {e['status']!r} is neither ready nor pending")
+        if e.get("hold") and e["status"] != "pending":
+            bad.append(f"{n}: held ({e['hold']}) but its status is {e['status']}")
         if e["platform"] not in PLATFORMS:
             bad.append(f"{n}: platform {e['platform']!r}")
         if (e["width"], e["height"]) != SIZE:

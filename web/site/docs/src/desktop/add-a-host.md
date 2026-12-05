@@ -3,20 +3,20 @@ A server, or host, is a computer you log in to over SSH. Add each one to komando
 ## Add a server
 
 1. Open **Servers** in the sidebar and click **Add** (⌘N). On an empty Home, click **Add a Host**. Elsewhere, **Add** (⌘N) opens "What do you want to add?": click **Host**.
-2. A **New Host** tab opens. Fill in:
+2. A **New host** tab opens. Fill in:
    - **Name**: a short name with no spaces, such as `web-1`.
    - **Address**: `user@address`, such as `deploy@10.0.0.4`. Add `:port` only when SSH does not listen on port 22, such as `deploy@10.0.0.4:2222`.
-3. Under **Log in with**, pick how Komando logs in: **SSH Agent**, **Saved Key** or **Password**. [Log in with a key or a password](docs:desktop/log-in) explains each one. {coming:ask-each-time}
+3. Under **Log in with**, pick how Komando logs in: **SSH Agent**, **Saved key** or **Password**. [Log in with a key or a password](docs:desktop/log-in) explains each one. {coming:ask-each-time}
    A password is stored as a new credential, such as `credential:web-1-pass`. It never overwrites a credential you already have: if that name is taken, Komando picks the next free one (`credential:web-1-pass-2`).
 4. Optional:
-   - **Groups**: names separated by commas, such as `production`. You can then run a snippet on the whole group as `@production`.
    - **Reach through a server or VPN**: turn it on for a server you can only reach through another server (often called a bastion) or a VPN, then pick which.
+   - **Groups**: names separated by commas, such as `production`. You can then run a snippet on the whole group as `@production`.
    - **Protected**: turn it on for production. Every change on a protected server asks you first.
-5. Click **Save Host** (⌘↩).
+5. Click **Save host** (⌘↩).
 
-**Save Host** stays dimmed until the name has no spaces, the address has an `@`, and the login you chose is complete.
+**Save host** stays dimmed until the name has no spaces, the address has an `@`, and the login you chose is complete.
 
-{shot:new-host|The New Host tab: Name, Address, Log in with, Groups, Reach through a server or VPN, and Protected.}
+{shot:new-host|The New host tab: Name, Address, Log in with, Groups, Reach through a server or VPN, and Protected.}
 
 ## The connection test
 
@@ -57,7 +57,7 @@ The other sources are .pgpass, my.cnf, .env, kubeconfig, Docker, DBeaver, AWS, r
 
 If everything is already in the inventory, the sheet says "Nothing new to add."
 
-{shot:import|Import from SSH Config: the list of servers komando would add, and the Import button.}
+{shot:import|The Import from SSH Config sheet when everything is already in the inventory: "Nothing new to add." and the dimmed Import Targets (0).}
 
 ## Groups
 
@@ -69,4 +69,4 @@ A group is a name you give several servers, such as `web` or `production`. Choos
 
 ## On the command line
 
-`komando host ssh add` does the same as New Host, and `komando import ssh-config` (and the other sources) does the same as the import sheet.
+`komando host ssh add` does the same as New host, and `komando import ssh-config` (and the other sources) does the same as the import sheet.

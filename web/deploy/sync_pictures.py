@@ -13,7 +13,8 @@ data, never a real name. For each entry of web/site/pictures/pictures.json it lo
 <source>-dark.png in the folder. An entry with both is copied to web/site/assets/shots/<platform>/<name>-<theme>.png, halved
 to 1280 wide with macOS `sips` (the renders are 2560 x 1640; a person runs this on a Mac, CI only runs check_pictures.py),
 read back (the width and height come from the PNG header), given its sha256 and set to "ready". An entry with a missing
-render stays "pending" and is named in the output. The list's build and commit are the folder's.
+render stays "pending" and is named in the output. An entry with a "hold" (a reason in words) is never copied,
+even when its render exists: it stays "pending" with the reason in the list. The list's build and commit are the folder's.
 
 Why a script: the apps change in the coming weeks, and the pictures must follow without hand work. The check
 (check_pictures.py) fails when a page, a file and the list disagree.
@@ -88,6 +89,15 @@ def main(argv):
     ready, pending = [], []
     with tempfile.TemporaryDirectory() as tmp:
         for entry in data["pictures"]:
+            if entry.get("hold"):  # held on purpose, with a reason: never copied, even when a render exists
+                pending.append(f"{entry['name']} (held: {entry['hold']})")
+                entry["status"] = "pending"
+                entry["sha256"] = {t: None for t in THEMES}
+                for t in THEMES:
+                    old = SHOTS / entry["platform"] / f"{entry['name']}-{t}.png"
+                    if old.is_file() and not dry:
+                        old.unlink()
+                continue
             sources = {t: folder / f"{entry['source']}-{t}.png" for t in THEMES}
             missing = [p.name for p in sources.values() if not p.is_file()]
             if missing:

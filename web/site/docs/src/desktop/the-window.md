@@ -2,7 +2,7 @@ Komando's window has a sidebar of places on the left, the place you picked in th
 
 ## The places
 
-The sidebar lists the places in groups. **Home** is on top. **Targets** holds **Servers**, **Databases**, **Caches**, **Queues**, **Storage**, **Clusters** and **Registries**. **Network** holds **VPNs** and **Port forwarding**. **Work** holds **Files** and **Snippets**. **Secrets** holds **Vault** and **SSH keys**. **Safety** holds **Findings** and **Audit log**. Settings is in **Komando**. Press ⌘1 to ⌘9 for Home, Servers, Databases, Caches, Queues, Storage, Clusters, Registries and Files.
+The sidebar lists the places in groups. **Home** is on top. **Targets** holds **Servers**, **Databases**, **Caches**, **Queues**, **Storage**, **Clusters** and **Registries**. **Network** holds **VPNs** and **Port forwarding**. **Work** holds **Files** and **Snippets**. **Secrets** holds **Vault** and **SSH keys**. **Safety** holds **Findings** and **Audit log**. Settings is in **Komando**. The menu at the top, "All targets" with a count, chooses one group of targets to look at; **Secrets** and **Safety** always show everything. **Network** and **Komando** start folded: click a group's name to open or fold it, and Komando remembers which are open. Press ⌘1 to ⌘9 for Home, Servers, Databases, Caches, Queues, Storage, Clusters, Registries and Files.
 
 **Files** shows two sides, each This Mac, a server or a storage connection. Open it from the sidebar, from **Files** in a server's menu, or press ⌘K and type the server's name ("Open Files on web-1"). While files are being copied, Files shows a small number in the sidebar: how many copies are running. See [Files and copying between servers](docs:desktop/files).
 

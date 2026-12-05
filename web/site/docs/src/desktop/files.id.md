@@ -2,7 +2,7 @@ Salin file antara Mac ini dan sebuah server, atau dari satu server ke server lai
 
 ## Buka Files
 
-- Klik **Files** di sidebar (⌘4). Files menampilkan dua sisi yang terakhir Anda pakai.
+- Klik **Files** di sidebar (⌘9). Files menampilkan dua sisi yang terakhir Anda pakai.
 - Di **Servers**, klik ⋯ milik server (atau klik kanan barisnya) dan pilih **Files**. Di terminal, klik ⋯ di toolbar dan pilih **Files**. Atau tekan ⌘K lalu ketik nama server ("Open Files on web-1").
 - Untuk koneksi storage (SFTP, S3, dan sejenisnya), pilih **Browse Files** di ⋯ barisnya di **Storage**.
 

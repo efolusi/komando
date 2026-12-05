@@ -14,7 +14,7 @@ Port forwarding makes something on a server reachable on this Mac. For example, 
 
 The sheet says "Forward started". The forward is now a row on the page, it shows on Home under Running now, and the menu bar icon fills in.
 
-{shot:new-forward|The New Forward sheet: Through prod-db, an empty Local port, and Start.}
+{shot:new-forward|The New Forward sheet before a target is chosen: Through, and Start.}
 
 ## Use it
 

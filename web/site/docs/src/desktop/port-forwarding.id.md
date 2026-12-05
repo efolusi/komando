@@ -14,7 +14,7 @@ Port forwarding membuat sesuatu di server bisa dijangkau dari Mac ini. Misalnya,
 
 Sheet menulis "Forward started". Forward itu kini menjadi baris di halaman, muncul di Home di bawah Running now, dan ikon menu bar terisi.
 
-{shot:new-forward|Sheet New Forward: Through prod-db, Local port kosong, dan Start.}
+{shot:new-forward|Sheet New Forward sebelum target dipilih: Through, dan Start.}
 
 ## Memakainya
 

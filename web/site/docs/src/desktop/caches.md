@@ -4,7 +4,7 @@ A cache is a fast store of keys and values, such as Redis or Valkey. Komando let
 
 ## Find a key
 
-1. Open **Caches** in the sidebar, then the cache, such as `sessions`. It opens on its **Overview**, with the **Info** quick check.
+1. Open **Caches** in the sidebar, then the cache, such as `sessions`. It opens on its **Overview**, where the **Quick checks** say "Not in this version of komando." and **About this connection** has **Test**.
 2. Click the **Keys** tab.
 3. Type a pattern, such as `session:*` (`*` matches anything), and press Return.
 

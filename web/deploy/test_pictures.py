@@ -135,6 +135,13 @@ class Layout(unittest.TestCase):
         self.pages(["home"])
         self.assertTrue(any("no apps build and commit" in p for p in self.problems()))
 
+    def test_a_held_entry_must_be_pending(self):
+        e = entry("home", sha=self.shot_files("home"))
+        e["hold"] = "shows a word the code no longer uses"
+        self.write([e])
+        self.pages(["home"])
+        self.assertTrue(any("held" in p and "status is ready" in p for p in self.problems()))
+
     def test_every_entry_needs_alt_text_in_both_languages(self):
         e = entry("home", "pending")
         e["alt"]["id"] = ""
@@ -181,6 +188,28 @@ class SyncTests(unittest.TestCase):
         (d / "b.png").write_bytes(b"not a png at all, not at all")
         with self.assertRaises(SystemExit):
             sync_pictures.png_size(d / "b.png")
+
+    @unittest.skipUnless(sys.platform == "darwin" and shutil.which("sips"), "needs macOS sips")
+    def test_a_held_entry_is_not_copied_even_when_its_render_exists(self):
+        d = self.folder("build: 900\ncommit: abc1234\nprofile: stand-in\n")
+        for t in ("light", "dark"):
+            (d / f"home-public-{t}.png").write_bytes(png(2560, 1640))
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        site = Path(tmp.name)
+        (site / "pictures").mkdir()
+        held = entry("home", "pending")
+        held["hold"] = "reason"
+        (site / "pictures" / "pictures.json").write_text(json.dumps({"build": None, "commit": None, "pictures": [held]}))
+        old = (sync_pictures.LIST, sync_pictures.SHOTS)
+        sync_pictures.LIST, sync_pictures.SHOTS = site / "pictures" / "pictures.json", site / "assets" / "shots"
+        try:
+            sync_pictures.main(["--from", str(d)])
+        finally:
+            sync_pictures.LIST, sync_pictures.SHOTS = old
+        data = json.loads((site / "pictures" / "pictures.json").read_text())
+        self.assertEqual(data["pictures"][0]["status"], "pending")
+        self.assertFalse((site / "assets" / "shots").exists())
 
     @unittest.skipUnless(sys.platform == "darwin" and shutil.which("sips"), "needs macOS sips")
     def test_a_full_run_halves_the_render_and_writes_the_list(self):

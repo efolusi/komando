@@ -2,7 +2,7 @@ Copy files between this Mac and a server, or from one server to another, and see
 
 ## Open Files
 
-- Click **Files** in the sidebar (⌘4). It shows the two sides you used last.
+- Click **Files** in the sidebar (⌘9). It shows the two sides you used last.
 - On **Servers**, click a server's ⋯ (or right-click its row) and choose **Files**. In a terminal, click the toolbar's ⋯ and choose **Files**. Or press ⌘K and type the server's name ("Open Files on web-1").
 - For a storage connection (SFTP, S3 and the like), choose **Browse Files** in its row's ⋯ on **Storage**.
 

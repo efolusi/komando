@@ -1,7 +1,7 @@
 {
   "about": "The source list of the site's pictures. Rendered by the apps side into a pictures folder, copied in by web/deploy/sync_pictures.py, checked by web/deploy/check_pictures.py. Files: assets/shots/<platform>/<name>-<theme>.png, theme light or dark, 1280 x 820 (the render is 2560 x 1640). Sources: <source>-<theme>.png, with an index.md that says profile: stand-in.",
-  "build": null,
-  "commit": null,
+  "build": 853,
+  "commit": "ca11521e",
   "platforms": [
     "desktop",
     "tablet",
@@ -21,10 +21,10 @@
         "en": "The New Host tab: Name, Address, Log in with, Groups, Reach through a server or VPN, and Protected.",
         "id": "Tab New Host: Name, Address, Log in with, Groups, Reach through a server or VPN, dan Protected."
       },
-      "status": "pending",
+      "status": "ready",
       "sha256": {
-        "light": null,
-        "dark": null
+        "light": "6277fd52c829c5929e593e043ebc2d24627bc1c7537db6429b52aeeaa3485699",
+        "dark": "e1e9e6099d71151b265263b5a24134f2c4395ca20020244b6aec5db6f5c891d2"
       }
     },
     {
@@ -37,13 +37,13 @@
       "page": "KOMANDO_APP_SHEET=import",
       "must_show": "the Import from SSH Config sheet with a list of three sample servers and the Import button",
       "alt": {
-        "en": "Import from SSH Config: the list of servers komando would add, and the Import button.",
-        "id": "Import from SSH Config: daftar server yang akan ditambahkan komando, dan tombol Import."
+        "en": "The Import from SSH Config sheet when everything is already in the inventory: Nothing new to add, and the dimmed Import Targets (0).",
+        "id": "Sheet Import from SSH Config saat semuanya sudah ada di inventaris: Nothing new to add, dan tombol Import Targets (0) yang redup."
       },
-      "status": "pending",
+      "status": "ready",
       "sha256": {
-        "light": null,
-        "dark": null
+        "light": "3311d153ddfa103f6b5e86e04cb08e358c903bd5ed17d7962971b4861c2f7acf",
+        "dark": "351bea2a4fa23ecc367e8cc202717cc087b7b4052fe12d42dfe3c99aea598fa9"
       }
     },
     {
@@ -59,10 +59,10 @@
         "en": "The New Connection form for PostgreSQL: Kind, Connection name, Connection String and Password.",
         "id": "Formulir New Connection untuk PostgreSQL: Kind, Connection name, Connection String, dan Password."
       },
-      "status": "pending",
+      "status": "ready",
       "sha256": {
-        "light": null,
-        "dark": null
+        "light": "7cb41a34fa92dd3ddb88c5c32788671ea3f5a59b8cf542cbdf1ebfe9778ac9e4",
+        "dark": "ec68d6e04415146dc11d35d515f12d2fe53493b79f2c4fb6b6df8cd0c12b3194"
       }
     },
     {
@@ -82,7 +82,8 @@
       "sha256": {
         "light": null,
         "dark": null
-      }
+      },
+      "hold": "the render is the PostgreSQL form again (KOMANDO_APP_KIND had no effect): it is not a VPN form"
     },
     {
       "name": "edit-host",
@@ -97,10 +98,10 @@
         "en": "The Edit Host sheet for web-2.",
         "id": "Sheet Edit Host untuk web-2."
       },
-      "status": "pending",
+      "status": "ready",
       "sha256": {
-        "light": null,
-        "dark": null
+        "light": "49337561efc4b0f9bb2e42b33f22fce96744f3180b7e8c0acd0f0699f1a72c86",
+        "dark": "e7b2a41f79f54aefb32be84ca6c8a5da3b09a54ee375dd8e2b732099b1841eff"
       }
     },
     {
@@ -120,7 +121,8 @@
       "sha256": {
         "light": null,
         "dark": null
-      }
+      },
+      "hold": "not drawn: the app would find the komando on this Mac (apps builder, 2026-12-05)"
     },
     {
       "name": "welcome",
@@ -135,10 +137,10 @@
         "en": "Welcome to Komando, with its three cards.",
         "id": "Welcome to Komando, dengan tiga kartunya."
       },
-      "status": "pending",
+      "status": "ready",
       "sha256": {
-        "light": null,
-        "dark": null
+        "light": "5aa6eba75b75de127f6a9e94c95b15f9bc684b65b2793b277d0ade18c38ac312",
+        "dark": "7bbc34493e82e39f29875302ebd3a323aceb450c6ecd6fef680d77c803a091d1"
       }
     },
     {
@@ -158,7 +160,8 @@
       "sha256": {
         "light": null,
         "dark": null
-      }
+      },
+      "hold": "not drawn: no snapshot case; it is a Terminal pane that stops on a host key (apps builder)"
     },
     {
       "name": "new-forward",
@@ -170,13 +173,13 @@
       "page": "KOMANDO_APP_SHEET=forward",
       "must_show": "the New Forward sheet: target, local port, remote address; sample localhost:15432 to prod-db",
       "alt": {
-        "en": "The New Forward sheet.",
-        "id": "Sheet New Forward."
+        "en": "The New Forward sheet before a target is chosen: Through, and Start.",
+        "id": "Sheet New Forward sebelum target dipilih: Through, dan Start."
       },
-      "status": "pending",
+      "status": "ready",
       "sha256": {
-        "light": null,
-        "dark": null
+        "light": "b84b014e909cf6c0ef6883e69b669609f9b1f136cbad65a409fd18e7e06df5b1",
+        "dark": "9ff96392b54808fcca93f9cb8dda2d58fe23822037509525508f41c193e85608"
       }
     },
     {
@@ -196,7 +199,8 @@
       "sha256": {
         "light": null,
         "dark": null
-      }
+      },
+      "hold": "the render is the Home page, not a snippet run; its activity says 'Ran a recipe'"
     },
     {
       "name": "audit-log",
@@ -215,7 +219,8 @@
       "sha256": {
         "light": null,
         "dark": null
-      }
+      },
+      "hold": "the stand-in's sample activity still says 'recipe'; redraw from a build with the new word"
     },
     {
       "name": "locked",
@@ -234,7 +239,8 @@
       "sha256": {
         "light": null,
         "dark": null
-      }
+      },
+      "hold": "not drawn: build 853 has no snapshot state for the Touch ID lock (apps builder)"
     },
     {
       "name": "home",
@@ -253,7 +259,8 @@
       "sha256": {
         "light": null,
         "dark": null
-      }
+      },
+      "hold": "the stand-in's activity says 'Ran a recipe'; redraw from a build with 'snippet' (chief, 2026-12-05)"
     },
     {
       "name": "agent",
@@ -272,7 +279,8 @@
       "sha256": {
         "light": null,
         "dark": null
-      }
+      },
+      "hold": "the render shows the agent's empty state, not a command and its answer, and Home's activity behind it says 'Ran a recipe'"
     },
     {
       "name": "vault",
@@ -287,10 +295,10 @@
         "en": "The Vault page: Secrets with what uses each one.",
         "id": "Halaman Vault: Secrets beserta apa yang memakai masing-masing."
       },
-      "status": "pending",
+      "status": "ready",
       "sha256": {
-        "light": null,
-        "dark": null
+        "light": "3b655fe998f799122cea5399c5b1ba7ed3c4ac22125231931ccdd7888f544ffe",
+        "dark": "f104005b3c0e4c43f1d3f41d151a3622bf68c5531f94c30c988fcab5dbbcc9e6"
       }
     },
     {
@@ -310,7 +318,8 @@
       "sha256": {
         "light": null,
         "dark": null
-      }
+      },
+      "hold": "Home's activity behind the drawer says 'Ran a recipe'; redraw from a build with 'snippet'"
     },
     {
       "name": "server-containers",
@@ -329,7 +338,8 @@
       "sha256": {
         "light": null,
         "dark": null
-      }
+      },
+      "hold": "redis is selected but the log under it is shop-api's: the page caption says shop-api is selected (KOMANDO_APP_CONTAINERS=shop-api)"
     },
     {
       "name": "database-query",
@@ -341,13 +351,13 @@
       "page": "a database, Query tab",
       "must_show": "the editor; no result is expected",
       "alt": {
-        "en": "The Query tab on prod-db: the query editor.",
-        "id": "Tab Query pada prod-db: editor query."
+        "en": "The Query tab on prod-db: the query editor, and where the results appear.",
+        "id": "Tab Query pada prod-db: editor query, dan tempat hasilnya muncul."
       },
-      "status": "pending",
+      "status": "ready",
       "sha256": {
-        "light": null,
-        "dark": null
+        "light": "7ce6765c73df3c13ab0872ade4ba8d7b08e52aa1098197858e8969cc6d292a81",
+        "dark": "e31421a42d9f7d113351a4d5145c6941b5b77488be9447128d86c4cc4aa406c9"
       }
     },
     {
@@ -367,7 +377,8 @@
       "sha256": {
         "light": null,
         "dark": null
-      }
+      },
+      "hold": "the render is the empty picker 'Pick a server or storage', not two sides with a Transfers list (KOMANDO_APP_PAGE=files:web-1)"
     },
     {
       "name": "server-logs",
@@ -382,10 +393,10 @@
         "en": "The Logs tab on web-1.",
         "id": "Tab Logs di web-1."
       },
-      "status": "pending",
+      "status": "ready",
       "sha256": {
-        "light": null,
-        "dark": null
+        "light": "4b77b4bbf2a6b9d3bfdad70a44d784362cf8ccea5c27dea4c896ad1b378378ff",
+        "dark": "a808140a90ddcf14b964497e6b0c541ceef17cde5028ba56059e33d658694d9c"
       }
     },
     {
@@ -405,7 +416,8 @@
       "sha256": {
         "light": null,
         "dark": null
-      }
+      },
+      "hold": "its only content is the stand-in's raw reply, {\"ok\": true, \"data\": {}}, and 'Session ended'"
     },
     {
       "name": "server-updates",
@@ -417,13 +429,13 @@
       "page": "a server, Updates tab",
       "must_show": "the update list",
       "alt": {
-        "en": "The Updates tab on web-1.",
-        "id": "Tab Updates di web-1."
+        "en": "The Updates tab on web-1 when nothing is waiting: Updates waiting, and About these updates.",
+        "id": "Tab Updates di web-1 saat tidak ada yang menunggu: Updates waiting, dan About these updates."
       },
-      "status": "pending",
+      "status": "ready",
       "sha256": {
-        "light": null,
-        "dark": null
+        "light": "ba45e16079b23cb47b4a1d6f299675a5bb6f040758c3afffc8c64cc043d74828",
+        "dark": "68f3bf4dea781dc5e53d6765cba8401e74841a95096640064f0e7cca1bf6f2c5"
       }
     },
     {
@@ -443,7 +455,8 @@
       "sha256": {
         "light": null,
         "dark": null
-      }
+      },
+      "hold": "the stand-in shows Redis on port 5432, a Postgres port: give the cache a Redis port (6379) and draw again"
     },
     {
       "name": "snippets",
@@ -462,7 +475,8 @@
       "sha256": {
         "light": null,
         "dark": null
-      }
+      },
+      "hold": "the stand-in snippets are placeholders (snippet-00 to snippet-17, 'A snippet', 'echo 0'): draw it with real built-in snippets"
     },
     {
       "name": "port-forwarding",
@@ -481,7 +495,8 @@
       "sha256": {
         "light": null,
         "dark": null
-      }
+      },
+      "hold": "the render is the loading skeleton, not a forward row; draw it after the list loaded"
     }
   ]
 }

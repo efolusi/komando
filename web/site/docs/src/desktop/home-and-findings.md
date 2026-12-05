@@ -3,7 +3,7 @@ Home is the first place in the sidebar (⌘1). It tells you what needs attention
 ## The three sections
 
 - **Needs attention**: up to two findings, each one sentence ("web-1 allows root to log in with a password."), what the button does, and the button. A finding is something komando's health check, its doctor, found wrong.
-- **Running now**: VPNs and forwards that are up, and a line such as "3 background jobs".
+- **Running now**: VPNs and forwards that are up. A line for background jobs comes with the Jobs screen, which is not in the app yet. {coming:held-screens}
 - **Recent activity**: what happened lately, with a link to the **Audit log**.
 
 When nothing needs attention, the section says "Everything looks fine." with **Refresh**.

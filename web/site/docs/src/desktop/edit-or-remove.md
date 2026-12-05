@@ -3,12 +3,12 @@ Change a server's or connection's details, protect it, or take it out of the inv
 ## Edit a server or connection
 
 1. Right-click its row on **Servers**, **Databases** or another kind's page, or use the row's ⋯, and choose **Edit Host…** for a server or **Edit…** for anything else.
-2. The sheet "Edit web-2" shows its details, filled in, in the same order as New Host:
+2. The sheet "Edit web-2" shows its details, filled in, in the same order as New host:
    - **Name**: a new name is changed everywhere komando uses it.
    - **Address**: `user@address`, with `:port` when SSH does not listen on 22. Take the user or the port out to clear it.
    - **Log in with**: how the server logs in today is chosen. See [Change how a server logs in](docs:desktop/log-in#change-how-a-server-logs-in).
    - **Reach through a server or VPN**, **Groups** and **Protected**.
-   - **More**: the sudo password. A saved one shows as "Sudo password saved"; leave the field empty to keep it.
+   - **More** (folded; it lists Sudo password, Tags, Labels, Env and Notes): the sudo password, and the rest. A saved sudo password shows as "Sudo password saved"; leave the field empty to keep it.
 3. Click **Save**. It stays dimmed until something changed, and only what changed is sent. A banner says "Saved web-2." An open tab of a renamed target follows the new name.
 
 If the save fails, komando's message shows above the buttons and what you typed stays in the sheet, so you can try again.

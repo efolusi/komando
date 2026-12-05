@@ -3,12 +3,12 @@ Ubah detail server atau koneksi, lindungi, atau keluarkan dari inventaris, tanpa
 ## Mengubah server atau koneksi
 
 1. Klik kanan barisnya di **Servers**, **Databases**, atau halaman jenis lain, atau pakai ⋯ pada baris, lalu pilih **Edit Host…** untuk server atau **Edit…** untuk yang lain.
-2. Sheet "Edit web-2" menampilkan detailnya, sudah terisi, dalam urutan yang sama dengan New Host:
+2. Sheet "Edit web-2" menampilkan detailnya, sudah terisi, dalam urutan yang sama dengan New host:
    - **Name**: nama baru diganti di semua tempat komando memakainya.
    - **Address**: `user@address`, dengan `:port` jika SSH tidak mendengarkan di 22. Hapus user atau port untuk mengosongkannya.
    - **Log in with**: cara server login saat ini sudah terpilih. Lihat [Mengubah cara server login](docs:desktop/log-in#change-how-a-server-logs-in).
    - **Reach through a server or VPN**, **Groups**, dan **Protected**.
-   - **More**: kata sandi sudo. Yang tersimpan tampil sebagai "Sudo password saved"; biarkan kolomnya kosong untuk mempertahankannya.
+   - **More** (terlipat; isinya Sudo password, Tags, Labels, Env, dan Notes): kata sandi sudo, dan sisanya. Kata sandi sudo yang tersimpan tampil sebagai "Sudo password saved"; biarkan kolomnya kosong untuk mempertahankannya.
 3. Klik **Save**. Tombol ini tetap redup sampai ada yang berubah, dan hanya yang berubah yang dikirim. Banner menulis "Saved web-2." Tab yang terbuka untuk target yang diganti namanya mengikuti nama baru.
 
 Jika penyimpanan gagal, pesan komando muncul di atas tombol dan yang Anda ketik tetap ada di sheet, jadi Anda bisa mencoba lagi.

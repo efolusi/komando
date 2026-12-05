@@ -3,11 +3,11 @@ Tab **Logs** membaca apa yang dicatat server selama berjalan: system journal-nya
 ## Baca log
 
 1. Buka server dan klik tab **Logs**.
-2. Di bawah **Read from**, pilih:
-   - **System journal**: semua yang dicatat systemd di server. Ini pilihan bawaan.
+2. Di menu pertama, pilih apa yang dibaca:
+   - **System Journal**: semua yang dicatat systemd di server. Ini pilihan bawaan.
    - **Service…**: log satu service. Ketik namanya, misalnya `nginx`, lalu tekan Return.
    - **Log file…**: sebuah file. Ketik path lengkapnya, misalnya `/var/log/nginx/error.log`, lalu tekan Return.
-3. Di bawah **How much**, pilih **Last 100 lines**, **Last 200 lines** (bawaan), **Last 1,000 lines**, atau rentang waktu: **Last 15 minutes**, **Last hour**, atau **Last 24 hours**. File log tidak punya waktu, jadi pilih jumlah baris untuknya.
+3. Di menu kedua, pilih jumlahnya: **Last 100 lines**, **Last 200 lines** (bawaan), **Last 1,000 lines**, atau rentang waktu: **Last 15 minutes**, **Last hour**, atau **Last 24 hours**. File log tidak punya waktu, jadi pilih jumlah baris untuknya.
 
 Setiap baris menampilkan waktu, program yang menulisnya, dan teksnya. Peringatan tampil kuning dan galat tampil merah. Baris terbaru ada di bawah.
 
@@ -19,7 +19,7 @@ Mengikuti belum ada di aplikasi: status bar menulis "Follow: Belum ada di komand
 
 ## "Cut short"
 
-Bila server punya lebih banyak baris daripada yang Anda minta, status bar memberi tahu, misalnya "Cut short: only the last 200 lines. Pick more lines to see further back." Pilih angka lebih besar di bawah **How much** untuk membaca lebih jauh ke belakang.
+Bila server punya lebih banyak baris daripada yang Anda minta, status bar memberi tahu, misalnya "Cut short: only the last 200 lines. Pick more lines to see further back." Pilih angka lebih besar di menu kedua untuk membaca lebih jauh ke belakang.
 
 ## Bila ada yang salah
 
