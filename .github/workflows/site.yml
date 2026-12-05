@@ -20,6 +20,10 @@ jobs:
           persist-credentials: false
       - run: python3 -I web/deploy/test_build_dist.py
       - run: python3 -I web/deploy/build_dist.py
+      - run: python3 -I web/deploy/test_redirects.py
+      - run: python3 -I web/deploy/test_pictures.py
+      # The pages, the picture files and the source list agree (web/site/pictures/pictures.json).
+      - run: python3 -I web/deploy/check_pictures.py
       - run: python3 -I web/deploy/test_check_release.py
       - run: python3 -I web/deploy/test_check_download.py
       # The draft pages (W28) stay off, and a switched-on page names a download that exists.
@@ -36,4 +40,7 @@ jobs:
         working-directory: web/site
       # The committed HTML must match what build.mjs renders.
       - run: node build.mjs && git diff --exit-code
+        working-directory: web/site
+      # The committed Desktop, Tablet and Mobile pages must match what docs/build_apps.py renders.
+      - run: python3 -I docs/build_apps.py && git diff --exit-code
         working-directory: web/site
