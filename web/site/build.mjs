@@ -4,7 +4,7 @@
 //   cd web/site && pnpm install && node build.mjs
 //
 // Writes index.html, 404.html, id/index.html, id/404.html, the shell partials _shell/{en,id}/{head,header,footer}.html
-// that guide/build.py and scripts/docsgen read, and copies Meridian's CSS, fonts and plain browser scripts (browser/theme-init.js, theme.js and
+// that docs/build_apps.py and scripts/docsgen read, and copies Meridian's CSS, fonts and plain browser scripts (browser/theme-init.js, theme.js and
 // marketing.js) from the pinned package into assets/meridian/. Every output is
 // committed, so serving the site needs no build step. Decision: brainOS 05-Knowledge/.../komando/2026-11-20-site-on-meridian-decision.md.
 //
@@ -179,7 +179,7 @@ function homeBody(c, root) {
     id: 'hero', className: 'site-hero', align: 'start', 'aria-labelledby': 'hero-h',
     title: h('span', { id: 'hero-h' }, c.hero.title),
     sub: c.hero.sub,
-    actions: h(React.Fragment, null, btn('primary', '#install', c.hero.primary, 'xl'), btn('secondary', 'guide/', c.hero.secondary, 'xl')),
+    actions: h(React.Fragment, null, btn('primary', '#install', c.hero.primary, 'xl'), btn('secondary', 'docs/', c.hero.secondary, 'xl')),
     proof: h('span', null, `${c.hero.releaseLabel} `, h('span', { 'data-release': '' }, r)),
   }, raw('div', screen('home', c), { className: 'site-stage' }));
 
@@ -272,7 +272,7 @@ function homeBody(c, root) {
 
   const closing = h(Section, { id: 'start', className: 'site-closing', 'aria-labelledby': 'start-h', ruled: true },
     h(SectionHead, { title: h('span', { id: 'start-h' }, c.closing.title), lede: c.closing.lede, align: 'center' },
-      h('div', { className: 'site-closing__action' }, btn('primary', 'guide/first-ten-minutes/', c.closing.action))));
+      h('div', { className: 'site-closing__action' }, btn('primary', 'docs/desktop/first-ten-minutes/', c.closing.action))));
 
   return renderToStaticMarkup(h('main', { id: 'top', tabIndex: -1 }, hero, marquee, oneCommand, inventory, safety, features, agent, editions, install, closing));
 }

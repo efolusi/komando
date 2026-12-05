@@ -4,7 +4,7 @@
     "What komando manages": "Yang dikelola komando",
     "Safety and secrets": "Keamanan dan rahasia",
     "Reference": "Referensi",
-    "Cloud plan": "Paket cloud"
+    "Shared by all": "Dipakai semua platform"
   },
   "ui": {
     "Docs": "Dokumentasi",
@@ -27,8 +27,18 @@
     "Help for any command:": "Bantuan untuk perintah apa pun:",
     "Source:": "Sumber:",
     "written from komando's own docs.": "ditulis dari dokumentasi komando sendiri.",
-    "Apps": "Aplikasi",
-    "User guide": "Panduan pengguna",
-    "How to use Komando on Mac, iPhone and iPad, one page per task.": "Cara memakai Komando di Mac, iPhone, dan iPad, satu halaman per tugas."
+    "CLI": "CLI",
+    "Desktop": "Desktop",
+    "Tablet": "Tablet",
+    "Mobile": "Ponsel",
+    "Platform": "Platform",
+    "Platforms": "Platform",
+    "The komando command line, on macOS, Linux and Windows.": "Command line komando di macOS, Linux, dan Windows.",
+    "Komando for Mac. Windows and Linux apps are planned.": "Komando untuk Mac. Aplikasi Windows dan Linux masih direncanakan.",
+    "Komando on iPad. Android tablets are planned.": "Komando di iPad. Tablet Android masih direncanakan.",
+    "Komando on iPhone. Android phones are planned.": "Komando di iPhone. Ponsel Android masih direncanakan.",
+    "Docs for the komando command line and the Komando apps, by platform: CLI, Desktop, Tablet and Mobile.": "Dokumentasi command line komando dan aplikasi Komando, per platform: CLI, Desktop, Tablet, dan Ponsel.",
+    "Pick the platform you use. Each one has its own pages; what all of them rely on is under Shared by all.": "Pilih platform yang Anda pakai. Tiap platform punya halamannya sendiri; yang dipakai semuanya ada di Dipakai semua platform.",
+    "The command line is free and works today. The apps are built and in testing, with no download link and no date yet.": "Command line gratis dan sudah berfungsi. Aplikasinya sudah dibuat dan sedang diuji, belum ada tautan unduhan dan belum ada tanggal."
   }
 }

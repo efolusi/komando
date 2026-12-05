@@ -22,7 +22,6 @@ export const shell = {
     { id: 'safety', label: 'Keamanan', section: 'safety' },
     { id: 'agent', label: 'Agen', section: 'agent' },
     { id: 'editions', label: 'Edisi', section: 'editions' },
-    { id: 'guide', label: 'Panduan', page: 'guide/' },
     { id: 'docs', label: 'Dokumentasi', page: 'docs/' },
   ],
   install: 'Instal komando',
@@ -39,7 +38,9 @@ export const shell = {
       { heading: 'Aplikasi Komando', links: [
         { label: 'Agen', section: 'agent' },
         { label: 'Edisi', section: 'editions' },
-        { label: 'Panduan', page: 'guide/' },
+        { label: 'Desktop', page: 'docs/desktop/' },
+        { label: 'Tablet', page: 'docs/tablet/' },
+        { label: 'Ponsel', page: 'docs/mobile/' },
       ] },
     ],
     // {year} dihitung oleh build.mjs. Ketiga link-nya milik efolusi.com dan baru tampil setelah halaman draf dinyalakan.
@@ -65,7 +66,7 @@ export const hero = {
   title: 'Command line DevOps untuk Anda dan agen AI Anda',
   sub: 'Server, database, cache, storage, dan VPN dalam satu inventaris, hanya-baca sampai Anda izinkan. Command line-nya, komando, gratis dan open source. Aplikasi Komando (K besar) untuk Mac, iPhone, dan iPad yang menjalankannya juga gratis. Aplikasinya sudah dibuat dan sedang diuji.',
   primary: 'Instal komando',
-  secondary: 'Baca panduan',
+  secondary: 'Baca dokumentasi',
 };
 
 export const targets = {
@@ -132,7 +133,7 @@ export const features = {
   titleHtml: 'komando menangani rahasia, output, dan riwayat <span class="site-muted">dengan cara yang sama di setiap mesin.</span>',
   cards: [
     { icon: 'key', screen: 'keychain', title: 'Keychain komando menyimpan setiap rahasia',
-      bodyHtml: 'Kata sandi tetap di keychain terenkripsi milik komando atau di password manager Anda sendiri. Agen yang dikenali komando mendapat hasilnya dari komando, bukan rahasianya. Program yang berjalan sebagai user Anda tetap bisa membaca key keychain itu: lihat <a href="docs/settings/#limits">Batasan</a>.' },
+      bodyHtml: 'Kata sandi tetap di keychain terenkripsi milik komando atau di password manager Anda sendiri. Agen yang dikenali komando mendapat hasilnya dari komando, bukan rahasianya. Program yang berjalan sebagai user Anda tetap bisa membaca key keychain itu: lihat <a href="docs/shared/settings/#limits">Batasan</a>.' },
     { icon: 'code', screen: 'output', title: 'Setiap jawaban komando dalam teks atau JSON',
       bodyHtml: 'Orang membaca teks biasa. Skrip, job CI, dan agen menambahkan -o json dan mendapat jawaban yang sama sebagai data yang bisa diolah.' },
     { icon: 'file-text', screen: 'audit', title: 'Log audit untuk setiap perintah',
@@ -168,7 +169,7 @@ export const editions = {
 export const install = {
   title: 'Instal komando di macOS, Linux, atau Windows',
   copy: 'Salin perintah',
-  ledeHtml: 'Satu baris menginstal rilis <a href="https://github.com/sgnd/komando/releases/tag/{release}" data-release>{release}</a>. Lalu jalankan <code>komando version</code> untuk memeriksanya. Datang dari v0.17? Baca dulu <a href="docs/install/#update-to-v0180">Update ke v0.18.0</a>: pemindahan ke format store baru dimulai dengan dry run. Kode sumbernya ada di <a href="https://github.com/sgnd/komando">GitHub</a>.',
+  ledeHtml: 'Satu baris menginstal rilis <a href="https://github.com/sgnd/komando/releases/tag/{release}" data-release>{release}</a>. Lalu jalankan <code>komando version</code> untuk memeriksanya. Datang dari v0.17? Baca dulu <a href="docs/shared/install/#update-to-v0180">Update ke v0.18.0</a>: pemindahan ke format store baru dimulai dengan dry run. Kode sumbernya ada di <a href="https://github.com/sgnd/komando">GitHub</a>.',
   unix: {
     title: 'macOS, Linux, dan Windows',
     body: 'Buka terminal dan jalankan baris ini. Di Windows, komando berjalan lewat WSL: buka terminal WSL dan jalankan baris yang sama.',
@@ -184,7 +185,7 @@ export const install = {
 export const closing = {
   title: 'Sepuluh menit pertama Anda dengan Komando',
   lede: 'Instal komando, tambahkan satu server, lalu login ke server itu. Gratis dan open source dengan lisensi AGPL-3.0; aplikasi Komando juga akan gratis.',
-  action: 'Baca halaman panduan pertama',
+  action: 'Baca halaman pertama',
 };
 
 // The drawn app screens are the app's own English interface and are shared with the English page. Only their

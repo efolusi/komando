@@ -109,7 +109,7 @@ export const support = {
     { todo: ' Ini kerangka untuk App Review (baris O19 dan A22). Alamat dukungan dan pelacak masalah untuk aplikasi menunggu pemilik.' },
     { h: 'Dapatkan bantuan' },
     { ul: [
-      'Baca [panduan pengguna](../../../../id/guide/index.html) untuk aplikasi dan [dokumentasi](../../../../id/docs/index.html) untuk baris perintah.',
+      'Baca [dokumentasi](../../../../id/docs/index.html): CLI, Desktop, Tablet, dan Ponsel.',
       'Masalah dan usul untuk baris perintah: [GitHub issues](https://github.com/sgnd/komando/issues).',
     ] },
     { todo: ' Tempat melaporkan masalah aplikasi: alamat dukungan atau pelacak (O19).' },
