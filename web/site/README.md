@@ -1,8 +1,8 @@
 # komando website
 
-The static site for the free komando command line and the free Komando apps: the home page, the user guide
-(`guide/`) and the command line docs (`docs/`), built on the Meridian design system, in English and Indonesian
-(`id/`, see "Languages"). The HTML is committed, so serving the site needs no build step.
+The static site for the free komando command line and the free Komando apps: the home page and the docs (`docs/`),
+grouped by platform (CLI, Desktop, Tablet, Mobile, and Shared by all), built on the Meridian design system, in English and
+Indonesian (`id/`, see "Languages"). The HTML is committed, so serving the site needs no build step.
 
 ## How the pages are made
 
@@ -11,19 +11,21 @@ The static site for the free komando command line and the free Komando apps: the
 | `index.html`, `id/index.html`, `404.html`, `id/404.html` | `build.mjs` (Node 26.13.1, pnpm 11.24.0) | `content/home.en.mjs` and `content/home.id.mjs` (the copy, `notFound` for the 404 pages) and `content/screens/*.html` (the drawn app screens, shared), rendered with Meridian's marketing components (`Hero`, `Section`, `SectionHead`, `FeatureGrid`, `FeatureCard`, `Marquee`, `SiteHeader`, `SiteFooter`, `ThemeToggle`) through `renderToStaticMarkup` |
 | `_shell/en/` and `_shell/id/`: `head.html`, `header.html`, `footer.html` | `build.mjs` | the same components; `{{root}}` is the way up to `web/site/`, `{{switch}}` the address of the page in the other language, `data-nav="ID"` marks a link the builder sets `aria-current` on |
 | `assets/meridian/` | `build.mjs` | copied from the pinned `@efolusi/meridian` package: `styles.css`, `components.css`, `landing.css`, `not-found.css`, `tokens/`, the fonts and the licence |
-| `guide/<page>/index.html`, `id/guide/<page>/index.html` | `guide/build.py` | `guide/src/*.md` and `guide/src/*.id.md`, framed by the shell partials; the Indonesian words are in `i18n/guide.id.json` |
-| `docs/<page>/index.html`, `id/docs/<page>/index.html` | `scripts/docsgen` | komando's `docs/features` and `docs/src/*.md`, and `docs/src/*.id.md`, framed by the shell partials; the Indonesian words are in `i18n/docs.id.json` |
+| `docs/desktop|tablet|mobile/…`, `id/docs/…` | `docs/build_apps.py` | `docs/src/<platform>/*.md` and `*.id.md`, framed by the shell partials; the Indonesian words are in `i18n/apps.id.json` |
+| `docs/index.html`, `docs/cli/…`, `docs/shared/…`, `id/docs/…` | `scripts/docsgen` | komando's `docs/features` and `docs/src/cli`, `docs/src/shared`, and their `*.id.md`, framed by the shell partials; the Indonesian words are in `i18n/docs.id.json` |
+| `_redirects` (in `web/dist`) | `web/deploy/build_dist.py` | `redirects.json`: see "Redirects" |
+| `assets/shots/<platform>/<name>-<theme>.png` | `web/deploy/sync_pictures.py` | the renders of the apps, listed in `pictures/pictures.json`: see "Pictures" |
 | `assets/site.css` | by hand | the site's layer on Meridian's tokens, and the drawn app screens (`.kmd`) on the apps' own tokens |
 | `assets/site.js` | by hand | what Meridian's plain `browser/marketing.js` does not cover: the Marquee pause icons, the Copy buttons and the folding page list. The theme button (light and dark only; a first visit follows the device; `localStorage` `efolusi-theme`, cookie `efolusi_theme`), the header menu and the Marquee pause are `marketing.js`, loaded before `site.js`; `build.mjs` copies it, `theme.js` and `theme-init.js` from the package into `assets/meridian/browser/` |
 
-Build everything, in this order (the guide and the docs read the shell, so build it first). Each builder writes
+Build everything, in this order (the docs read the shell, so build it first). Each builder writes
 both languages:
 
 ```bash
 cd web/site && pnpm install && node build.mjs && node --test test/ && cd ../..
-python3 web/site/guide/build.py
+python3 -I web/site/docs/build_apps.py
 go run scripts/docsgen/main.go -src KOMANDO/docs/features -out web/site/docs
-python3 -I web/deploy/test_build_dist.py && python3 -I web/deploy/build_dist.py
+python3 -I web/deploy/test_build_dist.py && python3 -I web/deploy/test_redirects.py && python3 -I web/deploy/test_pictures.py && python3 -I web/deploy/check_pictures.py && python3 -I web/deploy/build_dist.py
 (cd scripts/docsgen && gofmt -l . && go vet main.go main_test.go && go test main.go main_test.go)
 ```
 
@@ -60,37 +62,71 @@ sips -s format jpeg -s formatOptions 90 /tmp/card.png --out web/site/share.jpg
 
 ## Docs groups
 
-The docs home and the side navigation group the pages in the same order, in both languages (plan: brainOS `komando/2026-11-21-docs-grouping-plan.md`):
+The docs home and the side navigation show four groups in this order, in both languages, and one place for what they share
+(full design: brainOS `komando/plans/2026-12-05-komando-site-docs-by-platform.md`):
 
-- **Command line:** the sections in `sections` in `scripts/docsgen/main.go` (Start here, What komando manages, Safety and secrets, Reference). A page in no section stops the build, so a new feature page is placed on purpose. The section names are translated in `i18n/docs.id.json`.
-- **Apps:** the user guide (`/guide/`, URLs unchanged), shown on the docs home and in the side navigation under "Apps". The guide home is the Apps landing: it names the apps, says they are built and in testing with no download link and no date, and points to four pages (`START` in `guide/build.py`). It has no download link and no date.
-- **Breadcrumbs:** `Docs > Apps > Page` on every guide page (`Docs > Apps` on the landing) and `Docs > Group > Page` on every docs page except the docs home. One `nav` with an ordered list, the last item `aria-current="page"`; `breadcrumb` in `guide/build.py` and in `scripts/docsgen/main.go`, styled by `.g-crumbs` in `guide/guide.css`. The label is translated ("Breadcrumb", "Jejak navigasi").
-- **Agent skill:** `docs/src/agent-skill.md` and `.id.md`, in the Reference section after `settings`. Written only from the `docs/features` pages at the commit the docs name (`install`, `safety`, `settings`, `security-standards`, `output`); the English feature pages cannot link to it, so the docs home lead and `getting-started` do.
-- **Cloud plan:** `docs/src/cloud-plan.md` and `.id.md`. The plan is not live: the page says so and names no price or date. Write the real pages at private beta.
+- **CLI** (`/docs/cli/`): the sections in `sections` in `scripts/docsgen/main.go` (Start here, What komando manages, Safety and secrets, Reference). A page in no section stops the build, so a new feature page is placed on purpose. The section names are translated in `i18n/docs.id.json`.
+- **Desktop**, **Tablet**, **Mobile** (`/docs/desktop/`, `/docs/tablet/`, `/docs/mobile/`): the apps' pages, `PAGES` in `docs/build_apps.py`. Each landing carries a status table of its systems (`STATUS`): built and in testing with no download, or planned with no date. Tablet is one page; its sidebar links the Mobile pages, so no fact is copied.
+- **Shared by all** (`/docs/shared/`): install, targets, safety, secrets, settings, security standards, glossary, cloud plan; the list is `docs/nav.json`, one copy of each fact, linked from every group's sidebar.
+- **Platform names** are the class, never a vendor: the addresses and the group names say `desktop`, `tablet`, `mobile`; a page about one system says so in its title ("What is different on iPad"). Indonesian: Desktop, Tablet, Ponsel (the glossary has no entry for these three yet).
+- **Breadcrumbs:** `Docs > Platform > Page` (`Docs > Shared by all > Page`; `Docs > Platform` on a landing). One `nav` with an ordered list, the last item `aria-current="page"`; `breadcrumb` in `docs/build_apps.py` and in `scripts/docsgen/main.go`, styled by `.g-crumbs` in `docs/docs.css`. The label is translated ("Breadcrumb", "Jejak navigasi").
+- **Titles:** `<Page> · <Platform> · Docs · Komando`, for example `Servers · CLI · Docs · Komando` and `Servers · Desktop · Docs · Komando`, because the groups share page names.
+- **Agent skill:** `docs/src/cli/agent-skill.md` and `.id.md`, in the CLI's Safety and secrets section after `rotate`. Written only from the `docs/features` pages at the commit the docs name; the English feature pages cannot link to it, so the CLI home lead and `getting-started` do.
+- **Cloud plan:** `docs/src/shared/cloud-plan.md` and `.id.md`. The plan is not live: the page says so and names no price or date. Write the real pages at private beta.
+
+## Redirects
+
+The site is a Worker with static assets and no script. Workers static assets read a `_redirects` file beside `_headers`.
+`redirects.json` lists every address the site had before the docs were grouped by platform (`/docs/<page>/`, `/guide/` and
+`/guide/<page>/`, site tag v0.17.24) and where it goes now: 55 pairs, in English; `build_dist.py` writes both languages
+(`/id` in front) and each rule with and without its trailing slash, status 301, 220 lines, under the limit of 2,000.
+`web/deploy/test_redirects.py` builds the site and checks that every target is a page in both languages, no rule hides a
+page, there is no chain, and the file has every rule both ways. A fragment survives a redirect when the target has none:
+`/docs/safety/#x` lands on `/docs/shared/safety/#x`. The old phone page `/guide/iphone-and-ipad/` was split, so its anchors
+land on `/docs/mobile/`, whose first lines point to the pages the sections went to. The redirects stay as long as the site
+lives; they are the addresses people and search engines hold, not a shim.
+
+## Pictures
+
+The site's pictures of the apps are real renders, never a design card, with sample data and a stand-in profile name. The
+drawn windows on the home page are replaced by renders when they exist; until then the home page keeps its drawn windows,
+named in the apps' words (Servers, Databases, Snippets, Vault).
+
+| Part | Job |
+|---|---|
+| `pictures/pictures.json` | the source list: for each picture its name, platform, source file, page or state of the app, what must be visible, alt text in both languages, `ready` or `pending`, and the sha256 of each copied file; at the top the apps build and commit the renders are from |
+| `web/deploy/sync_pictures.py --from DIR` | copies the renders of a pictures folder (its `index.md` says `build:`, `commit:` and `profile: stand-in`) to `assets/shots/<platform>/<name>-<light or dark>.png`, 1280 × 820 (the render is 2560 × 1640, halved with macOS `sips`), and records them. A missing render leaves the entry `pending` |
+| `web/deploy/check_pictures.py` | CI: fails when a page names a picture not in the list, the two languages name different pictures, a ready picture has a missing, wrong-sized or changed file (its sha256 differs from the list: run the sync again), a ready picture is named by no page, or a file belongs to no ready picture |
+| `{shot:NAME\|caption}` in a page source | shows the picture, light and dark, once its entry is ready; left out while pending |
+
+One naming pattern (`<platform>/<name>-<theme>.png`) and one size (1280 × 820). The list for the apps side is in the vault:
+`_handover/briefs-2026-12-04/komando-site-pictures-wanted.md`. Tablet and Mobile have no pictures: the iPhone and iPad
+apps have no snapshot path yet (the apps' `docs/snapshots.md` is the Mac app only), so those groups describe the app in
+words.
 
 ## Languages
 
 English is at `/`, Indonesian at `/id/`. Same slugs, so a switch between languages is one prefix
-(`/guide/vpn/` and `/id/guide/vpn/`). Page list: `i18n/page-map.md`.
+(`/docs/desktop/vpn/` and `/id/docs/desktop/vpn/`). Page list: `i18n/page-map.md`.
 
 - **Twin rule.** A page is built in Indonesian only when it has an Indonesian source: the home page
-  (`content/home.id.mjs`), a guide page with `guide/src/<slug>.id.md`, a docs page with `docs/src/<slug>.id.md`. A page
-  without a twin is not built under `/id/`. A link to it from an Indonesian page goes to the English page. Its own
+  (`content/home.id.mjs`), a docs page with `docs/src/<group>/<slug>.id.md` (every docs page has one, and a test fails when
+  the two languages differ). A page without a twin would not be built under `/id/`. A link to it from an Indonesian page goes to the English page. Its own
   language switch goes to the Indonesian docs home, which says the other pages are English.
 - **Every page** has `<html lang>`, a canonical link, and `hreflang` links: `en` and `x-default` (the English page), and
   `id` when the twin exists. The shell header carries one language switch, the short code of the other language (`ID` or `EN`, a 44 px target); the footer
   keeps the full name as a text link. Both are named in the language they go to and carry `hreflang` (row W46).
 - **Anchors.** An Indonesian page keeps its English page's heading anchors, heading by heading, so a link such as
-  `/guide/log-in/#make-or-import-a-key` works in both languages. The build stops if the two sources have a different
+  `/docs/desktop/log-in/#make-or-import-a-key` works in both languages. The build stops if the two sources have a different
   number of headings. Keep every Indonesian source heading for heading with its English page.
-- **Words.** Page titles, summaries, groups, the interface text the builders write and the guide's "coming" list are in
-  `i18n/guide.id.json` and `i18n/docs.id.json`; the home page's and the shell's are in `content/home.id.mjs`. A string
+- **Words.** Page titles, summaries, groups, the interface text the builders write and the "coming" lists are in
+  `i18n/apps.id.json` and `i18n/docs.id.json`; the home page's and the shell's are in `content/home.id.mjs`. A string
   that is missing stops the build: an Indonesian page never falls back to English.
 - **Stays as it is** in both languages: product names, commands, flags, file names, error codes, and the app's own button
   and menu names (the drawn app screens are the app's English interface; only their description for screen readers and
-  the few lines `content/home.id.mjs` names are Indonesian. The Upgrade sheet is drawn wholly in Indonesian on the
-  Indonesian page, because the app has no such screen yet: its words are the editions table's, row W59).
-- **Releases.** `set_release.py` writes the tag and the install script's sha256 into both home pages and both first guide
+  the few lines `content/home.id.mjs` names are Indonesian; there is no drawn Upgrade sheet any more: the editions table is
+  text, because the sheet is not built).
+- **Releases.** `set_release.py` writes the tag and the install script's sha256 into both home pages and both first Desktop
   pages. Check the version numbers in the Indonesian copy against the release (`i18n/page-map.md`).
 - A new language is a new folder beside `id/`, its `_shell/<lang>/` and word files; nothing else is hard-wired to two.
 
@@ -98,7 +134,7 @@ English is at `/`, Indonesian at `/id/`. Same slugs, so a switch between languag
 
 | On the page | Source of truth |
 |---|---|
-| Latest release (hero and Install), the tag in the install one-liner and its script's sha256 | Written in at release time, never fetched by the page: `python3 -I web/deploy/set_release.py vX.Y.Z` writes the tag and sha256 into `content/home.en.mjs` and swaps the tag in every `data-release` element of `index.html` (the one-liner runs `install.sh` from that tag, not `main`, and pins it with `KOMANDO_VERSION=<tag>`, so it installs exactly that release), writes the sha256 of that tag's `install.sh` into `data-install-sha`, does the same in `guide/src/first-ten-minutes.md`, and rebuilds the guide. Run it with each komando release, in a site pull request; the steps up to the live page are "Release" in the repository `README.md`, and `web/deploy/check_release.py --live` checks the live page. The install script (from sgnd/komando#183 on) checks that the release is signed with the komando project's key, as `komando update` does, and installs nothing otherwise; the page says so only once the tag it names holds that script |
+| Latest release (hero and Install), the tag in the install one-liner and its script's sha256 | Written in at release time, never fetched by the page: `python3 -I web/deploy/set_release.py vX.Y.Z` writes the tag and sha256 into `content/home.en.mjs` and swaps the tag in every `data-release` element of `index.html` (the one-liner runs `install.sh` from that tag, not `main`, and pins it with `KOMANDO_VERSION=<tag>`, so it installs exactly that release), writes the sha256 of that tag's `install.sh` into `data-install-sha`, does the same in `docs/src/desktop/first-ten-minutes.md`, and rebuilds the Desktop docs. Run it with each komando release, in a site pull request; the steps up to the live page are "Release" in the repository `README.md`, and `web/deploy/check_release.py --live` checks the live page. The install script (from sgnd/komando#183 on) checks that the release is signed with the komando project's key, as `komando update` does, and installs nothing otherwise; the page says so only once the tag it names holds that script |
 | The release marker in every page's head, `<meta name="release" content="<full git sha>">` | Written at build time by `web/deploy/build_dist.py`, never committed: `GITHUB_SHA` in CI (on a `v*` tag it is the tag's commit) or `git rev-parse HEAD` of the checkout. `curl -s https://komando.efolusi.com/ \| grep 'name="release"'` shows which commit is live, as `GET /healthz` does for the APIs |
 | Every `komando …` command | `komando schema` (v0.18.1): every command name on the English pages checked against the command list of the CLI repo on 2026-11-29 |
 | Go version for `go install` | `go.mod` in sgnd/komando (`go 1.27.4`) |
@@ -119,7 +155,7 @@ English is at `/`, Indonesian at `/id/`. Same slugs, so a switch between languag
 
 ## Decided
 
-- **Page titles** (sweep row W45, 2026-11-27): the home page is `Komando · <tagline>`; every other page is `<Page> · Komando`, and a docs or guide page puts its section before the product (`Servers · Docs · Komando`, `Servers · User guide · Komando`), because the two parts share page names. The docs home is `Docs · Komando`, the guide home `User guide · Komando`. Indonesian: `Dokumentasi`, `Panduan pengguna`.
+- **Page titles** (sweep row W45, 2026-11-27): the home page is `Komando · <tagline>`; every other page is `<Page> · Komando`, and a docs page puts its platform and `Docs` before the product (`Servers · CLI · Docs · Komando`, `Servers · Desktop · Docs · Komando`), because the groups share page names (the platform split of 2026-12-05 extended W45). The docs home is `Docs · Komando`. Indonesian: `Dokumentasi`.
 - **Footer** (W48): `© <year> PT Efolusi Dunia Teknologi. All rights reserved.` (Indonesian `Hak cipta dilindungi.`), as efolusi.com. The year is worked out by `build.mjs` (`YEAR`); the pages are committed, so rebuild in January. Platform terms, Privacy notice and Status (efolusi.com's pages and status page) show in the footer only when `content/drafts/config.json` has `switchedOn: true`.
 - **Not-found pages** (W43, W68): `404.html` and `id/404.html`, with `"not_found_handling": "404-page"` in `wrangler.jsonc`. Cloudflare serves the nearest one up the path, so `/id/...` gets the Indonesian page. Since Meridian 2.6.0 each is Meridian's shared 404 page (MD110), both languages in each file (the page's own first), as the shared file has them: the Komando mark, one link home per language, two stylesheets (`assets/meridian/styles.css` and, since Meridian 2.8.0, `assets/meridian/not-found.css`), no script, no `<style>`, no `style` attribute, light or dark from the system (no theme script). It has no header, footer or Docs link any more. `build.mjs` writes both from `notFound` in `content/home.*.mjs`. Every address in them starts at the root, they carry `noindex` and are not in the sitemap.
 - **Button sizes** (W44): Meridian's, none of our own. Header action `md`, both hero actions `xl` (buttons side by side are one size, as the efolusi.com hero pair; W68), Copy `md`.
@@ -137,9 +173,9 @@ English is at `/`, Indonesian at `/id/`. Same slugs, so a switch between languag
   (`-apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif` and `ui-monospace, "SF Mono", Menlo,
   monospace`, from `design/tokens.json`). On a device without SF Pro the screens fall back to that system's own UI
   font. The marketing text uses Meridian's fonts (see Waiting on the owner, 5).
-- **Domain** (owner, 2026-11-18): `https://komando.efolusi.com`, a subdomain of efolusi.com. The home page, the
-  guide and the docs carry `<link rel="canonical">` and an absolute `og:image` on it (`SITE_URL` in
-  `guide/build.py`, `siteURL` in `scripts/docsgen`).
+- **Domain** (owner, 2026-11-18): `https://komando.efolusi.com`, a subdomain of efolusi.com. The home page and
+  the docs carry `<link rel="canonical">` and an absolute `og:image` on it (`SITE_URL` in
+  `docs/build_apps.py`, `siteURL` in `scripts/docsgen`).
 - **Hosting** (owner, 2026-11-18): a Cloudflare Worker with static assets, on `komando.efolusi.com`, deployed from
   `main` only. See "Git and deploy".
 
@@ -154,7 +190,7 @@ The site lives in `efolusi/komando`, under `web/site/`. It deploys as a Cloudfla
 writes to `web/dist/`:
 
 - It copies only what a visitor needs (an allowlist: `index.html`, `404.html`, `favicon.svg`, `share.jpg`, `assets/`,
-  the guide and the docs pages and their CSS, and the same pages under `id/`, `id/404.html` among them). `build.mjs`, `content/`, `_shell/`, `glyphs/` (inlined into the pages at build time), `test/`, `node_modules/` and the
+  the docs pages (every platform folder) and `docs/docs.css`, and the same pages under `id/`, `id/404.html` among them). `build.mjs`, `content/`, `_shell/`, `glyphs/` (inlined into the pages at build time), `test/`, `node_modules/` and the
   notes stay behind. Hidden files and symbolic links are refused.
 - It puts the release marker in the head of every page (see "Where the facts come from"), checks that each page has
   exactly one, and writes `sitemap.xml` (every page but the two not-found pages, with `hreflang` alternates for the pages that exist in both
@@ -164,5 +200,6 @@ writes to `web/dist/`:
   same-origin file in the head, so `'self'` covers it and no Meridian release can make a hash stale); `frame-ancestors 'none'`, HSTS, `nosniff`, a strict referrer policy and `Cache-Control: no-cache` for
   `/assets/*` (the browser asks on every use; an unchanged file costs a 304). Nothing loads from a CDN: Meridian's CSS and fonts are served from `assets/meridian/`. `style-src` is
   `'self'` only: no page has a `style="..."` attribute or a `<style>` element, and the build stops when one does.
+- It writes `_redirects` from `redirects.json` (see "Redirects").
 
 Check it locally with `npx wrangler@4.164.0 dev` after `build_dist.py`.

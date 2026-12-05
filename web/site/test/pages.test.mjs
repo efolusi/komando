@@ -1,4 +1,4 @@
-// The committed pages of all three builders (build.mjs, guide/build.py, scripts/docsgen), English and Indonesian:
+// The committed pages of all three builders (build.mjs, docs/build_apps.py, scripts/docsgen), English and Indonesian:
 // language, canonical, hreflang, the language switch and the same anchors in both languages.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -34,17 +34,55 @@ const exists = (page, href) => {
 };
 const headingIds = (html) => [...html.matchAll(/<h[234] id="([^"]+)"/g)].map((m) => m[1]);
 
-test('every guide source with an Indonesian twin has an Indonesian page, and so has the home page', () => {
+const GROUPS = ['cli', 'desktop', 'tablet', 'mobile', 'shared'];
+const PLATFORMS = ['cli', 'desktop', 'tablet', 'mobile'];
+
+test('every docs source with an Indonesian twin has an Indonesian page, and so has the home page', () => {
   const rels = new Set(pages.map((p) => p.rel));
   assert.ok(rels.has('id/index.html'));
-  for (const dir of ['guide', 'docs']) {
-    const src = join(SITE, dir, 'src');
+  assert.ok(rels.has('id/docs/index.html'), 'id/docs/index.html is missing');
+  for (const group of GROUPS) {
+    const src = join(SITE, 'docs', 'src', group);
+    if (!existsSync(src)) continue;
     for (const f of readdirSync(src).filter((n) => n.endsWith('.id.md'))) {
-      assert.ok(rels.has(`id/${dir}/${f.replace('.id.md', '')}/index.html`), `${dir}/${f} has no page under /id/`);
+      const slug = f.replace('.id.md', '');
+      const page = slug === 'index' ? `id/docs/${group}/index.html` : `id/docs/${group}/${slug}/index.html`;
+      assert.ok(rels.has(page), `docs/src/${group}/${f} has no page ${page}`);
     }
-    assert.ok(rels.has(`id/${dir}/index.html`), `id/${dir}/index.html is missing`);
   }
-  assert.ok(rels.has('id/guide/coming/index.html'));
+  assert.ok(rels.has('id/docs/desktop/coming/index.html'));
+  assert.ok(rels.has('id/docs/mobile/coming/index.html'));
+});
+
+test('both languages have exactly the same docs pages', () => {
+  const en = pages.filter((p) => !p.id && p.rel.startsWith('docs/')).map((p) => p.rel).sort();
+  const id = pages.filter((p) => p.id && p.rel.startsWith('id/docs/')).map((p) => p.english).sort();
+  assert.deepEqual(id, en);
+  assert.ok(en.length >= 60, `only ${en.length} docs pages`);
+});
+
+test('the docs addresses name a platform class or Shared as their group, never a vendor or a device', () => {
+  for (const p of pages.filter((x) => x.english.startsWith('docs/'))) {
+    const parts = p.english.split('/');
+    assert.ok(parts.length === 2 || GROUPS.includes(parts[1]), `${p.rel}: ${parts[1]} is not a platform class`);
+  }
+});
+
+test('every docs page has the platform switch in the order CLI, Desktop, Tablet, Mobile and the same Shared by all list', () => {
+  const sharedOf = (p) => {
+    const m = /<p class="g-label g-side__group">[^<]*(?:Shared by all|Dipakai semua platform)<\/p><ul>(.*?)<\/ul>/s.exec(p.html);
+    return m ? [...m[1].matchAll(/<a href="([^"]+)"/g)].map((x) => relative(join(SITE, p.id ? 'id' : '', 'docs', 'shared'), resolve(dirname(p.path), x[1]))) : null;
+  };
+  const docs = pages.filter((p) => p.english.startsWith('docs/'));
+  const first = sharedOf(docs.find((p) => p.rel === 'docs/index.html'));
+  assert.equal(first.length, 8, 'the Shared by all list has 8 pages');
+  for (const p of docs) {
+    const sw = /<ul class="g-switch">(.*?)<\/ul>/s.exec(p.html);
+    assert.ok(sw, `${p.rel}: no platform switch`);
+    const hrefs = [...sw[1].matchAll(/<a href="([^"]+)"/g)].map((m) => resolve(dirname(p.path), m[1]));
+    assert.deepEqual(hrefs, PLATFORMS.map((g) => join(SITE, p.id ? 'id' : '', 'docs', g)), `${p.rel}: the switch`);
+    assert.deepEqual(sharedOf(p), first, `${p.rel}: the Shared by all list differs`);
+  }
 });
 
 test('an Indonesian page is lang id and an English page is lang en', () => {
@@ -103,12 +141,12 @@ test('one h1, unique ids, no en or em dash', () => {
 test('an Indonesian page says nothing English about itself in its head', () => {
   for (const p of pages.filter((x) => x.id)) {
     const title = /<title>([^<]*)<\/title>/.exec(p.html)[1];
-    assert.ok(!/ · (User guide|Docs) · Komando/.test(title), `${p.rel}: title ${title}`);
+    assert.ok(!/ · Docs · Komando/.test(title), `${p.rel}: title ${title}`);
   }
 });
 
 // W45: one title pattern. Home is "Komando · <tagline>"; every other page is "<Page> · Komando", with the section
-// ("Docs", "User guide") before the product when the page is a docs or guide page.
+// ("Docs") before the product, and the platform before that, when the page is a docs page.
 test('every page title follows the Page · Komando pattern', () => {
   for (const p of pages) {
     const title = /<title>([^<]*)<\/title>/.exec(p.html)[1];
@@ -158,41 +196,38 @@ test('nothing built or served removes data-theme or holds the old init script', 
 });
 
 test('a missing data-theme is not treated as light anywhere in the site scripts and styles', () => {
-  for (const f of ['assets/site.js', 'assets/site.css', 'guide/guide.css', 'docs/docs.css']) {
+  for (const f of ['assets/site.js', 'assets/site.css', 'docs/docs.css']) {
     const text = readFileSync(join(SITE, f), 'utf8');
     assert.ok(!/hasAttribute\(\s*['"]data-theme/.test(text) && !/:not\(\[data-theme/.test(text), `${f} reads a missing data-theme as light`);
   }
 });
 
-test('the docs home lists the agent skill page in Reference, after Settings and before the Glossary, in both languages', () => {
-  for (const rel of ['docs/index.html', 'id/docs/index.html']) {
+test('the CLI home lists the agent skill page in Safety and secrets, after Rotate, in both languages', () => {
+  for (const rel of ['docs/cli/index.html', 'id/docs/cli/index.html']) {
     const html = pages.find((p) => p.rel === rel).html;
-    const section = /<section class="g-group" id="reference">(.*?)<\/section>/s.exec(html);
-    assert.ok(section, `${rel} has no Reference group`);
+    const section = /<section class="g-group" id="(?:safety-and-secrets|keamanan-dan-rahasia)">(.*?)<\/section>/s.exec(html);
+    assert.ok(section, `${rel} has no Safety and secrets group`);
     const slugs = [...section[1].matchAll(/<a class="g-card" href="([^"]+)\/">/g)].map((m) => m[1]);
-    const at = slugs.indexOf('agent-skill');
-    assert.ok(at > 0, `${rel}: agent-skill is not in Reference`);
-    assert.equal(slugs[at - 1], 'settings', rel);
-    assert.equal(slugs[at + 1], 'glossary', rel);
+    assert.deepEqual(slugs, ['rotate', 'agent-skill'], rel);
   }
 });
 
-test('the docs home lead and Getting started link the agent skill page, because the pinned install page cannot', () => {
-  for (const rel of ['docs/index.html', 'id/docs/index.html', 'docs/getting-started/index.html', 'id/docs/getting-started/index.html']) {
+test('the CLI home lead and Getting started link the agent skill page, because the pinned install page cannot', () => {
+  for (const rel of ['docs/cli/index.html', 'id/docs/cli/index.html', 'docs/cli/getting-started/index.html', 'id/docs/cli/getting-started/index.html']) {
     const html = pages.find((p) => p.rel === rel).html;
     const link = rel.endsWith('getting-started/index.html') ? '../agent-skill/' : 'agent-skill/';
     assert.ok(html.includes(`<a href="${link}">`), `${rel} does not link the agent skill page`);
   }
-  const install = pages.find((p) => p.rel === 'docs/install/index.html').html;
-  assert.ok(!/<div class="g-body">.*href="\.\.\/agent-skill\/".*<\/div><nav class="g-pager"/s.test(install), 'the install page text links agent-skill: its English source is pinned and must not change');
+  const install = pages.find((p) => p.rel === 'docs/shared/install/index.html').html;
+  assert.ok(!/<div class="g-body">.*href="\.\.\/\.\.\/cli\/agent-skill\/".*<\/div><nav class="g-pager"/s.test(install), 'the install page text links agent-skill: its English source is pinned and must not change');
 });
 
-// Breadcrumbs: "Docs > Apps > Page" on the guide, "Docs > Group > Page" on the docs; the docs home and the home page have none.
+// Breadcrumbs: "Docs > Platform" on a platform's landing, "Docs > Platform > Page" on a page; the docs home and the home page have none.
 const decode = (s) => s.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#34;|&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
 const crumbNavs = (html) => [...html.matchAll(/<nav class="g-crumbs"[^>]*>.*?<\/nav>/gs)].map((m) => m[0]);
-const trailPages = pages.filter((p) => /^(id\/)?(guide|docs)\//.test(p.rel) && p.rel !== 'docs/index.html' && p.rel !== 'id/docs/index.html');
+const trailPages = pages.filter((p) => /^(id\/)?docs\//.test(p.rel) && p.rel !== 'docs/index.html' && p.rel !== 'id/docs/index.html');
 
-test('every guide and docs page has one breadcrumb nav, named in its language, with an ordered list', () => {
+test('every docs page has one breadcrumb nav, named in its language, with an ordered list', () => {
   assert.ok(trailPages.length > 100, `only ${trailPages.length} pages walked`);
   for (const p of trailPages) {
     const navs = crumbNavs(p.html);
@@ -212,27 +247,27 @@ test('the last breadcrumb item is the page itself, as text with aria-current, an
       assert.equal(/^<a href="[^"]+">[^<]+<\/a>$/.test(m[2]), !last, `${p.rel}: item ${i + 1} ${last ? 'must be text' : 'must be a link'}`);
     });
     const h1 = decode(/<h1[^>]*>(.*?)<\/h1>/s.exec(p.html)[1]);
-    // the Apps landing is "Apps" in the trail and "Komando apps" as its h1
-    const current = p.english === 'guide/index.html' ? (p.id ? 'Aplikasi' : 'Apps') : h1;
-    assert.equal(decode(items.at(-1)[2]), current, `${p.rel}: the current item is not the page`);
+    assert.equal(decode(items.at(-1)[2]), h1, `${p.rel}: the current item is not the page`);
   }
 });
 
-test('the trail is as deep as the page: guide home 2, a guide page 3, a docs page 3, and the first item is the docs home', () => {
+test('the trail is as deep as the page: a landing 2, a page 3, and the first item is the docs home', () => {
   for (const p of trailPages) {
     const hrefs = [...crumbNavs(p.html)[0].matchAll(/<li><a href="([^"]+)">/g)].map((m) => m[1]);
     const total = hrefs.length + 1;
-    const guideHome = p.english === 'guide/index.html';
-    assert.equal(total, guideHome ? 2 : 3, `${p.rel}: ${total} items`);
+    const parts = p.english.split('/');
+    const landing = parts.length === 3;   // docs/<group>/index.html
+    assert.equal(total, landing ? 2 : 3, `${p.rel}: ${total} items`);
     assert.ok(exists(p, hrefs[0]) && resolve(dirname(p.path), hrefs[0]) === join(SITE, p.id ? 'id/docs' : 'docs'), `${p.rel}: the first item is not the docs home`);
-    if (p.english.startsWith('guide/') && !guideHome) {
-      assert.equal(resolve(dirname(p.path), hrefs[1]), dirname(join(SITE, p.id ? 'id' : '', 'guide', 'x', 'index.html')).replace(/\/x$/, ''), `${p.rel}: the second item is not the Apps landing`);
-    }
-    if (p.english.startsWith('docs/')) {
+    if (!landing) {
       const [file, frag] = hrefs[1].split('#');
-      const home = pages.find((x) => x.rel === (p.id ? 'id/docs/index.html' : 'docs/index.html'));
-      assert.equal(resolve(dirname(p.path), file), dirname(home.path), `${p.rel}: the group links to the docs home`);
-      assert.ok(home.html.includes(`<section class="g-group" id="${frag}">`), `${p.rel}: the group anchor #${frag} is not on the docs home`);
+      if (parts[1] === 'shared') {
+        const home = pages.find((x) => x.rel === (p.id ? 'id/docs/index.html' : 'docs/index.html'));
+        assert.equal(resolve(dirname(p.path), file), dirname(home.path), `${p.rel}: Shared by all links the docs home`);
+        assert.ok(home.html.includes(`<section class="g-group" id="${frag}">`), `${p.rel}: the anchor #${frag} is not on the docs home`);
+      } else {
+        assert.equal(resolve(dirname(p.path), file), join(SITE, p.id ? 'id' : '', 'docs', parts[1]), `${p.rel}: the second item is not the platform's landing`);
+      }
     }
   }
 });
@@ -262,8 +297,8 @@ test('the header switch of every page is EN and ID, the other language a link na
 
 // W58: the page list at the left is a touch target of at least 44 px on a coarse pointer.
 test('the side list links are at least the touch size under a coarse pointer', () => {
-  const css = readFileSync(join(SITE, 'guide', 'guide.css'), 'utf8');
+  const css = readFileSync(join(SITE, 'docs', 'docs.css'), 'utf8');
   const block = /@media \(pointer: coarse\) \{([^}]*\{[^}]*\}[^}]*)\}/.exec(css);
-  assert.ok(block, 'no @media (pointer: coarse) block in guide.css');
+  assert.ok(block, 'no @media (pointer: coarse) block in docs.css');
   assert.match(block[1], /\.g-side a\s*\{[^}]*min-height:\s*var\(--tap-min\)/);
 });

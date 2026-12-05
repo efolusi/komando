@@ -1,0 +1,226 @@
+{
+  "about": "Every address the site had before the docs were grouped by platform (site tag v0.17.24), and where it goes now. English only: the Indonesian address is the same with /id in front. build_dist.py writes web/dist/_redirects from this file, each rule with and without the trailing slash, status 301. Nothing here is deleted: the addresses stay as long as the site lives.",
+  "status": 301,
+  "redirects": [
+    {
+      "from": "/docs/agent-skill/",
+      "to": "/docs/cli/agent-skill/"
+    },
+    {
+      "from": "/docs/caches/",
+      "to": "/docs/cli/caches/"
+    },
+    {
+      "from": "/docs/cloud/",
+      "to": "/docs/cli/cloud/"
+    },
+    {
+      "from": "/docs/cloud-plan/",
+      "to": "/docs/shared/cloud-plan/"
+    },
+    {
+      "from": "/docs/cluster/",
+      "to": "/docs/cli/cluster/"
+    },
+    {
+      "from": "/docs/commands/",
+      "to": "/docs/cli/commands/"
+    },
+    {
+      "from": "/docs/databases/",
+      "to": "/docs/cli/databases/"
+    },
+    {
+      "from": "/docs/error-codes/",
+      "to": "/docs/cli/error-codes/"
+    },
+    {
+      "from": "/docs/files/",
+      "to": "/docs/cli/files/"
+    },
+    {
+      "from": "/docs/getting-started/",
+      "to": "/docs/cli/getting-started/"
+    },
+    {
+      "from": "/docs/glossary/",
+      "to": "/docs/shared/glossary/"
+    },
+    {
+      "from": "/docs/health/",
+      "to": "/docs/cli/health/"
+    },
+    {
+      "from": "/docs/import/",
+      "to": "/docs/cli/import/"
+    },
+    {
+      "from": "/docs/install/",
+      "to": "/docs/shared/install/"
+    },
+    {
+      "from": "/docs/output/",
+      "to": "/docs/cli/output/"
+    },
+    {
+      "from": "/docs/queues/",
+      "to": "/docs/cli/queues/"
+    },
+    {
+      "from": "/docs/registry/",
+      "to": "/docs/cli/registry/"
+    },
+    {
+      "from": "/docs/rotate/",
+      "to": "/docs/cli/rotate/"
+    },
+    {
+      "from": "/docs/safety/",
+      "to": "/docs/shared/safety/"
+    },
+    {
+      "from": "/docs/secrets/",
+      "to": "/docs/shared/secrets/"
+    },
+    {
+      "from": "/docs/security-standards/",
+      "to": "/docs/shared/security-standards/"
+    },
+    {
+      "from": "/docs/servers/",
+      "to": "/docs/cli/servers/"
+    },
+    {
+      "from": "/docs/settings/",
+      "to": "/docs/shared/settings/"
+    },
+    {
+      "from": "/docs/storage/",
+      "to": "/docs/cli/storage/"
+    },
+    {
+      "from": "/docs/switch-from-termius/",
+      "to": "/docs/cli/switch-from-termius/"
+    },
+    {
+      "from": "/docs/system/",
+      "to": "/docs/cli/system/"
+    },
+    {
+      "from": "/docs/targets/",
+      "to": "/docs/shared/targets/"
+    },
+    {
+      "from": "/docs/tunnels/",
+      "to": "/docs/cli/tunnels/"
+    },
+    {
+      "from": "/docs/vpn/",
+      "to": "/docs/cli/vpn/"
+    },
+    {
+      "from": "/docs/windows/",
+      "to": "/docs/cli/windows/"
+    },
+    {
+      "from": "/guide/",
+      "to": "/docs/desktop/"
+    },
+    {
+      "from": "/guide/add-a-connection/",
+      "to": "/docs/desktop/add-a-connection/"
+    },
+    {
+      "from": "/guide/add-a-host/",
+      "to": "/docs/desktop/add-a-host/"
+    },
+    {
+      "from": "/guide/agent/",
+      "to": "/docs/desktop/agent/"
+    },
+    {
+      "from": "/guide/caches/",
+      "to": "/docs/desktop/caches/"
+    },
+    {
+      "from": "/guide/coming/",
+      "to": "/docs/desktop/coming/"
+    },
+    {
+      "from": "/guide/containers/",
+      "to": "/docs/desktop/containers/"
+    },
+    {
+      "from": "/guide/databases/",
+      "to": "/docs/desktop/databases/"
+    },
+    {
+      "from": "/guide/edit-or-remove/",
+      "to": "/docs/desktop/edit-or-remove/"
+    },
+    {
+      "from": "/guide/files/",
+      "to": "/docs/desktop/files/"
+    },
+    {
+      "from": "/guide/first-ten-minutes/",
+      "to": "/docs/desktop/first-ten-minutes/"
+    },
+    {
+      "from": "/guide/home-and-findings/",
+      "to": "/docs/desktop/home-and-findings/"
+    },
+    {
+      "from": "/guide/iphone-and-ipad/",
+      "to": "/docs/mobile/"
+    },
+    {
+      "from": "/guide/jobs/",
+      "to": "/docs/desktop/jobs/"
+    },
+    {
+      "from": "/guide/keychain/",
+      "to": "/docs/desktop/vault/"
+    },
+    {
+      "from": "/guide/log-in/",
+      "to": "/docs/desktop/log-in/"
+    },
+    {
+      "from": "/guide/logs/",
+      "to": "/docs/desktop/logs/"
+    },
+    {
+      "from": "/guide/open-a-terminal/",
+      "to": "/docs/desktop/open-a-terminal/"
+    },
+    {
+      "from": "/guide/port-forwarding/",
+      "to": "/docs/desktop/port-forwarding/"
+    },
+    {
+      "from": "/guide/recipes/",
+      "to": "/docs/desktop/snippets/"
+    },
+    {
+      "from": "/guide/services/",
+      "to": "/docs/desktop/services/"
+    },
+    {
+      "from": "/guide/the-window/",
+      "to": "/docs/desktop/the-window/"
+    },
+    {
+      "from": "/guide/touch-id-and-safety/",
+      "to": "/docs/desktop/touch-id-and-safety/"
+    },
+    {
+      "from": "/guide/updates/",
+      "to": "/docs/desktop/updates/"
+    },
+    {
+      "from": "/guide/vpn/",
+      "to": "/docs/desktop/vpn/"
+    }
+  ]
+}

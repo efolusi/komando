@@ -1,6 +1,6 @@
 # komando site
 
-The website of komando at <https://komando.efolusi.com>: the home page, the user guide and the command line docs.
+The website of komando at <https://komando.efolusi.com>: the home page and the docs, grouped by platform (CLI, Desktop, Tablet, Mobile).
 It is static HTML served by the Cloudflare Worker `komando` (`wrangler.jsonc`).
 
 - `web/site/`: the pages. How they are built and where each fact comes from: `web/site/README.md`.
@@ -39,7 +39,7 @@ They are not the komando release the page names: site tag `v0.16.2` shipped koma
 ## Release
 
 The komando release the site names lives in one place, `web/site/content/home.en.mjs` (`release` and `installSha`).
-Only `web/deploy/set_release.py` writes it, and it writes the same tag into both home pages and both first guide pages.
+Only `web/deploy/set_release.py` writes it, and it writes the same tag into both home pages and both first Desktop pages.
 The page never asks GitHub at build or visit time.
 
 Checklist for each komando release (CLI tag `vX.Y.Z` in sgnd/komando), the same day, by the site coordinator:
@@ -47,7 +47,7 @@ Checklist for each komando release (CLI tag `vX.Y.Z` in sgnd/komando), the same 
 1. The komando release `vX.Y.Z` is published (it is "Latest" on <https://github.com/sgnd/komando/releases>). The CLI
    coordinator tells the site coordinator that day.
 2. In a site branch from `main`: `python3 -I web/deploy/set_release.py vX.Y.Z`. It reads that tag's `install.sh`, writes
-   the tag and its sha256, and rebuilds the guide. Commit every file it changed, run the site checks
+   the tag and its sha256, and rebuilds the Desktop docs. Commit every file it changed, run the site checks
    (`web/site/README.md`) and open a pull request.
 3. Merge it on green CI. "Site release check" on `main` turns green.
 4. Tag `main` with the next site tag and push the tag. "Deploy site" deploys it and ends with the live check.

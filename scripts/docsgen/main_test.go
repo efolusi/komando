@@ -34,8 +34,10 @@ func TestIndonesianWordsComeFromTheFile(t *testing.T) {
 }
 
 func idRenderer() *renderer {
+	dirOf["getting-started"], dirOf["install"] = "cli", "shared"
 	return &renderer{
 		slug:  "getting-started",
+		path:  "docs/cli/getting-started/",
 		slugs: map[string]bool{"getting-started": true},
 		all:   map[string]bool{"getting-started": true, "install": true},
 		lang:  &lang{code: "id", base: "id/", words: testWords},
@@ -46,12 +48,12 @@ func idRenderer() *renderer {
 func TestIndonesianLinksStayInIndonesianOrGoToTheEnglishPage(t *testing.T) {
 	r := idRenderer()
 	cases := map[string]string{
-		"getting-started.md#2-add":  "../getting-started/#2-add",
-		"install.md":                "../../../docs/install/",
-		"install.md#windows":        "../../../docs/install/#windows",
+		"getting-started.md#2-add":  "./#2-add",
+		"install.md":                "../../../../docs/shared/install/",
+		"install.md#windows":        "../../../../docs/shared/install/#windows",
 		"README.md":                 "../",
-		"site:guide/":               "../../guide/",
-		"site:index.html#install":   "../../index.html#install",
+		"site:docs/desktop/":        "../../desktop/",
+		"site:index.html#install":   "../../../index.html#install",
 		"https://example.com/a":     "https://example.com/a",
 		"#top":                      "#top",
 		"../design/sync.md#section": repoBlob + "../design/sync.md#section",
@@ -64,11 +66,15 @@ func TestIndonesianLinksStayInIndonesianOrGoToTheEnglishPage(t *testing.T) {
 }
 
 func TestEnglishLinksAreUnchanged(t *testing.T) {
-	r := &renderer{slug: "getting-started", slugs: map[string]bool{"getting-started": true, "install": true}, lang: &lang{code: "en"}}
-	if got := r.href("install.md"); got != "../install/" {
+	dirOf["getting-started"], dirOf["install"] = "cli", "shared"
+	r := &renderer{slug: "getting-started", path: "docs/cli/getting-started/", slugs: map[string]bool{"getting-started": true, "install": true}, lang: &lang{code: "en"}}
+	if got := r.href("install.md"); got != "../../shared/install/" {
 		t.Errorf("href = %q", got)
 	}
-	if got := r.href("site:guide/"); got != "../../guide/" {
+	if got := r.href("site:docs/mobile/"); got != "../../mobile/" {
+		t.Errorf("href = %q", got)
+	}
+	if got := r.href("site:index.html#install"); got != "../../../index.html#install" {
 		t.Errorf("href = %q", got)
 	}
 }
@@ -148,7 +154,7 @@ func TestSwitchAndAlternates(t *testing.T) {
 func TestEverySlugOfSectionsIsListedOnce(t *testing.T) {
 	seen := map[string]string{}
 	for _, s := range sections {
-		if len(s.slugs) == 0 {
+		if len(s.slugs) == 0 && s.dir != "shared" {
 			t.Fatalf("section %q is empty", s.name)
 		}
 		for _, slug := range s.slugs {
@@ -160,23 +166,59 @@ func TestEverySlugOfSectionsIsListedOnce(t *testing.T) {
 	}
 }
 
-func TestPlaceOrdersPagesBySectionAndNamesTheirGroup(t *testing.T) {
+// testShared stands in for the shared list of nav.json.
+var testShared = []string{"install", "targets", "safety", "secrets", "settings", "security-standards", "glossary", "cloud-plan"}
+
+func sectionSlugs(dir string, i int) []string {
+	if dir == "shared" {
+		return testShared
+	}
+	return sections[i].slugs
+}
+
+func TestPlaceOrdersPagesBySectionAndNamesTheirGroupAndFolder(t *testing.T) {
 	var pages []*page
 	for i := len(sections) - 1; i >= 0; i-- { // reversed on purpose
-		for j := len(sections[i].slugs) - 1; j >= 0; j-- {
-			pages = append(pages, &page{slug: sections[i].slugs[j]})
+		slugs := sectionSlugs(sections[i].dir, i)
+		for j := len(slugs) - 1; j >= 0; j-- {
+			pages = append(pages, &page{slug: slugs[j]})
 		}
 	}
-	placed := place(pages)
+	placed := place(pages, testShared)
 	if len(placed) != len(pages) {
 		t.Fatalf("placed %d pages, want %d", len(placed), len(pages))
 	}
-	if placed[0].slug != sections[0].slugs[0] || placed[0].group != sections[0].name {
-		t.Fatalf("first page = %s in %q, want %s in %q", placed[0].slug, placed[0].group, sections[0].slugs[0], sections[0].name)
+	if placed[0].slug != sections[0].slugs[0] || placed[0].group != sections[0].name || placed[0].dir != "cli" {
+		t.Fatalf("first page = %s in %q (%s), want %s in %q", placed[0].slug, placed[0].group, placed[0].dir, sections[0].slugs[0], sections[0].name)
 	}
-	last := sections[len(sections)-1]
-	if got := placed[len(placed)-1]; got.slug != last.slugs[len(last.slugs)-1] || got.group != last.name {
-		t.Fatalf("last page = %s in %q", got.slug, got.group)
+	last := placed[len(placed)-1]
+	if last.slug != testShared[len(testShared)-1] || last.group != sharedName || last.dir != "shared" {
+		t.Fatalf("last page = %s in %q (%s)", last.slug, last.group, last.dir)
+	}
+}
+
+func TestSharedPagesAreInNoCLISectionAndTheCLIHas22Pages(t *testing.T) {
+	cli := 0
+	seen := map[string]bool{}
+	for _, s := range sections {
+		if s.dir == "shared" {
+			if len(s.slugs) != 0 {
+				t.Fatalf("the shared section takes its pages from nav.json, not from sections")
+			}
+			continue
+		}
+		for _, slug := range s.slugs {
+			cli++
+			seen[slug] = true
+		}
+	}
+	for _, slug := range testShared {
+		if seen[slug] {
+			t.Errorf("%q is a shared page and is also in a CLI section", slug)
+		}
+	}
+	if cli != 22 {
+		t.Fatalf("the CLI sections hold %d pages, want 22", cli)
 	}
 }
 
@@ -191,22 +233,49 @@ func sectionOf(slug string) (name string, at int) {
 	return "", -1
 }
 
-func TestAgentSkillIsASitePageInTheReferenceSectionBetweenSettingsAndGlossary(t *testing.T) {
+func TestAgentSkillIsASitePageInTheCLISectionAfterRotate(t *testing.T) {
 	site := false
 	for _, s := range sitePages {
-		site = site || s == "agent-skill"
+		site = site || (s.slug == "agent-skill" && s.dir == "cli")
 	}
 	if !site {
-		t.Fatal("agent-skill is written by this site, so it belongs in sitePages")
+		t.Fatal("agent-skill is written by this site, so it belongs in sitePages, in the cli folder")
 	}
 	name, at := sectionOf("agent-skill")
-	if name != "Reference" {
-		t.Fatalf("agent-skill is in section %q, want Reference", name)
+	if name != "Safety and secrets" {
+		t.Fatalf("agent-skill is in section %q, want Safety and secrets", name)
 	}
-	_, settings := sectionOf("settings")
-	_, glossary := sectionOf("glossary")
-	if at != settings+1 || at != glossary-1 {
-		t.Fatalf("agent-skill is at %d, settings at %d, glossary at %d: want it right after settings and before glossary", at, settings, glossary)
+	if _, rotate := sectionOf("rotate"); at != rotate+1 {
+		t.Fatalf("agent-skill is at %d, rotate at %d: want it right after rotate", at, rotate)
+	}
+}
+
+func TestRelIsTheLinkFromOnePageFolderToAnother(t *testing.T) {
+	cases := [][3]string{
+		{"docs/cli/servers/", "docs/shared/safety/", "../../shared/safety/"},
+		{"docs/cli/servers/", "docs/cli/", "../"},
+		{"docs/", "docs/cli/", "cli/"},
+		{"docs/cli/servers/", "docs/", "../../"},
+		{"docs/cli/servers/", "", "../../../"},
+		{"docs/cli/servers/", "docs/cli/servers/", "./"},
+	}
+	for _, c := range cases {
+		if got := rel(c[0], c[1]); got != c[2] {
+			t.Errorf("rel(%q, %q) = %q, want %q", c[0], c[1], got, c[2])
+		}
+	}
+}
+
+func TestRootOfCountsTheFoldersAndTheLanguage(t *testing.T) {
+	en, id := &lang{code: "en"}, &lang{code: "id"}
+	if got := rootOf("docs/", en); got != "../" {
+		t.Errorf("docs home = %q", got)
+	}
+	if got := rootOf("docs/cli/install/", en); got != "../../../" {
+		t.Errorf("page = %q", got)
+	}
+	if got := rootOf("docs/cli/", id); got != "../../../" {
+		t.Errorf("id landing = %q", got)
 	}
 }
 

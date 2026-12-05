@@ -40,28 +40,39 @@ import (
 // The komando repository's docs on GitHub, for links to files that are not built here.
 const repoBlob = "https://github.com/sgnd/komando/blob/main/docs/features/"
 
-// sitePages lists this site's own pages (in <out>/src).
-var sitePages = []string{"getting-started", "switch-from-termius", "cloud-plan", "agent-skill"}
-
-// sections is the command line docs grouped for the docs home and the side navigation, in order. Every page is in
-// exactly one section; a page that is in none stops the build, so a new feature page is placed on purpose.
-var sections = []struct {
-	name  string
-	slugs []string
-}{
-	{"Start here", []string{"getting-started", "install", "switch-from-termius"}},
-	{"What komando manages", []string{"servers", "databases", "caches", "queues", "storage", "files", "cluster", "registry", "vpn", "cloud", "tunnels", "windows", "targets", "system", "health"}},
-	{"Safety and secrets", []string{"safety", "secrets", "security-standards", "rotate"}},
-	{"Reference", []string{"commands", "output", "error-codes", "settings", "agent-skill", "glossary", "import"}},
-	{"Cloud plan", []string{"cloud-plan"}},
+// sitePages lists this site's own pages (in <out>/src/<dir>/): the folder each lives in.
+var sitePages = []struct{ dir, slug string }{
+	{"cli", "getting-started"}, {"cli", "switch-from-termius"}, {"cli", "agent-skill"}, {"shared", "cloud-plan"},
 }
 
+// sections is the docs grouped for the docs home and the side navigation, in order. dir is the folder under docs/ the
+// section's pages live in: cli (the CLI group) or shared (what every platform relies on). Every page is in exactly one
+// section; a page that is in none stops the build, so a new feature page is placed on purpose. The shared pages are the
+// list in web/site/docs/nav.json, so the apps builder reads the same list.
+var sections = []struct {
+	dir, name string
+	slugs     []string
+}{
+	{"cli", "Start here", []string{"getting-started", "switch-from-termius", "import"}},
+	{"cli", "What komando manages", []string{"servers", "databases", "caches", "queues", "storage", "files", "cluster", "registry", "vpn", "cloud", "tunnels", "windows", "system", "health"}},
+	{"cli", "Safety and secrets", []string{"rotate", "agent-skill"}},
+	{"cli", "Reference", []string{"commands", "output", "error-codes"}},
+	{"shared", sharedName, nil}, // slugs come from nav.json
+}
+
+// sharedName is the section and group that holds the pages of every platform.
+const sharedName = "Shared by all"
+
 // place puts every page in its section and in the order of sections.
-func place(pages []*page) []*page {
+func place(pages []*page, shared []string) []*page {
 	at := map[string]int{}
 	var placed []*page
 	for _, s := range sections {
-		for _, slug := range s.slugs {
+		slugs := s.slugs
+		if s.dir == "shared" {
+			slugs = shared
+		}
+		for _, slug := range slugs {
 			at[slug] = len(at) + 1
 			var found *page
 			for _, p := range pages {
@@ -73,6 +84,7 @@ func place(pages []*page) []*page {
 				fail("section %q lists %q, which is not a page", s.name, slug)
 			}
 			found.group = s.name
+			found.dir = s.dir
 			placed = append(placed, found)
 		}
 	}
@@ -85,9 +97,9 @@ func place(pages []*page) []*page {
 }
 
 type page struct {
-	slug, group, title, lead string
-	md                       string
-	site                     bool // one of this site's own pages
+	slug, dir, group, title, lead string
+	md                            string
+	site                          bool // one of this site's own pages
 }
 
 type heading struct {
@@ -197,11 +209,42 @@ func readWords(path string) *words {
 	return &w
 }
 
+// navFile is web/site/docs/nav.json: the platforms in order and the pages every platform shares, with their titles in
+// both languages. This builder and build_apps.py read the same file, so the side navigation cannot differ between them.
+type navFile struct {
+	Platforms []string `json:"platforms"`
+	Shared    []struct {
+		Slug  string            `json:"slug"`
+		Title map[string]string `json:"title"`
+	} `json:"shared"`
+}
+
+var (
+	nav   navFile
+	dirOf = map[string]string{} // every English page's folder under docs/: cli or shared
+)
+
+func readNav(path string) navFile {
+	var n navFile
+	if err := json.Unmarshal([]byte(read(path)), &n); err != nil {
+		fail("%s: %v", path, err)
+	}
+	return n
+}
+
+// pagePath is the page's own path under the site: docs/cli/servers/.
+func pagePath(p *page) string { return "docs/" + p.dir + "/" + p.slug + "/" }
+
 func build(src, out string) {
+	nav = readNav(filepath.Join(out, "nav.json"))
+	var shared []string
+	for _, s := range nav.Shared {
+		shared = append(shared, s.Slug)
+	}
 	readme := read(filepath.Join(src, "README.md"))
 	var pages []*page
-	for _, slug := range sitePages {
-		pages = append(pages, load(filepath.Join(out, "src", slug+".md"), slug, "", true))
+	for _, sp := range sitePages {
+		pages = append(pages, load(filepath.Join(out, "src", sp.dir, sp.slug+".md"), sp.slug, "", true))
 	}
 	summary := map[string]string{}
 	seen := map[string]bool{}
@@ -230,18 +273,35 @@ func build(src, out string) {
 		}
 		slugs[p.slug] = true
 	}
-	pages = place(pages)
+	pages = place(pages, shared)
+	for _, p := range pages {
+		dirOf[p.slug] = p.dir
+	}
+	for _, s := range nav.Shared {
+		for _, p := range pages {
+			if p.slug == s.Slug && p.title != s.Title["en"] {
+				fail("nav.json names the shared page %q %q, its source says %q", s.Slug, s.Title["en"], p.title)
+			}
+		}
+	}
 
 	ref := gitRef(src)
 	// the pages that have an Indonesian twin, in the same order
 	var twins []*page
 	idSlugs := map[string]bool{}
 	for _, p := range pages {
-		path := filepath.Join(out, "src", p.slug+".id.md")
+		path := filepath.Join(out, "src", p.dir, p.slug+".id.md")
 		if _, err := os.Stat(path); err != nil {
 			continue
 		}
-		twins = append(twins, load(path, p.slug, p.group, p.site))
+		t := load(path, p.slug, p.group, p.site)
+		t.dir = p.dir
+		for _, s := range nav.Shared {
+			if s.Slug == p.slug && t.title != s.Title["id"] {
+				fail("nav.json names the shared page %q %q in Indonesian, its source says %q", s.Slug, s.Title["id"], t.title)
+			}
+		}
+		twins = append(twins, t)
 		idSlugs[p.slug] = true
 	}
 	en := &lang{code: "en"}
@@ -249,21 +309,34 @@ func build(src, out string) {
 
 	id := &lang{code: "id", base: "id/", words: readWords(filepath.Join(out, "..", "i18n", "docs.id.json"))}
 	writeLang(id, twins, slugs, idSlugs, nil, ref, filepath.Join(out, "..", "id", "docs"), headIDs)
-	fmt.Printf("built %d pages in English and %d in Indonesian from %s and %s\n", len(pages)+1, len(twins)+1, src, filepath.Join(out, "src"))
+	fmt.Printf("built %d pages in English and %d in Indonesian from %s and %s\n", len(pages)+2, len(twins)+2, src, filepath.Join(out, "src"))
 }
 
-// writeLang builds the pages of one language and the docs home. all is every English slug (a link to one that has no
-// page in this language goes to the English page); twin is the slugs that have an Indonesian page. fixed holds the English heading ids by slug while building
-// Indonesian; it returns the heading ids of what it built.
+// platformName is the name of a platform group in this language: CLI, Desktop, Tablet or Mobile.
+func platformName(l *lang, id string) string {
+	return l.ui(map[string]string{"cli": "CLI", "desktop": "Desktop", "tablet": "Tablet", "mobile": "Mobile"}[id])
+}
+
+// groupLabel is the group a page belongs to, as the title and the breadcrumb name it.
+func groupLabel(l *lang, p *page) string {
+	if p.dir == "shared" {
+		return l.group(sharedName)
+	}
+	return platformName(l, p.dir)
+}
+
+// writeLang builds the pages of one language, the CLI landing and the docs home. all is every English slug (a link to
+// one that has no page in this language goes to the English page); twin is the slugs that have an Indonesian page. fixed
+// holds the English heading ids by slug while building Indonesian; it returns the heading ids of what it built.
 func writeLang(l *lang, pages []*page, all, twin map[string]bool, summary map[string]string, ref, out string, fixed map[string][]string) map[string][]string {
 	own := map[string]bool{}
 	for _, p := range pages {
 		own[p.slug] = true
 	}
 	ids := map[string][]string{}
-	for i, p := range pages {
-		path := "docs/" + p.slug + "/"
-		r := &renderer{slug: p.slug, slugs: own, all: all, lang: l, ids: map[string]int{}}
+	for _, p := range pages {
+		path := pagePath(p)
+		r := &renderer{slug: p.slug, path: path, slugs: own, all: all, lang: l, ids: map[string]int{}}
 		if fixed != nil {
 			r.fixed = fixed[p.slug]
 			if r.fixed == nil {
@@ -275,31 +348,61 @@ func writeLang(l *lang, pages []*page, all, twin map[string]bool, summary map[st
 			fail("%s (%s): %v", p.slug, l.code, err)
 		}
 		ids[p.slug] = headingIDs(heads)
+		group := pagesOf(pages, p.dir)
+		at := 0
+		for i, q := range group {
+			if q == p {
+				at = i
+			}
+		}
 		var b strings.Builder
-		b.WriteString(head(p.title+" · "+l.ui("Docs")+" · "+productName, p.lead, path, l, l.code == "id" || twin[p.slug]))
-		fmt.Fprintf(&b, `<main id="top" class="g-main" tabindex="-1"><div class="g-wrap g-grid">%s`, sidebar(l, pages, p.slug))
-		trail := []crumb{{l.ui("Docs"), "../"}, {l.group(p.group), "../#" + anchor(p.group)}, {p.title, ""}}
+		b.WriteString(head(p.title+" · "+groupLabel(l, p)+" · "+l.ui("Docs")+" · "+productName, p.lead, path, l, l.code == "id" || twin[p.slug]))
+		fmt.Fprintf(&b, `<main id="top" class="g-main" tabindex="-1"><div class="g-wrap g-grid">%s`, sidebar(l, pages, path, p.dir))
+		groupHome := rel(path, "docs/cli/") + ""
+		if p.dir == "shared" {
+			groupHome = rel(path, "docs/") + "#" + anchor(sharedName)
+		}
+		trail := []crumb{{l.ui("Docs"), rel(path, "docs/")}, {groupLabel(l, p), groupHome}, {p.title, ""}}
 		fmt.Fprintf(&b, `<article class="g-article">%s`, breadcrumb(l, trail))
-		fmt.Fprintf(&b, `<h1 class="ef-page-title">%s</h1><p class="g-lead">%s</p>%s`, inline(p.title, p.slug, own, l), inline(p.lead, p.slug, own, l), toc(l, heads))
-		fmt.Fprintf(&b, `<div class="g-body">%s</div>%s`, body, pager(l, pages, i))
+		fmt.Fprintf(&b, `<h1 class="ef-page-title">%s</h1><p class="g-lead">%s</p>%s`, r.inline(p.title), r.inline(p.lead), toc(l, heads))
+		fmt.Fprintf(&b, `<div class="g-body">%s</div>%s`, body, pager(l, group, at, path))
 		fmt.Fprintf(&b, `<p class="g-path g-small g-muted">%s</p></article></div></main>`+"\n", source(l, p, ref))
 		b.WriteString(foot(l, path, l.code == "id" || twin[p.slug]))
-		dir := filepath.Join(out, p.slug)
+		dir := filepath.Join(out, p.dir, p.slug)
 		if err := os.MkdirAll(dir, 0o755); err != nil {
 			fail("%v", err)
 		}
 		write(filepath.Join(dir, "index.html"), b.String())
 	}
 
-	// the docs home: one card per page, under its group
+	writeCLIHome(l, pages, summary, ref, out)
+	writeDocsHome(l, pages, summary, out)
+	return ids
+}
+
+// pagesOf lists the pages of one folder (cli or shared), in order.
+func pagesOf(pages []*page, dir string) []*page {
+	var out []*page
+	for _, p := range pages {
+		if p.dir == dir {
+			out = append(out, p)
+		}
+	}
+	return out
+}
+
+// writeCLIHome writes the CLI group's landing page: one card per CLI page, under its section.
+func writeCLIHome(l *lang, pages []*page, summary map[string]string, ref, out string) {
+	path := "docs/cli/"
 	var b strings.Builder
-	b.WriteString(head(l.ui("Docs")+" · "+productName, l.ui("How to use the komando command line, one page per feature."), "docs/", l, true))
-	fmt.Fprintf(&b, `<main id="top" class="g-main" tabindex="-1"><div class="g-wrap g-grid">%s`, sidebar(l, pages, ""))
-	fmt.Fprintf(&b, `<article class="g-article g-article--index"><h1 class="ef-page-title">%s</h1><div class="g-body g-intro">`, esc(l.ui("komando docs")))
+	b.WriteString(head(l.ui("CLI")+" · "+l.ui("Docs")+" · "+productName, l.ui("How to use the komando command line, one page per feature."), path, l, true))
+	fmt.Fprintf(&b, `<main id="top" class="g-main" tabindex="-1"><div class="g-wrap g-grid">%s`, sidebar(l, pages, path, "cli"))
+	fmt.Fprintf(&b, `<article class="g-article g-article--index">%s<h1 class="ef-page-title">%s</h1><div class="g-body g-intro">`,
+		breadcrumb(l, []crumb{{l.ui("Docs"), rel(path, "docs/")}, {l.ui("CLI"), ""}}), esc(l.ui("CLI")))
 	start, agent := "Getting started", ""
 	for _, p := range pages {
 		switch p.slug {
-		case sitePages[0]:
+		case "getting-started":
 			start = p.title
 		case "agent-skill":
 			agent = p.title
@@ -310,12 +413,27 @@ func writeLang(l *lang, pages []*page, all, twin map[string]bool, summary map[st
 	if agent != "" {
 		agentLine = fmt.Sprintf(` %s <a href="agent-skill/">%s</a>.`, esc(l.ui("Connecting an AI agent? Read")), esc(agent))
 	}
-	fmt.Fprintf(&b, `<p>%s %s %s <a href="getting-started/">%s</a>.%s</p>`, esc(l.ui("How to use komando, the free command line for your servers, databases, caches, queues and more, for people and AI agents.")),
-		esc(l.ui("One page per feature.")), esc(l.ui("New to komando? Start with")), esc(start), agentLine)
+	fmt.Fprintf(&b, `<p>%s %s %s <a href="%s">%s</a>.%s</p>`, esc(l.ui("How to use komando, the free command line for your servers, databases, caches, queues and more, for people and AI agents.")),
+		esc(l.ui("One page per feature.")), esc(l.ui("New to komando? Start with")), rel(path, "docs/cli/getting-started/"), esc(start), agentLine)
 	fmt.Fprintf(&b, `<p>%s %s <code>komando &lt;command&gt; --help</code>.</p>`,
 		strings.Replace(esc(l.ui("Commands, flags and file paths are in {mono}.")), "{mono}", "<code>mono</code>", 1),
 		esc(l.ui("Help for any command:")))
 	b.WriteString(`</div>`)
+	b.WriteString(cards(l, pagesOf(pages, "cli"), summary, path))
+	if l.code == "en" {
+		fmt.Fprintf(&b, `<p class="g-path g-small g-muted">Built from <a href="https://github.com/sgnd/komando/tree/main/docs/features">docs/features</a> in sgnd/komando%s.</p>`, refText(ref))
+	}
+	b.WriteString("</article></div></main>\n")
+	b.WriteString(foot(l, path, true))
+	if err := os.MkdirAll(filepath.Join(out, "cli"), 0o755); err != nil {
+		fail("%v", err)
+	}
+	write(filepath.Join(out, "cli", "index.html"), b.String())
+}
+
+// cards draws one card per page, under its section.
+func cards(l *lang, pages []*page, summary map[string]string, path string) string {
+	var b strings.Builder
 	group := ""
 	for _, p := range pages {
 		if p.group != group {
@@ -329,20 +447,42 @@ func writeLang(l *lang, pages []*page, all, twin map[string]bool, summary map[st
 		if s, ok := summary[p.slug]; ok {
 			sum = upper(s) + "."
 		}
+		fmt.Fprintf(&b, `<a class="g-card" href="%s"><span class="g-card__title">%s</span><span class="g-small g-muted">%s</span></a>`,
+			esc(rel(path, pagePath(p))), esc(p.title), plain(sum, l))
+	}
+	if group != "" {
+		b.WriteString("</div></section>")
+	}
+	return b.String()
+}
+
+// writeDocsHome writes /docs/: the four platforms, then what every platform shares.
+func writeDocsHome(l *lang, pages []*page, summary map[string]string, out string) {
+	path := "docs/"
+	var b strings.Builder
+	b.WriteString(head(l.ui("Docs")+" · "+productName, l.ui("Docs for the komando command line and the Komando apps, by platform: CLI, Desktop, Tablet and Mobile."), path, l, true))
+	fmt.Fprintf(&b, `<main id="top" class="g-main" tabindex="-1"><div class="g-wrap g-grid">%s`, sidebar(l, pages, path, ""))
+	fmt.Fprintf(&b, `<article class="g-article g-article--index"><h1 class="ef-page-title">%s</h1><div class="g-body g-intro">`, esc(l.ui("Docs")))
+	fmt.Fprintf(&b, `<p>%s</p><p>%s</p></div>`, esc(l.ui("Pick the platform you use. Each one has its own pages; what all of them rely on is under Shared by all.")),
+		esc(l.ui("The command line is free and works today. The apps are built and in testing, with no download link and no date yet.")))
+	fmt.Fprintf(&b, `<section class="g-group" id="platforms"><h2>%s</h2><div class="g-cards">`, esc(l.ui("Platforms")))
+	for _, id := range nav.Platforms {
 		fmt.Fprintf(&b, `<a class="g-card" href="%s/"><span class="g-card__title">%s</span><span class="g-small g-muted">%s</span></a>`,
-			esc(p.slug), esc(p.title), plain(sum, l))
+			id, esc(platformName(l, id)), esc(l.ui(platformSummary[id])))
 	}
 	b.WriteString("</div></section>")
-	// the apps have their own user guide, a group of the docs home
-	fmt.Fprintf(&b, `<section class="g-group" id="apps"><h2>%s</h2><div class="g-cards"><a class="g-card" href="../guide/"><span class="g-card__title">%s</span><span class="g-small g-muted">%s</span></a></div></section>`,
-		esc(l.ui("Apps")), esc(l.ui("User guide")), esc(l.ui("How to use Komando on Mac, iPhone and iPad, one page per task.")))
-	if l.code == "en" {
-		fmt.Fprintf(&b, `<p class="g-path g-small g-muted">Built from <a href="https://github.com/sgnd/komando/tree/main/docs/features">docs/features</a> in sgnd/komando%s.</p>`, refText(ref))
-	}
+	b.WriteString(cards(l, pagesOf(pages, "shared"), summary, path))
 	b.WriteString("</article></div></main>\n")
-	b.WriteString(foot(l, "docs/", true))
+	b.WriteString(foot(l, path, true))
 	write(filepath.Join(out, "index.html"), b.String())
-	return ids
+}
+
+// platformSummary is the one line under each platform on the docs home (English; Indonesian is in docs.id.json).
+var platformSummary = map[string]string{
+	"cli":     "The komando command line, on macOS, Linux and Windows.",
+	"desktop": "Komando for Mac. Windows and Linux apps are planned.",
+	"tablet":  "Komando on iPad. Android tablets are planned.",
+	"mobile":  "Komando on iPhone. Android phones are planned.",
 }
 
 // headingIDs lists the anchors of a page's headings. It is never nil, so a page without headings (the glossary) still
@@ -414,7 +554,7 @@ func source(l *lang, p *page, ref string) string {
 		if l.code == "id" {
 			suffix = ".id"
 		}
-		return fmt.Sprintf("%s <code>web/site/docs/src/%s%s.md</code>, %s", esc(l.ui("Source:")), p.slug, suffix, esc(l.ui("written from komando's own docs.")))
+		return fmt.Sprintf("%s <code>web/site/docs/src/%s/%s%s.md</code>, %s", esc(l.ui("Source:")), p.dir, p.slug, suffix, esc(l.ui("written from komando's own docs.")))
 	}
 	return fmt.Sprintf(`Source: <a href="%s%s.md">docs/features/%s.md</a> in sgnd/komando%s.`, repoBlob, p.slug, p.slug, refText(ref))
 }
@@ -461,6 +601,7 @@ func anchor(text string) string {
 
 type renderer struct {
 	slug  string
+	path  string          // the page's own path under the site (docs/cli/servers/); empty is the docs home
 	slugs map[string]bool // the pages that exist in this language
 	all   map[string]bool // every English page: a link to one that is not in slugs goes to the English page
 	lang  *lang
@@ -716,7 +857,21 @@ func (r *renderer) inline(text string) string {
 	})
 }
 
-// href maps a link in the sources to its place on this site. slug "" is the docs home.
+// rel is the link from the page at path to the folder to (both are paths under the site that end in "/"; "" is the
+// site's root): "../shared/safety/".
+func rel(from, to string) string {
+	r, err := filepath.Rel(strings.TrimSuffix(from, "/"), strings.TrimSuffix(to, "/"))
+	if err != nil {
+		fail("%v", err)
+	}
+	r = filepath.ToSlash(r)
+	if r == "." {
+		return "./"
+	}
+	return r + "/"
+}
+
+// href maps a link in the sources to its place on this site.
 func (r *renderer) href(target string) string {
 	for _, p := range []string{"https://", "http://", "#", "mailto:"} {
 		if strings.HasPrefix(target, p) {
@@ -727,23 +882,27 @@ func (r *renderer) href(target string) string {
 	if frag != "" {
 		frag = "#" + frag
 	}
-	up := "../"
-	if r.slug == "" {
-		up = ""
+	from := r.path
+	if from == "" {
+		from = "docs/"
 	}
 	switch {
 	case file == "README.md":
-		if up == "" {
-			return "./" + frag
+		return rel(from, "docs/cli/") + frag
+	case strings.HasPrefix(file, "site:"): // a page of this site, in this language: site:docs/desktop/ or site:index.html#install
+		to := strings.TrimPrefix(file, "site:")
+		if strings.HasSuffix(to, "/") || to == "" {
+			return rel(from, to) + frag
 		}
-		return up + frag
-	case strings.HasPrefix(file, "site:"): // a page of this site: site:guide/ or site:index.html#install
-		return up + "../" + strings.TrimPrefix(file, "site:") + frag
+		dir, name := filepath.Split(to)
+		return rel(from, dir) + name + frag
 	case !strings.Contains(file, "/") && strings.HasSuffix(file, ".md") && r.slugs[strings.TrimSuffix(file, ".md")]:
-		return up + strings.TrimSuffix(file, ".md") + "/" + frag
+		slug := strings.TrimSuffix(file, ".md")
+		return rel(from, "docs/"+dirOf[slug]+"/"+slug+"/") + frag
 	case !strings.Contains(file, "/") && strings.HasSuffix(file, ".md") && r.all[strings.TrimSuffix(file, ".md")]:
 		// a page this language does not have yet: the English page, up to the site's root and down again
-		return up + "../../docs/" + strings.TrimSuffix(file, ".md") + "/" + frag
+		slug := strings.TrimSuffix(file, ".md")
+		return rootOf(from, r.lang) + "docs/" + dirOf[slug] + "/" + slug + "/" + frag
 	case file == "":
 		return frag
 	}
@@ -775,12 +934,9 @@ func shell(l *lang, name, root, switchTo, current string) string {
 	return strings.TrimRight(text, "\n")
 }
 
-// rootOf is the way from the page at path (such as "docs/" or "docs/install/") up to web/site/.
+// rootOf is the way from the page at path (such as "docs/" or "docs/cli/install/") up to web/site/.
 func rootOf(path string, l *lang) string {
-	root := "../../"
-	if path == "docs/" {
-		root = "../"
-	}
+	root := strings.Repeat("../", strings.Count(strings.Trim(path, "/"), "/")+1)
 	if l.code == "id" {
 		root += "../"
 	}
@@ -830,7 +986,6 @@ func head(title, description, path string, l *lang, hasTwin bool) string {
 <link rel="canonical" href="%s%s%s">
 %s
 %s
-<link rel="stylesheet" href="%[9]sguide/guide.css">
 <link rel="stylesheet" href="%[9]sdocs/docs.css">
 <!-- built by scripts/docsgen from komando's docs/features and docs/src/; edit the source, not this file -->
 </head>
@@ -843,35 +998,44 @@ func foot(l *lang, path string, hasTwin bool) string {
 	return shell(l, "footer", rootOf(path, l), switchHref(path, l, hasTwin), "") + "\n</body>\n</html>\n"
 }
 
-func sidebar(l *lang, pages []*page, current string) string {
-	up := "../"
-	if current == "" {
-		up = ""
-	}
+// sidebar is the side navigation of a docs page at path: the platform switch (platform is the one the page belongs to,
+// "" for a page that belongs to none), that platform's sections (CLI only: the other platforms' pages are built by
+// build_apps.py), and the shared pages, the same on every page.
+func sidebar(l *lang, pages []*page, path, platform string) string {
 	var b strings.Builder
-	group := ""
-	for _, p := range pages {
-		if p.group != group {
-			if group != "" {
-				b.WriteString("</ul>")
-			}
-			fmt.Fprintf(&b, `<p class="g-label g-side__group">%s</p><ul>`, esc(l.group(p.group)))
-			group = p.group
+	cur := func(on bool) string {
+		if on {
+			return ` aria-current="page"`
 		}
-		cur := ""
-		if p.slug == current {
-			cur = ` aria-current="page"`
-		}
-		fmt.Fprintf(&b, `<li><a href="%s%s/"%s>%s</a></li>`, up, p.slug, cur, esc(p.title))
+		return ""
+	}
+	fmt.Fprintf(&b, `<p class="g-label g-side__group">%s</p><ul class="g-switch">`, esc(l.ui("Platform")))
+	for _, id := range nav.Platforms {
+		fmt.Fprintf(&b, `<li><a href="%s"%s>%s</a></li>`, rel(path, "docs/"+id+"/"), cur(id == platform && path == "docs/"+id+"/"), esc(platformName(l, id)))
 	}
 	b.WriteString("</ul>")
-	fmt.Fprintf(&b, `<p class="g-label g-side__group">%s</p><ul><li><a href="%s../guide/">%s</a></li></ul>`, esc(l.ui("Apps")), up, esc(l.ui("User guide")))
-	home, homeCur := up, ""
-	if current == "" {
-		home, homeCur = "./", ` aria-current="page"`
+	list := func(ps []*page) {
+		group := ""
+		for _, p := range ps {
+			if p.group != group {
+				if group != "" {
+					b.WriteString("</ul>")
+				}
+				fmt.Fprintf(&b, `<p class="g-label g-side__group">%s</p><ul>`, esc(l.group(p.group)))
+				group = p.group
+			}
+			fmt.Fprintf(&b, `<li><a href="%s"%s>%s</a></li>`, rel(path, pagePath(p)), cur(pagePath(p) == path), esc(p.title))
+		}
+		if group != "" {
+			b.WriteString("</ul>")
+		}
 	}
+	if platform == "cli" {
+		list(pagesOf(pages, "cli"))
+	}
+	list(pagesOf(pages, "shared"))
 	return fmt.Sprintf(`<nav class="g-side" aria-label="%s"><details class="g-side__fold" open><summary>%s</summary>`+
-		`<p class="g-side__home"><a href="%s"%s>%s</a></p>%s</details></nav>`, esc(l.ui("Docs")), esc(l.ui("All docs pages")), home, homeCur, esc(l.ui("Docs home")), b.String())
+		`<p class="g-side__home"><a href="%s"%s>%s</a></p>%s</details></nav>`, esc(l.ui("Docs")), esc(l.ui("All docs pages")), rel(path, "docs/"), cur(path == "docs/"), esc(l.ui("Docs home")), b.String())
 }
 
 // crumb is one step of a breadcrumb trail; an empty href marks the page itself.
@@ -907,15 +1071,19 @@ func toc(l *lang, heads []heading) string {
 	return `<nav class="g-toc" aria-label="` + on + `"><p class="g-label g-muted">` + on + `</p><ul>` + strings.Join(links, "") + `</ul></nav>`
 }
 
-func pager(l *lang, pages []*page, i int) string {
+func pager(l *lang, group []*page, i int, path string) string {
 	prevL, nextL := esc(l.ui("Previous")), esc(l.ui("Next"))
-	prev := fmt.Sprintf(`<a class="g-pn g-pn--prev" href="../"><span class="g-label g-muted">%s</span>%s</a>`, prevL, esc(l.ui("Docs home")))
+	home, homeTitle := rel(path, "docs/cli/"), l.ui("CLI")
+	if group[0].dir == "shared" {
+		home, homeTitle = rel(path, "docs/"), l.ui("Docs home")
+	}
+	prev := fmt.Sprintf(`<a class="g-pn g-pn--prev" href="%s"><span class="g-label g-muted">%s</span>%s</a>`, home, prevL, esc(homeTitle))
 	if i > 0 {
-		prev = fmt.Sprintf(`<a class="g-pn g-pn--prev" href="../%s/"><span class="g-label g-muted">%s</span>%s</a>`, esc(pages[i-1].slug), prevL, esc(pages[i-1].title))
+		prev = fmt.Sprintf(`<a class="g-pn g-pn--prev" href="%s"><span class="g-label g-muted">%s</span>%s</a>`, rel(path, pagePath(group[i-1])), prevL, esc(group[i-1].title))
 	}
 	next := ""
-	if i+1 < len(pages) {
-		next = fmt.Sprintf(`<a class="g-pn g-pn--next" href="../%s/"><span class="g-label g-muted">%s</span>%s</a>`, esc(pages[i+1].slug), nextL, esc(pages[i+1].title))
+	if i+1 < len(group) {
+		next = fmt.Sprintf(`<a class="g-pn g-pn--next" href="%s"><span class="g-label g-muted">%s</span>%s</a>`, rel(path, pagePath(group[i+1])), nextL, esc(group[i+1].title))
 	}
 	return `<nav class="g-pager" aria-label="` + esc(l.ui("Previous and next page")) + `">` + prev + next + `</nav>`
 }

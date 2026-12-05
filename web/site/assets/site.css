@@ -105,7 +105,6 @@ main code, .ef-site-footer code { font-family: var(--font-mono); font-size: 0.9e
 /* the grounds behind the Komando pieces: ink (#safety), the plain page (#editions) */
 .site-frame { display: flex; justify-content: center; align-items: center; min-width: 0; }
 .site-frame--ink { padding: var(--space-10); border-radius: var(--radius-xl); background: var(--surface-inverse); }
-.site-frame--plain { padding: 0 0 var(--space-6); }
 @media (max-width: 639px) { .site-frame--ink { padding: var(--space-4); } }
 
 /* rows: a name and its value on one ruled line */
@@ -328,15 +327,3 @@ main code, .ef-site-footer code { font-family: var(--font-mono); font-size: 0.9e
 .kalert__danger { color: var(--k-danger); }
 @media (max-width: 639px) { .khosts .k-meta, .khosts .kfrag__chips { display: none; } .khosts { padding-bottom: 200px; } }
 
-/* #editions: the Upgrade sheet (PageUpgrade), the app's own list of what is free and what is coming */
-.ksheet { width: min(100%, 480px); padding: 24px; display: flex; flex-direction: column; gap: 16px; border-radius: 16px;
-  box-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 24px 56px -16px rgb(0 0 0 / .22); }
-.ksheet__head { display: flex; align-items: flex-start; gap: 12px; }
-.ksheet__head svg.kc { width: 48px; height: 48px; flex: none; }
-.ksheet__head .kmd-two { gap: 4px; }
-.ksheet__title { font-size: 20px; line-height: 24px; font-weight: 600; }
-.ksheet__rows { display: flex; flex-direction: column; gap: 12px; }
-.ksheet__rows > div { display: flex; align-items: flex-start; gap: 12px; }
-.ksheet__rows b { font-weight: 500; }
-.kmd .ksheet__note { white-space: normal; }
-.ksheet__act { display: flex; justify-content: flex-end; }

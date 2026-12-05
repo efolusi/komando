@@ -110,7 +110,7 @@ export const support = {
     { todo: ' This is a skeleton for App Review (rows O19 and A22). The support address and the issue tracker for the apps wait on the owner.' },
     { h: 'Get help' },
     { ul: [
-      'Read the [user guide](../../../../guide/index.html) for the apps and the [docs](../../../../docs/index.html) for the command line.',
+      'Read the [docs](../../../../docs/index.html): CLI, Desktop, Tablet and Mobile.',
       'Command line problems and ideas: [GitHub issues](https://github.com/sgnd/komando/issues).',
     ] },
     { todo: ' Where an app problem is reported: the support address or tracker (O19).' },

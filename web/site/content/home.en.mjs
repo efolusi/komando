@@ -22,7 +22,6 @@ export const shell = {
     { id: 'safety', label: 'Safety', section: 'safety' },
     { id: 'agent', label: 'Agent', section: 'agent' },
     { id: 'editions', label: 'Editions', section: 'editions' },
-    { id: 'guide', label: 'Guide', page: 'guide/' },
     { id: 'docs', label: 'Docs', page: 'docs/' },
   ],
   install: 'Install komando',
@@ -39,7 +38,9 @@ export const shell = {
       { heading: 'Komando apps', links: [
         { label: 'Agent', section: 'agent' },
         { label: 'Editions', section: 'editions' },
-        { label: 'User guide', page: 'guide/' },
+        { label: 'Desktop', page: 'docs/desktop/' },
+        { label: 'Tablet', page: 'docs/tablet/' },
+        { label: 'Mobile', page: 'docs/mobile/' },
       ] },
     ],
     // {year} is worked out by build.mjs. The three links are efolusi.com's and show only once the draft pages are on.
@@ -65,7 +66,7 @@ export const hero = {
   title: 'DevOps command line for you and your AI agent',
   sub: 'Servers, databases, caches, storage and VPNs in one inventory, read-only until you say otherwise. The command line, komando, is free and open source. Komando with a capital K, the free app for Mac, iPhone and iPad that runs it, is built and in testing.',
   primary: 'Install komando',
-  secondary: 'Read the user guide',
+  secondary: 'Read the docs',
 };
 
 // the kinds of target in one inventory, as #inventory names them
@@ -133,8 +134,8 @@ export const safety = {
 export const features = {
   titleHtml: 'Secrets, output and history. <span class="site-muted">Handled the same way on every machine.</span>',
   cards: [
-    { icon: 'key', screen: 'keychain', title: 'komando\'s keychain holds every secret',
-      bodyHtml: 'Passwords stay in komando\'s encrypted keychain or your own password manager. An agent komando recognises gets the result from komando, not the secret. A program that runs as your user can still read the keychain\'s key: see <a href="docs/settings/#limits">Limits</a>.' },
+    { icon: 'key', screen: 'vault', title: 'komando\'s vault holds every secret',
+      bodyHtml: 'Passwords stay in komando\'s encrypted vault or your own password manager. An agent komando recognises gets the result from komando, not the secret. A program that runs as your user can still read the vault\'s key: see <a href="docs/shared/settings/#limits">Limits</a>.' },
     { icon: 'code', screen: 'output', title: 'Every komando answer as text or JSON',
       bodyHtml: 'People read plain text. Scripts, CI jobs and agents add -o json and get the same answer as data they can parse.' },
     { icon: 'file-text', screen: 'audit', title: 'An audit log of every command',
@@ -171,7 +172,7 @@ export const install = {
   title: 'Install komando on macOS, Linux or Windows',
   copy: 'Copy command',
   // {release} is the tag; the link keeps data-release so set_release.py finds it
-  ledeHtml: 'One line installs release <a href="https://github.com/sgnd/komando/releases/tag/{release}" data-release>{release}</a>. Then run <code>komando version</code> to check it. Coming from v0.17? Read <a href="docs/install/#update-to-v0180">Update to v0.18.0</a> first: the move to the new store format starts with a dry run. The source is on <a href="https://github.com/sgnd/komando">GitHub</a>.',
+  ledeHtml: 'One line installs release <a href="https://github.com/sgnd/komando/releases/tag/{release}" data-release>{release}</a>. Then run <code>komando version</code> to check it. Coming from v0.17? Read <a href="docs/shared/install/#update-to-v0180">Update to v0.18.0</a> first: the move to the new store format starts with a dry run. The source is on <a href="https://github.com/sgnd/komando">GitHub</a>.',
   unix: {
     title: 'macOS, Linux and Windows',
     body: 'Open a terminal and run this line. On Windows, komando runs through WSL: open a WSL terminal and run the same line.',
@@ -187,5 +188,5 @@ export const install = {
 export const closing = {
   title: 'Your first ten minutes with Komando',
   lede: 'Install komando, add one server and log in to it. Free and open source under AGPL-3.0; the Komando apps will be free too.',
-  action: 'Read the first guide page',
+  action: 'Read the first page',
 };

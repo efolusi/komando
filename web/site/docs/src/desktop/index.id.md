@@ -1,0 +1,1 @@
+Komando di desktop menjalankan command line komando untuk Anda, sebagai aplikasi gratis dengan jendela, tab, dan sidebar. Saat ini itu Komando untuk Mac. Aplikasi Windows dan Linux masih direncanakan.

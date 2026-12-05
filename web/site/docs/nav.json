@@ -1,0 +1,66 @@
+{
+  "platforms": [
+    "cli",
+    "desktop",
+    "tablet",
+    "mobile"
+  ],
+  "shared": [
+    {
+      "slug": "install",
+      "title": {
+        "en": "Install, update, remove",
+        "id": "Instal, update, hapus"
+      }
+    },
+    {
+      "slug": "targets",
+      "title": {
+        "en": "Targets",
+        "id": "Target"
+      }
+    },
+    {
+      "slug": "safety",
+      "title": {
+        "en": "Safety",
+        "id": "Keamanan"
+      }
+    },
+    {
+      "slug": "secrets",
+      "title": {
+        "en": "Secrets",
+        "id": "Secret"
+      }
+    },
+    {
+      "slug": "settings",
+      "title": {
+        "en": "Settings and files",
+        "id": "Pengaturan dan file"
+      }
+    },
+    {
+      "slug": "security-standards",
+      "title": {
+        "en": "Security standards",
+        "id": "Standar keamanan"
+      }
+    },
+    {
+      "slug": "glossary",
+      "title": {
+        "en": "Glossary",
+        "id": "Glosarium"
+      }
+    },
+    {
+      "slug": "cloud-plan",
+      "title": {
+        "en": "Cloud plan",
+        "id": "Paket cloud"
+      }
+    }
+  ]
+}

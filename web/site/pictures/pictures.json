@@ -1,0 +1,487 @@
+{
+  "about": "The source list of the site's pictures. Rendered by the apps side into a pictures folder, copied in by web/deploy/sync_pictures.py, checked by web/deploy/check_pictures.py. Files: assets/shots/<platform>/<name>-<theme>.png, theme light or dark, 1280 x 820 (the render is 2560 x 1640). Sources: <source>-<theme>.png, with an index.md that says profile: stand-in.",
+  "build": null,
+  "commit": null,
+  "platforms": [
+    "desktop",
+    "tablet",
+    "mobile"
+  ],
+  "pictures": [
+    {
+      "name": "new-host",
+      "platform": "desktop",
+      "source": "new-host-public",
+      "kind": "window",
+      "width": 1280,
+      "height": 820,
+      "page": "KOMANDO_APP_PAGE=new-host",
+      "must_show": "the New Host tab: Name, Address, Log in with (SSH Agent, Saved Key, Password), Groups, Reach through, Protected, the Save button; sample name web-1, address deploy@10.0.0.4",
+      "alt": {
+        "en": "The New Host tab: Name, Address, Log in with, Groups, Reach through a server or VPN, and Protected.",
+        "id": "Tab New Host: Name, Address, Log in with, Groups, Reach through a server or VPN, dan Protected."
+      },
+      "status": "pending",
+      "sha256": {
+        "light": null,
+        "dark": null
+      }
+    },
+    {
+      "name": "import",
+      "platform": "desktop",
+      "source": "import-public",
+      "kind": "window",
+      "width": 1280,
+      "height": 820,
+      "page": "KOMANDO_APP_SHEET=import",
+      "must_show": "the Import from SSH Config sheet with a list of three sample servers and the Import button",
+      "alt": {
+        "en": "Import from SSH Config: the list of servers komando would add, and the Import button.",
+        "id": "Import from SSH Config: daftar server yang akan ditambahkan komando, dan tombol Import."
+      },
+      "status": "pending",
+      "sha256": {
+        "light": null,
+        "dark": null
+      }
+    },
+    {
+      "name": "new-connection",
+      "platform": "desktop",
+      "source": "new-connection-public",
+      "kind": "window",
+      "width": 1280,
+      "height": 820,
+      "page": "KOMANDO_APP_PAGE=new-connection (PostgreSQL chosen)",
+      "must_show": "the New Connection form for PostgreSQL: Kind, Connection name, Connection String, Password; sample name staging-db, no real address",
+      "alt": {
+        "en": "The New Connection form for PostgreSQL: Kind, Connection name, Connection String and Password.",
+        "id": "Formulir New Connection untuk PostgreSQL: Kind, Connection name, Connection String, dan Password."
+      },
+      "status": "pending",
+      "sha256": {
+        "light": null,
+        "dark": null
+      }
+    },
+    {
+      "name": "new-vpn",
+      "platform": "desktop",
+      "source": "new-vpn-public",
+      "kind": "window",
+      "width": 1280,
+      "height": 820,
+      "page": "KOMANDO_APP_PAGE=new-connection with KOMANDO_APP_KIND=a VPN kind (WireGuard)",
+      "must_show": "the New Connection form for a VPN, filled with sample values",
+      "alt": {
+        "en": "The New Connection form for a VPN.",
+        "id": "Formulir New Connection untuk VPN."
+      },
+      "status": "pending",
+      "sha256": {
+        "light": null,
+        "dark": null
+      }
+    },
+    {
+      "name": "edit-host",
+      "platform": "desktop",
+      "source": "edit-host-public",
+      "kind": "window",
+      "width": 1280,
+      "height": 820,
+      "page": "KOMANDO_APP_SHEET=edit:web-2",
+      "must_show": "the Edit Host sheet for web-2 with the Log in with choice and the Protected switch",
+      "alt": {
+        "en": "The Edit Host sheet for web-2.",
+        "id": "Sheet Edit Host untuk web-2."
+      },
+      "status": "pending",
+      "sha256": {
+        "light": null,
+        "dark": null
+      }
+    },
+    {
+      "name": "install",
+      "platform": "desktop",
+      "source": "install-public",
+      "kind": "window",
+      "width": 1280,
+      "height": 820,
+      "page": "the state when komando is not installed (stand-in komando missing)",
+      "must_show": "the window that says the komando command line is not installed: the install command, Copy Command, Choose komando, Check Again",
+      "alt": {
+        "en": "The window Komando shows when komando is not installed: the install command, Copy Command, Choose komando and Check Again.",
+        "id": "Jendela yang ditampilkan Komando saat komando belum terinstal: perintah instal, Copy Command, Choose komando, dan Check Again."
+      },
+      "status": "pending",
+      "sha256": {
+        "light": null,
+        "dark": null
+      }
+    },
+    {
+      "name": "welcome",
+      "platform": "desktop",
+      "source": "welcome-public",
+      "kind": "window",
+      "width": 1280,
+      "height": 820,
+      "page": "KOMANDO_APP_EMPTY=1",
+      "must_show": "Welcome to Komando with its three cards",
+      "alt": {
+        "en": "Welcome to Komando, with its three cards.",
+        "id": "Welcome to Komando, dengan tiga kartunya."
+      },
+      "status": "pending",
+      "sha256": {
+        "light": null,
+        "dark": null
+      }
+    },
+    {
+      "name": "trust-new-key",
+      "platform": "desktop",
+      "source": "trust-new-key-public",
+      "kind": "window",
+      "width": 1280,
+      "height": 820,
+      "page": "the Trust New Key sheet (a host key that changed), drawn in place",
+      "must_show": "the warning, Before and Now keys, the box to tick, the command with the Now key; sample host web-1",
+      "alt": {
+        "en": "The Trust New Key sheet: the warning, Before and Now, the box to tick, and the command with the Now key.",
+        "id": "Sheet Trust New Key: peringatan, Before dan Now, kotak untuk dicentang, dan perintah dengan key Now."
+      },
+      "status": "pending",
+      "sha256": {
+        "light": null,
+        "dark": null
+      }
+    },
+    {
+      "name": "new-forward",
+      "platform": "desktop",
+      "source": "new-forward-public",
+      "kind": "window",
+      "width": 1280,
+      "height": 820,
+      "page": "KOMANDO_APP_SHEET=forward",
+      "must_show": "the New Forward sheet: target, local port, remote address; sample localhost:15432 to prod-db",
+      "alt": {
+        "en": "The New Forward sheet.",
+        "id": "Sheet New Forward."
+      },
+      "status": "pending",
+      "sha256": {
+        "light": null,
+        "dark": null
+      }
+    },
+    {
+      "name": "snippet-run",
+      "platform": "desktop",
+      "source": "snippet-run-public",
+      "kind": "window",
+      "width": 1280,
+      "height": 820,
+      "page": "Snippets: a built-in snippet run on one server (KOMANDO_APP_PAGE=recipe-run:RECIPE:TARGET in a sandbox inventory)",
+      "must_show": "the Run on choice and the result rows of one snippet on web-1",
+      "alt": {
+        "en": "A snippet run on web-1 and its results.",
+        "id": "Satu snippet yang dijalankan di web-1 beserta hasilnya."
+      },
+      "status": "pending",
+      "sha256": {
+        "light": null,
+        "dark": null
+      }
+    },
+    {
+      "name": "audit-log",
+      "platform": "desktop",
+      "source": "audit-log-sample-public",
+      "kind": "window",
+      "width": 1280,
+      "height": 820,
+      "page": "Audit log with sample rows (seed the stand-in audit with 8 to 12 entries: a read, a change, an agent call, a failed one; names web-1, prod-db, agent, you)",
+      "must_show": "the Audit log page with rows and the Verify the Record button; no real name",
+      "alt": {
+        "en": "The Audit log: what was run, by whom and when, with Verify the Record.",
+        "id": "Audit log: apa yang dijalankan, oleh siapa, dan kapan, dengan Verify the Record."
+      },
+      "status": "pending",
+      "sha256": {
+        "light": null,
+        "dark": null
+      }
+    },
+    {
+      "name": "locked",
+      "platform": "desktop",
+      "source": "locked-public",
+      "kind": "window",
+      "width": 1280,
+      "height": 820,
+      "page": "the Touch ID lock state, only if build 853 has one (AppLock.swift exists); say so if not and skip",
+      "must_show": "the locked window asking for Touch ID",
+      "alt": {
+        "en": "The locked window that asks for Touch ID.",
+        "id": "Jendela terkunci yang meminta Touch ID."
+      },
+      "status": "pending",
+      "sha256": {
+        "light": null,
+        "dark": null
+      }
+    },
+    {
+      "name": "home",
+      "platform": "desktop",
+      "source": "home-public",
+      "kind": "window",
+      "width": 1280,
+      "height": 820,
+      "page": "Home with sample activity (seed the stand-in audit with the same rows as audit-log, so Recent activity is not empty)",
+      "must_show": "Needs attention with two findings, Running now with a forward, Recent activity with 3 to 4 rows",
+      "alt": {
+        "en": "Komando's Home: Needs attention, Running now and Recent activity.",
+        "id": "Home Komando: Needs attention, Running now, dan Recent activity."
+      },
+      "status": "pending",
+      "sha256": {
+        "light": null,
+        "dark": null
+      }
+    },
+    {
+      "name": "agent",
+      "platform": "desktop",
+      "source": "agent-public",
+      "kind": "window",
+      "width": 1280,
+      "height": 820,
+      "page": "agent drawer open on Home (already rendered)",
+      "must_show": "a question, the commands the agent ran, its answer",
+      "alt": {
+        "en": "The agent beside the page: a command it ran, its answer, and an approval card.",
+        "id": "Agen di samping halaman: perintah yang dijalankannya, jawabannya, dan kartu persetujuan."
+      },
+      "status": "pending",
+      "sha256": {
+        "light": null,
+        "dark": null
+      }
+    },
+    {
+      "name": "vault",
+      "platform": "desktop",
+      "source": "vault-public",
+      "kind": "window",
+      "width": 1280,
+      "height": 820,
+      "page": "Vault",
+      "must_show": "Secrets with what uses each one, and the SSH keys link; sample names only",
+      "alt": {
+        "en": "The Vault page: Secrets with what uses each one.",
+        "id": "Halaman Vault: Secrets beserta apa yang memakai masing-masing."
+      },
+      "status": "pending",
+      "sha256": {
+        "light": null,
+        "dark": null
+      }
+    },
+    {
+      "name": "agent-refused",
+      "platform": "desktop",
+      "source": "agent-refused-public",
+      "kind": "window",
+      "width": 1280,
+      "height": 820,
+      "page": "agent drawer with a refused call",
+      "must_show": "the approval and refusal rows",
+      "alt": {
+        "en": "A command's row that was refused: a plain sentence, then komando's own words.",
+        "id": "Baris perintah yang ditolak: satu kalimat sederhana, lalu kata-kata komando sendiri."
+      },
+      "status": "pending",
+      "sha256": {
+        "light": null,
+        "dark": null
+      }
+    },
+    {
+      "name": "server-containers",
+      "platform": "desktop",
+      "source": "server-web-1-containers-public",
+      "kind": "window",
+      "width": 1280,
+      "height": 820,
+      "page": "a server, Containers tab",
+      "must_show": "containers of web-1 with shop-api and its log lines",
+      "alt": {
+        "en": "The Containers tab on web-1, with shop-api selected and its log lines.",
+        "id": "Tab Containers di web-1, dengan shop-api terpilih dan baris log-nya."
+      },
+      "status": "pending",
+      "sha256": {
+        "light": null,
+        "dark": null
+      }
+    },
+    {
+      "name": "database-query",
+      "platform": "desktop",
+      "source": "database-prod-db-query-public",
+      "kind": "window",
+      "width": 1280,
+      "height": 820,
+      "page": "a database, Query tab",
+      "must_show": "the editor; no result is expected",
+      "alt": {
+        "en": "The Query tab on prod-db: the query editor.",
+        "id": "Tab Query pada prod-db: editor query."
+      },
+      "status": "pending",
+      "sha256": {
+        "light": null,
+        "dark": null
+      }
+    },
+    {
+      "name": "files",
+      "platform": "desktop",
+      "source": "files-public",
+      "kind": "window",
+      "width": 1280,
+      "height": 820,
+      "page": "Files",
+      "must_show": "this Mac on the left, a server on the right, the Transfers list",
+      "alt": {
+        "en": "Files: this Mac on the left, the server on the right, and the Transfers list below.",
+        "id": "Files: Mac ini di kiri, server di kanan, dan daftar Transfers di bawah."
+      },
+      "status": "pending",
+      "sha256": {
+        "light": null,
+        "dark": null
+      }
+    },
+    {
+      "name": "server-logs",
+      "platform": "desktop",
+      "source": "server-web-1-logs-public",
+      "kind": "window",
+      "width": 1280,
+      "height": 820,
+      "page": "a server, Logs tab",
+      "must_show": "the system journal",
+      "alt": {
+        "en": "The Logs tab on web-1.",
+        "id": "Tab Logs di web-1."
+      },
+      "status": "pending",
+      "sha256": {
+        "light": null,
+        "dark": null
+      }
+    },
+    {
+      "name": "server-terminal",
+      "platform": "desktop",
+      "source": "server-web-1-terminal-public",
+      "kind": "window",
+      "width": 1280,
+      "height": 820,
+      "page": "a server, Terminal tab",
+      "must_show": "the terminal and the toolbar",
+      "alt": {
+        "en": "A terminal on web-1.",
+        "id": "Terminal di web-1."
+      },
+      "status": "pending",
+      "sha256": {
+        "light": null,
+        "dark": null
+      }
+    },
+    {
+      "name": "server-updates",
+      "platform": "desktop",
+      "source": "server-web-1-updates-public",
+      "kind": "window",
+      "width": 1280,
+      "height": 820,
+      "page": "a server, Updates tab",
+      "must_show": "the update list",
+      "alt": {
+        "en": "The Updates tab on web-1.",
+        "id": "Tab Updates di web-1."
+      },
+      "status": "pending",
+      "sha256": {
+        "light": null,
+        "dark": null
+      }
+    },
+    {
+      "name": "cache-overview",
+      "platform": "desktop",
+      "source": "cache-sessions-overview-public",
+      "kind": "window",
+      "width": 1280,
+      "height": 820,
+      "page": "a cache, Overview",
+      "must_show": "the cache's Overview (the Keys tab is hidden in build 853)",
+      "alt": {
+        "en": "The Overview of the sessions cache.",
+        "id": "Overview cache sessions."
+      },
+      "status": "pending",
+      "sha256": {
+        "light": null,
+        "dark": null
+      }
+    },
+    {
+      "name": "snippets",
+      "platform": "desktop",
+      "source": "snippets-public",
+      "kind": "window",
+      "width": 1280,
+      "height": 820,
+      "page": "Snippets",
+      "must_show": "the 18 built-in snippets",
+      "alt": {
+        "en": "The Snippets page.",
+        "id": "Halaman Snippets."
+      },
+      "status": "pending",
+      "sha256": {
+        "light": null,
+        "dark": null
+      }
+    },
+    {
+      "name": "port-forwarding",
+      "platform": "desktop",
+      "source": "port-forwarding-public",
+      "kind": "window",
+      "width": 1280,
+      "height": 820,
+      "page": "Port forwarding",
+      "must_show": "one forward",
+      "alt": {
+        "en": "The Port forwarding page.",
+        "id": "Halaman Port forwarding."
+      },
+      "status": "pending",
+      "sha256": {
+        "light": null,
+        "dark": null
+      }
+    }
+  ]
+}

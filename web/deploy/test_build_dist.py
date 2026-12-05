@@ -52,18 +52,18 @@ class SymlinkTests(unittest.TestCase):
             "share.jpg": "jpg",
             "glyphs/a.svg": "<svg/>",  # a build input, never published
             "assets/site.css": "body{}",
-            "guide/index.html": page("g"),
-            "guide/guide.css": "p{}",
-            "guide/start/index.html": page("s"),
+            "docs/desktop/index.html": page("g"),
+            "docs/desktop/start/index.html": page("s"),
             "docs/index.html": page("d"),
             "docs/docs.css": "pre{}",
-            "docs/install/index.html": page("i"),
+            "docs/shared/install/index.html": page("i"),
             "id/index.html": page("t", "id"),
             "id/404.html": page("n", "id"),
-            "id/guide/index.html": page("g", "id"),
-            "id/guide/start/index.html": page("s", "id"),
+            "id/docs/desktop/index.html": page("g", "id"),
+            "id/docs/desktop/start/index.html": page("s", "id"),
             "id/docs/index.html": page("d", "id"),
-            "id/docs/start/index.html": page("m", "id"),
+            "id/docs/cli/start/index.html": page("m", "id"),
+            "redirects.json": '{"status": 301, "redirects": [{"from": "/docs/old/", "to": "/docs/cli/start/"}]}',
         }.items():
             p = self.site / rel
             p.parent.mkdir(parents=True, exist_ok=True)
@@ -96,13 +96,13 @@ class SymlinkTests(unittest.TestCase):
         build_dist.main()
         self.assertTrue((self.out / "assets" / "site.css").is_file())
         self.assertTrue((self.out / "_headers").is_file())
-        self.assertTrue((self.out / "docs" / "install" / "index.html").is_file())
+        self.assertTrue((self.out / "docs" / "shared" / "install" / "index.html").is_file())
         self.assertFalse(any(p.is_symlink() for p in self.out.rglob("*")))
 
     def test_indonesian_pages_are_published(self):
         build_dist.main()
         served = {p.relative_to(self.out).as_posix() for p in self.published()}
-        for rel in ("id/index.html", "id/guide/index.html", "id/guide/start/index.html", "id/docs/index.html", "id/docs/start/index.html"):
+        for rel in ("id/index.html", "id/docs/desktop/index.html", "id/docs/desktop/start/index.html", "id/docs/index.html", "id/docs/cli/start/index.html"):
             self.assertIn(rel, served)
 
     def test_the_not_found_pages_are_published_and_not_listed(self):
@@ -188,8 +188,8 @@ class SymlinkTests(unittest.TestCase):
 
     def test_a_style_attribute_stops_the_build(self):
         # style-src 'self' makes the browser ignore it, so the page would look wrong in production only
-        for rel in ("index.html", "id/index.html", "guide/start/index.html", "id/guide/start/index.html",
-                    "docs/install/index.html", "id/docs/start/index.html"):
+        for rel in ("index.html", "id/index.html", "docs/desktop/start/index.html", "id/docs/desktop/start/index.html",
+                    "docs/shared/install/index.html", "id/docs/cli/start/index.html"):
             with self.subTest(rel=rel):
                 original = (self.site / rel).read_text()
                 self.assert_inline_style_refused(rel, page("x").replace("<body></body>", '<body><p style="color:red">x</p></body>'))
@@ -197,11 +197,11 @@ class SymlinkTests(unittest.TestCase):
                 __import__("shutil").rmtree(self.out)  # the stopped build left a half-written output behind
 
     def test_a_style_attribute_on_an_inline_svg_or_a_self_closing_tag_stops_the_build(self):
-        self.assert_inline_style_refused("docs/install/index.html", page("x").replace(
+        self.assert_inline_style_refused("docs/shared/install/index.html", page("x").replace(
             "<body></body>", '<body><svg><path d="M0 0" style="fill:red"/></svg></body>'))
 
     def test_a_style_element_stops_the_build(self):
-        self.assert_inline_style_refused("guide/start/index.html", page("x").replace("</head>", "<style>p{}</style>\n</head>"))
+        self.assert_inline_style_refused("docs/desktop/start/index.html", page("x").replace("</head>", "<style>p{}</style>\n</head>"))
 
     def test_a_fragment_under_assets_with_inline_style_stops_the_build(self):
         # fragments under assets/ are pasted into a page, so their style attributes would land in it
@@ -255,17 +255,17 @@ class SymlinkTests(unittest.TestCase):
             self.assertIn("40", str(stop.exception))
 
     def test_a_committed_page_must_not_carry_its_own_release_meta(self):
-        p = self.site / "guide" / "start" / "index.html"
+        p = self.site / "docs" / "desktop" / "start" / "index.html"
         p.write_text(page("s").replace("</head>", '<meta name="release" content="old">\n</head>'))
         with self.assertRaises(SystemExit) as stop:
             build_dist.main()
-        self.assertIn("guide/start/index.html", str(stop.exception))
+        self.assertIn("docs/desktop/start/index.html", str(stop.exception))
 
     def test_a_page_without_a_head_is_refused(self):
-        (self.site / "guide" / "start" / "index.html").write_text("<!doctype html><title>s</title>")
+        (self.site / "docs" / "desktop" / "start" / "index.html").write_text("<!doctype html><title>s</title>")
         with self.assertRaises(SystemExit) as stop:
             build_dist.main()
-        self.assertIn("guide/start/index.html", str(stop.exception))
+        self.assertIn("docs/desktop/start/index.html", str(stop.exception))
 
     def test_the_release_meta_adds_no_inline_script_hash(self):
         build_dist.main()
@@ -277,10 +277,10 @@ class SymlinkTests(unittest.TestCase):
         for rel in ("assets/meridian/browser/theme-init.js", "assets/site.js"):
             (self.site / rel).parent.mkdir(parents=True, exist_ok=True)
             (self.site / rel).write_text("x")
-        for rel in ("guide/start/index.html", "docs/install/index.html"):
+        for rel in ("docs/desktop/start/index.html", "docs/shared/install/index.html"):
             p = self.site / rel
-            p.write_text(page("x").replace("</head>", '<script src="../../assets/meridian/browser/theme-init.js"></script>\n'
-                                           '<script type="module" src="../../assets/site.js"></script>\n'
+            p.write_text(page("x").replace("</head>", '<script src="../../../assets/meridian/browser/theme-init.js"></script>\n'
+                                           '<script type="module" src="../../../assets/site.js"></script>\n'
                                            '<script type="application/json">{}</script>\n</head>'))
         build_dist.main()
         headers = (self.out / "_headers").read_text()
@@ -299,24 +299,24 @@ class SymlinkTests(unittest.TestCase):
         # assets keep one name and are sent no-cache; the link in the page changes when the file does
         (self.site / "assets" / "site.js").write_text("one")
         (self.site / "assets" / "site.css").write_text("css")
-        page_text = page("x").replace("</head>", '<link rel="stylesheet" href="../../assets/site.css">\n'
-                                      '<script type="module" src="../../assets/site.js"></script>\n'
+        page_text = page("x").replace("</head>", '<link rel="stylesheet" href="../../../assets/site.css">\n'
+                                      '<script type="module" src="../../../assets/site.js"></script>\n'
                                       '<script src="https://static.cloudflareinsights.com/beacon.min.js"></script>\n</head>')
-        (self.site / "docs" / "install" / "index.html").write_text(page_text)
+        (self.site / "docs" / "shared" / "install" / "index.html").write_text(page_text)
         build_dist.main()
-        first = (self.out / "docs" / "install" / "index.html").read_text()
+        first = (self.out / "docs" / "shared" / "install" / "index.html").read_text()
         want = __import__("hashlib").sha256(b"one").hexdigest()[:10]
-        self.assertIn(f'src="../../assets/site.js?v={want}"', first)
-        self.assertRegex(first, r'href="\.\./\.\./assets/site\.css\?v=[0-9a-f]{10}"')
+        self.assertIn(f'src="../../../assets/site.js?v={want}"', first)
+        self.assertRegex(first, r'href="\.\./\.\./\.\./assets/site\.css\?v=[0-9a-f]{10}"')
         self.assertIn('src="https://static.cloudflareinsights.com/beacon.min.js"', first)  # outside links stay as they are
         (self.site / "assets" / "site.js").write_text("two")
         build_dist.main()
-        second = (self.out / "docs" / "install" / "index.html").read_text()
+        second = (self.out / "docs" / "shared" / "install" / "index.html").read_text()
         self.assertNotIn(f"site.js?v={want}", second)
 
     def test_a_link_to_a_missing_script_stops_the_build(self):
-        (self.site / "docs" / "install" / "index.html").write_text(
-            page("x").replace("</head>", '<script src="../../assets/gone.js"></script>\n</head>'))
+        (self.site / "docs" / "shared" / "install" / "index.html").write_text(
+            page("x").replace("</head>", '<script src="../../../assets/gone.js"></script>\n</head>'))
         with self.assertRaises(SystemExit) as stop:
             build_dist.main()
         self.assertIn("gone.js", str(stop.exception))
@@ -333,11 +333,11 @@ class SymlinkTests(unittest.TestCase):
     def test_a_root_link_in_any_other_page_stops_the_build(self):
         # only the not-found pages may link from "/"; every other page stays relative, even to a file that exists
         (self.site / "assets" / "site.css").write_text("css")
-        (self.site / "docs" / "install" / "index.html").write_text(
+        (self.site / "docs" / "shared" / "install" / "index.html").write_text(
             page("x").replace("</head>", '<link rel="stylesheet" href="/assets/site.css">\n</head>'))
         with self.assertRaises(SystemExit) as stop:
             build_dist.main()
-        self.assertIn("docs/install/index.html", str(stop.exception))
+        self.assertIn("docs/shared/install/index.html", str(stop.exception))
         self.assertIn("404.html", str(stop.exception))
 
     def test_a_root_link_to_a_missing_script_stops_the_build(self):
@@ -350,15 +350,15 @@ class SymlinkTests(unittest.TestCase):
         build_dist.main()
         xml = (self.out / "sitemap.xml").read_text(encoding="utf-8")
         self.assertIn('xmlns:xhtml="http://www.w3.org/1999/xhtml"', xml)
-        for loc in ("https://komando.efolusi.com/", "https://komando.efolusi.com/id/", "https://komando.efolusi.com/guide/start/",
-                    "https://komando.efolusi.com/id/guide/start/", "https://komando.efolusi.com/docs/install/",
+        for loc in ("https://komando.efolusi.com/", "https://komando.efolusi.com/id/", "https://komando.efolusi.com/docs/desktop/start/",
+                    "https://komando.efolusi.com/id/docs/desktop/start/", "https://komando.efolusi.com/docs/shared/install/",
                     "https://komando.efolusi.com/id/docs/"):
             self.assertIn(f"<loc>{loc}</loc>", xml)
-        entry = re.search(r"<url><loc>https://komando\.efolusi\.com/guide/start/</loc>(.*?)</url>", xml, re.S).group(1)
-        self.assertIn('hreflang="id" href="https://komando.efolusi.com/id/guide/start/"', entry)
-        self.assertIn('hreflang="x-default" href="https://komando.efolusi.com/guide/start/"', entry)
+        entry = re.search(r"<url><loc>https://komando\.efolusi\.com/docs/desktop/start/</loc>(.*?)</url>", xml, re.S).group(1)
+        self.assertIn('hreflang="id" href="https://komando.efolusi.com/id/docs/desktop/start/"', entry)
+        self.assertIn('hreflang="x-default" href="https://komando.efolusi.com/docs/desktop/start/"', entry)
         # an English page without a twin names no Indonesian alternate
-        alone = re.search(r"<url><loc>https://komando\.efolusi\.com/docs/install/</loc>(.*?)</url>", xml, re.S).group(1)
+        alone = re.search(r"<url><loc>https://komando\.efolusi\.com/docs/shared/install/</loc>(.*?)</url>", xml, re.S).group(1)
         self.assertNotIn('hreflang="id"', alone)
         self.assertNotIn("index.html", xml)
 
@@ -382,19 +382,19 @@ class SymlinkTests(unittest.TestCase):
         self.assert_refused("favicon.svg")
 
     def test_linked_indonesian_page_is_refused(self):
-        (self.site / "id" / "guide" / "start" / "index.html").unlink()
-        os.symlink(self.secret, self.site / "id" / "guide" / "start" / "index.html")
-        self.assert_refused("id/guide/start/index.html")
+        (self.site / "id" / "docs" / "desktop" / "start" / "index.html").unlink()
+        os.symlink(self.secret, self.site / "id" / "docs" / "desktop" / "start" / "index.html")
+        self.assert_refused("id/docs/desktop/start/index.html")
 
-    def test_linked_guide_page_is_refused(self):
-        (self.site / "guide" / "start" / "index.html").unlink()
-        os.symlink(self.secret, self.site / "guide" / "start" / "index.html")
-        self.assert_refused("guide/start/index.html")
+    def test_linked_desktop_page_is_refused(self):
+        (self.site / "docs" / "desktop" / "start" / "index.html").unlink()
+        os.symlink(self.secret, self.site / "docs" / "desktop" / "start" / "index.html")
+        self.assert_refused("docs/desktop/start/index.html")
 
     def test_linked_docs_page_is_refused(self):
-        (self.site / "docs" / "install" / "index.html").unlink()
-        os.symlink(self.secret, self.site / "docs" / "install" / "index.html")
-        self.assert_refused("docs/install/index.html")
+        (self.site / "docs" / "shared" / "install" / "index.html").unlink()
+        os.symlink(self.secret, self.site / "docs" / "shared" / "install" / "index.html")
+        self.assert_refused("docs/shared/install/index.html")
 
     def test_linked_assets_folder_is_refused(self):
         real = self.repo / "elsewhere"
@@ -453,11 +453,11 @@ class RealSiteTests(unittest.TestCase):
         s.close()
         return s
 
-    def test_every_page_is_scanned_home_guide_and_docs_in_both_languages(self):
+    def test_every_page_is_scanned_home_and_docs_in_both_languages(self):
         names = set(self.html)
-        for want in ("index.html", "id/index.html", "guide/index.html", "id/guide/index.html", "docs/index.html", "id/docs/index.html"):
+        for want in ("index.html", "id/index.html", "docs/desktop/index.html", "id/docs/desktop/index.html", "docs/index.html", "id/docs/index.html"):
             self.assertIn(want, names)
-        for prefix in ("guide/", "id/guide/", "docs/", "id/docs/"):
+        for prefix in ("docs/desktop/", "id/docs/desktop/", "docs/cli/", "id/docs/cli/"):
             inner = [n for n in names if n.startswith(prefix) and n.count("/") == prefix.count("/") + 1]
             self.assertTrue(inner, f"no {prefix}<page>/index.html in the build")
 

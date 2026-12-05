@@ -4,7 +4,7 @@
 //   cd web/site && pnpm install && node build.mjs
 //
 // Writes index.html, 404.html, id/index.html, id/404.html, the shell partials _shell/{en,id}/{head,header,footer}.html
-// that guide/build.py and scripts/docsgen read, and copies Meridian's CSS, fonts and plain browser scripts (browser/theme-init.js, theme.js and
+// that docs/build_apps.py and scripts/docsgen read, and copies Meridian's CSS, fonts and plain browser scripts (browser/theme-init.js, theme.js and
 // marketing.js) from the pinned package into assets/meridian/. Every output is
 // committed, so serving the site needs no build step. Decision: brainOS 05-Knowledge/.../komando/2026-11-20-site-on-meridian-decision.md.
 //
@@ -179,7 +179,7 @@ function homeBody(c, root) {
     id: 'hero', className: 'site-hero', align: 'start', 'aria-labelledby': 'hero-h',
     title: h('span', { id: 'hero-h' }, c.hero.title),
     sub: c.hero.sub,
-    actions: h(React.Fragment, null, btn('primary', '#install', c.hero.primary, 'xl'), btn('secondary', 'guide/', c.hero.secondary, 'xl')),
+    actions: h(React.Fragment, null, btn('primary', '#install', c.hero.primary, 'xl'), btn('secondary', 'docs/', c.hero.secondary, 'xl')),
     proof: h('span', null, `${c.hero.releaseLabel} `, h('span', { 'data-release': '' }, r)),
   }, raw('div', screen('home', c), { className: 'site-stage' }));
 
@@ -237,12 +237,11 @@ function homeBody(c, root) {
     ...group.rows.map(([name, where]) => h('li', { key: name },
       h('span', { className: 'site-rows__name' }, name), h('span', { className: 'site-rows__value' }, where))),
   ];
+  // Q4 (chief, 2026-12-05): a text table, no picture of an upgrade sheet that is not built
   const editions = h(Section, { id: 'editions', 'aria-labelledby': 'editions-h', ruled: true },
-    h('div', { className: 'site-split' },
-      h('div', { className: 'site-stack' },
-        h(SectionHead, { title: h('span', { id: 'editions-h' }, c.editions.title), lede: c.editions.lede }),
-        h('ul', { className: 'site-rows site-rows--table' }, rows(c.editions.free, false), rows(c.editions.later, true))),
-      raw('div', screen('upgrade', c), { className: 'site-frame site-frame--plain' })));
+    h('div', { className: 'site-stack' },
+      h(SectionHead, { title: h('span', { id: 'editions-h' }, c.editions.title), lede: c.editions.lede }),
+      h('ul', { className: 'site-rows site-rows--table' }, rows(c.editions.free, false), rows(c.editions.later, true))));
 
   const unixLine = `curl --proto '=https' --tlsv1.2 -fsSL https://<wbr>raw.githubusercontent.com/<wbr>sgnd/<wbr>komando/<wbr><span data-release>${r}</span>/<wbr>install.sh | <span class="nw">KOMANDO_VERSION=<span data-release>${r}</span></span> sh`;
   const checkLines = `curl --proto '=https' --tlsv1.2 -fsSLO https://<wbr>raw.githubusercontent.com/<wbr>sgnd/<wbr>komando/<wbr><span data-release>${r}</span>/<wbr>install.sh\nshasum -a 256 install.sh\nless install.sh\nKOMANDO_VERSION=<span data-release>${r}</span> sh install.sh`;
@@ -272,7 +271,7 @@ function homeBody(c, root) {
 
   const closing = h(Section, { id: 'start', className: 'site-closing', 'aria-labelledby': 'start-h', ruled: true },
     h(SectionHead, { title: h('span', { id: 'start-h' }, c.closing.title), lede: c.closing.lede, align: 'center' },
-      h('div', { className: 'site-closing__action' }, btn('primary', 'guide/first-ten-minutes/', c.closing.action))));
+      h('div', { className: 'site-closing__action' }, btn('primary', 'docs/desktop/first-ten-minutes/', c.closing.action))));
 
   return renderToStaticMarkup(h('main', { id: 'top', tabIndex: -1 }, hero, marquee, oneCommand, inventory, safety, features, agent, editions, install, closing));
 }
