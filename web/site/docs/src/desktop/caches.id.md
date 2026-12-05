@@ -4,7 +4,7 @@ Cache adalah tempat simpan key dan value yang cepat, seperti Redis atau Valkey. 
 
 ## Mencari key
 
-1. Buka **Caches** di sidebar, lalu cache-nya, misalnya `sessions`. Cache terbuka di **Overview**-nya, dengan pemeriksaan cepat **Info**.
+1. Buka **Caches** di sidebar, lalu cache-nya, misalnya `sessions`. Cache terbuka di **Overview**-nya, tempat **Quick checks** menulis "Not in this version of komando." dan **About this connection** punya **Test**.
 2. Klik tab **Keys**.
 3. Ketik pola, misalnya `session:*` (`*` cocok dengan apa saja), lalu tekan Return.
 

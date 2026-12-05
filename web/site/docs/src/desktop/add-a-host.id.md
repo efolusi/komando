@@ -3,20 +3,20 @@ Server, atau host, adalah komputer yang Anda masuki lewat SSH. Tambahkan setiap 
 ## Tambah server
 
 1. Buka **Servers** di sidebar lalu klik **Add** (⌘N). Di Home yang masih kosong, klik **Add a Host**. Di tempat lain, **Add** (⌘N) membuka "What do you want to add?": klik **Host**.
-2. Tab **New Host** terbuka. Isi:
+2. Tab **New host** terbuka. Isi:
    - **Name**: nama pendek tanpa spasi, misalnya `web-1`.
    - **Address**: `user@address`, misalnya `deploy@10.0.0.4`. Tambahkan `:port` hanya jika SSH tidak mendengarkan di port 22, misalnya `deploy@10.0.0.4:2222`.
-3. Di bawah **Log in with**, pilih cara Komando masuk: **SSH Agent**, **Saved Key**, atau **Password**. [Masuk dengan key atau kata sandi](docs:desktop/log-in) menjelaskan masing-masing. {coming:ask-each-time}
+3. Di bawah **Log in with**, pilih cara Komando masuk: **SSH Agent**, **Saved key**, atau **Password**. [Masuk dengan key atau kata sandi](docs:desktop/log-in) menjelaskan masing-masing. {coming:ask-each-time}
    Kata sandi disimpan sebagai secret baru, misalnya `credential:web-1-pass`. Kata sandi itu tidak pernah menimpa secret yang sudah ada: jika nama itu sudah dipakai, Komando memilih nama berikutnya yang kosong (`credential:web-1-pass-2`).
 4. Opsional:
-   - **Groups**: nama dipisah koma, misalnya `production`. Setelah itu Anda bisa menjalankan snippet di seluruh grup sebagai `@production`.
    - **Reach through a server or VPN**: nyalakan untuk server yang hanya bisa dijangkau lewat server lain (sering disebut bastion) atau VPN, lalu pilih yang mana.
+   - **Groups**: nama dipisah koma, misalnya `production`. Setelah itu Anda bisa menjalankan snippet di seluruh grup sebagai `@production`.
    - **Protected**: nyalakan untuk production. Setiap perubahan di server yang protected menanyai Anda dulu.
-5. Klik **Save Host** (⌘↩).
+5. Klik **Save host** (⌘↩).
 
-**Save Host** tetap redup sampai nama tidak berisi spasi, alamat berisi `@`, dan login yang Anda pilih sudah lengkap.
+**Save host** tetap redup sampai nama tidak berisi spasi, alamat berisi `@`, dan login yang Anda pilih sudah lengkap.
 
-{shot:new-host|Tab New Host: Name, Address, Log in with, Groups, Reach through a server or VPN, dan Protected.}
+{shot:new-host|Tab New host: Name, Address, Log in with, Groups, Reach through a server or VPN, dan Protected.}
 
 ## Uji koneksi
 
@@ -57,7 +57,7 @@ Sumber lainnya adalah .pgpass, my.cnf, .env, kubeconfig, Docker, DBeaver, AWS, r
 
 Jika semuanya sudah ada di inventaris, sheet menampilkan "Nothing new to add."
 
-{shot:import|Import from SSH Config: daftar server yang akan ditambahkan komando, dan tombol Import.}
+{shot:import|Sheet Import from SSH Config saat semuanya sudah ada di inventaris: "Nothing new to add." dan tombol Import Targets (0) yang redup.}
 
 ## Grup
 
@@ -69,4 +69,4 @@ Grup adalah nama yang Anda berikan untuk beberapa server, misalnya `web` atau `p
 
 ## Di command line
 
-`komando host ssh add` sama dengan New Host, dan `komando import ssh-config` (serta sumber lainnya) sama dengan sheet impor.
+`komando host ssh add` sama dengan New host, dan `komando import ssh-config` (serta sumber lainnya) sama dengan sheet impor.

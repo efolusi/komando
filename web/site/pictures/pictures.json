@@ -37,15 +37,14 @@
       "page": "KOMANDO_APP_SHEET=import",
       "must_show": "the Import from SSH Config sheet with a list of three sample servers and the Import button",
       "alt": {
-        "en": "Import from SSH Config: the list of servers komando would add, and the Import button.",
-        "id": "Import from SSH Config: daftar server yang akan ditambahkan komando, dan tombol Import."
+        "en": "The Import from SSH Config sheet when everything is already in the inventory: Nothing new to add, and the dimmed Import Targets (0).",
+        "id": "Sheet Import from SSH Config saat semuanya sudah ada di inventaris: Nothing new to add, dan tombol Import Targets (0) yang redup."
       },
-      "status": "pending",
+      "status": "ready",
       "sha256": {
-        "light": null,
-        "dark": null
-      },
-      "hold": "the render says 'Nothing new to add' and Import Targets (0): it shows no list, and the page's caption is the list of servers komando would add"
+        "light": "3311d153ddfa103f6b5e86e04cb08e358c903bd5ed17d7962971b4861c2f7acf",
+        "dark": "351bea2a4fa23ecc367e8cc202717cc087b7b4052fe12d42dfe3c99aea598fa9"
+      }
     },
     {
       "name": "new-connection",

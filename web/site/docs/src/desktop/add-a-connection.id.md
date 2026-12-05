@@ -3,7 +3,7 @@ Apa pun yang bukan server adalah koneksi: database, cache, storage bucket, clust
 ## Tambah koneksi
 
 1. Klik **Add** (⌘N). Di halaman satu jenis, misalnya Databases, tombolnya ada di header. Di Home yang masih kosong, klik **Add something else**.
-2. "What do you want to add?" menampilkan delapan kartu: **Server**, **Database**, **Cache**, **Storage**, **Cluster**, **Registry**, **Queue**, dan **VPN**. Klik salah satu selain Server.
+2. "What do you want to add?" menampilkan delapan kartu: **Host**, **Database**, **Cache**, **Storage**, **Cluster**, **Registry**, **Queue**, dan **VPN**. Klik salah satu selain Host.
 3. Formulir terbuka dengan keluarga itu terpilih, misalnya "Add PostgreSQL". Menu **Kind** menampilkan jenis dari keluarga itu lebih dulu, jadi salah pilih cukup diperbaiki lewat satu menu.
 4. **Connection name**: nama pendek tanpa spasi, misalnya `staging-db`.
 5. Di **Connection String**, tempel alamatnya, misalnya `postgres://app@db.internal:5432/app`, tanpa kata sandi. Atau beralih ke **Individual Fields** lalu isi host, port, user, dan database satu per satu.

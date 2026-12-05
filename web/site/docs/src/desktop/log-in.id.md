@@ -12,29 +12,29 @@ Setiap server di Komando masuk dengan satu cara: dengan SSH agent Anda, dengan k
 
 > Key lebih aman daripada kata sandi: tidak ada yang bisa menebaknya, dan Anda bisa mencabutnya dari server kapan saja. Jika ragu, pakai key.
 
-{shot:new-host|Log in with di New Host: SSH Agent, Saved Key, dan Password.}
+{shot:new-host|Log in with di New host: SSH Agent, Saved key, dan Password.}
 
 ## Buat atau impor key
 
-Jika **Saved Key** menampilkan "No keys yet", komando belum punya key sendiri.
+Jika **Saved key** menampilkan "No saved keys yet", komando belum punya key sendiri.
 
-1. Buka **Vault** di bawah **Secrets** di sidebar.
+1. Buka **SSH keys** di bawah **Secrets** di sidebar.
 2. Klik **New Key…**. Sheet "New SSH Key" terbuka.
 3. Pilih **Make a New Key** lalu beri **Name**, misalnya `deploy`. **Ed25519 (recommended)** pendek dan kuat; pilih RSA hanya untuk server lama yang memintanya. Atau pilih **Import a Key File** lalu klik **Choose…** untuk memilih key yang sudah Anda punya; file-nya tetap di tempatnya. Atau pilih **Paste a Key** lalu tempel teks key itu ke **Key**: komando menyimpannya tertutup, dan tidak ada file yang dibuat. Jika key yang diimpor atau ditempel punya passphrase, ketik di **Passphrase**.
 4. Klik **Make Key** atau **Import Key**.
 
-Sekarang New Host menawarkan key dengan nama ini di **Saved Key**.
+Sekarang New host menawarkan key dengan nama ini di **Saved key**.
 
 ## Pasang key di server
 
 Server menerima key setelah bagian publik key itu ada di `~/.ssh/authorized_keys` di server.
 
-1. Di **Vault**, klik ⋯ key itu lalu pilih **Put on a Host…**.
+1. Di **SSH keys**, klik ⋯ key itu lalu pilih **Put on a Host…**.
 2. Pilih server, lalu di **Whose keys** pilih user login atau semua user di server. Klik **Put on Host**. komando menambahkan public key di sana. Server yang sudah punya key itu dibiarkan apa adanya.
 
 Untuk melakukannya secara manual, klik kanan key lalu pilih **Copy Public Key**, lalu tempel barisnya ke `~/.ssh/authorized_keys` di server.
 
-Untuk mencabut key dari server, pakai **Revoke from a Server…** di menu yang sama. Lihat [Vault](docs:desktop/vault#keys).
+Untuk mencabut key dari server, pakai **Revoke from a Server…** di menu yang sama. Lihat [halaman SSH keys](docs:desktop/vault#keys).
 
 ## Kali pertama: percayai identitas server
 
@@ -86,7 +86,7 @@ Di iPhone dan iPad tidak ada Trust Key. Percayai key di Mac Anda, atau di termin
 ## Ubah cara server masuk
 
 1. Klik kanan server di **Servers**, atau pakai ⋯-nya, lalu pilih **Edit Host…**.
-2. Di **Log in with**, cara masuk yang berlaku sekarang sudah terpilih: **SSH Agent**, **Saved Key**, atau **Password**. File key yang disetel di terminal tampil sebagai "Key file: … (set in the terminal)" tanpa tab terpilih; pilih tab hanya jika ingin mengubahnya.
+2. Di **Log in with**, cara masuk yang berlaku sekarang sudah terpilih: **SSH Agent**, **Saved key**, atau **Password**. File key yang disetel di terminal tampil sebagai "Key file: … (set in the terminal)" tanpa tab terpilih; pilih tab hanya jika ingin mengubahnya.
 3. Pilih tab lain untuk beralih, atau ketik kata sandi baru:
    - **Password** menampilkan "Password saved (credential:web-1-pass)" dan kolom **Set a new password** yang kosong. Biarkan kosong untuk mempertahankan kata sandi tersimpan.
    - Kata sandi baru tidak pernah menimpa yang tersimpan. Kata sandi baru disimpan dengan nama baru, misalnya `credential:web-1-pass-2`, dan yang lama tetap di brankas komando. Jika server lain memakai yang lama, teks bantuan menyebut server-server itu. Hapus yang lama di **Vault** jika tidak ada yang memakainya.

@@ -3,7 +3,7 @@ Home adalah tempat pertama di sidebar (⌘1). Home memberi tahu apa yang perlu p
 ## Tiga bagian
 
 - **Needs attention**: sampai dua temuan, masing-masing satu kalimat ("web-1 allows root to log in with a password."), apa yang dilakukan tombolnya, dan tombolnya. Temuan adalah masalah yang ditemukan health check komando, yaitu doctor-nya.
-- **Running now**: VPN dan forward yang sedang aktif, dan baris seperti "3 background jobs".
+- **Running now**: VPN dan forward yang sedang aktif. Baris untuk background job hadir bersama layar Jobs, yang belum ada di aplikasi. {coming:held-screens}
 - **Recent activity**: apa yang terjadi belakangan, dengan tautan ke **Audit log**.
 
 Jika tidak ada yang perlu perhatian, bagian itu menampilkan "Everything looks fine." dengan **Refresh**.

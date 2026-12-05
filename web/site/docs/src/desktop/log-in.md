@@ -12,29 +12,29 @@ Every server in Komando logs in one way: with your SSH agent, with a key komando
 
 > A key is safer than a password: nobody can guess it, and you can take it off a server at any time. If you are not sure, use a key.
 
-{shot:new-host|Log in with on New Host: SSH Agent, Saved Key and Password.}
+{shot:new-host|Log in with on New host: SSH Agent, Saved key and Password.}
 
 ## Make or import a key
 
-If **Saved Key** says "No keys yet", komando has no keys of its own yet.
+If **Saved key** says "No saved keys yet", komando has no keys of its own yet.
 
-1. Open **Vault** under **Secrets** in the sidebar.
+1. Open **SSH keys** under **Secrets** in the sidebar.
 2. Click **New Key…**. The sheet "New SSH Key" opens.
 3. Choose **Make a New Key** and give it a **Name**, such as `deploy`. **Ed25519 (recommended)** is short and strong; pick RSA only for an old server that asks for it. Or choose **Import a Key File** and click **Choose…** to pick a key you already have; the file stays where it is. Or choose **Paste a Key** and paste the key's text into **Key**: komando keeps it sealed, and no file is made. If an imported or pasted key has a passphrase, type it under **Passphrase**.
 4. Click **Make Key** or **Import Key**.
 
-New Host now offers the key by this name under **Saved Key**.
+New host now offers the key by this name under **Saved key**.
 
 ## Put a key on a server
 
 A server lets a key in once the key's public half is in `~/.ssh/authorized_keys` on the server.
 
-1. On **Vault**, click the key's ⋯ and choose **Put on a Host…**.
+1. On **SSH keys**, click the key's ⋯ and choose **Put on a Host…**.
 2. Pick the server, and under **Whose keys** choose the login user or every user on the server. Click **Put on Host**. komando adds the public key there. A server that has the key already is left as it is.
 
 To do it by hand, right-click the key and choose **Copy Public Key**, then paste the line into `~/.ssh/authorized_keys` on the server.
 
-To take a key off a server, use **Revoke from a Server…** in the same menu. See [Vault](docs:desktop/vault#keys).
+To take a key off a server, use **Revoke from a Server…** in the same menu. See [the SSH keys page](docs:desktop/vault#keys).
 
 ## The first time: trust the server's identity
 
@@ -86,7 +86,7 @@ On iPhone and iPad there is no Trust Key. Trust the key on your Mac, or in a ter
 ## Change how a server logs in
 
 1. Right-click the server on **Servers**, or use its ⋯, and choose **Edit Host…**.
-2. Under **Log in with**, the way it logs in today is chosen: **SSH Agent**, **Saved Key** or **Password**. A key file set in the terminal shows as "Key file: … (set in the terminal)" with no tab chosen; choose a tab only to change it.
+2. Under **Log in with**, the way it logs in today is chosen: **SSH Agent**, **Saved key** or **Password**. A key file set in the terminal shows as "Key file: … (set in the terminal)" with no tab chosen; choose a tab only to change it.
 3. Choose another tab to switch, or type a new password:
    - **Password** shows "Password saved (credential:web-1-pass)" and an empty **Set a new password** field. Leave it empty to keep the saved password.
    - A new password never overwrites the saved one. It is saved under a new name, for example `credential:web-1-pass-2`, and the old one stays in the vault. When other servers share the old one, the help names them. Remove an old one on **Vault** when nothing uses it.

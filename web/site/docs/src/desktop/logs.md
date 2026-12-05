@@ -3,11 +3,11 @@ The **Logs** tab reads what a server writes down as it runs: its system journal,
 ## Read the logs
 
 1. Open the server and click the **Logs** tab.
-2. Under **Read from**, pick:
-   - **System journal**: everything systemd records on the server. This is the default.
+2. In the first menu, pick what to read:
+   - **System Journal**: everything systemd records on the server. This is the default.
    - **Service…**: one service's log. Type its name, such as `nginx`, and press Return.
    - **Log file…**: a file. Type its full path, such as `/var/log/nginx/error.log`, and press Return.
-3. Under **How much**, pick **Last 100 lines**, **Last 200 lines** (the default), **Last 1,000 lines**, or a time: **Last 15 minutes**, **Last hour** or **Last 24 hours**. A log file has no times, so pick a number of lines for it.
+3. In the second menu, pick how much: **Last 100 lines**, **Last 200 lines** (the default), **Last 1,000 lines**, or a time: **Last 15 minutes**, **Last hour** or **Last 24 hours**. A log file has no times, so pick a number of lines for it.
 
 Each line shows the time, the program that wrote it, and its text. Warnings show in yellow and errors in red. The newest line is at the bottom.
 
@@ -19,7 +19,7 @@ Following is not in the app yet: the status bar says "Follow: Not in this versio
 
 ## "Cut short"
 
-When the server had more lines than you asked for, the status bar says so, for example "Cut short: only the last 200 lines. Pick more lines to see further back." Pick a bigger number under **How much** to read further.
+When the server had more lines than you asked for, the status bar says so, for example "Cut short: only the last 200 lines. Pick more lines to see further back." Pick a bigger number in the second menu to read further.
 
 ## If something goes wrong
 

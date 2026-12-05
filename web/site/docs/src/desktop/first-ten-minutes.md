@@ -38,11 +38,11 @@ When komando answers and you have no servers yet, Home says "Welcome to Komando"
 
 ## 4. Add your first server
 
-1. Click **Add a Host**. A **New Host** tab opens.
+1. Click **Add a Host**. A **New host** tab opens.
 2. **Name**: a short name with no spaces, such as `web-1`.
 3. **Address**: the user you log in as, `@`, then the server's address, such as `deploy@10.0.0.4`. Add `:2222` at the end only when SSH does not use port 22.
 4. **Log in with**: pick **SSH Agent** if you already log in to this server from the Terminal app with a key. Pick **Password** to type the server's password; it is stored encrypted. [Log in with a key or a password](docs:desktop/log-in) explains each choice.
-5. Click **Save Host** (⌘↩).
+5. Click **Save host** (⌘↩).
 
 Komando says "web-1 is in the inventory." and tests the connection at once: "Testing the connection…", then "Connected". If the test fails, the server is saved anyway and Komando says why. [Add a server](docs:desktop/add-a-host#if-the-test-fails) shows what to do.
 
@@ -58,8 +58,8 @@ You now have a command prompt on web-1, `deploy@web-1`, in green. Type `exit` or
 
 Click **Home** in the sidebar (⌘1). It now shows three sections:
 
-- **Needs attention**: what komando's health check found wrong, one sentence each, with a button that fixes it. See [Home and findings](docs:desktop/home-and-findings).
-- **Running now**: VPNs, forwards and background jobs.
+- **Needs attention**: what komando's health check found wrong, one sentence each, with a button: **Fix** when komando can fix it, **How to Fix** when you have to change something yourself. See [Home and findings](docs:desktop/home-and-findings).
+- **Running now**: VPNs and forwards.
 - **Recent activity**: what happened lately, with a link to the audit log.
 
 ## Where to go next

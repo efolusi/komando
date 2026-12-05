@@ -3,7 +3,7 @@ Anything that is not a server is a connection: a database, a cache, a storage bu
 ## Add a connection
 
 1. Click **Add** (⌘N). On a kind's page, such as Databases, the button is in the header. On an empty Home, click **Add something else**.
-2. "What do you want to add?" shows eight cards: **Server**, **Database**, **Cache**, **Storage**, **Cluster**, **Registry**, **Queue** and **VPN**. Click one other than Server.
+2. "What do you want to add?" shows eight cards: **Host**, **Database**, **Cache**, **Storage**, **Cluster**, **Registry**, **Queue** and **VPN**. Click one other than Host.
 3. The form opens with that family chosen, such as "Add PostgreSQL". The **Kind** menu lists that family's kinds first, so a wrong pick is one menu away.
 4. **Connection name**: a short name with no spaces, such as `staging-db`.
 5. Under **Connection String**, paste the address, such as `postgres://app@db.internal:5432/app`, without the password. Or switch to **Individual Fields** and fill in host, port, user and database one by one.
