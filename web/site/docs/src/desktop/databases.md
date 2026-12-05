@@ -6,7 +6,7 @@ Komando lets you read a database with no chance of changing it by accident, and 
 2. **About this connection** on Overview has **Test** (⇧⌘T). The quick checks **Info**, **Sizes**, **Activity** and **Locks** are not in the app yet. {coming:held-screens}
 3. Click the **Query** tab.
 
-{shot:database-query|The Query tab on prod-db: the query editor and the results.}
+{shot:database-query|The Query tab on prod-db: the query editor, and where the results appear.}
 
 ## Run a query
 

@@ -57,7 +57,7 @@
 <h2 id="read-the-logs">Baca log</h2>
 <ol class="g-list g-list--ol"><li>Buka server dan klik tab <b>Logs</b>.</li><li>Di bawah <b>Read from</b>, pilih:<ul class="g-list g-list--ul"><li><b>System journal</b>: semua yang dicatat systemd di server. Ini pilihan bawaan.</li><li><b>Service…</b>: log satu service. Ketik namanya, misalnya <code>nginx</code>, lalu tekan Return.</li><li><b>Log file…</b>: sebuah file. Ketik path lengkapnya, misalnya <code>/var/log/nginx/error.log</code>, lalu tekan Return.</li></ul></li><li>Di bawah <b>How much</b>, pilih <b>Last 100 lines</b>, <b>Last 200 lines</b> (bawaan), <b>Last 1,000 lines</b>, atau rentang waktu: <b>Last 15 minutes</b>, <b>Last hour</b>, atau <b>Last 24 hours</b>. File log tidak punya waktu, jadi pilih jumlah baris untuknya.</li></ol>
 <p>Setiap baris menampilkan waktu, program yang menulisnya, dan teksnya. Peringatan tampil kuning dan galat tampil merah. Baris terbaru ada di bawah.</p>
-
+<figure class="g-shot"><img class="g-shot__img g-shot__img--light" src="../../../../assets/shots/desktop/server-logs-light.png" alt="Tab Logs di web-1." width="1280" height="820" loading="lazy"><img class="g-shot__img g-shot__img--dark" src="../../../../assets/shots/desktop/server-logs-dark.png" alt="Tab Logs di web-1." width="1280" height="820" loading="lazy"><figcaption>Tab Logs di web-1: system journal, 200 baris terakhir.</figcaption></figure>
 <h2 id="follow-new-lines">Ikuti baris baru</h2>
 <p>Mengikuti belum ada di aplikasi: status bar menulis "Follow: Belum ada di komando versi ini." Klik <b>Refresh</b> (⌘R) untuk membaca ulang, atau ikuti log lewat command line (lihat di bawah).</p>
 <h2 id="cut-short">"Cut short"</h2>

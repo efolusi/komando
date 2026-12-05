@@ -1,12 +1,12 @@
-komando keeps the passwords and keys it needs in its own vault, encrypted. You give it a value once, and you never have to see it again. The **Vault** page, under **Secrets** in the sidebar, lists them.
+komando keeps the passwords and keys it needs in its own vault, encrypted. You give it a value once, and you never have to see it again. The **Vault** page, under **Secrets** in the sidebar, lists the secrets, and the **SSH keys** page beside it lists the keys.
 
 ## What is on the page
 
-**Secrets** are passwords and tokens, one line each, named like `credential:prod-db-pass`, with what uses them. **SSH keys** are the keys komando logs in to servers with.
+**Secrets** are passwords and tokens, one line each, named like `credential:prod-db-pass`, with what uses them. **SSH keys** are the keys komando logs in to servers with; they have their own page under **Secrets**.
 
 Values are never shown on the page. With the [Touch ID lock](docs:desktop/touch-id-and-safety#the-touch-id-lock) on, the page asks for Touch ID before it opens.
 
-{shot:vault|The Vault page: Secrets with what uses each one, and SSH keys.}
+{shot:vault|The Vault page: Secrets with what uses each one.}
 
 ## A missing password
 
@@ -38,6 +38,8 @@ A server's old password stays here after you give it a new one (the new one gets
 If your vault opens with a passphrase, **Change Passphrase…** beside the Secrets title changes it. A Terminal tab opens where komando asks for the new passphrase twice; Komando never sees it.
 
 ## Keys
+
+On the **SSH keys** page:
 
 - **New Key…** makes a new key or imports a key file. See [Make or import a key](docs:desktop/log-in#make-or-import-a-key).
 - Right-click a key for **Copy Public Key** (the line to add to `~/.ssh/authorized_keys` on a server) and **Copy Fingerprint** (to compare with what a server shows).

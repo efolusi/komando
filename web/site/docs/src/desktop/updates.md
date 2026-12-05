@@ -12,7 +12,7 @@ Open the server and click the **Updates** tab. Komando asks the server which upd
 
 If nothing is waiting, the tab says "web-1 is up to date" and how old the package list is.
 
-{shot:server-updates|The Updates tab: Waiting updates with three security updates, and About these updates.}
+{shot:server-updates|The Updates tab on web-1 when nothing is waiting: Updates waiting, and About these updates.}
 
 ## Get the newest list
 

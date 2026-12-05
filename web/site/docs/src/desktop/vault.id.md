@@ -1,12 +1,12 @@
-komando menyimpan kata sandi dan key yang dibutuhkannya di brankasnya sendiri, terenkripsi. Anda memberikan nilainya sekali, dan Anda tidak perlu melihatnya lagi. Halaman **Vault**, di bawah **Secrets** di sidebar, menampilkan daftarnya.
+komando menyimpan kata sandi dan key yang dibutuhkannya di brankasnya sendiri, terenkripsi. Anda memberikan nilainya sekali, dan Anda tidak perlu melihatnya lagi. Halaman **Vault**, di bawah **Secrets** di sidebar, menampilkan daftar secret, dan halaman **SSH keys** di sampingnya menampilkan daftar key.
 
 ## Isi halaman
 
-**Secrets** adalah kata sandi dan token, satu baris masing-masing, dengan nama seperti `credential:prod-db-pass`, beserta apa yang memakainya. **SSH keys** adalah key yang dipakai komando untuk login ke server.
+**Secrets** adalah kata sandi dan token, satu baris masing-masing, dengan nama seperti `credential:prod-db-pass`, beserta apa yang memakainya. **SSH keys** adalah key yang dipakai komando untuk login ke server; key ini punya halaman sendiri di bawah **Secrets**.
 
 Nilai tidak pernah ditampilkan di halaman. Jika [kunci Touch ID](docs:desktop/touch-id-and-safety#the-touch-id-lock) menyala, halaman meminta Touch ID sebelum terbuka.
 
-{shot:vault|Halaman Vault: Secrets beserta apa yang memakai masing-masing, dan SSH keys.}
+{shot:vault|Halaman Vault: Secrets beserta apa yang memakai masing-masing.}
 
 ## Kata sandi yang tidak ada
 
@@ -38,6 +38,8 @@ Kata sandi lama sebuah server tetap ada di sini setelah Anda memberinya kata san
 Jika brankas Anda terbuka dengan passphrase, **Change Passphrase…** di samping judul Secrets mengubahnya. Tab Terminal terbuka, dan di sana komando meminta passphrase baru dua kali; Komando tidak pernah melihatnya.
 
 ## Key
+
+Di halaman **SSH keys**:
 
 - **New Key…** membuat key baru atau mengimpor file key. Lihat [Membuat atau mengimpor key](docs:desktop/log-in#make-or-import-a-key).
 - Klik kanan sebuah key untuk **Copy Public Key** (baris yang ditambahkan ke `~/.ssh/authorized_keys` di server) dan **Copy Fingerprint** (untuk dibandingkan dengan yang ditampilkan server).

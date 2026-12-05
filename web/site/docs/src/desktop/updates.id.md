@@ -12,7 +12,7 @@ Buka server dan klik tab **Updates**. Komando menanyakan ke server update mana y
 
 Bila tidak ada yang menunggu, tab menulis "web-1 is up to date" dan seberapa lama daftar paketnya.
 
-{shot:server-updates|Tab Updates: Updates waiting dengan tiga update security, dan About these updates.}
+{shot:server-updates|Tab Updates di web-1 saat tidak ada yang menunggu: Updates waiting, dan About these updates.}
 
 ## Ambil daftar terbaru
 

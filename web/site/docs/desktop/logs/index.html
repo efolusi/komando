@@ -57,7 +57,7 @@
 <h2 id="read-the-logs">Read the logs</h2>
 <ol class="g-list g-list--ol"><li>Open the server and click the <b>Logs</b> tab.</li><li>Under <b>Read from</b>, pick:<ul class="g-list g-list--ul"><li><b>System journal</b>: everything systemd records on the server. This is the default.</li><li><b>Service…</b>: one service's log. Type its name, such as <code>nginx</code>, and press Return.</li><li><b>Log file…</b>: a file. Type its full path, such as <code>/var/log/nginx/error.log</code>, and press Return.</li></ul></li><li>Under <b>How much</b>, pick <b>Last 100 lines</b>, <b>Last 200 lines</b> (the default), <b>Last 1,000 lines</b>, or a time: <b>Last 15 minutes</b>, <b>Last hour</b> or <b>Last 24 hours</b>. A log file has no times, so pick a number of lines for it.</li></ol>
 <p>Each line shows the time, the program that wrote it, and its text. Warnings show in yellow and errors in red. The newest line is at the bottom.</p>
-
+<figure class="g-shot"><img class="g-shot__img g-shot__img--light" src="../../../assets/shots/desktop/server-logs-light.png" alt="The Logs tab on web-1." width="1280" height="820" loading="lazy"><img class="g-shot__img g-shot__img--dark" src="../../../assets/shots/desktop/server-logs-dark.png" alt="The Logs tab on web-1." width="1280" height="820" loading="lazy"><figcaption>The Logs tab on web-1: the system journal, the last 200 lines.</figcaption></figure>
 <h2 id="follow-new-lines">Follow new lines</h2>
 <p>Following is not in the app yet: the status bar says "Follow: Not in this version of komando." Click <b>Refresh</b> (⌘R) to read again, or follow the log on the command line (see below).</p>
 <h2 id="cut-short">"Cut short"</h2>

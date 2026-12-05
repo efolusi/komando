@@ -99,6 +99,8 @@ named in the apps' words (Servers, Databases, Snippets, Vault).
 | `web/deploy/check_pictures.py` | CI: fails when a page names a picture not in the list, the two languages name different pictures, a ready picture has a missing, wrong-sized or changed file (its sha256 differs from the list: run the sync again), a ready picture is named by no page, or a file belongs to no ready picture |
 | `{shot:NAME\|caption}` in a page source | shows the picture, light and dark, once its entry is ready; left out while pending |
 
+Now (apps build 853 plus `ca11521e`, profile name "You"): 9 ready (new-host, new-connection, edit-host, welcome, new-forward, vault, database-query, server-logs, server-updates) and 16 pending. A pending entry with a `hold` in `pictures.json` is never copied, even when a render exists: the hold says why (a word the code no longer uses, a render that shows the wrong state, a page not drawn yet). Every placed picture was read, light and dark, before it went in; the page caption says what the picture shows.
+
 One naming pattern (`<platform>/<name>-<theme>.png`) and one size (1280 × 820). The list for the apps side is in the vault:
 `_handover/briefs-2026-12-04/komando-site-pictures-wanted.md`. Tablet and Mobile have no pictures: the iPhone and iPad
 apps have no snapshot path yet (the apps' `docs/snapshots.md` is the Mac app only), so those groups describe the app in

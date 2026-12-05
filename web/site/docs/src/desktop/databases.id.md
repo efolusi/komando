@@ -6,7 +6,7 @@ Komando memungkinkan Anda membaca database tanpa risiko mengubahnya tanpa sengaj
 2. **About this connection** di Overview punya **Test** (⇧⌘T). Pemeriksaan cepat **Info**, **Sizes**, **Activity**, dan **Locks** belum ada di aplikasi. {coming:held-screens}
 3. Klik tab **Query**.
 
-{shot:database-query|Tab Query pada prod-db: editor query dan hasilnya.}
+{shot:database-query|Tab Query pada prod-db: editor query, dan tempat hasilnya muncul.}
 
 ## Menjalankan query
 
