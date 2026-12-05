@@ -8,15 +8,15 @@ Run it from the repository root:
 Only these parts of web/site are copied (an allowlist):
 
     index.html, 404.html, favicon.svg, share.jpg, assets/,
-    guide/index.html, guide/<page>/index.html, guide/guide.css,
-    docs/index.html, docs/<page>/index.html, docs/docs.css,
-    id/index.html, id/404.html, id/guide/index.html, id/guide/<page>/index.html, id/docs/index.html, id/docs/<page>/index.html
-    (the Indonesian pages; they share guide.css, docs.css and assets/ with the English ones)
+    docs/index.html, docs/<platform>/index.html, docs/<platform>/<page>/index.html, docs/docs.css,
+    id/index.html, id/404.html, id/docs/index.html, id/docs/<platform>/index.html, id/docs/<platform>/<page>/index.html
+    (the Indonesian pages; they share docs.css and assets/ with the English ones; the platforms are cli, desktop, tablet,
+    mobile and shared)
 
 Hidden files (.DS_Store, .taste-skill/ ...) are never copied. A symbolic link anywhere in what is copied stops the
 build: a committed link would otherwise publish whatever it points to (test: web/deploy/test_build_dist.py).
 Everything else stays behind: README.md, build.mjs, content/, _shell/, test/, node_modules/, package.json,
-guide/README.md, guide/build.py, guide/src/, docs/README.md, docs/src/, i18n/, shots/. After the copy, the script checks the output again
+docs/README.md, docs/build_apps.py, docs/nav.json, docs/src/, redirects.json, pictures/pictures.json, i18n/. After the copy, the script checks the output again
 and stops with an error if a file that must never be served is in it (notes, Python, Markdown sources,
 checker state, a demo page under assets/).
 
@@ -28,6 +28,8 @@ Three things are written at build time, never committed, so they cannot drift fr
   already has one is refused, and the build checks the result: exactly one marker on every page.
 - sitemap.xml: every page but the two not-found pages, with the hreflang alternates of the pages that exist in both languages.
 - robots.txt: everything allowed, and the sitemap's address.
+- _redirects: every address the site had before the docs were grouped by platform, from web/site/redirects.json (301, each
+  rule with and without the trailing slash, in both languages). Test: web/deploy/test_redirects.py.
 
 The _headers file (Cloudflare Workers static assets read it; wrangler.jsonc serves this folder) sets the Content-Security-Policy and a few other
 safety headers. script-src lists the sha256 hash of every inline <script> in the copied pages, worked out
@@ -41,6 +43,7 @@ Scripts may still set styles through the CSSOM (element.style.setProperty), whic
 import base64
 import hashlib
 import html
+import json
 import os
 import re
 import shutil
@@ -58,10 +61,9 @@ SITE_URL = "https://komando.efolusi.com/"
 # 404.html and id/404.html are the not-found pages (wrangler.jsonc: "404-page"): Cloudflare serves the nearest one up the path
 TOP_FILES = ["index.html", "404.html", "favicon.svg", "share.jpg"]
 TOP_DIRS = ["assets"]
-GUIDE_FILES = ["guide/index.html", "guide/guide.css"]
 DOCS_FILES = ["docs/index.html", "docs/docs.css"]
-# the Indonesian tree: the homes of the three parts; its pages are found like the English ones
-ID_FILES = ["id/index.html", "id/404.html", "id/guide/index.html", "id/docs/index.html"]
+# the Indonesian tree: the home page and the docs home; its pages are found like the English ones
+ID_FILES = ["id/index.html", "id/404.html", "id/docs/index.html"]
 
 SHA = re.compile(r"[0-9a-f]{40}")
 RELEASE_META = '<meta name="release" content="{sha}">'
@@ -147,7 +149,7 @@ def copy_file(src, out):
 
 
 def copy_site(out):
-    for name in TOP_FILES + GUIDE_FILES + DOCS_FILES + ID_FILES:
+    for name in TOP_FILES + DOCS_FILES + ID_FILES:
         src = SITE / name
         refuse_link(src)
         if not src.is_file():
@@ -162,15 +164,12 @@ def copy_site(out):
             if src.is_file():
                 copy_file(src, out)
     for prefix in ("", "id/"):
-        pages = sorted(p for p in (SITE / f"{prefix}guide").glob("*/index.html") if p.parent.name != "src")
+        # a platform's landing page (docs/cli/index.html) and its pages (docs/cli/<page>/index.html)
+        pages = sorted(p for p in (SITE / f"{prefix}docs").glob("*/index.html") if p.parent.name != "src")
+        pages += sorted(p for p in (SITE / f"{prefix}docs").glob("*/*/index.html") if p.parent.parent.name != "src")
         if not pages:
-            fail(f"no {prefix}guide pages found: run web/site/guide/build.py first")
+            fail(f"no {prefix}docs pages found: run scripts/docsgen and web/site/docs/build_apps.py first")
         for src in pages:
-            copy_file(src, out)
-        docs = sorted(p for p in (SITE / f"{prefix}docs").glob("*/index.html") if p.parent.name != "src")
-        if not docs:
-            fail(f"no {prefix}docs pages found: run scripts/docsgen first")
-        for src in docs:
             copy_file(src, out)
 
 
@@ -333,6 +332,24 @@ def write_sitemap(out):
     (out / "sitemap.xml").write_text(xml, encoding="utf-8")
 
 
+def redirect_rules():
+    """(from, to) of every rule: the English address and the Indonesian one, each with and without its trailing slash."""
+    data = json.loads((SITE / "redirects.json").read_text(encoding="utf-8"))
+    rules = []
+    for prefix in ("", "/id"):
+        for r in data["redirects"]:
+            src, dst = prefix + r["from"], prefix + r["to"]
+            rules.append((src, dst))
+            rules.append((src.rstrip("/"), dst))
+    return data.get("status", 301), rules
+
+
+def write_redirects(out):
+    """_redirects: Workers static assets read it beside _headers. Each line is: from to status."""
+    status, rules = redirect_rules()
+    (out / "_redirects").write_text("".join(f"{a} {b} {status}\n" for a, b in rules), encoding="utf-8")
+
+
 def write_robots(out):
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n", encoding="utf-8")
 
@@ -342,15 +359,15 @@ def check_output(out):
     bad = []
     for path in sorted(out.rglob("*")):
         rel = path.relative_to(out)
-        if rel.name == "_headers":
+        if rel.name in ("_headers", "_redirects"):
             continue
         name = rel.name.lower()
         if path.is_symlink():
             bad.append(f"{rel} (a symbolic link)")
         elif hidden(rel):
             bad.append(f"{rel} (hidden file)")
-        elif rel.parts[0] == "shots" or rel.parts[:2] in (("guide", "src"), ("docs", "src")):
-            bad.append(f"{rel} (source or screenshots)")
+        elif rel.parts[:2] == ("docs", "src") or rel.parts[:3] == ("id", "docs", "src"):
+            bad.append(f"{rel} (source)")
         elif path.is_file() and name.endswith((".md", ".py", ".pyc", ".sh", ".map")):
             bad.append(f"{rel} (notes or source)")
         elif path.is_file() and rel.parts[0] == "assets" and name.endswith(".html"):
@@ -398,6 +415,7 @@ def main():
     write_headers(out, hashes)
     write_sitemap(out)
     write_robots(out)
+    write_redirects(out)
     files = [p for p in out.rglob("*") if p.is_file()]
     print(f"build_dist: {len(files)} files in {out}, {len(hashes)} inline script hashes in _headers")
 

@@ -9,9 +9,9 @@ import { fileURLToPath } from 'node:url';
 
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => readFileSync(join(SITE, rel), 'utf8');
-const GENERATORS = ['build.mjs', 'content/drafts/render.mjs', 'guide/build.py', '../../scripts/docsgen/main.go'];
+const GENERATORS = ['build.mjs', 'content/drafts/render.mjs', 'docs/build_apps.py', '../../scripts/docsgen/main.go'];
 // the site's own CSS without the drawn app screens, which are the apps' design
-const ownCss = ['assets/site.css', 'guide/guide.css', 'docs/docs.css'].map(read).join('\n')
+const ownCss = ['assets/site.css', 'docs/docs.css'].map(read).join('\n')
   .split('\n').filter((line) => !/\.kmd|\.kfrag|\.khosts|\.k-|\.app\b|\.ks\b/.test(line)).join('\n');
 
 function pagesIn(dir, out = []) {
@@ -54,8 +54,8 @@ test('no page or generator uses a hand-rolled pill, chip or link class', () => {
   }
 });
 
-test('the guide and docs page titles are .ef-page-title, one per page, and the home page keeps the Hero title', () => {
-  for (const rel of pages.filter((p) => /(^|\/)(guide|docs)\//.test(p))) {
+test('the docs page titles are .ef-page-title, one per page, and the home page keeps the Hero title', () => {
+  for (const rel of pages.filter((p) => /(^|\/)docs\//.test(p))) {
     const h1s = read(rel).match(/<h1[^>]*>/g) || [];
     assert.deepEqual(h1s, ['<h1 class="ef-page-title">'], rel);
   }
@@ -63,16 +63,16 @@ test('the guide and docs page titles are .ef-page-title, one per page, and the h
 });
 
 test('a "Coming" marker is a Meridian warning Badge and an agent name is a Meridian Tag', () => {
-  assert.match(read('guide/index.html'), /class="ef-badge ef-badge--warning"/);
+  assert.match(read('docs/desktop/coming/index.html'), /class="ef-badge ef-badge--warning"/);
   assert.match(read('index.html'), /<li><span class="ef-tag"><img /);
 });
 
 test('a link in a list item or table cell of the page text has no site rule; Meridian underlines it', () => {
-  assert.doesNotMatch(read('guide/guide.css'), /\.g-body (li|td) a/);
+  assert.doesNotMatch(read('docs/docs.css'), /\.g-body (li|td) a/);
 });
 
 test('the side navigation sits in a nav element and has no site rule; Meridian 2.6.0 keeps classless links in a nav plain', () => {
-  assert.doesNotMatch(read('guide/guide.css'), /\.g-side li a/);
-  assert.doesNotMatch(read('guide/guide.css'), /\n\.g-side a \{[^}]*text-decoration/, 'the home link in a paragraph stays underlined');
-  assert.match(read('guide/build.py'), /<nav class="g-side"/);
+  assert.doesNotMatch(read('docs/docs.css'), /\.g-side li a/);
+  assert.doesNotMatch(read('docs/docs.css'), /\n\.g-side a \{[^}]*text-decoration/, 'the home link in a paragraph stays underlined');
+  assert.match(read('docs/build_apps.py'), /<nav class="g-side"/);
 });

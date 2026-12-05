@@ -12,9 +12,9 @@ What it changes:
   install.sh.
 - web/site/content/home.en.mjs: `release` and `installSha`, the copy web/site/build.mjs renders both home pages from
   (home.id.mjs takes them from there), so a later build keeps the same tag and sha256.
-- web/site/guide/src/first-ten-minutes.md and first-ten-minutes.id.md: the tag in each install.sh URL, in "release vX.Y.Z"
+- web/site/docs/src/desktop/first-ten-minutes.md and first-ten-minutes.id.md: the tag in each install.sh URL, in "release vX.Y.Z"
   ("rilis" in Indonesian) and in each KOMANDO_VERSION= pin, and the sha256 after "should be" ("harus"). Then it builds the
-  guide again, English and Indonesian (guide/build.py).
+  Desktop docs again, English and Indonesian (docs/build_apps.py).
 
 The sha256 is worked out here from the public file, https://raw.githubusercontent.com/sgnd/komando/<tag>/install.sh,
 so it always belongs to the tag the page names. The script stops with an error, and changes nothing, if that file
@@ -33,11 +33,11 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 PAGES = [REPO / "web" / "site" / "index.html", REPO / "web" / "site" / "id" / "index.html"]
 CONTENT = REPO / "web" / "site" / "content" / "home.en.mjs"
-GUIDE_DIR = REPO / "web" / "site" / "guide" / "src"
-# (the guide source, the word before the tag in "release vX.Y.Z", the words before the sha256)
+GUIDE_DIR = REPO / "web" / "site" / "docs" / "src" / "desktop"
+# (the Desktop page source, the word before the tag in "release vX.Y.Z", the words before the sha256)
 GUIDES = [(GUIDE_DIR / "first-ten-minutes.md", "release ", "should be `"),
           (GUIDE_DIR / "first-ten-minutes.id.md", "rilis ", "harus `")]
-GUIDE_BUILD = REPO / "web" / "site" / "guide" / "build.py"
+GUIDE_BUILD = REPO / "web" / "site" / "docs" / "build_apps.py"
 SCRIPT_URL = "https://raw.githubusercontent.com/sgnd/komando/{tag}/install.sh"
 
 TAG = re.compile(r"v\d+\.\d+\.\d+")
@@ -117,7 +117,7 @@ def main():
     for path, guide in guides.items():
         path.write_text(guide, encoding="utf-8")
     subprocess.run([sys.executable, str(GUIDE_BUILD)], check=True)
-    print(f"set_release: both home pages ({len(tags)} places each) and the guide's first page say {tag}; "
+    print(f"set_release: both home pages ({len(tags)} places each) and the Desktop docs' first page say {tag}; "
           f"install.sh sha256 {sha}")
 
 

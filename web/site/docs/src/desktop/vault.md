@@ -10,7 +10,7 @@ Values are never shown on the page. With the [Touch ID lock](docs:desktop/touch-
 
 ## A missing password
 
-When komando cannot connect to a target because its password is missing, every place that says so has **Add Password**: Home, the Findings tab, the target's row ("Password missing") and the top of the Vault page.
+When komando cannot connect to a target because its password is missing, every place that says so has **Add Password**: Home, the Findings page, the target's row ("Password missing") and the top of the Vault page.
 
 1. Click **Add Password**. The sheet opens with the name filled in, such as `credential:prod-db-pass`.
 2. Type the password under **Value**.
@@ -29,7 +29,6 @@ When komando cannot connect to a target because its password is missing, every p
 
 A secret's ⋯ also holds:
 
-- **Check Value…**: type a value to learn whether it matches the saved one, without showing either.
 - **Show Value**: komando asks first in its own window; the value hides again after a few seconds.
 - **Rename…** and **Copy to New Name…**.
 - **Remove…**: type the name to confirm. komando refuses while a target still uses the secret, and the sheet says which one.

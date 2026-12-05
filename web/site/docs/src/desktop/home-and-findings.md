@@ -29,7 +29,7 @@ After a fix, a banner says "Done. web-1 is fixed; the finding clears on the next
 
 ## Every finding
 
-Click **View all** in Needs attention, or choose **Go** › **All Findings**. The Findings tab lists every finding, then **Passed** with the checks that are fine. **Refresh** runs the checks now.
+Click **View all** in Needs attention. The Findings page, under **Safety** in the sidebar, lists every finding, then **Passed** with the checks that are fine. **Refresh** runs the checks now.
 
 ## Security updates
 

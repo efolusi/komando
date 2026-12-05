@@ -29,7 +29,7 @@ Setelah perbaikan, banner menampilkan "Done. web-1 is fixed; the finding clears 
 
 ## Semua temuan
 
-Klik **View all** di Needs attention, atau pilih **Go** › **All Findings**. Tab Findings menampilkan setiap temuan, lalu **Passed** dengan pemeriksaan yang baik-baik saja. **Refresh** menjalankan pemeriksaan sekarang.
+Klik **View all** di Needs attention. Halaman Findings, di bawah **Safety** di sidebar, menampilkan setiap temuan, lalu **Passed** dengan pemeriksaan yang baik-baik saja. **Refresh** menjalankan pemeriksaan sekarang.
 
 ## Security update
 

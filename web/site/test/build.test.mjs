@@ -84,7 +84,7 @@ test('the release is still written in by set_release.py', () => {
 
 test('the shell partials carry the root and the current-page markers the builders replace', () => {
   assert.match(shell.head, /href="\{\{root\}\}assets\/meridian\/styles\.css"/);
-  assert.match(shell.header, /data-nav="guide"/);
+  assert.doesNotMatch(shell.header, /data-nav="guide"/, 'the guide is gone: the docs hold the apps pages');
   assert.match(shell.header, /data-nav="docs"/);
   assert.match(shell.footer, /src="\{\{root\}\}assets\/site\.js"/);
   assert.match(shell.head, /<script src="\{\{root\}\}assets\/meridian\/browser\/theme-init\.js"><\/script>/);
@@ -117,7 +117,8 @@ test('the Indonesian page keeps its root: assets and links resolve from /id/', (
   assert.match(idHome, /href="\.\.\/assets\/meridian\/styles\.css"/);
   assert.match(idHome, /src="\.\.\/assets\/icons\/claude-code\.svg"/);
   assert.match(idHome, /<script type="module" src="\.\.\/assets\/site\.js">/);
-  assert.match(idHome, /href="\.\.\/id\/guide\/"/);
+  assert.match(idHome, /href="\.\.\/id\/docs\/"/);
+  assert.doesNotMatch(idHome, /\/guide\//);
 });
 
 test('the header switch is Meridian\'s LanguageSwitch, EN and ID, and the footer keeps the full name', () => {
@@ -137,24 +138,21 @@ test('the header switch is Meridian\'s LanguageSwitch, EN and ID, and the footer
   assert.doesNotMatch(home + idHome, / hrefLang=/);
 });
 
-test('the shell leaves the switch and the root for the guide and docs builders', () => {
+test('the shell leaves the switch and the root for the docs builders', () => {
   for (const s of [shell, idShell]) {
     assert.match(s.header, /href="\{\{switch\}\}"/);
     assert.match(s.footer, /href="\{\{switch\}\}"/);
   }
-  assert.match(idShell.header, /href="\{\{root\}\}id\/guide\/" data-nav="guide"/);
   assert.match(idShell.header, /href="\{\{root\}\}id\/docs\/" data-nav="docs"/);
   assert.match(idShell.header, /href="\{\{root\}\}id\/index\.html#inventory"/);
   assert.match(idShell.header, /<a href="#top" class="ef-skip">Langsung ke konten<\/a>/);
 });
 
 test('the drawn screens speak Indonesian only where home.id.mjs says so', () => {
-  assert.match(idHome, /aria-label="Halaman Hosts Komando:/);
+  assert.match(idHome, /aria-label="Halaman Servers Komando:/);
   assert.match(idHome, /<p class="khosts__group">Produksi<\/p>/);
-  assert.match(idHome, /Belum ada yang bisa dibeli\./);
-  assert.doesNotMatch(idHome, /Nothing to buy yet/);
-  assert.match(home, /<span class="k-pill k-c-ok">Free<\/span>/);
-  assert.match(home, /aria-label="Komando’s Hosts page:/);
+  assert.doesNotMatch(home + idHome, /ksheet/, 'no drawn sheet of an upgrade that is not built');
+  assert.match(home, /aria-label="Komando’s Servers page:/);
   assert.match(home, /<p class="khosts__group">Production<\/p>/);
 });
 
@@ -184,7 +182,7 @@ test('the header mark and the favicon are the system komando mark, and the K-car
 test('the app windows drawn on the page carry the system mark, the same path as the header, and no K-caret', () => {
   for (const page of [home, renderHome(id)]) {
     const marks = page.match(/<svg class="kc"[^>]*>.*?<\/svg>/g) ?? [];
-    assert.ok(marks.length >= 2, 'the Home window and the Upgrade sheet each draw the mark');
+    assert.ok(marks.length >= 1, 'the Home window draws the mark');
     for (const m of marks) {
       assert.ok(m.includes(MARK_PATH), 'a drawn app mark is not the system mark');
       assert.match(m, /viewBox="0 0 64 64"/);
@@ -264,17 +262,3 @@ test('buttons take Meridian sizes: header md, both hero actions xl, Copy md', ()
   assert.doesNotMatch(home + shell.header, /ef-btn--sm/);
 });
 
-// W59: the Upgrade sheet drawn on the Indonesian page reads Indonesian, with the words the guide and the editions table use.
-test('the Upgrade sheet on the Indonesian page has no English label, and the English page keeps its own', () => {
-  const sheet = (page) => /<div class="kmd kfrag ksheet"[\s\S]*?<span class="ksheet__act">[\s\S]*?<\/div>/.exec(page)[0];
-  const text = sheet(idHome).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
-  for (const english of ['Coming', 'Free', 'Sync between devices', 'Teams', 'Built-in AI', 'Approve from your phone', 'Everything on this Mac', 'Close']) {
-    assert.ok(!text.includes(english), `"${english}" is still English on the Indonesian page`);
-  }
-  assert.equal(idHome.match(/<span class="k-pill">Segera<\/span>/g).length, 4);
-  assert.match(idHome, /<span class="k-pill k-c-ok">Gratis<\/span>/);
-  for (const word of ['Sinkronisasi antar perangkat', 'Tim', 'AI bawaan', 'Setujui perubahan dari ponsel']) assert.ok(text.includes(word), word);
-  assert.match(idHome, /Empat fitur bertanda Segera/);
-  assert.doesNotMatch(idHome, /bertanda Coming/);
-  assert.equal(sheet(home).match(/<span class="k-pill">Coming<\/span>/g).length, 4);
-});

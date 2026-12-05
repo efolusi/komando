@@ -63,6 +63,10 @@
 /* a screenshot; until guide/shots/NAME.png exists the page leaves it out */
 .g-shot { margin-block: var(--space-5); }
 .g-shot img { width: 100%; height: auto; border-radius: var(--radius-lg); border: 1px solid var(--border-default); background: var(--surface-card); }
+/* each picture comes in light and dark; the site's theme attribute decides which one shows */
+.g-shot__img--dark { display: none; }
+[data-theme="dark"] .g-shot__img--light { display: none; }
+[data-theme="dark"] .g-shot__img--dark { display: block; }
 .g-shot figcaption { margin-top: var(--space-2); font-size: var(--text-sm); color: var(--text-secondary); }
 
 .g-pager { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-top: var(--space-12); }

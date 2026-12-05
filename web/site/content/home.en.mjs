@@ -134,8 +134,8 @@ export const safety = {
 export const features = {
   titleHtml: 'Secrets, output and history. <span class="site-muted">Handled the same way on every machine.</span>',
   cards: [
-    { icon: 'key', screen: 'keychain', title: 'komando\'s keychain holds every secret',
-      bodyHtml: 'Passwords stay in komando\'s encrypted keychain or your own password manager. An agent komando recognises gets the result from komando, not the secret. A program that runs as your user can still read the keychain\'s key: see <a href="docs/shared/settings/#limits">Limits</a>.' },
+    { icon: 'key', screen: 'vault', title: 'komando\'s vault holds every secret',
+      bodyHtml: 'Passwords stay in komando\'s encrypted vault or your own password manager. An agent komando recognises gets the result from komando, not the secret. A program that runs as your user can still read the vault\'s key: see <a href="docs/shared/settings/#limits">Limits</a>.' },
     { icon: 'code', screen: 'output', title: 'Every komando answer as text or JSON',
       bodyHtml: 'People read plain text. Scripts, CI jobs and agents add -o json and get the same answer as data they can parse.' },
     { icon: 'file-text', screen: 'audit', title: 'An audit log of every command',

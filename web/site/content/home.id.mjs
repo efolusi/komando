@@ -132,8 +132,8 @@ export const safety = {
 export const features = {
   titleHtml: 'komando menangani rahasia, output, dan riwayat <span class="site-muted">dengan cara yang sama di setiap mesin.</span>',
   cards: [
-    { icon: 'key', screen: 'keychain', title: 'Keychain komando menyimpan setiap rahasia',
-      bodyHtml: 'Kata sandi tetap di keychain terenkripsi milik komando atau di password manager Anda sendiri. Agen yang dikenali komando mendapat hasilnya dari komando, bukan rahasianya. Program yang berjalan sebagai user Anda tetap bisa membaca key keychain itu: lihat <a href="docs/shared/settings/#limits">Batasan</a>.' },
+    { icon: 'key', screen: 'vault', title: 'Brankas komando menyimpan setiap rahasia',
+      bodyHtml: 'Kata sandi tetap di brankas terenkripsi milik komando atau di password manager Anda sendiri. Agen yang dikenali komando mendapat hasilnya dari komando, bukan rahasianya. Program yang berjalan sebagai user Anda tetap bisa membaca key brankas itu: lihat <a href="docs/shared/settings/#limits">Batasan</a>.' },
     { icon: 'code', screen: 'output', title: 'Setiap jawaban komando dalam teks atau JSON',
       bodyHtml: 'Orang membaca teks biasa. Skrip, job CI, dan agen menambahkan -o json dan mendapat jawaban yang sama sebagai data yang bisa diolah.' },
     { icon: 'file-text', screen: 'audit', title: 'Log audit untuk setiap perintah',
@@ -193,12 +193,12 @@ export const closing = {
 // and stops if a line it expects is not in the screen.
 export const screens = {
   home: { label: 'Layar Home Komando: dua temuan di bawah Needs attention, dua VPN dan satu forward berjalan, serta aktivitas terbaru' },
-  keychain: { label: 'Keychain Komando: empat rahasia dan dua SSH key, masing-masing terkunci, masing-masing dengan keterangan apa yang memakainya' },
+  vault: { label: 'Halaman Vault Komando: empat rahasia dan dua SSH key, masing-masing terkunci, masing-masing dengan keterangan apa yang memakainya' },
   output: { label: 'Sebuah skrip berisi perintah komando: komando list dan komando snippet exec facts untuk orang, perintah yang sama dengan -o json untuk skrip, CI, dan agen' },
   audit: { label: 'Log audit Komando, disaring dengan All: enam entri, siapa yang menjalankan masing-masing dan di mana; satu pembacaan cache gagal dan satu restart di web-1 diblokir' },
   clients: { label: 'Klien di dalam komando: SSH, database, dan VPN, semuanya sudah terpasang' },
   safety: {
-    label: 'Halaman Hosts Komando: web-1, web-2, dan bastion di bawah production memakai gembok karena dilindungi; staging-1 dan staging-2 tidak. Di atasnya, komando menghentikan restart di web-1: This target is protected. Perintah yang akan dijalankan, dengan --yes, dan dua tombol: Cancel dan Run Anyway',
+    label: 'Halaman Servers Komando: web-1, web-2, dan bastion di bawah production memakai gembok karena dilindungi; staging-1 dan staging-2 tidak. Di atasnya, komando menghentikan restart di web-1: This target is protected. Perintah yang akan dijalankan, dengan --yes, dan dua tombol: Cancel dan Run Anyway',
     replace: [['<p class="khosts__group">Production</p>', '<p class="khosts__group">Produksi</p>']],
   },
   agent: {
@@ -206,23 +206,6 @@ export const screens = {
     replace: [
       ['<p>The app on web-1 is waiting for prod-db.</p>', '<p>Aplikasi di web-1 sedang menunggu prod-db.</p>'],
       ['<p>Query 48213 has held the orders table for 14 minutes.</p>', '<p>Query 48213 sudah menahan tabel orders selama 14 menit.</p>'],
-    ],
-  },
-  upgrade: {
-    label: 'Lembar Upgrade Komando: Komando gratis. Semua di Mac ini gratis, seperti command line komando; upgrade nanti menambah layanan yang butuh server. Empat fitur bertanda Segera: sinkronisasi antar perangkat, tim, AI bawaan, setujui dari ponsel. Belum ada yang bisa dibeli.',
-    replace: [
-      ['<span class="k-pill k-c-ok">Free</span>', '<span class="k-pill k-c-ok">Gratis</span>'],
-      ['Everything on this Mac is free, like the komando command line. An upgrade will add services that need a server.', 'Semua di Mac ini gratis, seperti command line komando. Upgrade nanti menambah layanan yang butuh server.'],
-      ['<b>Sync between devices</b><span class="k-pill">Coming</span>', '<b>Sinkronisasi antar perangkat</b><span class="k-pill">Segera</span>'],
-      ['Your servers and settings on every device, encrypted on the device before they leave it.', 'Server dan pengaturan Anda di setiap perangkat, dienkripsi di perangkat itu sebelum dikirim.'],
-      ['<b>Teams</b><span class="k-pill">Coming</span>', '<b>Tim</b><span class="k-pill">Segera</span>'],
-      ['Share servers with your team, and take access away when someone leaves.', 'Bagikan server ke tim Anda, dan cabut akses saat seseorang keluar.'],
-      ['<b>Built-in AI</b><span class="k-pill">Coming</span>', '<b>AI bawaan</b><span class="k-pill">Segera</span>'],
-      ['The agent without an Anthropic key of your own.', 'Agen tanpa API key Anthropic milik Anda sendiri.'],
-      ['<b>Approve from your phone</b><span class="k-pill">Coming</span>', '<b>Setujui perubahan dari ponsel</b><span class="k-pill">Segera</span>'],
-      ['Approve a protected change from your phone, with Face ID.', 'Setujui perubahan yang dilindungi dari ponsel Anda, dengan Face ID.'],
-      ['Nothing to buy yet. Komando says so here when the upgrade is ready.', 'Belum ada yang bisa dibeli. Komando akan mengabarkannya di sini saat upgrade siap.'],
-      ['<span class="k-btn">Close</span>', '<span class="k-btn">Tutup</span>'],
     ],
   },
 };

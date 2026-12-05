@@ -237,12 +237,11 @@ function homeBody(c, root) {
     ...group.rows.map(([name, where]) => h('li', { key: name },
       h('span', { className: 'site-rows__name' }, name), h('span', { className: 'site-rows__value' }, where))),
   ];
+  // Q4 (chief, 2026-12-05): a text table, no picture of an upgrade sheet that is not built
   const editions = h(Section, { id: 'editions', 'aria-labelledby': 'editions-h', ruled: true },
-    h('div', { className: 'site-split' },
-      h('div', { className: 'site-stack' },
-        h(SectionHead, { title: h('span', { id: 'editions-h' }, c.editions.title), lede: c.editions.lede }),
-        h('ul', { className: 'site-rows site-rows--table' }, rows(c.editions.free, false), rows(c.editions.later, true))),
-      raw('div', screen('upgrade', c), { className: 'site-frame site-frame--plain' })));
+    h('div', { className: 'site-stack' },
+      h(SectionHead, { title: h('span', { id: 'editions-h' }, c.editions.title), lede: c.editions.lede }),
+      h('ul', { className: 'site-rows site-rows--table' }, rows(c.editions.free, false), rows(c.editions.later, true))));
 
   const unixLine = `curl --proto '=https' --tlsv1.2 -fsSL https://<wbr>raw.githubusercontent.com/<wbr>sgnd/<wbr>komando/<wbr><span data-release>${r}</span>/<wbr>install.sh | <span class="nw">KOMANDO_VERSION=<span data-release>${r}</span></span> sh`;
   const checkLines = `curl --proto '=https' --tlsv1.2 -fsSLO https://<wbr>raw.githubusercontent.com/<wbr>sgnd/<wbr>komando/<wbr><span data-release>${r}</span>/<wbr>install.sh\nshasum -a 256 install.sh\nless install.sh\nKOMANDO_VERSION=<span data-release>${r}</span> sh install.sh`;

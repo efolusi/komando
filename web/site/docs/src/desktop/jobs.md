@@ -4,7 +4,7 @@ A job is a long command, such as a backup, that keeps running on its server afte
 
 ## See your jobs
 
-When komando has the job commands, **Jobs** shows under **Secrets** in the sidebar, and **View** appears beside "3 background jobs" on Home.
+When komando has the job commands, **Jobs** shows in the **Work** group of the sidebar, and **View** appears beside "3 background jobs" on Home.
 
 Each job says what it runs and where, and its state: **Running**, **Done**, **Failed** or **Unknown**. Chips filter them. **Refresh** asks each server again whether its jobs are still running.
 

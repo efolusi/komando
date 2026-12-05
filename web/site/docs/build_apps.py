@@ -608,7 +608,8 @@ def status_table(platform, lang):
     """The systems of a platform and the state of each, from STATUS."""
     rows = "".join(f"<tr><th scope=\"row\">{html.escape(system)}</th><td>{html.escape(lang.ui(STATE[state]))}</td></tr>"
                    for system, state in STATUS[platform])
-    return (f'<div class="g-tablewrap"><table class="g-table"><caption>{lang.ui("Which systems this group covers, and where each one stands today")}</caption>'
+    caption = lang.ui("Which systems this group covers, and where each one stands today")
+    return (f'<div class="d-table" role="region" aria-label="{html.escape(caption, quote=True)}" tabindex="0"><table><caption>{html.escape(caption)}</caption>'
             f'<thead><tr><th scope="col">{lang.ui("System")}</th><th scope="col">{lang.ui("State today")}</th></tr></thead><tbody>{rows}</tbody></table></div>')
 
 

@@ -98,8 +98,8 @@ func place(pages []*page, shared []string) []*page {
 
 type page struct {
 	slug, dir, group, title, lead string
-	md                       string
-	site                     bool // one of this site's own pages
+	md                            string
+	site                          bool // one of this site's own pages
 }
 
 type heading struct {

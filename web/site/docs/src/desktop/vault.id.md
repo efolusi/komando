@@ -10,7 +10,7 @@ Nilai tidak pernah ditampilkan di halaman. Jika [kunci Touch ID](docs:desktop/to
 
 ## Kata sandi yang tidak ada
 
-Saat komando tidak bisa terhubung ke target karena kata sandinya tidak ada, setiap tempat yang menyebutkannya punya **Add Password**: Home, tab Findings, baris target ("Password missing"), dan bagian atas halaman Vault.
+Saat komando tidak bisa terhubung ke target karena kata sandinya tidak ada, setiap tempat yang menyebutkannya punya **Add Password**: Home, halaman Findings, baris target ("Password missing"), dan bagian atas halaman Vault.
 
 1. Klik **Add Password**. Sheet terbuka dengan nama yang sudah terisi, misalnya `credential:prod-db-pass`.
 2. Ketik kata sandinya di **Value**.
@@ -29,7 +29,6 @@ Saat komando tidak bisa terhubung ke target karena kata sandinya tidak ada, seti
 
 ⋯ pada secret juga berisi:
 
-- **Check Value…**: ketik sebuah nilai untuk mengetahui apakah cocok dengan yang tersimpan, tanpa menampilkan keduanya.
 - **Show Value**: komando bertanya dulu di jendelanya sendiri; nilainya tersembunyi lagi setelah beberapa detik.
 - **Rename…** dan **Copy to New Name…**.
 - **Remove…**: ketik namanya untuk mengonfirmasi. komando menolak selama masih ada target yang memakai secret itu, dan sheet menyebut target yang mana.
