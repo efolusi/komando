@@ -191,7 +191,7 @@ Bila folder terlindungi berupa link, upgrade. Dotfiles manager (stow, chezmoi, f
 
 ### Yang belum dihentikan guard
 
-Per v0.24.1, hal-hal ini belum dihentikan, dan masing-masing tetap ada di daftar ini sampai sebuah rilis menyatakannya tertutup:
+Per v0.25.0, hal-hal ini belum dihentikan, dan masing-masing tetap ada di daftar ini sampai sebuah rilis menyatakannya tertutup:
 
 - Kode yang diberikan agen ke interpreter di command line (`python3 -c`, `perl -e`, `node -e`), dan script yang ditulis agen lalu dijalankannya, tidak dibaca sebagai penulisan maupun pembacaan: apa yang dibaca kode seperti itu tidak diperiksa. Hanya kode yang menyebut komando, pengaturan hook agen, atau variabel yang memindahkan folder pengaturan agen, dan kode yang membaca seluruh lingkungan, yang ditolak, dan baris yang diberikan kode itu ke shell sebagai string yang ditulis lengkap dibaca seperti baris. Keduanya daftar ejaan yang dikenal: kode yang menyusun nama atau baris saat berjalan tidak dibaca.
 - Perintah yang mencetak token tersimpan (`gh auth token`, `git credential fill`, `kubectl config view --raw`, dan sejenisnya).

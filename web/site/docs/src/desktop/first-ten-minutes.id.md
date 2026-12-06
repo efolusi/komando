@@ -16,11 +16,11 @@ Komando untuk Mac membutuhkan macOS. Aplikasi iPhone dan iPad dijelaskan di [Kom
 
 Buka Komando. Jika komando belum ada di Mac ini, jendelanya menampilkan "Install the komando command line".
 
-1. Buka aplikasi Terminal, tempel baris ini, lalu tekan Return. Baris ini mengunduh skrip instal komando untuk rilis v0.24.1, lalu skrip itu menginstal rilis tersebut:
-   `curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/sgnd/komando/v0.24.1/install.sh | KOMANDO_VERSION=v0.24.1 sh`
+1. Buka aplikasi Terminal, tempel baris ini, lalu tekan Return. Baris ini mengunduh skrip instal komando untuk rilis v0.25.0, lalu skrip itu menginstal rilis tersebut:
+   `curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/sgnd/komando/v0.25.0/install.sh | KOMANDO_VERSION=v0.25.0 sh`
 2. Kembali ke Komando, klik **Check Again**.
 
-> Jika mau, periksa dulu: unduh skripnya, baca, lalu jalankan. Di Terminal, jalankan `curl --proto '=https' --tlsv1.2 -fsSLO https://raw.githubusercontent.com/sgnd/komando/v0.24.1/install.sh`, lalu `shasum -a 256 install.sh`. Hasilnya harus `1cc33f33ea8397f726e091d1689e2d53f14f58ec5baf8bd2259833e056f2f073`. Baca skripnya dengan `less install.sh`, lalu jalankan dengan `KOMANDO_VERSION=v0.24.1 sh install.sh`. Installer memeriksa bahwa rilis itu ditandatangani dengan key proyek komando (pemeriksaan yang sama dengan `komando update`), dan tidak menginstal apa pun jika gagal.
+> Jika mau, periksa dulu: unduh skripnya, baca, lalu jalankan. Di Terminal, jalankan `curl --proto '=https' --tlsv1.2 -fsSLO https://raw.githubusercontent.com/sgnd/komando/v0.25.0/install.sh`, lalu `shasum -a 256 install.sh`. Hasilnya harus `1cc33f33ea8397f726e091d1689e2d53f14f58ec5baf8bd2259833e056f2f073`. Baca skripnya dengan `less install.sh`, lalu jalankan dengan `KOMANDO_VERSION=v0.25.0 sh install.sh`. Installer memeriksa bahwa rilis itu ditandatangani dengan key proyek komando (pemeriksaan yang sama dengan `komando update`), dan tidak menginstal apa pun jika gagal.
 
 Jika komando terinstal di folder yang tidak dicari Komando, klik **Choose komando…** lalu pilih program komando.
 

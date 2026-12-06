@@ -257,7 +257,7 @@ Bila tidak ada yang berjalan, komando menyatakan `nothing running: no VPN sessio
 
 - Perintah ini tidak menghubungi apa pun, jadi cepat dan berfungsi offline.
 - Sesi exec tetap ada di daftar sampai `komando host ssh exec TARGET --attach ID --remove` (atau pembacaan sampai akhir oleh yang memulainya) menghapusnya. Apakah masih berjalan hanya diketahui di servernya, yang ditanyakan `--attach ID`.
-- Agen mendapat hal yang sama sebagai JSON (`vpns`, `logins`, `tunnels`, `exec_sessions`).
+- Agen mendapat hal yang sama sebagai JSON (`vpns`, `logins`, `aws_logins`, `tunnels`, `exec_sessions`). `status --changed` hanya memberi `stamp` ([Membaca lagi hanya setelah ada perubahan](#read-again-only-after-a-change)).
 - VPN yang menganggur menutup setelah `vpn_idle` (lihat [Pengaturan](settings.md)).
 
 ### Menampilkannya di prompt shell
@@ -286,6 +286,33 @@ when = true
 ```
 
 Perintah ini hanya membaca nomor proses yang disimpan komando di samping store-nya (tanpa nama, tanpa key, tanpa jaringan, tanpa menulis apa pun), tidak mencetak JSON dan tidak pernah gagal, jadi aman dijalankan pada setiap prompt. Ini petunjuk cepat: VPN yang baru saja crash bisa tetap tampil sampai perintah komando berikutnya. `komando status` adalah pemeriksaan penuhnya.
+
+### Membaca lagi hanya setelah ada perubahan
+
+`komando status --changed` mencetak sebuah stamp yang berubah bila catatan komando (server, credential, pengaturan, log audit) atau apa yang berjalan (sesi VPN, tunnel, login) mungkin berubah. Aplikasi atau script yang menampilkan data komando menyimpan stamp terakhir, menjalankan perintah ini sesering yang perlu, dan membaca sisanya lagi hanya bila stamp-nya baru:
+
+```bash
+komando status --changed -o json
+```
+
+```json
+{
+  "ok": true,
+  "command": "status",
+  "data": { "stamp": "3f9c0a61d2e84b7a9c15e2f0b6d47a83" },
+  "meta": { "contract": 3, "version": "…", "duration_ms": 4 }
+}
+```
+
+Dalam teks, perintah ini hanya mencetak stamp-nya. Stamp dihitung dari file saja (file store, file apa yang berjalan, dan versi komando): perintah ini tidak pernah membuka store, jadi tidak meminta key atau passphrase dan biayanya kira-kira satu kali komando dijalankan. Penulisan, perubahan apa yang berjalan, pemulihan, pemindahan store, dan update komando masing-masing mengubahnya.
+
+Stamp adalah petunjuk untuk menggambar ulang layar, bukan pemeriksaan:
+
+- Stamp yang sama berarti catatan kemungkinan besar tidak berubah. Penulisan pada saat yang sama dengan ukuran file yang sama adalah satu-satunya yang bisa terlewat, jadi baca lagi juga dengan timer lambat (misalnya setiap lima menit) dan setiap kali orangnya bertindak.
+- Stamp tidak melihat proses VPN atau tunnel yang berhenti sendiri, atau login AWS IAM Identity Center yang dibuat di luar komando (`aws sso login`): `komando status` adalah pemeriksaan penuhnya.
+- Stamp tidak pernah menyatakan bahwa suatu nilai masih berlaku atau bahwa tidak ada orang lain yang mengubah store. Stamp tidak memberi tahu apa pun yang tidak bisa dibaca proses milik Anda dari waktu file itu sendiri.
+
+`--changed` dan `--short` menjawab pertanyaan yang berbeda: berikan salah satunya.
 
 ## Batasan
 
