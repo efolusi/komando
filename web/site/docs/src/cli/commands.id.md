@@ -308,7 +308,7 @@ Dalam teks, perintah ini hanya mencetak stamp-nya. Stamp dihitung dari file saja
 
 Stamp adalah petunjuk untuk menggambar ulang layar, bukan pemeriksaan:
 
-- Stamp yang sama berarti catatan kemungkinan besar tidak berubah. Penulisan pada saat yang sama dengan ukuran file yang sama adalah satu-satunya yang bisa terlewat, jadi baca lagi juga dengan timer lambat (misalnya setiap lima menit) dan setiap kali orangnya bertindak.
+- Stamp yang sama berarti catatan kemungkinan besar tidak berubah. Penulisan pada saat yang sama dengan ukuran file yang sama adalah satu-satunya yang bisa terlewat, jadi baca lagi juga dengan timer lambat (misalnya setiap lima menit) dan setiap kali pengguna bertindak.
 - Stamp tidak melihat proses VPN atau tunnel yang berhenti sendiri, atau login AWS IAM Identity Center yang dibuat di luar komando (`aws sso login`): `komando status` adalah pemeriksaan penuhnya.
 - Stamp tidak pernah menyatakan bahwa suatu nilai masih berlaku atau bahwa tidak ada orang lain yang mengubah store. Stamp tidak memberi tahu apa pun yang tidak bisa dibaca proses milik Anda dari waktu file itu sendiri.
 
