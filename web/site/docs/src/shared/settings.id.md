@@ -39,6 +39,7 @@ Di JSON, `config show` memberi setiap pengaturan di `data.keys`.
 | `login_for` | berapa lama `komando test TARGET` menyimpan login server untuk perintah berikutnya, termasuk milik agen AI | durasi, seperti `2h`; agen AI butuh jawaban ya dari seseorang untuk memperpanjangnya | `8h` |
 | `approval_language` | bahasa jendela persetujuan (lihat [Keamanan](safety.md#the-approval-window-in-indonesian)) | `auto` (Indonesia bila bahasa sistem Anda Indonesia, kalau tidak Inggris), `en`, `id` | `auto` |
 | `prompt_style` | cara komando bertanya kepada orang. `komando` yang diketik sendiri membuka menu keyboard untuk orang di terminal (tidak pernah untuk agen AI, script, pipe, atau CI); `lines` mempertahankan pertanyaan komando satu baris demi satu baris, yang dibaca screen reader berurutan | `auto` (layar terbuka bila terminal sanggup membawanya), `lines` (tidak pernah layar) | `auto` |
+| `update_notice` | baris di bawah baris pertama `komando` yang diketik sendiri saat rilis yang lebih baru keluar, `newest` di `komando version -o json`, dan permintaan harian untuk tag rilis terbaru ([Instal](install.md#when-a-newer-release-is-out)) | `on`, `off` (tanpa permintaan, tanpa baris) | `on` |
 | `vpn_idle` | tutup VPN yang dimulai komando setelah selama ini tanpa perintah dan tanpa koneksi terbuka melaluinya | durasi; `0` = tidak pernah menutup. Memperpanjang, atau `0`, bertanya dulu (agen AI butuh jawaban ya dari seseorang) | `30m` |
 
 Perubahan yang mematikan sebuah pemeriksaan bertanya dulu kepada Anda di terminal (`This turns off a komando safety check: ... Continue? [y/N]`); agen AI atau script menambahkan `--yes` setelah seseorang setuju. Lihat [Apa yang butuh jawaban ya](safety.md#what-needs-a-yes).
@@ -91,7 +92,9 @@ Di Windows, jendela hanya menghitung klik atau penekanan tombol dari mouse atau 
 | `KOMANDO_OUTPUT` | output default: `json` atau `text` |
 | `KOMANDO_AGENT`, `AI_AGENT` | menandai pemanggil sebagai agen AI, untuk agen yang tidak dikenal komando lewat variabelnya sendiri: output menyembunyikan secret dan `--yes`, `--allow-dangerous`, serta `--reveal` butuh seseorang yang mengizinkan (lihat [Keamanan](safety.md#seatbelts-for-ai-agents)). Nilai apa pun dihitung, juga `0` atau kosong |
 | `KOMANDO_NO_DIALOG` | nilai apa pun: jangan pernah menampilkan jendela persetujuan, seperti lewat SSH. `--yes`, `--allow-dangerous`, atau `--reveal` dari agen AI lalu ditolak, dan agen meminta Anda menjalankan perintah di terminal Anda sendiri |
-| `CI` | job CI (nilai apa pun kecuali `false` atau `0`): komando tidak pernah bertanya apa pun, bahkan di terminal |
+| `CI` | job CI (nilai apa pun kecuali `false` atau `0`): komando tidak pernah bertanya apa pun, bahkan di terminal, dan tidak pernah bertanya tentang rilis terbaru |
+| `KOMANDO_UPDATE_NOTICE` | `off` (juga `0` atau `false`): tanpa permintaan harian untuk tag rilis terbaru dan tanpa baris tentangnya, apa pun isi `update_notice` ([Instal](install.md#when-a-newer-release-is-out)) |
+| `KOMANDO_UPDATE_CHECK` | `1`: `komando version` boleh memulai permintaan harian untuk tag rilis terbaru, untuk aplikasi yang menampilkan `newest` (tanpanya, hanya orang di terminal yang memulainya) |
 | `KOMANDO_EXPERIMENTAL` | nyalakan fitur yang masih diuji, menurut namanya (`ssm`: klien AWS Session Manager milik komando sendiri, lihat [Server](servers.md)) |
 | `KOMANDO_EXPERIMENTAL_VPN` | nyalakan jenis VPN yang masih diuji (`fortinet,pulse`, atau `all`; lihat [VPN](vpn.md)) |
 | `KOMANDO_IPSEC_DEBUG` | `1` menulis pertukaran IPsec ke log VPN, untuk mencari tahu mengapa server tidak menjawab |
@@ -118,6 +121,9 @@ komando menyimpan data tersegel dalam satu file:
 | `store.made` | catatan bahwa folder ini pernah punya store. komando menulisnya bersama store dan menyimpannya, sehingga `store.db` yang hilang diketahui (di bawah). Tidak berisi secret |
 | `runtime.json` | sesi exec, tunnel, login server, dan sesi VPN yang dimulai komando (disegel dengan key store; hanya terbuka dengan tanda yang disimpan store.db untuknya, sehingga salinan lama yang dikembalikan terbaca kosong) |
 | `runtime.pids` | hanya process ID pekerjaan latar belakang komando sendiri, sehingga komando bisa tahu apakah masih berjalan tanpa membuka store |
+| `newest.json` | tag rilis terbaru yang terakhir diketahui komando, dan kapan komando bertanya ([Instal](install.md#when-a-newer-release-is-out)). Tidak berisi secret |
+| `newest.notice` | `on` atau `off`: salinan `update_notice`, agar pemberitahuan membacanya tanpa store. `config set` menulisnya, dan perintah apa pun yang membaca store menulisnya lagi bila berbeda. Tidak berisi secret |
+| `newest.lock` | hanya ada selama permintaan harian berjalan, agar dua perintah sekaligus hanya memulai satu |
 | `vpn/`, `tunnels/`, `login/` | log VPN, tunnel, dan login server (yang tidak dipakai apa pun yang berjalan dihapus setelah seminggu), dan status klien VPN bawaan |
 
 Salin `store.db` hanya saat komando tidak menjalankan apa pun, kalau tidak salinan yang diambil saat ada perubahan bisa rusak. Backup folder ini dan jaga tetap privat.

@@ -191,7 +191,7 @@ Bila folder terlindungi berupa link, upgrade. Dotfiles manager (stow, chezmoi, f
 
 ### Yang belum dihentikan guard
 
-Per v0.25.1, hal-hal ini belum dihentikan, dan masing-masing tetap ada di daftar ini sampai sebuah rilis menyatakannya tertutup:
+Per v0.26.0, hal-hal ini belum dihentikan, dan masing-masing tetap ada di daftar ini sampai sebuah rilis menyatakannya tertutup:
 
 - Kode yang diberikan agen ke interpreter di command line (`python3 -c`, `perl -e`, `node -e`), dan script yang ditulis agen lalu dijalankannya, tidak dibaca sebagai penulisan maupun pembacaan: apa yang dibaca kode seperti itu tidak diperiksa. Hanya kode yang menyebut komando, pengaturan hook agen, atau variabel yang memindahkan folder pengaturan agen, dan kode yang membaca seluruh lingkungan, yang ditolak, dan baris yang diberikan kode itu ke shell sebagai string yang ditulis lengkap dibaca seperti baris. Keduanya daftar ejaan yang dikenal: kode yang menyusun nama atau baris saat berjalan tidak dibaca.
 - Perintah yang mencetak token tersimpan (`gh auth token`, `git credential fill`, `kubectl config view --raw`, dan sejenisnya).
@@ -415,6 +415,8 @@ Batasan yang jujur. Gate adalah filter, bukan sandbox: perintah yang diloloskann
 Audit log komando di server berada di home user yang dipasangkan, di dalam store komando, dan user itu memilikinya: `komando audit check` menunjukkan perubahan tetapi tidak menghentikannya, dan `chattr +a` tidak bisa mengunci store yang ditulis ulang di tempat. Salinan log sistem adalah yang tidak bisa diubah user; `credential key install --public-key-file` menyatakan bila server tidak punya log sistem. Path diperiksa saat perintah tiba; program lain milik user yang sama bisa mengubah link di antara pemeriksaan itu dan perintahnya.
 
 ## Batasan
+
+komando hanya menjangkau jaringan ke tempat yang Anda tuju, dan untuk satu hal miliknya sendiri: paling banyak sekali sehari komando bertanya ke GitHub tentang tag rilis terbaru, tanpa mengirim apa pun selain versi komando, agar `komando` yang diketik sendiri bisa menyebutkan saat rilis yang lebih baru keluar. Untuk itu komando tidak pernah mengunduh atau menjalankan apa pun, tidak pernah bertanya untuk agen AI atau di CI, dan `komando config set update_notice off` menghentikannya ([Instal](install.md#when-a-newer-release-is-out)).
 
 Vault disegel di disk; bila key-nya ada di keychain atau di balik passphrase, salinan folder komando tidak bisa membukanya. Vault tidak disegel terhadap program yang berjalan sebagai user Anda sendiri, termasuk shell agen AI: program seperti itu bisa membaca key vault di setiap platform. [Pengaturan dan file](settings.md#limits) menjelaskan caranya, apa yang dilakukan komando, dan apa yang bisa Anda lakukan.
 
