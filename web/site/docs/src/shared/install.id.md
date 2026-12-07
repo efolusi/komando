@@ -7,10 +7,10 @@ komando adalah satu file program. Halaman ini menunjukkan cara menginstalnya di 
 Buka terminal (di macOS, aplikasi **Terminal**) dan tempel:
 
 ```bash
-curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/sgnd/komando/v0.25.1/install.sh | KOMANDO_VERSION=v0.25.1 sh
+curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/sgnd/komando/v0.26.0/install.sh | KOMANDO_VERSION=v0.26.0 sh
 ```
 
-Baris itu menjalankan installer rilis v0.25.1 dan menginstal persis rilis itu.
+Baris itu menjalankan installer rilis v0.26.0 dan menginstal persis rilis itu.
 
 Lalu periksa bahwa komando berjalan:
 
@@ -23,9 +23,9 @@ Muncul `command not found`? Installer menaruh komando di folder yang belum dicar
 Ingin membaca script-nya dulu? Unduh, baca, lalu jalankan:
 
 ```bash
-curl --proto '=https' --tlsv1.2 -fsSLO https://raw.githubusercontent.com/sgnd/komando/v0.25.1/install.sh
+curl --proto '=https' --tlsv1.2 -fsSLO https://raw.githubusercontent.com/sgnd/komando/v0.26.0/install.sh
 less install.sh
-KOMANDO_VERSION=v0.25.1 sh install.sh
+KOMANDO_VERSION=v0.26.0 sh install.sh
 ```
 
 Baris `install.sh` di `checksums.txt` sebuah rilis adalah hash salinan script milik rilis itu sendiri, yang ada di tag-nya (`.../komando/vX.Y.Z/install.sh`). Salinan di `main` terus berubah, jadi pin dengan hash itu mengambil salinan tag, tidak pernah salinan `main`.
@@ -67,23 +67,41 @@ komando update             # instal rilis terbaru
 
 `update` memeriksa bahwa rilis ditandatangani oleh proyek komando, mengunduh rilis untuk komputer ini, memeriksanya terhadap checksum bertanda tangan milik rilis itu, menjalankan program baru satu kali untuk memastikan program itu berfungsi di sini, dan baru setelah itu menggantikan yang lama. Jika ada yang gagal, komando lama tetap ada. Server, secret, dan riwayat di `~/.komando` tidak berubah.
 
+### Saat rilis yang lebih baru keluar
+
+`komando` yang diketik sendiri di terminal menyebutkannya di bawah baris pertamanya, beserta perintah yang perlu dijalankan; saat komando sudah terbaru, tidak ada yang disebutkan:
+
+```text
+A newer version is out: v0.27.0 (this is v0.26.0). Update with: komando update
+```
+
+- Untuk mengetahuinya, komando bertanya ke GitHub paling banyak sekali sehari tentang tag rilis terbaru: permintaan yang juga dibuat `komando update`, ke `https://github.com/sgnd/komando/releases/latest`. Yang dikirim hanya permintaan itu dan versi komando (`User-Agent: komando/VERSION`). Permintaan itu lewat `HTTPS_PROXY` Anda bila ada, seperti `komando update`.
+- Permintaan berjalan di latar belakang, paling banyak sekali sehari, saat Anda menjalankan `komando` saja atau `komando version` di terminal. Script, pipe, cron, atau output JSON tidak pernah memulainya, begitu pula agen AI, CI, atau root. Tidak ada perintah yang menunggunya. Batasnya 5 detik, dan kegagalan tidak ditampilkan. Jawabannya disimpan di `~/.komando/newest.json`, terpisah dari store: membacanya tidak membuka store.
+- `komando version -o json` memberi jawaban yang sama sebagai `newest` (`tag`, `newer`, `checked_at`), tanpa panggilan jaringan, untuk aplikasi. Aplikasi yang menampilkannya menetapkan `KOMANDO_UPDATE_CHECK=1` agar `version` boleh memulai permintaan harian untuknya. Untuk memeriksa sekarang, `komando update --dry-run` bertanya dan tidak mengubah apa pun.
+- Baris itu hanya menyebut sebuah versi dan `komando update`. komando tidak pernah mengunduh atau menjalankan apa pun untuknya, dan hanya menampilkan teks yang berupa tag rilis (`v1.2.3`, atau pre-release seperti `v1.2.3-rc.1`, yang hanya ditampilkan untuk komando yang juga pre-release).
+- Matikan dengan `komando config set update_notice off`, atau dengan `KOMANDO_UPDATE_NOTICE=off` (juga `0` atau `false`) untuk satu lingkungan (container, komputer offline). Saat mati, komando tidak membuat permintaan dan tidak menampilkan baris itu. Pengaturan disimpan di store dan disalin ke `newest.notice`; perintah yang membuat store menulis salinan itu. Bila salinan itu hilang atau berbeda dari store (pemulihan dari backup, salinan dari komputer lain), perintah berikutnya yang membaca store menulisnya lagi; sampai saat itu, salinan yang hilang dihitung sebagai mati.
+
 Setelah update, jalankan `komando agent skill install` lagi (tanpa `sudo`), agar agen AI mendapat skill versi baru. Sebelum itu `komando doctor` menyatakan skill berasal dari versi lain.
 
 - komando ada di folder yang hanya bisa diubah root, seperti `/usr/local/bin`? Jalankan `sudo komando update`. Sebagai root, komando tidak menulis apa pun di `~/.komando`.
 - Di Windows, `komando.exe` yang sedang berjalan diganti namanya (Windows tidak mengizinkan program yang berjalan ditimpa) dan yang baru mengambil namanya.
-- `komando update v0.25.1` menginstal versi itu (hanya rilis setelah 0.13.0 yang bertanda tangan; lihat di bawah untuk yang lebih lama). Kembali ke versi yang lebih lama bertanya dulu kepada Anda, karena komando yang lebih lama mungkin tidak punya pemeriksaan keamanan yang dimiliki yang lebih baru. Agen AI butuh `--yes` dan "Allow once" dari Anda.
+- `komando update v0.26.0` menginstal versi itu (hanya rilis setelah 0.13.0 yang bertanda tangan; lihat di bawah untuk yang lebih lama). Kembali ke versi yang lebih lama bertanya dulu kepada Anda, karena komando yang lebih lama mungkin tidak punya pemeriksaan keamanan yang dimiliki yang lebih baru. Agen AI butuh `--yes` dan "Allow once" dari Anda.
 - `update` hanya menerima versi komando. `komando update web1` adalah kesalahan yang menunjuk ke `komando host ssh exec web1 --sudo -- COMMAND`, yang menjalankan package manager di server itu.
 - Tanpa versi, `update` tidak pernah mundur, bahkan saat rilis terbaru lebih lama daripada komando yang dijalankan.
-- komando hasil build sendiri dari commit di antara rilis tidak diganti (`SOURCE_BUILD`): build ulang saja. Yang dibuild pada tag rilis (`go install ...@v0.25.1`) dihitung sebagai rilis itu.
+- komando hasil build sendiri dari commit di antara rilis tidak diganti (`SOURCE_BUILD`): build ulang saja. Yang dibuild pada tag rilis (`go install ...@v0.26.0`) dihitung sebagai rilis itu.
 - Dijalankan sebagai Anda, update ditulis ke audit log seperti perubahan lainnya.
 - `update` hanya menginstal rilis yang ditandatangani dengan key proyek komando, yang tertanam di komando. Workflow rilis menandatangani `checksums.txt` (sebagai `checksums.txt.sig`), jadi orang yang mengganti file sebuah rilis tidak bisa membuat `update` menginstalnya. Rilis tanpa tanda tangan berhenti dengan `RELEASE_SIGNATURE_NOT_FOUND`, tanda tangan yang salah dengan `RELEASE_SIGNATURE_INVALID`; tidak ada yang diubah. Jangan mengakali keduanya untuk rilis baru: laporkan ([SECURITY.md](../../SECURITY.md)). Rilis sampai 0.13.0 tidak bertanda tangan, jadi `komando update v0.13.0` juga berhenti; untuk kembali ke salah satunya, pakai baris instal dengan `KOMANDO_VERSION=v0.13.0`.
-- Tanda tangan mencakup versinya juga. Mulai 0.15.0, baris pertama `checksums.txt` menyebut rilis dan hari pembuatannya (`komando-release v0.25.1 2026-12-07`). `update` dan baris instal hanya menginstal rilis sebagai versi yang disebut baris itu, sehingga file bertanda tangan milik rilis lama tidak bisa lolos sebagai rilis yang lebih baru (`RELEASE_SIGNATURE_INVALID`). 0.14.0 dan 0.14.1 ditandatangani sebelum adanya baris itu: keduanya hanya terinstal bila diminta dengan versi. Pemeriksaan manual dengan `sha256sum -c checksums.txt` (atau `shasum -a 256 -c checksums.txt`) memberi peringatan tentang satu baris ini, lalu menyebut `install.sh` hilang dan gagal: barisnya adalah hash salinan script milik rilis itu sendiri (lihat di atas), yang bukan salah satu file rilis. Unduh salinan itu dulu ke samping arsipnya, maka ikut lolos; atau periksa hanya file yang Anda punya dengan `sha256sum -c --ignore-missing checksums.txt`. Arsipnya tetap lolos dengan cara mana pun.
+- Tanda tangan mencakup versinya juga. Mulai 0.15.0, baris pertama `checksums.txt` menyebut rilis dan hari pembuatannya (`komando-release v0.26.0 2026-12-07`). `update` dan baris instal hanya menginstal rilis sebagai versi yang disebut baris itu, sehingga file bertanda tangan milik rilis lama tidak bisa lolos sebagai rilis yang lebih baru (`RELEASE_SIGNATURE_INVALID`). 0.14.0 dan 0.14.1 ditandatangani sebelum adanya baris itu: keduanya hanya terinstal bila diminta dengan versi. Pemeriksaan manual dengan `sha256sum -c checksums.txt` (atau `shasum -a 256 -c checksums.txt`) memberi peringatan tentang satu baris ini, lalu menyebut `install.sh` hilang dan gagal: barisnya adalah hash salinan script milik rilis itu sendiri (lihat di atas), yang bukan salah satu file rilis. Unduh salinan itu dulu ke samping arsipnya, maka ikut lolos; atau periksa hanya file yang Anda punya dengan `sha256sum -c --ignore-missing checksums.txt`. Arsipnya tetap lolos dengan cara mana pun.
 - Batasan yang diketahui: orang yang mengendalikan unduhan bisa menyajikan rilis asli yang lebih lama sebagai yang terbaru. `update` lalu menyatakan komando sudah terbaru (komando tidak pernah mundur sendiri), dan baris instal menginstal rilis itu dan mencetak versi serta tanggalnya. Cocokkan keduanya dengan [halaman rilis](https://github.com/sgnd/komando/releases).
 - Untuk memeriksa juga provenance build bertanda tangan dari sebuah unduhan, pakai `gh attestation verify` (lihat [Cara instal lainnya](#other-ways-to-install)).
 - `update` memakai `HTTPS_PROXY`. `sudo` membuang variabel itu; pertahankan dengan `sudo --preserve-env=HTTPS_PROXY komando update`.
 - `--timeout` (default 10 menit) membatasi seluruh update. Saat GitHub menjawab dengan kesalahan, komando mencoba dua kali lagi.
 
-Diinstal dengan `sudo` dan baris instal? Update dengan cara yang sama, dengan baris instal rilis yang Anda inginkan: `curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/sgnd/komando/v0.25.1/install.sh | sudo KOMANDO_VERSION=v0.25.1 sh`. Tanpa `sudo`, installer tidak bisa menulis di sana, menaruh versi baru di `~/.local/bin`, dan terminal mungkin tetap menjalankan yang lama. `komando version` menunjukkan mana yang berjalan.
+Diinstal dengan `sudo` dan baris instal? Update dengan cara yang sama, dengan baris instal rilis yang Anda inginkan: `curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/sgnd/komando/v0.26.0/install.sh | sudo KOMANDO_VERSION=v0.26.0 sh`. Tanpa `sudo`, installer tidak bisa menulis di sana, menaruh versi baru di `~/.local/bin`, dan terminal mungkin tetap menjalankan yang lama. `komando version` menunjukkan mana yang berjalan.
+
+## Update ke v0.26.0
+
+v0.26.0 menambahkan baris yang menyebutkan rilis yang lebih baru sudah keluar, di bawah baris pertama `komando` yang diketik sendiri di terminal, dan `newest` di `komando version -o json` untuk aplikasi. Untuk mengetahuinya, komando bertanya ke GitHub paling banyak sekali sehari, di latar belakang ([Saat rilis yang lebih baru keluar](#when-a-newer-release-is-out)); `komando config set update_notice off` mematikannya. Versi ini tidak menghapus atau mengganti nama perintah, flag, kode kesalahan, field JSON, atau exit code, dan tidak memindahkan store, jadi `komando update v0.25.1` mengembalikannya.
 
 ## Update ke v0.25.1
 
