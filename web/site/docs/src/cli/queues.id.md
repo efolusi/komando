@@ -95,6 +95,8 @@ komando queue kafka message list prod-kafka orders --oldest -n 5   # yang pertam
 - Nilai yang berupa teks UTF-8 ditampilkan apa adanya; yang lain datang sebagai base64 (`"encoding": "base64"`). Nilai yang lebih panjang dari `max_output` dipotong (`value_truncated`, dengan `size` sebenarnya).
 - Untuk agen AI, secret di dalam pesan tampil sebagai `[hidden]`, dan data pribadi di conn yang dilindungi sebagai `[hidden: email]` dan sejenisnya.
 
+Bagi agen AI, `message list` seketat query yang merusak: isi pesan bisa memuat token aktif dan data pribadi yang tidak bisa dikenali komando, jadi agen menambahkan `--allow-dangerous` dan Anda menjawab ya di jendela persetujuan; di conn yang dilindungi agen juga menambahkan `--yes`, yang ditanyakan di jendela yang sama. `--dry-run` agen tidak menjangkau server. Bagi Anda, dan bagi aplikasi Mac yang bertindak untuk Anda, ini hanya membaca.
+
 ## Mengirim pesan
 
 ```bash

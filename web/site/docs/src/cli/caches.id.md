@@ -48,9 +48,36 @@ komando cache redis add jobs-redis 'redis://default@sentinel1:26379/0?sentinel=m
 
 Apa yang tidak bisa dilakukan Cluster ada di bawah [Batasan](#limits).
 
+## Daftar key dan membaca satu nilai (Redis)
+
+`cache redis key list` mendaftar key satu halaman demi satu halaman, dan `key read` mencetak nilai satu key. Keduanya hanya membaca. Bagi agen AI keduanya seketat query yang merusak (di bawah):
+
+```bash
+komando cache redis key list prod-redis --pattern 'session:*' --details
+komando cache redis key list prod-redis --pattern 'session:*' --details --cursor 48213
+komando cache redis key read prod-redis user:42
+komando cache redis key read prod-redis leaderboard --count 10
+```
+
+```text
+session:041  string  expires in 3600s  length 64  112 bytes
+session:042  hash  expires never  length 3  160 bytes
+more: komando cache redis key list prod-redis --cursor 48213
+```
+
+- `key list` memakai SCAN, tidak pernah KEYS, jadi cache besar tidak terblokir. Satu halaman berisi kira-kira `--limit` key (bawaan 100, paling banyak 1000), dalam kumpulan SCAN utuh, sehingga di satu server tidak ada key yang hilang di antara halaman. `next_cursor` (`--cursor`) melanjutkan dari tempat halaman berhenti; halaman terakhir tidak punya.
+- `--details` menambahkan tipe, time to live, memori (`MEMORY USAGE`, dengan sampling bawaan server), dan panjang setiap key, dalam dua kali bolak-balik untuk seluruh halaman, dan memuat paling banyak 100 key per halaman. Di Redis 7.2 ke atas, details tidak mengubah data LRU dan LFU key (`CLIENT NO-TOUCH`); server yang lebih lama menghitungnya sebagai akses, jadi scan dengan details bisa mengubah key mana yang dibuang lebih dulu. Key yang tidak pernah kedaluwarsa tertulis `expires: never`, tidak pernah -1. Field yang ditolak server (ACL tanpa `MEMORY`, Redis sebelum 4.0) dihilangkan; key yang dihapus setelah scan bertipe `none`.
+- Satu halaman dibatasi waktu: `--timeout`, atau 10 detik. Halaman yang kehabisan waktu mengembalikan key yang sudah didapat, dengan cursor untuk melanjutkan; bila waktu habis sebelum details, key dicantumkan tanpa details dan itu disebut dalam peringatan.
+- `key list` tidak pernah membaca nilai. `key read` membaca satu nilai menurut tipenya, paling banyak `--count` item (100, paling banyak 10000) dari hash, list, set, sorted set (dengan skor), atau stream, dalam satu anggaran byte, `--max-bytes` (64 KiB, paling banyak 16 MiB): byte sebuah string, atau field, nilai, anggota, dan entri sebuah koleksi bersama-sama. Ukuran diperiksa sebelum setiap pembacaan bila server bisa menyebutnya: `STRLEN` untuk string, `HSTRLEN` untuk setiap field hash (Redis 7.4 ke atas, dengan `HSCAN ... NOVALUES`), dan `MEMORY USAGE` key untuk sisanya, yang menentukan berapa item yang diminta satu pembacaan berentang. Untuk list, set, sorted set, stream, dan hash sebelum Redis 7.4, anggaran itu hanya usaha terbaik: Redis tidak bisa menyebut ukuran satu item sebelum mengirimnya, dan `MEMORY USAGE` mengambil sampel beberapa item, jadi bisa melewatkan item besar. Satu pembacaan meminta paling banyak 16 item dan berhenti pada item pertama yang tidak muat; bila server tidak bisa menyebut ukuran apa pun (tidak ada `MEMORY` di ACL), pembacaan satu item per kali. Nilai yang dipotong tertulis `truncated`; baca yang lebih besar dalam bagian-bagian dengan `raw` (`GETRANGE`, `LRANGE`, `HSCAN`), yang meminta hal yang sama dari agen AI.
+- Di Cluster, `key list` memindai satu master demi satu master; cursor menyebut masternya. Bila master berubah di antara halaman, master itu dipindai lagi dari awal, dengan peringatan. Key yang slot-nya pindah ke master yang sudah dipindai saat Anda berpindah halaman (resharding) tidak tercantum, dan tidak ada yang memberi tahu: daftar ulang dari awal setelahnya. Sentinel membaca master saat ini. Valkey menjawab dengan cara yang sama.
+- JSON hanya memuat teks: di `-o json`, byte nama key atau nilai yang bukan UTF-8 tampil sebagai U+FFFD, jadi nama seperti itu mungkin bukan nama key yang persis.
+- Bagi agen AI kedua perintah seketat query yang merusak: nama dan nilai key bisa memuat token sesi aktif dan data pribadi yang tidak dibedakan oleh nama atau bentuk apa pun, jadi agen menambahkan `--allow-dangerous` dan Anda menjawab ya di jendela persetujuan; di conn yang dilindungi agen juga menambahkan `--yes`, yang ditanyakan di jendela yang sama. `--dry-run` agen tidak mengirim apa pun ke cache dan tidak membuka jendela, flag apa pun yang ditambahkannya: perintah ini menampilkan apa yang akan ditanyakan oleh jalan sungguhan. Bagi Anda, dan bagi aplikasi Mac yang bertindak untuk Anda, keduanya hanya membaca.
+- Yang masih disembunyikan output adalah yang bisa dikenali komando: nilai vault-nya, untuk semua orang; untuk agen AI juga yang bernama atau berbentuk secret (field hash bernama `password` atau `token`, nilai yang tampak seperti key). ID sesi yang buram tidak punya keduanya, itulah sebabnya agen bertanya dulu.
+- memcached tidak punya cara mendaftar key satu halaman demi satu halaman: pakai `cache memcached raw NAME -- lru_crawler metadump all` (di bawah).
+
 ## Melihat data dan mengubahnya
 
-Setiap perintah cache adalah `cache redis raw` (atau `cache memcached raw`) dengan perintah aslinya setelah `--`. Perintah ini hanya membaca kecuali ditambahkan `--write`:
+Setiap perintah cache lainnya adalah `cache redis raw` (atau `cache memcached raw`) dengan perintah aslinya setelah `--`. Perintah ini hanya membaca kecuali ditambahkan `--write`:
 
 ```bash
 komando cache redis raw prod-redis -- GET session:42
@@ -75,6 +102,15 @@ komando cache redis raw prod-redis -- ZREVRANGE leaderboard 0 9 WITHSCORES
 komando cache redis raw prod-redis --write -- EXPIRE session:42 3600
 komando cache redis raw prod-redis -- "GET feature:dark-mode"   # satu baris dalam tanda kutip, dipecah seperti redis-cli
 ```
+
+Bagi agen AI, perintah yang balasannya bisa memuat nama key, nilai, atau data klien lain meminta hal yang sama seperti `key read`: `--allow-dangerous` dan jawaban ya Anda di jendela persetujuan, dan `--yes` juga di conn yang dilindungi. Itu berlaku untuk setiap pembacaan nilai, dan setiap penulisan yang juga mengembalikan nilainya (`GETEX`, `GETSET`, `SET ... GET`, pop dan move, memcached `gat`). Yang bebas hanya:
+
+- pembacaan ukuran dan status: `PING`, `ECHO`, `INFO`, `DBSIZE`, `TIME`, `LASTSAVE`, `ROLE`, `COMMAND`, `TYPE`, `TTL`, `PTTL`, `EXPIRETIME`, `PEXPIRETIME`, `EXISTS`, `STRLEN`, `LLEN`, `HLEN`, `SCARD`, `ZCARD`, `XLEN`, `MEMORY USAGE` dan `STATS`, `OBJECT ENCODING` dan `FREQ`, `LATENCY`, serta `CLUSTER INFO`, `SLOTS`, dan `SHARDS`; untuk memcached `version` dan `stats` dengan penghitungnya (`stats slabs`, `items`, `sizes`, `settings`, `extstore`, `proxy`, dan `reset`, yang butuh `--write`); `stats conns` menyebut alamat klien, dan `stats cachedump` serta `stats detail dump` menyebut key, jadi ketiganya meminta. `EXISTS` dan `TYPE` pada nama key yang ditebak agen memberi tahu agen apakah key itu ada;
+- penulisan yang hanya menjawab OK, sebuah panjang, sebuah ID, atau jumlah key yang disentuhnya, dengan `--write`: `SET` (tanpa `GET` atau syarat pada nilai tersimpan), `EXPIRE` dan perintah `EXPIRE` lainnya, `PERSIST`, push, `XADD`, dan sejenisnya; untuk memcached `set`, `add`, `replace`, `append`, `prepend`, `cas`, dan `touch`. Penulisan yang jumlahnya memberi tahu apakah anggota, field, nilai, atau ID yang ditebak ada di sana meminta seperti pembacaan: `SADD`, `SREM`, `SMOVE`, `LREM`, `HSET`, `HSETNX`, `HDEL`, `ZADD`, `ZREM`, `ZREMRANGEBYSCORE`, `ZREMRANGEBYRANK`, `ZREMRANGEBYLEX`, `XDEL`, `XACK`, dan `PFADD`; begitu juga `PUBLISH` dan `SPUBLISH` (keduanya menjawab berapa klien yang mendengarkan channel yang ditebak), `HSTRLEN` (menjawab 0 untuk field yang tidak ada), dan `SET` dengan `IFEQ`, `IFNE`, `IFDEQ`, atau `IFDNE` (menjawab apakah nilai yang ditebak adalah yang tersimpan).
+
+`DEL` dan `UNLINK`, serta memcached `delete`, tidak bebas: keduanya menghapus key, jadi bagi agen AI keduanya meminta seseorang seperti penghapusan lain di bawah.
+
+Bagi Anda, setiap pembacaan hanya membaca.
 
 Perintah yang menghapus, mengosongkan, memblokir, menjalankan script, atau mengonfigurasi ulang server (`DEL`, `FLUSHALL`, `KEYS`, `EVAL`, `CONFIG SET`, `SHUTDOWN`, ...) bersifat merusak, jadi butuh `--allow-dangerous`. Kesalahan menyebut perintah yang lebih aman sebagai gantinya (`SCAN` untuk `KEYS`).
 

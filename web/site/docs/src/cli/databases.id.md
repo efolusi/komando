@@ -29,7 +29,7 @@ komando menyebut database sebuah **conn** (lihat [glosarium](glossary.md)). Jeni
 
 `komando schema database postgres add` mencantumkan jenis yang diterima `add`, dengan skema URL dan contohnya (tipe lain punya `add` sendiri: `komando schema cache redis add`, dan seterusnya).
 
-Jangan pernah menaruh kata sandi di URL; komando menolaknya. `--ask-password` menanyakannya (disembunyikan) dan menyimpannya di vault sebagai `credential:prod-db-pass`. Atau simpan dulu, atau arahkan ke password manager (lihat [Secret](secrets.md)):
+Jangan pernah menaruh kata sandi di URL; komando menolaknya. `--ask-password` menanyakannya (disembunyikan) dan menyimpannya di vault sebagai `credential:prod-db-pass`. Atau simpan dulu (lihat [Secret](secrets.md)):
 
 ```bash
 komando credential password add prod-db-pass
@@ -62,6 +62,7 @@ komando test kind:database                   # terjangkau? apakah kata sandi ber
 komando database postgres show prod-db       # pengaturannya (kata sandi tetap berupa rujukan)
 komando database postgres edit prod-db --add-tag critical
 komando database postgres edit prod-db --protected # setiap perubahan lalu butuh jawaban ya dari seseorang
+komando database postgres edit prod-db prod-db-ro --protected=false # semua entri satu server sekaligus, satu jawaban ya
 komando database postgres rename prod-db shop-db # setiap rujukan ikut
 komando database postgres remove staging-db  # komando melupakannya; database-nya tidak disentuh
 ```

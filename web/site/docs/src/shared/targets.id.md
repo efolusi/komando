@@ -37,10 +37,12 @@ komando list @prod           # hanya yang dipilih @prod
 ```
 
 ```text
-NAME     KIND      WHERE                VIA      GROUPS  TAGS  PROTECTED
-web1     host      ubuntu@203.0.113.10  -        prod    web   yes
-prod-db  postgres  10.0.0.9:5432        bastion  prod    -     yes
+NAME     KIND      WHERE                VIA      GROUPS  TAGS  LABELS     PROTECTED
+web1     host      ubuntu@203.0.113.10  -        prod    web   team=shop  yes
+prod-db  postgres  10.0.0.9:5432        bastion  prod    -     -          yes
 ```
+
+Dalam JSON (`-o json`) setiap baris juga memuat `tags`, `labels`, kapan entri ditambahkan (`created_at`, RFC 3339 dalam UTC; dihilangkan bila store tidak punya waktunya) dan, untuk server, `transport`-nya (`ssh` atau `winrm`), sehingga aplikasi bisa memfilter dan mengurutkan daftar tanpa `show` untuk setiap entri.
 
 ```bash
 komando list                 # semuanya: server, conn, dan VPN

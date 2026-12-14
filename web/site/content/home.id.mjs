@@ -177,7 +177,7 @@ export const install = {
     signed: 'Installer memastikan rilisnya ditandatangani dengan kunci proyek komando (pemeriksaan yang sama dengan <code>komando update</code>) dan tidak menginstal apa pun jika gagal.',
   },
   go: {
-    title: 'Dengan Go 1.27.4 atau lebih baru',
+    title: 'Dengan Go 1.27.5 atau lebih baru',
     body: 'Kalau Go sudah terpasang, baris ini membangun komando dari kode sumbernya.',
   },
 };

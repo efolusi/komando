@@ -1,13 +1,13 @@
 # Page map
 
-The site has 65 pages per language, 130 in all (counted 2026-12-05: home 1, docs 64). Every page has an Indonesian twin under `/id/`. Paths keep the English slugs, so a switch between languages is one prefix. The addresses name a platform class (`cli`, `desktop`, `tablet`, `mobile`) or `shared`, never a vendor.
+The site has 67 pages per language, 134 in all (counted 2026-12-14: home 1, docs 66). Every page has an Indonesian twin under `/id/`. Paths keep the English slugs, so a switch between languages is one prefix. The addresses name a platform class (`cli`, `desktop`, `tablet`, `mobile`) or `shared`, never a vendor.
 
 | Page | English | Indonesian | Built by | Source |
 |---|---|---|---|---|
 | Home | `/` | `/id/` | `build.mjs` | `content/home.en.mjs`, `content/home.id.mjs` (from `i18n/home.id.md`) |
 | Docs home (the four platforms, then Shared by all) | `/docs/` | `/id/docs/` | `scripts/docsgen` | `nav.json`, `i18n/docs.id.json` |
 | CLI home | `/docs/cli/` | `/id/docs/cli/` | `scripts/docsgen` | `sections` in `scripts/docsgen/main.go` |
-| CLI pages (22) | `/docs/cli/<slug>/` | `/id/docs/cli/<slug>/` | `scripts/docsgen` | komando `docs/features/<slug>.md`, or for `getting-started`, `switch-from-termius` and `agent-skill` `docs/src/cli/<slug>.md`; Indonesian twin `docs/src/cli/<slug>.id.md` |
+| CLI pages (24) | `/docs/cli/<slug>/` | `/id/docs/cli/<slug>/` | `scripts/docsgen` | komando `docs/features/<slug>.md`, or for `getting-started`, `switch-from-termius` and `agent-skill` `docs/src/cli/<slug>.md`; Indonesian twin `docs/src/cli/<slug>.id.md` |
 | Shared pages (8) | `/docs/shared/<slug>/` | `/id/docs/shared/<slug>/` | `scripts/docsgen` | komando `docs/features/<slug>.md`, or for `cloud-plan` `docs/src/shared/cloud-plan.md`; Indonesian twin `docs/src/shared/<slug>.id.md` |
 | Desktop home | `/docs/desktop/` | `/id/docs/desktop/` | `docs/build_apps.py` | `docs/src/desktop/index.md`, `PAGES`, `STATUS` |
 | Desktop pages (22) and What is coming | `/docs/desktop/<slug>/` | `/id/docs/desktop/<slug>/` | `docs/build_apps.py` | `docs/src/desktop/<slug>.md` and `.id.md`; `coming` is made from `COMING` |
@@ -25,4 +25,4 @@ Rules for the build:
 - An Indonesian page keeps the heading anchors of its English page.
 - Commands, flags, file names and error codes stay as they are in both languages; only the prose is translated.
 - The sitemap (`sitemap.xml`, written by `web/deploy/build_dist.py`) lists both trees, with `hreflang` alternates on every page that exists in both languages; it does not list the old addresses.
-- Check the version numbers in the copy (v0.23.1, Go 1.27.4, Claude Opus 5.5) against the release at publish time.
+- Check the version numbers in the copy (v0.32.0, Go 1.27.5, Claude Opus 5.5) against the release at publish time.

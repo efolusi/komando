@@ -54,9 +54,9 @@ var sections = []struct {
 	slugs     []string
 }{
 	{"cli", "Start here", []string{"getting-started", "switch-from-termius", "import"}},
-	{"cli", "What komando manages", []string{"servers", "databases", "caches", "queues", "storage", "files", "cluster", "registry", "vpn", "cloud", "tunnels", "windows", "system", "health"}},
+	{"cli", "What komando manages", []string{"servers", "databases", "caches", "queues", "storage", "files", "cluster", "registry", "sites", "vpn", "cloud", "tunnels", "windows", "system", "health"}},
 	{"cli", "Safety and secrets", []string{"rotate", "agent-skill"}},
-	{"cli", "Reference", []string{"commands", "output", "error-codes"}},
+	{"cli", "Reference", []string{"commands", "output", "answers", "error-codes"}},
 	{"shared", sharedName, nil}, // slugs come from nav.json
 }
 

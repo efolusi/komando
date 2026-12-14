@@ -36,7 +36,6 @@ komando storage s3 edit backups --option aws_profile=staging                    
 
 - Region berasal dari conn (`region=` untuk S3, alamatnya untuk SQS dan ECR), bukan dari profil.
 - `aws_profile=default` memakai rantai AWS yang lazim: variabel `AWS_*`, profil default, atau role mesin tempat komando berjalan.
-- Secret dari AWS Secrets Manager (`aws-sm:NAME` di `--env` atau `database postgres user add`) juga memakai rantai yang lazim (`AWS_PROFILE` memilih profilnya).
 
 Lihat [Storage](storage.md#aws-logins-sso-roles-temporary-keys), [Queue](queues.md#add-an-sqs-region), dan [Container registry](registry.md).
 

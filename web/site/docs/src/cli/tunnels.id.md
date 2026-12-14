@@ -63,6 +63,8 @@ komando host ssh tunnel start office -D 1080                 # berselancar lewat
 
 Alamat IPv6 ditulis dalam kurung siku, seperti di ssh: `-L 8080:[::1]:80`, atau `-L [::1]:8080:[fd00::5]:5432` untuk mendengarkan di loopback IPv6.
 
+Proxy `-D` menghubungkan aplikasi ke jaringan server, bukan ke server itu sendiri: proxy menolak loopback server, alamat LAN, publik, dan bridge-nya (`172.17.0.1`), alamat link-local dan metadata cloud-nya, `0.0.0.0`, serta nama yang oleh server di-resolve ke salah satunya (`FAR_OWN_ADDRESS_DENIED`; aplikasi menerima "connection not allowed"). Proxy me-resolve nama di server lebih dulu (`getent ahosts`), menyimpan jawabannya 30 detik, dan menghubungi alamat yang sudah dinilainya. Situs yang disimpan lewat server (`--via`) dijangkau di alamatnya, juga alamat LAN atau publik server, tidak pernah alamat loopback atau metadata-nya. Layanan di loopback server sendiri dijangkau dengan `-L`, yang Anda tulis sendiri: `-L 8080:localhost:80` di atas. [VPN](vpn.md#what-a-routes-proxy-does-not-connect-to) mencantumkan pemeriksaan setiap rute.
+
 - Port `0` memilih port yang bebas. Hasilnya menampilkan alamat yang dipakai.
 - Untuk `-R`, alamat yang mendengarkan ada di server. Hasilnya menyebutkannya (`remote_listen`, `listen_on`).
 - Ctrl-C saat tunnel sedang dimulai menghentikannya dan melupakannya (`CANCELLED`).
@@ -113,6 +115,8 @@ export NO_PROXY=.internal,10.0.0.0/8     # nama dan jaringan yang dijangkau lang
 - Tunnel mendengarkan di `127.0.0.1`, jadi hanya komputer ini yang bisa memakainya. Untuk mendengarkan di alamat lain (`-L 0.0.0.0:8080:...`), tambahkan `--yes`; agen AI menambahkannya hanya setelah seseorang setuju ([Keamanan](safety.md)). Siapa pun di jaringan itu lalu bisa memakai tunnel tanpa login.
 - `-R` butuh server di ujung jalur: VPN tidak bisa mendengarkan.
 - Satu tunnel memakai tepat satu dari `-L`, `-R`, dan `-D`.
+- `-D` menjalankan perintah di server untuk pemeriksaannya (`getent ahosts`, serta `ip` atau `ifconfig` untuk alamat server). Di tempat perintah itu tidak bisa berjalan, setiap nama ditolak dan hanya alamat yang berfungsi, dan alamat LAN milik server tidak dikenali sebagai milik server (alamat loopback, link-local, dan metadata tetap dikenali). Itu terjadi pada server tanpa `getent` (macOS, BusyBox, Windows), akun tanpa shell (`nologin`), key yang dibatasi satu perintah (`command=` di `authorized_keys`, `ForceCommand`) atau hanya untuk forwarding. Berikan alamat ke aplikasi sebagai ganti nama, simpan forward (`-L`) untuk layanannya, atau pakai akun atau key yang boleh menjalankan perintah.
+- Alamat server dibaca paling lama 5 detik. Server yang lebih lambat ditanya lagi setelah satu menit; sampai saat itu alamat di jaringannya sendiri tidak dikenali sebagai milik server. Bila `ip` dan `ifconfig` tidak ada, ia ditanya lagi setelah 10 menit. Server yang mencantumkan lebih dari 64 KiB alamat (node Kubernetes dalam mode IPVS mencantumkan setiap alamat service) mendapat alamat sebelum batas itu dinilai sebagai miliknya; interface datang lebih dulu, jadi alamat LAN-nya ada di antaranya. Setiap kasus adalah satu baris di log tunnel (`komando host ssh tunnel list` menyebut file lognya).
 - Banyak proxy perusahaan hanya mengizinkan port 443.
 - VPN WireGuard, L2TP/IPsec, IPsec, dan IKEv2 tidak bisa lewat proxy web.
 - Lewat WinRM, server Windows tidak menerima tunnel ([Server Windows](windows.md)).
@@ -125,5 +129,6 @@ export NO_PROXY=.internal,10.0.0.0/8     # nama dan jaringan yang dijangkau lang
 | `PORT_IN_USE` | port lokal sudah dipakai (exit 8); untuk `-R`, sshd di server mungkin mematikan `AllowTcpForwarding` | pilih port lain, atau `0` untuk port yang bebas |
 | `CANCELLED` | Ctrl-C menghentikan tunnel sebelum aktif; tidak ada yang tersisa berjalan | mulai lagi |
 | `TUNNEL_NOT_FOUND` | tidak ada tunnel dengan ID itu | lihat daftarnya dengan `komando host ssh tunnel list` |
+| `FAR_OWN_ADDRESS_DENIED` | aplikasi meminta `-D` untuk alamat milik server itu sendiri, atau nama yang tidak bisa di-resolve server tanpa `getent` (exit 5; ada di log tunnel dan log audit) | jangkau layanan server itu dengan `-L PORT:127.0.0.1:PORT`, atau berikan alamat |
 | `VPN_DOWN` | VPN atau proxy di jalur tidak aktif, atau proxy menolak port | baca pesannya; `komando vpn KIND test NAME` mencoba lagi |
 | `HOST_IN_USE` | server yang ingin dihapus masih menjadi langkah di jalur `--via` server lain | ubah `--via` mereka dulu |

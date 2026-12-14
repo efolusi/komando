@@ -2,7 +2,7 @@
 // A field named *Html holds a little inline markup (code, links, strong); every other field is plain text.
 // The Indonesian twin is home.id.mjs (from i18n/home.id.md); build.mjs renders both.
 
-export const release = 'v0.26.2';
+export const release = 'v0.32.0';
 export const installSha = '1cc33f33ea8397f726e091d1689e2d53f14f58ec5baf8bd2259833e056f2f073';
 
 export const meta = {
@@ -180,7 +180,7 @@ export const install = {
     signed: 'The installer checks that the release is signed with the komando project\'s key (the check <code>komando update</code> makes) and installs nothing otherwise.',
   },
   go: {
-    title: 'With Go 1.27.4 or newer',
+    title: 'With Go 1.27.5 or newer',
     body: 'With Go installed, this line builds komando from its source.',
   },
 };
