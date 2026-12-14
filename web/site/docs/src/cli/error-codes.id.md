@@ -20,9 +20,9 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, contoh pesan
 | `BUCKET_NOT_FOUND` | 3 | container does not exist | periksa nama container di URL conn (`komando storage azblob show NAME`) |
 | `BUILTIN_RULE` | 2 | … is a built-in rule and cannot be removed | aturan bawaan tidak bisa dihapus; matikan dengan `komando policy edit RULE --off` |
 | `CACHE_AUTH` | 4 | memcached refused the login: … | periksa user di URL dan referensi kata sandi (`komando cache memcached show NAME`) |
-| `CACHE_CONNECT` | 4 | cannot connect to …: … | sertifikat server tidak bisa diperiksa dengan CA komputer ini: berikan CA yang menandatanganinya dengan ?ca=credential:NAME (`komando credential token add NAME < ca.pem`), atau jangkau server --via server SSH dengan skema polos (redis://, memcached://) (`komando cache PROVIDER edit NAME --via HOST --url ...`) |
+| `CACHE_CONNECT` | 4 | cannot connect to …: … | sertifikat server tidak bisa diperiksa dengan CA komputer ini: berikan CA yang menandatanganinya dengan ?ca=credential:NAME (`komando credential token add NAME < ca.pem`), atau jangkau server --via server SSH dengan skema polos (redis://, memcached://) (`komando cache PROVIDER edit TARGET --via HOST --url ...`) |
 | `CACHE_ERROR` | 5 | this memcached cannot list keys: … | jalankan memcached dengan LRU crawler menyala (bawaan sejak 1.5); `komando cache memcached raw NAME -- get KEY` bekerja tanpanya |
-| `CACHE_KEY_NOT_FOUND` | 3 | no cache key named … | daftar key dengan `komando cache redis raw NAME -- SCAN 0 MATCH 'pattern*'` |
+| `CACHE_KEY_NOT_FOUND` | 3 | no cache key named … | daftar key dengan `komando cache redis key list NAME --pattern 'pattern*'` |
 | `CANCELLED` | 1 | interrupted | berhenti sebelum selesai (Ctrl-C atau sinyal); periksa apa yang tertinggal, lalu jalankan lagi |
 | `CASE_NAME_CONFLICT` | 8 | … holds … and …, names that differ only by case, accent spelling or a dot or space at the end of a part; … does not tell them apart, so one would replace the o… | ganti nama salah satunya di sumber, atau lewati salah satunya dengan --exclude, lalu jalankan `komando copy SOURCE DESTINATION --sync --dry-run` lagi |
 | `CA_EXISTS` | 8 | server CA … already exists | pilih nama lain, atau jalankan `komando credential certificate remove …` dulu |
@@ -66,6 +66,7 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, contoh pesan
 | `EMPTY_FOLDER_CONFIRM_REQUIRED` | 6 | … lists no files in …, so --delete would remove … there in …; nothing was deleted | lihat apa yang akan hilang dengan `komando copy SOURCE DESTINATION --sync --delete --dry-run`, tanyakan kepada pengguna; setelah setuju, jalankan lagi dengan --allow-dangerous (komando lalu menanyakannya di jendela di layar mereka) |
 | `ENCODED_SECRET_INVALID` | 2 | the script or command holds a private key; komando does not send one this way | taruh key di vault dan berikan lewat credential run: `komando credential token add NAME < key`, lalu `komando credential run --env KEY=credential:NAME -- …`; untuk mencari key, kutip hanya 'PRIVATE KEY-----', bukan seluruh baris BEGIN |
 | `ERROR` | 1 | an error with no more specific code (read the message) | baca pesannya; `komando doctor` memeriksa pengaturan komputer ini |
+| `FAR_OWN_ADDRESS_DENIED` | 5 | the proxy does not connect a client to the far end's own addresses (loopback, its own link, unspecified) | layanan milik far end dijangkau lewat forward yang Anda simpan: `komando host ssh tunnel start TARGET -L PORT:127.0.0.1:PORT` |
 | `FILE_CHANGED` | 8 | … …; nothing was added | jalankan perintah yang sama lagi (`komando copy SOURCE DESTINATION --continue`): komando membaca panjang file lagi |
 | `FILE_ERROR` | 1 | a file on this computer cannot be read or written | periksa bahwa foldernya ada dan bisa ditulis |
 | `FILE_EXISTS` | 8 | … already exists on this computer | pilih DESTINATION lain, hapus file-nya, atau beri --overwrite |
@@ -140,6 +141,7 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, contoh pesan
 | `OPTION_LIKE_VAR` | 2 | the value of … may not start with '-' (… would be read as an option) | untuk path yang diawali -, tulis ./… |
 | `OUTPUT_TRUNCATED` | 1 | the rows are more than the output size cap (--max-output) allows; nothing was printed | naikkan --max-output (byte, misalnya --max-output 104857600), atau persempit SQL dengan WHERE atau LIMIT; seluruh database disalin dengan `komando database … backup …` |
 | `OVPN_UNSUPPORTED` | 2 | the OpenVPN profile has an option komando's own client does not support (the message names it) | ubah profilnya, atau laporkan opsi yang dibutuhkan di …/issues |
+| `OWN_ADDRESS_DENIED` | 5 | the proxy does not connect to this computer's own addresses, and … is one | jangkau layanan di komputer ini secara langsung, bukan lewat proxy VPN; `komando vpn --help` mencantumkan jenis VPN |
 | `PARTIAL_FAILURE` | 1 | some targets failed and some worked (see each result) | hasil tiap server punya exit code dan output kesalahannya sendiri (data.results di -o json) |
 | `PARTIAL_TRANSFER` | 5 | … could not be copied; the other files were copied | perbaiki yang tercantum (izin?) dan jalankan lagi |
 | `PARTITION_NOT_FOUND` | 3 | topic … has no partition … (it has …) | partisi bernomor mulai dari 0; lihat dengan `komando queue kafka topic show NAME …` |
@@ -216,6 +218,7 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, contoh pesan
 | `SHARED_FOLDER_CONFLICT` | 8 | … can be changed by …, not only by root and the SSH user: as root, komando does not write … there (that user could swap it for a link while root writes) | tulis sebagai … sebagai gantinya, misalnya `komando host ssh exec TARGET --sudo-user … --stdin-file FILE -c …` |
 | `SHELL_IDLE_TIMEOUT` | 7 | the shell on … ended after … with no input and no output | sambung lagi (ssh -t HOST komando host ssh shell …); jalankan pekerjaan panjang dalam sesi: `komando host ssh exec … -- COMMAND` terus berjalan di sana saat koneksi putus |
 | `SHORTER_SCRIPT_REQUIRED` | 6 |  | pecah menjadi bagian lebih pendek (hint menyebut perintah untuk skrip, SQL, atau file) atau minta pengguna menjalankannya di terminalnya sendiri; misalnya `komando host ssh exec TARGET --script FILE` untuk skrip |
+| `SITE_URL_INVALID` | 2 |  | tulis alamat halaman sebagai https://HOST[:PORT][/PATH], tanpa user dan kata sandi di dalamnya, misalnya `komando site web add NAME https://app.example.com/` |
 | `SIZE_CONFLICT` | 8 | --size said … bytes, and stdin sent …; nothing was put into place | kirim seluruh file lagi: `komando copy - DESTINATION --size N` |
 | `SKIPPED` | 1 | skipped: another server failed first, and --fail-fast is on | jalankan tanpa --fail-fast untuk menjangkau setiap server |
 | `SNIPPET_BUILTIN` | 8 | … is a built-in snippet | pilih nama lain; lihat `komando snippet list` |
@@ -229,7 +232,7 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, contoh pesan
 | `SOURCE_BUILD` | 8 | this komando was built from source (version …), so update does not replace it | build ulang (git pull, lalu make build), atau instal rilis dengan baris instal: https://github.com/sgnd/komando#install |
 | `SOURCE_EMPTY` | 3 | … has no files to sync, so --delete would remove everything in …; nothing was deleted | periksa path sumber |
 | `SQL_HIDDEN_CODE` | 2 | -- is followed by a non-ASCII byte | taruh spasi setelah -- untuk memulai komentar: apakah ini memulai komentar bergantung pada character set server |
-| `SQL_SAFE_SETTINGS_REQUIRED` | 6 | this user's queries are read as …, not ClickHouse SQL | komando memeriksa SQL ClickHouse; pakai user yang profil pengaturannya mempertahankan dialect = 'clickhouse' (`komando database clickhouse edit NAME --url URL`) |
+| `SQL_SAFE_SETTINGS_REQUIRED` | 6 | this user's queries are read as …, not ClickHouse SQL | komando memeriksa SQL ClickHouse; pakai user yang profil pengaturannya mempertahankan dialect = 'clickhouse' (`komando database clickhouse edit TARGET --url URL`) |
 | `SQL_STRING_RULES` | 2 | changing … is not allowed in komando database query | biarkan pengaturan ini: komando memeriksa SQL dengan aturan string default server |
 | `SQL_TX_CHECK_REQUIRED` | 6 | statement … (…) ended komando's transaction, so komando stopped (…) | serahkan transaksi kepada komando, dan beri tahu pengguna: yang berjalan sebelum titik ini mungkin sudah di-commit; lihat datanya dengan `komando database KIND query NAME -- SELECT ...` |
 | `SQL_TX_CONTROL` | 2 | … is not allowed in komando database query | serahkan transaksi kepada komando: tanpa --write ia menjalankan transaksi read-only, dengan --write satu transaksi yang di-rollback oleh --dry-run |
@@ -254,6 +257,7 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, contoh pesan
 | `STORE_NEWER` | 1 | … was made by a newer komando | komando yang lebih baru membuat atau mengubah store ini; perbarui yang ini: `komando update` |
 | `STORE_OLD_COPY` | 6 | … …: servers, rules, secrets or pinned host keys may be old | bila folder komando sengaja dipulihkan dari backup, seseorang menjalankan `komando doctor --accept-old-copy` di terminalnya sendiri; kalau tidak, cari tahu siapa yang mengembalikan salinan lama atau mengubah keychain |
 | `STORE_REFERENCE_UNSUPPORTED` | 2 | … …: field … still names a secret the old way | arahkan kolom itu ke credential tersimpan lagi dengan komando …, lalu jalankan `komando doctor` |
+| `STORE_REPAIR_REQUIRED` | 6 | …, so no old copy was removed: one may be the only way back to your secrets | jalankan `komando doctor` dulu dan perbaiki store; hapus salinan lama setelah store terbuka |
 | `STREAM_EXISTS` | 8 | stream … already exists | pilih nama lain, atau lihat dengan `komando queue nats topic show NAME …` |
 | `STREAM_NOT_FOUND` | 3 | no stream named … | daftar stream dengan `komando queue nats topic list NAME` |
 | `SUBSCRIPTION_EXISTS` | 8 | subscription … already exists | pilih nama lain, atau lihat dengan `komando queue pubsub topic show NAME subscriptions/…` |
@@ -297,6 +301,7 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, contoh pesan
 | `VPN_EXISTS` | 8 | … … already exists | pakai `komando …` atau beri --overwrite untuk menggantinya |
 | `VPN_IN_USE` | 8 | VPN … is on the --via path of … | ubah --via mereka dulu: `komando host ssh edit TARGET --via OTHER` |
 | `VPN_KEY_IN_USE` | 8 | VPN …: its WireGuard key is in use by komando process … (VPN …, komando home …) | satu key WireGuard berjalan dalam satu sesi sekali: hentikan yang lain dengan `…`, atau beri VPN ini key sendiri dengan `komando vpn wireguard add … --config FILE` |
+| `VPN_LOGIN_FAILED` | 1 | VPN …: the sign-in failed: it was for another user than … | masuk sebagai …, atau ubah user VPN dengan `komando vpn … edit … --user NAME` |
 | `VPN_LOGIN_REQUIRED` | 4 | VPN … is not connected and needs a person to log in | minta seseorang menjalankan `komando vpn … start …` (butuh login mereka); lalu jalankan lagi |
 | `VPN_STOP_FAILED` | 1 | could not disconnect …: … | jalankan `komando vpn … stop …` lagi; bila masih gagal, akhiri proses … sendiri |
 | `WEAK_PASSPHRASE` | 2 | …; nothing was changed | jalankan lagi dengan passphrase lain |

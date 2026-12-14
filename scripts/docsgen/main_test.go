@@ -217,8 +217,8 @@ func TestSharedPagesAreInNoCLISectionAndTheCLIHas22Pages(t *testing.T) {
 			t.Errorf("%q is a shared page and is also in a CLI section", slug)
 		}
 	}
-	if cli != 22 {
-		t.Fatalf("the CLI sections hold %d pages, want 22", cli)
+	if cli != 24 {
+		t.Fatalf("the CLI sections hold %d pages, want 24", cli)
 	}
 }
 

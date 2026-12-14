@@ -39,6 +39,7 @@ Teks dari server, database, dan pod lebih dulu dibuat aman untuk terminal: warna
 | `command` | ID perintah: kata-katanya digabung dengan titik (`host.ssh.exec`, `database.postgres.query`, `copy`, `credential.password.show`). `komando audit list --command` menerima ID yang sama, juga ID milik v0.17 |
 | `data` | hasilnya. Perintah yang berjalan di banyak server memakai `data.results[]` (satu per server) dan `data.summary`. Setiap hasil menyebut servernya di `host` (`exec`, `facts`, `test`, `copy` ...) |
 | `error` | `{code, message, hint}` bila `ok` bernilai false. `data` masih bisa ada saat server gagal (`PARTIAL_FAILURE`) |
+| `error.details` | kata tetap yang dibaca program sebagai ganti teksnya, untuk sebagian kode: `reason` dari `VPN_LOGIN_REQUIRED`, `VPN_LOGIN_FAILED`, dan `AUDIT_UNAVAILABLE` (`vault_locked`), serta `asks`, jenis pertanyaan yang diajukan server VPN ([VPN](vpn.md#a-sign-in-shown-by-the-desktop-app)). Selain itu dihilangkan |
 | `error.suggestion` | untuk salah ketik: nama yang menurut komando dimaksudkan (perintah, server, flag). Hint-nya lalu berisi seluruh baris perintah dengan nama itu di tempatnya. Kata dari tool lain (`ps`, `kubectl`, `psql`) mendapat perintah komando yang mengerjakan tugas itu. Tidak ada bila tidak relevan |
 | `error.hint` | selalu menyebut apa yang dicoba berikutnya. Kebanyakan kode punya hint sendiri; bila ada yang tidak punya, komando memasukkan hint umum untuk exit code-nya (misalnya, exit 7 menyarankan `--timeout` atau sebuah sesi: `komando host ssh exec TARGET -- COMMAND`) |
 | `null` | komando tidak bisa mencari tahu (misalnya `facts` tanpa hak untuk membaca sesuatu). Tidak pernah menggantikan `0` atau `false` |
@@ -65,6 +66,8 @@ Saat beberapa server gagal, exit code-nya adalah yang terburuk. Referensi lengka
 `komando status` mencantumkan VPN, login, tunnel, dan sesi exec yang masih berjalan (lihat [Melihat apa yang masih berjalan](commands.md#see-what-is-still-running)), dan baris yang dicetak komando sebelum `shell` dan perintah serupa ada di [Di mana saya?](commands.md#where-am-i-status-lines).
 
 ## Apakah script saya tetap berfungsi?
+
+Isi jawaban perintah queue, backup dan restore, serta perubahan user database tercantum di [halamannya sendiri](answers.md).
 
 Setiap jawaban JSON punya `meta.contract`, dan `komando schema` memilikinya sebagai `contract`. Nilainya 3 sejak v0.19.0. Di dalam satu contract, komando hanya menambah; komando tidak pernah mengganti nama atau menghapus:
 

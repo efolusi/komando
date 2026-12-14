@@ -7,10 +7,10 @@ komando adalah satu file program. Halaman ini menunjukkan cara menginstalnya di 
 Buka terminal (di macOS, aplikasi **Terminal**) dan tempel:
 
 ```bash
-curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/sgnd/komando/v0.26.2/install.sh | KOMANDO_VERSION=v0.26.2 sh
+curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/sgnd/komando/v0.32.0/install.sh | KOMANDO_VERSION=v0.32.0 sh
 ```
 
-Baris itu menjalankan installer rilis v0.26.2 dan menginstal persis rilis itu.
+Baris itu menjalankan installer rilis v0.32.0 dan menginstal persis rilis itu.
 
 Lalu periksa bahwa komando berjalan:
 
@@ -23,9 +23,9 @@ Muncul `command not found`? Installer menaruh komando di folder yang belum dicar
 Ingin membaca script-nya dulu? Unduh, baca, lalu jalankan:
 
 ```bash
-curl --proto '=https' --tlsv1.2 -fsSLO https://raw.githubusercontent.com/sgnd/komando/v0.26.2/install.sh
+curl --proto '=https' --tlsv1.2 -fsSLO https://raw.githubusercontent.com/sgnd/komando/v0.32.0/install.sh
 less install.sh
-KOMANDO_VERSION=v0.26.2 sh install.sh
+KOMANDO_VERSION=v0.32.0 sh install.sh
 ```
 
 Baris `install.sh` di `checksums.txt` sebuah rilis adalah hash salinan script milik rilis itu sendiri, yang ada di tag-nya (`.../komando/vX.Y.Z/install.sh`). Salinan di `main` terus berubah, jadi pin dengan hash itu mengambil salinan tag, tidak pernah salinan `main`.
@@ -46,6 +46,7 @@ Yang berbeda di Windows:
 - Key vault masuk ke Windows Credential Manager (lihat [Tempat komando menyimpan datanya](settings.md#where-komando-keeps-its-data)).
 - Path memakai bentuk Windows, misalnya file SQLite `sqlite://C:\data\app.db`.
 - Login lewat browser (login VPN dan cloud) membuka browser default, seperti di macOS dan Linux.
+- Masalah yang diketahui: di komputer Windows dengan prosesor Intel yang punya AMX, kesalahan tak terduga di dalam komando bisa mengakhirinya dengan pesan runtime Go (`exception dispatched below goroutine stack bottom`). Itu kesalahan di runtime Windows milik Go ([Go issue 81238](https://github.com/golang/go/issues/81238)); pemakaian normal tidak mengalaminya, dan akan diperbaiki saat Go merilis perbaikannya.
 
 Versi Linux juga bisa dijalankan di dalam [WSL](https://learn.microsoft.com/windows/wsl/install), dengan langkah macOS dan Linux di atas.
 
@@ -72,12 +73,12 @@ komando update             # instal rilis terbaru
 `komando` yang diketik sendiri di terminal menyebutkannya di bawah baris pertamanya, beserta perintah yang perlu dijalankan; saat komando sudah terbaru, tidak ada yang disebutkan:
 
 ```text
-A newer version is out: v0.27.0 (this is v0.26.0). Update with: komando update
+A newer version is out: v0.32.0 (this is v0.26.0). Update with: komando update
 ```
 
 - Untuk mengetahuinya, komando bertanya ke GitHub paling banyak sekali sehari tentang tag rilis terbaru: permintaan yang juga dibuat `komando update`, ke `https://github.com/sgnd/komando/releases/latest`. Yang dikirim hanya permintaan itu dan versi komando (`User-Agent: komando/VERSION`). Permintaan itu lewat `HTTPS_PROXY` Anda bila ada, seperti `komando update`.
 - Permintaan berjalan di latar belakang, paling banyak sekali sehari, saat Anda menjalankan `komando` saja atau `komando version` di terminal. Script, pipe, cron, atau output JSON tidak pernah memulainya, begitu pula agen AI, CI, atau root. Tidak ada perintah yang menunggunya. Batasnya 5 detik, dan kegagalan tidak ditampilkan. Jawabannya disimpan di `~/.komando/newest.json`, terpisah dari store: membacanya tidak membuka store.
-- `komando version -o json` memberi jawaban yang sama sebagai `newest` (`tag`, `newer`, `checked_at`), tanpa panggilan jaringan, untuk aplikasi. Aplikasi yang menampilkannya menetapkan `KOMANDO_UPDATE_CHECK=1` agar `version` boleh memulai permintaan harian untuknya. Untuk memeriksa sekarang, `komando update --dry-run` bertanya dan tidak mengubah apa pun.
+- `komando version -o json` memberi jawaban yang sama sebagai `newest` (`tag`, `newer`, `checked_at`), tanpa panggilan jaringan, untuk aplikasi. Aplikasi yang menampilkannya menetapkan `KOMANDO_UPDATE_CHECK=1` agar `version` boleh memulai permintaan harian untuknya. Untuk memeriksa sekarang, `komando update --dry-run` bertanya dan tidak mengubah apa pun. Daftar `features`-nya menyebut apa yang boleh dipakai aplikasi dari komando ini selain perintah dan field-nya: `sign_in_to_app` adalah login VPN yang ditampilkan aplikasi sendiri, `sign_in_to_app_questions` pertanyaan server VPN yang dijawabnya ([VPN](vpn.md#a-sign-in-shown-by-the-desktop-app)).
 - Baris itu hanya menyebut sebuah versi dan `komando update`. komando tidak pernah mengunduh atau menjalankan apa pun untuknya, dan hanya menampilkan teks yang berupa tag rilis (`v1.2.3`, atau pre-release seperti `v1.2.3-rc.1`, yang hanya ditampilkan untuk komando yang juga pre-release).
 - Matikan dengan `komando config set update_notice off`, atau dengan `KOMANDO_UPDATE_NOTICE=off` (juga `0` atau `false`) untuk satu lingkungan (container, komputer offline). Saat mati, komando tidak membuat permintaan dan tidak menampilkan baris itu. Pengaturan disimpan di store dan disalin ke `newest.notice`; perintah yang membuat store menulis salinan itu. Bila salinan itu hilang atau berbeda dari store (pemulihan dari backup, salinan dari komputer lain), perintah berikutnya yang membaca store menulisnya lagi; sampai saat itu, salinan yang hilang dihitung sebagai mati.
 
@@ -85,19 +86,51 @@ Setelah update, jalankan `komando agent skill install` lagi (tanpa `sudo`), agar
 
 - komando ada di folder yang hanya bisa diubah root, seperti `/usr/local/bin`? Jalankan `sudo komando update`. Sebagai root, komando tidak menulis apa pun di `~/.komando`.
 - Di Windows, `komando.exe` yang sedang berjalan diganti namanya (Windows tidak mengizinkan program yang berjalan ditimpa) dan yang baru mengambil namanya.
-- `komando update v0.26.2` menginstal versi itu (hanya rilis setelah 0.13.0 yang bertanda tangan; lihat di bawah untuk yang lebih lama). Kembali ke versi yang lebih lama bertanya dulu kepada Anda, karena komando yang lebih lama mungkin tidak punya pemeriksaan keamanan yang dimiliki yang lebih baru. Agen AI butuh `--yes` dan "Allow once" dari Anda.
+- `komando update v0.32.0` menginstal versi itu (hanya rilis setelah 0.13.0 yang bertanda tangan; lihat di bawah untuk yang lebih lama). Kembali ke versi yang lebih lama bertanya dulu kepada Anda, karena komando yang lebih lama mungkin tidak punya pemeriksaan keamanan yang dimiliki yang lebih baru. Agen AI butuh `--yes` dan "Allow once" dari Anda.
 - `update` hanya menerima versi komando. `komando update web1` adalah kesalahan yang menunjuk ke `komando host ssh exec web1 --sudo -- COMMAND`, yang menjalankan package manager di server itu.
 - Tanpa versi, `update` tidak pernah mundur, bahkan saat rilis terbaru lebih lama daripada komando yang dijalankan.
-- komando hasil build sendiri dari commit di antara rilis tidak diganti (`SOURCE_BUILD`): build ulang saja. Yang dibuild pada tag rilis (`go install ...@v0.26.2`) dihitung sebagai rilis itu.
+- komando hasil build sendiri dari commit di antara rilis tidak diganti (`SOURCE_BUILD`): build ulang saja. Yang dibuild pada tag rilis (`go install ...@v0.32.0`) dihitung sebagai rilis itu.
 - Dijalankan sebagai Anda, update ditulis ke audit log seperti perubahan lainnya.
 - `update` hanya menginstal rilis yang ditandatangani dengan key proyek komando, yang tertanam di komando. Workflow rilis menandatangani `checksums.txt` (sebagai `checksums.txt.sig`), jadi orang yang mengganti file sebuah rilis tidak bisa membuat `update` menginstalnya. Rilis tanpa tanda tangan berhenti dengan `RELEASE_SIGNATURE_NOT_FOUND`, tanda tangan yang salah dengan `RELEASE_SIGNATURE_INVALID`; tidak ada yang diubah. Jangan mengakali keduanya untuk rilis baru: laporkan ([SECURITY.md](../../SECURITY.md)). Rilis sampai 0.13.0 tidak bertanda tangan, jadi `komando update v0.13.0` juga berhenti; untuk kembali ke salah satunya, pakai baris instal dengan `KOMANDO_VERSION=v0.13.0`.
-- Tanda tangan mencakup versinya juga. Mulai 0.15.0, baris pertama `checksums.txt` menyebut rilis dan hari pembuatannya (`komando-release v0.26.2 2026-12-07`). `update` dan baris instal hanya menginstal rilis sebagai versi yang disebut baris itu, sehingga file bertanda tangan milik rilis lama tidak bisa lolos sebagai rilis yang lebih baru (`RELEASE_SIGNATURE_INVALID`). 0.14.0 dan 0.14.1 ditandatangani sebelum adanya baris itu: keduanya hanya terinstal bila diminta dengan versi. Pemeriksaan manual dengan `sha256sum -c checksums.txt` (atau `shasum -a 256 -c checksums.txt`) memberi peringatan tentang satu baris ini, lalu menyebut `install.sh` hilang dan gagal: barisnya adalah hash salinan script milik rilis itu sendiri (lihat di atas), yang bukan salah satu file rilis. Unduh salinan itu dulu ke samping arsipnya, maka ikut lolos; atau periksa hanya file yang Anda punya dengan `sha256sum -c --ignore-missing checksums.txt`. Arsipnya tetap lolos dengan cara mana pun.
+- Tanda tangan mencakup versinya juga. Mulai 0.15.0, baris pertama `checksums.txt` menyebut rilis dan hari pembuatannya (`komando-release v0.32.0 2026-12-09`). `update` dan baris instal hanya menginstal rilis sebagai versi yang disebut baris itu, sehingga file bertanda tangan milik rilis lama tidak bisa lolos sebagai rilis yang lebih baru (`RELEASE_SIGNATURE_INVALID`). 0.14.0 dan 0.14.1 ditandatangani sebelum adanya baris itu: keduanya hanya terinstal bila diminta dengan versi. Pemeriksaan manual dengan `sha256sum -c checksums.txt` (atau `shasum -a 256 -c checksums.txt`) memberi peringatan tentang satu baris ini, lalu menyebut `install.sh` hilang dan gagal: barisnya adalah hash salinan script milik rilis itu sendiri (lihat di atas), yang bukan salah satu file rilis. Unduh salinan itu dulu ke samping arsipnya, maka ikut lolos; atau periksa hanya file yang Anda punya dengan `sha256sum -c --ignore-missing checksums.txt`. Arsipnya tetap lolos dengan cara mana pun.
 - Batasan yang diketahui: orang yang mengendalikan unduhan bisa menyajikan rilis asli yang lebih lama sebagai yang terbaru. `update` lalu menyatakan komando sudah terbaru (komando tidak pernah mundur sendiri), dan baris instal menginstal rilis itu dan mencetak versi serta tanggalnya. Cocokkan keduanya dengan [halaman rilis](https://github.com/sgnd/komando/releases).
 - Untuk memeriksa juga provenance build bertanda tangan dari sebuah unduhan, pakai `gh attestation verify` (lihat [Cara instal lainnya](#other-ways-to-install)).
 - `update` memakai `HTTPS_PROXY`. `sudo` membuang variabel itu; pertahankan dengan `sudo --preserve-env=HTTPS_PROXY komando update`.
 - `--timeout` (default 10 menit) membatasi seluruh update. Saat GitHub menjawab dengan kesalahan, komando mencoba dua kali lagi.
 
-Diinstal dengan `sudo` dan baris instal? Update dengan cara yang sama, dengan baris instal rilis yang Anda inginkan: `curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/sgnd/komando/v0.26.2/install.sh | sudo KOMANDO_VERSION=v0.26.2 sh`. Tanpa `sudo`, installer tidak bisa menulis di sana, menaruh versi baru di `~/.local/bin`, dan terminal mungkin tetap menjalankan yang lama. `komando version` menunjukkan mana yang berjalan.
+Diinstal dengan `sudo` dan baris instal? Update dengan cara yang sama, dengan baris instal rilis yang Anda inginkan: `curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/sgnd/komando/v0.32.0/install.sh | sudo KOMANDO_VERSION=v0.32.0 sh`. Tanpa `sudo`, installer tidak bisa menulis di sana, menaruh versi baru di `~/.local/bin`, dan terminal mungkin tetap menjalankan yang lama. `komando version` menunjukkan mana yang berjalan.
+
+## Update ke v0.32.0
+
+v0.32.0 membuat aplikasi macOS bisa menjawab pertanyaan server VPN saat login lewat aplikasi (`--sign-in-to-app`, fitur `sign_in_to_app_questions`), mengirim login yang membawa jawaban seseorang hanya sekali, dan membuat proxy sebuah rute (`host ssh tunnel start NAME -D`, sesi VPN sendiri) menolak alamat milik far end sendiri (`FAR_OWN_ADDRESS_DENIED`, baru). Versi ini tidak menghapus atau mengganti nama perintah, flag, kode kesalahan, field JSON, atau exit code dan tidak memindahkan store, jadi `komando update v0.31.0` mengembalikannya. Sesi VPN yang dimulai v0.31.0 atau lebih lama tetap berfungsi untuk forward (`-L`); tunnel `-D` pertama yang memakainya menghentikannya dan memulai yang baru, jadi VPN yang butuh login seseorang memintanya sekali. Setelah kembali ke v0.31.0, sesi yang dimulai v0.32.0 dimulai ulang sebelum forward lewat sesi itu menjangkau alamat milik far end lagi.
+
+## Update ke v0.31.0
+
+v0.31.0 menanyakan pertanyaan server VPN kepada orang di `vpn KIND start` untuk klien OpenVPN, IPsec, dan SSL VPN milik komando sendiri, menanyakan grup AnyConnect mana yang dipakai untuk login (`--auth-group` menyimpannya), dan membiarkan aplikasi macOS menampilkan login GlobalProtect. Versi ini menambahkan kode kesalahan `VPN_LOGIN_FAILED`, `details.reason` dan `details.asks` pada `VPN_LOGIN_REQUIRED`, `features` di `komando version`, dan `auth_group` di `vpn anyconnect show`. Versi ini tidak menghapus atau mengganti nama perintah, flag, kode kesalahan, field JSON, atau exit code dan tidak memindahkan store, jadi `komando update v0.30.2` mengembalikannya; v0.30.2 tidak memakai `--auth-group` yang tersimpan dan tidak menanyakan grup.
+
+## Update ke v0.30.2
+
+v0.30.2 membuat login browser GlobalProtect berfungsi di tempat yang sebelumnya tidak bisa: portal yang dimulai dengan form mendapat halaman di `127.0.0.1`, dan lewat SSH atau tanpa layar komando mencetak alamatnya sebagai ganti membuka jendela yang tidak Anda lihat. `vpn KIND status` menambahkan `needs_login`. Versi ini tidak menghapus atau mengganti nama perintah, flag, kode kesalahan, field JSON, atau exit code dan tidak memindahkan store, jadi `komando update v0.30.1` mengembalikannya.
+
+## Update ke v0.30.1
+
+v0.30.1 berhenti mengulang alamat atau nilai yang diketik di tempat yang salah: URL ditampilkan menurut skema dan host-nya di setiap kesalahan, hint, peringatan, dan penghentian perintahnya dan di catatan audit, dan flag yang tidak menerima nilai disebut menurut apa yang diterimanya. Teks kesalahan itu berubah; kodenya tidak. Versi ini juga membuat `list`, `show`, `status`, `export`, dan `test` membaca store lebih sedikit, yang terasa pada ribuan entri. Versi ini tidak menghapus atau mengganti nama perintah, flag, kode kesalahan, field JSON, atau exit code dan tidak memindahkan store, jadi `komando update v0.30.0` mengembalikannya.
+
+## Update ke v0.30.0
+
+v0.30.0 menambahkan `komando site web`, yang menyimpan halaman web dengan nama beserta rute yang menjangkaunya ([Situs web](sites.md)); membuat edit entri database, cache, queue, storage, cluster, registry, atau situs menerima beberapa nama atau selector; dan membuat tanda dilindungi bisa dilepas dari entri yang berbagi server dengan entri lain. Proxy yang disajikan komando untuk sebuah rute kini memeriksa ke mana sambungan menuju (kesalahan baru `OWN_ADDRESS_DENIED`; [VPN](vpn.md)). Versi ini menambahkan `origin` ke JSON `list`, `show`, dan `add` untuk situs dan kesalahan `SITE_URL_INVALID`. Versi ini tidak menghapus atau mengganti nama perintah, flag, kode kesalahan, field JSON, atau exit code dan tidak memindahkan store, jadi `komando update v0.29.0` mengembalikannya.
+
+## Update ke v0.29.0
+
+v0.29.0 menolak rujukan ke penyimpanan secret lain yang ditulis di `--env` (hanya `credential:NAME` yang dibaca di sana), menerapkan aturan ssh-gate untuk komputer ini pada setiap perintah yang menyambung ke sebuah conn, dan tidak lagi mengulang kata sandi yang diketik di URL, alamat, atau nama login dalam kesalahan. Versi ini menambahkan halaman jawaban JSON untuk backup, restore, perubahan user, dan perintah queue ([Jawaban JSON](answers.md)). Versi ini tidak menghapus atau mengganti nama perintah, flag, kode kesalahan, field JSON, atau exit code dan tidak memindahkan store, jadi `komando update v0.28.0` mengembalikannya.
+
+## Update ke v0.28.0
+
+v0.28.0 membuat `komando list` menyebut lebih banyak tentang setiap baris: `labels` bersama `tags`, `transport` (`ssh` atau `winrm`) pada server, dan `created_at` pada setiap baris, dan tabel teks mendapat kolom `LABELS`. Bagi agen AI, lebih banyak perintah `raw` pada cache meminta seseorang lebih dulu, seperti pembacaan nilai: yang jawabannya memberi tahu apakah nilai, anggota, field, atau channel yang ditebak ada, dan grup `stats` memcached yang mencantumkan alamat klien ([halaman cache](caches.md) mencantumkan apa yang meminta dan apa yang tetap bebas). Versi ini tidak menghapus atau mengganti nama perintah, flag, kode kesalahan, field JSON, atau exit code dan tidak memindahkan store, jadi `komando update v0.27.0` mengembalikannya.
+
+## Update ke v0.27.0
+
+v0.27.0 menambahkan `komando cache redis key list` dan `key read` untuk menelusuri cache Redis ([Daftar key dan membaca satu nilai](caches.md#list-keys-and-read-a-value-redis)). Bagi agen AI, perintah `raw` pada cache yang balasannya bisa memuat nama key atau nilai, dan `queue ... message list`, kini meminta seseorang lebih dulu, seperti `key read`; dry run agen untuk perintah yang harus diizinkan seseorang mencetak rencananya dan tidak menjangkau server. `komando doctor --remove-old-copies` menghapus salinan lama store yang ditinggalkan komando di sampingnya, setelah jawaban ya seseorang, dan store yang dibuat di komputer tanpa keychain menyebut di mana key-nya berada dan menawarkan passphrase lebih dulu. Versi ini tidak menghapus atau mengganti nama perintah, flag, kode kesalahan, field JSON, atau exit code dan tidak memindahkan store, jadi `komando update v0.26.2` mengembalikannya.
 
 ## Update ke v0.26.2
 
@@ -235,6 +268,8 @@ v0.18.0 memindahkan store ke format baru (format 3). Perpindahan ini hanya satu 
 Sudah update? Jalankan `komando doctor --dry-run` dulu: perintah itu tidak pernah memindahkan store. Lalu `komando doctor` dan jawab `y`. Bila perpindahan berhenti, perintah tidak menulis apa pun, tidak membuat backup, dan memberi langkah yang sama.
 
 Kembali ke rilis v0.17 terakhir setelah perpindahan: instal rilis itu, hentikan komando, pindahkan `store.db` ke samping, salin backup `store-v0-17-backup-YYYY-MM-DD-HHMMSS.db` ke `store.db`, lalu jalankan `komando doctor --accept-old-copy` milik rilis itu di terminal Anda sendiri.
+
+Backup itu memuat setiap secret seperti sebelum perpindahan. Setelah store yang sudah pindah berfungsi untuk Anda, `komando doctor --remove-old-copies` di terminal Anda sendiri menampilkannya dengan ukuran dan umurnya dan menghapusnya setelah jawaban ya Anda.
 
 ## Tab completion
 

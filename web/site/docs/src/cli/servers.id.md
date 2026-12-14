@@ -49,7 +49,7 @@ Flag yang paling sering dipakai:
 | `--port N` | Port SSH (default 22); sama dengan `:N` setelah alamat. |
 | `--overwrite` | Menggantikan server yang sudah punya nama ini (yang dilindungi tetap dilindungi). |
 
-komando memeriksa apa yang disimpan: port (1-65535), nama user, bahwa alamat tidak diawali `-` (ssh akan membacanya sebagai opsi), bahwa setiap langkah `--via` ada dan tidak berputar kembali, dan bahwa file `--identity` ada. Jalur yang menyebut satu langkah dua kali (`--via a,b,a`) berhenti dengan `VIA_CYCLE`. Server di alamat dan port yang sama dengan yang dilindungi (dengan huruf besar atau kecil lain, dengan `.` di akhir, atau nama yang di-resolve ke IP yang sama) juga dilindungi, dengan peringatan. `komando doctor` memeriksa seluruh daftar dengan cara yang sama.
+komando memeriksa apa yang disimpan: port (1-65535), nama user, bahwa alamat tidak diawali `-` (ssh akan membacanya sebagai opsi), bahwa setiap langkah `--via` ada dan tidak berputar kembali, dan bahwa file `--identity` ada. Jalur yang menyebut satu langkah dua kali (`--via a,b,a`) berhenti dengan `VIA_CYCLE`. Server di alamat dan port yang sama dengan yang dilindungi (dengan huruf besar atau kecil lain, dengan `.` di akhir, atau nama yang di-resolve ke IP yang sama) juga dilindungi, dengan peringatan. `komando doctor` memeriksa seluruh daftar dengan cara yang sama. Mematikan perlindungan pada salah satunya hanya melepas tandanya sendiri; server itu tetap dilindungi selama server lain di sana masih punya tandanya, dan edit itu menyebut mereka beserta satu edit yang melepas semuanya (`komando host ssh edit web1 web1-alt --protected=false`, satu jawaban ya).
 
 `komando test` menyatakan, per server, user yang dipakai login dan apakah sudo bekerja tanpa kata sandi (`SUDO`). `komando snippet exec facts` melaporkan pemeriksaan sudo yang sama, ditambah banyak hal lain ([Kesehatan](health.md)). Perintah itu juga menyebut pertukaran key yang dipilih server (`key_exchange` di JSON), dan di bawah tabel, bila belum pasca-kuantum, apa yang perlu diubah di server ([Standar keamanan](security-standards.md#post-quantum)). Database, cache, queue, atau registry mendapat hal yang sama untuk grup TLS-nya.
 
@@ -380,37 +380,14 @@ Semua hal lain tentang vault (mencantumkan, memeriksa, mengganti nama, dan mengh
 
 Kata sandi yang disimpan komando untuk server, service, atau VPN (`--credential`, `--sudo-credential`, `--psk-credential`, `--passphrase-credential`) adalah sebuah credential: disimpan dengan `komando credential password add NAME` dan disebut dengan NAME (tersimpan sebagai `credential:NAME`). Rujukan ke store lain pada flag seperti itu (`env:VAR`, `op://...`) ditolak dengan `USAGE`. Store yang masih menyimpan satu rujukan seperti itu tidak pindah ke format 3: perpindahan tidak mengubah apa pun, menyebut setiap server, service, VPN, atau key menurut jenis dan field-nya, dan memberi langkah perbaikannya (rilis v0.17 terakhir dan baris instalnya, `secret set NAME` dan `secret:NAME` di sana, lalu `komando update` lagi). `komando doctor --dry-run` memberi hal yang sama, sehingga Anda bisa memperbaikinya sebelum update: lihat [Update ke v0.18.0](install.md#update-to-v0180).
 
-Di tempat komando membaca nilai hanya untuk satu perintah (`--env` milik `exec` dan `credential run`), sebuah rujukan juga bisa menunjuk ke variabel lingkungan, file, atau password manager yang sudah dipakai tim:
-
-| Rujukan | Dibaca dari | Login yang dipakainya |
-|---------|-------------|-----------------------|
-| `credential:NAME` | vault komando (`komando credential password add NAME`) | tidak dibutuhkan |
-| `env:VAR` | variabel lingkungan | tidak dibutuhkan |
-| `file:PATH` | sebuah file | tidak dibutuhkan |
-| `vault:secret/shop#db_password` | HashiCorp Vault atau OpenBao, KV v1 atau v2 | `VAULT_ADDR` dan `VAULT_TOKEN` (atau `~/.vault-token`; `BAO_ADDR`, `BAO_TOKEN`, `~/.bao-token` milik OpenBao juga berfungsi), `VAULT_NAMESPACE`, `VAULT_CACERT` |
-| `aws-sm:shop/db#password` | AWS Secrets Manager; `#key` memilih field JSON | login AWS (`AWS_PROFILE`, `~/.aws`, SSO lewat `komando login aws`) |
-| `gcp-sm:db-pass@my-project` | Google Secret Manager, versi terbaru | Google application-default credentials (`GOOGLE_APPLICATION_CREDENTIALS`, atau di Google Cloud) |
-| `azure-kv:shop-vault/db-password#password` | Azure Key Vault, versi saat ini (`/VERSION` setelah nama memilih yang lain); `#key` memilih field JSON | service principal (`AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET`), workload identity di AKS (`AZURE_FEDERATED_TOKEN_FILE`), token tersimpan Azure CLI, atau managed identity di Azure |
-| `bw://shop-db/password` | Bitwarden atau Vaultwarden; field-nya `password`, `username`, `notes`, `uri`, `totp`, atau field kustom | `KOMANDO_BW_EMAIL`, `KOMANDO_BW_PASSWORD` (mendekripsi vault di sini), `KOMANDO_BW_SERVER` untuk Vaultwarden atau bitwarden.eu, API key opsional `KOMANDO_BW_CLIENT_ID`/`KOMANDO_BW_CLIENT_SECRET` |
-| `kdbx:~/team.kdbx#Servers/web1` | file KeePass atau KeePassXC (KDBX 3.1 dan 4); `#UserName` atau field lain setelah entri | `KOMANDO_KDBX_PASSWORD` dan/atau `KOMANDO_KDBX_KEYFILE` |
-| `op://Vault/Item/field` | 1Password, lewat server 1Password Connect | `OP_CONNECT_HOST`, `OP_CONNECT_TOKEN` |
+Di tempat komando membaca nilai hanya untuk satu perintah (`--env` milik `exec` dan `credential run`, serta `--env` milik sebuah server), nilainya ditulis langsung, atau berupa credential tersimpan: `--env DB_PASSWORD=credential:db-main`. komando tidak membaca rujukan lain di sana. Nilai yang diawali seperti rujukan ke penyimpanan lain (`env:`, `file:`, `vault:`, `aws-sm:`, `gcp-sm:`, `azure-kv:`, `op://`, `bw://`, atau `kdbx:`) ditolak dengan `USAGE`, karena program atau server akan menerima teks itu sebagai nilainya:
 
 ```bash
-komando host ssh exec web1 --env DB_PASSWORD=vault:secret/shop#db_password -- ./migrate.sh
+komando credential password add db-main                    # menanyakan nilainya, tersembunyi
+komando host ssh exec web1 --env DB_PASSWORD=credential:db-main -- ./migrate.sh
 ```
 
-komando berbicara ke Vault, AWS, Google, Azure, Bitwarden, file KeePass, dan 1Password Connect sendiri: program `vault`, `aws`, `gcloud`, `az`, `bw`, atau `op` tidak dibutuhkan. komando membaca nilainya hanya saat membutuhkannya dan tidak pernah menyimpannya. Login (dan MFA apa pun) tetap bersama Anda.
-
-**Azure Key Vault.** Tulis `azure-kv:VAULT/NAME`, dengan `VAULT` adalah nama vault (`shop-vault` untuk `shop-vault.vault.azure.net`) atau, di cloud Azure lain, seluruh nama host-nya (`shop-vault.vault.azure.cn`). komando mencoba login ini berurutan:
-
-1. service principal: `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, dan `AZURE_CLIENT_SECRET`;
-2. workload identity di AKS: `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, dan `AZURE_FEDERATED_TOKEN_FILE`;
-3. token yang disimpan Azure CLI di komputer ini (Linux dan macOS), selama masih berlaku: setelah `az login`, jalankan `az account get-access-token --resource https://vault.azure.net` dan komando bisa memakai token itu sekitar satu jam. komando tidak menjalankan `az` dan tidak bisa memperbarui token;
-4. managed identity mesin Azure tempat komando berjalan (`AZURE_CLIENT_ID` memilih yang user-assigned).
-
-`AZURE_AUTHORITY_HOST` memilih host login cloud Azure lain (`https://login.microsoftonline.us`, `https://login.chinacloudapi.cn`); host lain ditolak, karena login menuju ke sana.
-
-Login butuh role "Key Vault Secrets User" pada vault, atau access policy yang mengizinkan Get pada secret.
+Password manager luar (HashiCorp Vault dan OpenBao, secret manager AWS, Google, dan Azure, Bitwarden, 1Password, dan file KeePass) rencananya masuk ke komando sebagai provider baca-saja di bawah `credential`, supaya satu tempat mencantumkan setiap credential di mana pun ia berada. Itu belum dibuat; sampai saat itu, simpan nilainya dengan `komando credential password add NAME`. Login yang akan dipakai komando untuk tiap penyimpanan dicatat di [Outside secret stores](../design/outside-secret-stores.md).
 
 ## Server tanpa port SSH terbuka (AWS SSM, GCP IAP, Cloudflare)
 
@@ -490,7 +467,6 @@ Key lain berhenti dengan `HOSTKEY_MISMATCH` (exit 4) dan tidak ada yang di-pin; 
 - `--ask-password`, login yang disimpan `komando test`, dan mengganti host key yang di-pin (`host ssh trust --reset`) butuh orang di terminal.
 - Kata sandi server `--login ask` diketik oleh seseorang: script, cron, atau job CI menjangkaunya hanya lewat `komando test` yang dijalankan seseorang, dan koneksi pertamanya butuh orang di terminal. Server WinRM tidak punya login yang disimpan. Hanya orang yang mengubah ke mana kata sandi menuju, atau server atau VPN di jalannya, atau `default_user` selama server login-ask tidak punya user sendiri.
 - Apa yang tidak bisa dihentikan `--login ask`. komando mengenal agen AI hanya dari lingkungannya (`CLAUDECODE`, `KOMANDO_AGENT`, dan sejenisnya); program yang menyembunyikannya diperlakukan sebagai orang. Program apa pun milik user yang sama bisa menggambar jendela yang tampak seperti milik komando, mengganti binary komando, atau membaca memori komando yang sedang berjalan. Ketik kata sandi hanya ke jendela yang dibuka oleh perintah yang Anda harapkan, dan jauhkan agen dari file akun bila itu penting. Di Windows, jendela kata sandi komando adalah jendela persetujuannya, jadi tombolnya bertuliskan Deny dan "Allow once", dan spasi di sekitar kata sandi dibuang. Di Linux dan BSD teksnya tampil di jendela tersendiri, dengan jendela kedua untuk kata sandi; keduanya membawa tag permintaan yang sama di judulnya, menutup jendela teks membatalkan, dan permintaan kedua menunggu sampai jendela permintaan pertama tertutup.
-- `op://` membaca 1Password hanya lewat server 1Password Connect: CLI 1Password bersifat closed source, dan komando hanya memakai bagian yang open source.
 - Token tersimpan Azure CLI berfungsi sekitar satu jam; komando tidak menjalankan `az` dan tidak bisa memperbaruinya.
 - Server yang dijangkau server lain lewat `--via` tidak bisa dihapus sampai server-server itu berubah.
 

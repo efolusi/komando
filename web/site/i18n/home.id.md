@@ -82,7 +82,7 @@ The Indonesian copy of `index.html`, in its order. Each block names the English 
 - button: Salin perintah
 - p (the label before the verify step): Periksa installer-nya dulu.
 - p: Installer memastikan rilisnya ditandatangani dengan kunci proyek komando, pemeriksaan yang sama dengan komando update.
-- h3: Dengan Go 1.27.4 atau lebih baru
+- h3: Dengan Go 1.27.5 atau lebih baru
 - p: Kalau Go sudah terpasang, baris ini membangun komando dari kode sumbernya.
 
 ## Close

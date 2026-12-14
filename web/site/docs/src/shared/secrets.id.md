@@ -54,7 +54,7 @@ komando credential key add work ~/.ssh/id_work --passphrase-credential work-pass
 komando host ssh exec web1 --env DB_PASS=credential:prod-db-pass -- ./migrate.sh
 ```
 
-Flag credential hanya menerima nama credential yang tersimpan: rujukan ke penyimpanan lain (`env:VAR`, `op://`) di sana ditolak dengan `USAGE`, dan nilainya tidak diulang. Untuk satu perintah (`--env`), rujukan juga bisa membaca kata sandi yang disimpan tim di tempat lain: `env:VAR`, `file:PATH`, HashiCorp Vault atau OpenBao (`vault:PATH#FIELD`), secret manager AWS, Google, dan Azure (`aws-sm:`, `gcp-sm:`, `azure-kv:`), 1Password Connect (`op://`), Bitwarden atau Vaultwarden (`bw://`), dan file KeePass (`kdbx:`). Lihat [Kata sandi dari password manager](servers.md#passwords-from-your-password-manager) untuk masing-masing dan login yang dipakainya. komando membaca nilai seperti itu hanya saat membutuhkannya dan tidak pernah menyimpannya.
+Flag credential hanya menerima nama credential yang tersimpan: rujukan ke penyimpanan lain (`env:VAR`, `op://`) di sana ditolak dengan `USAGE`, dan nilainya tidak diulang. Hal yang sama berlaku untuk satu perintah (`--env`): ia menerima nilai yang ditulis langsung atau `credential:NAME`, dan nilai yang diawali seperti rujukan ke penyimpanan lain (`env:`, `file:`, `vault:`, `aws-sm:`, `gcp-sm:`, `azure-kv:`, `op://`, `bw://`, `kdbx:`) ditolak dengan `USAGE`, karena komando tidak membacanya di sana dan program akan menerima teks itu. Password manager luar rencananya masuk sebagai provider baca-saja di bawah `credential`; itu belum dibuat (lihat [Kata sandi dari password manager](servers.md#passwords-from-your-password-manager)).
 
 ## Menjalankan program di komputer ini dengan secret
 
@@ -157,7 +157,6 @@ Agen tidak pernah meminta kata sandi di chat: hint menyebut perintah yang dijala
 
 - Menyembunyikan nilai di output server adalah upaya terbaik (lihat [Keamanan](safety.md#limits)); nilai yang tidak boleh pernah dilihat agen tempatnya di luar server dan tabel yang bisa dibacanya.
 - Nilai vault yang berupa kata umum (seperti `shared`) disembunyikan di mana pun kata itu muncul, termasuk di catatan komando sendiri. Itu sisi yang aman: nilainya tidak pernah tampil. `credential password add`, `import`, `vpn KIND add`, dan `doctor` memperingatkan nilai yang hanya berisi huruf dan lebih pendek dari 10 karakter, atau kata sandi yang umum; pakai nilai yang lebih panjang, atau tambahkan angka atau simbol.
-- Secret dari password manager (`vault:`, `op://` ...) dibaca saat dibutuhkan dan tidak pernah disimpan, jadi manager itu wajib bisa dijangkau setiap kali.
 - Vault yang key-nya ada di keychain hanya terbuka di tempat keychain itu tidak terkunci. Folder yang disalin hanya membuka secret-nya dengan passphrase (lihat [Pindah ke komputer lain](import.md#copy-the-folder-everything-with-passwords)).
 - Program yang berjalan sebagai user Anda sendiri, termasuk shell agen AI, bisa membaca key di setiap platform; lihat [Pengaturan dan file](settings.md#limits) untuk caranya dan apa yang bisa Anda lakukan.
 
