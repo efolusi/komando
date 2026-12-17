@@ -21,10 +21,9 @@
    strictest); --text-secondary .82, --text-primary .61, the GeneratedImage status on its media backdrop .62, and the
    Reasoning glyph (a mark, 3:1) .71. One value for all, above the strictest. */
 :root{--ef-pulse-floor:.92}
-/* One turn of every rotating spinner (Spinner, the Button spinner, the glyph spinners of AgentRun, Sandbox, Todo and
-   ToolCall), always with linear (MD129; owner decision 2026-11-28: 1.4 s was too slow for a loading indicator). It waits
-   for a design-tokens row DT --dur-spin and then moves there: effects.css is vendored, so it is defined here until then. */
-:root{--dur-spin:800ms}
+/* A solid fill that is already the state colour (a selected day, an active toolbar button, a danger or brand button, a switch) gets
+   no deeper fill when pressed: the whole element darkens by this factor instead. 8 percent keeps text on these fills above 4.5:1. */
+:root{--ef-press-brightness:.92}
 /* Icons: the box and the scale sizes here, so the markup carries no style attribute (strict CSP).
    A size off the scale is set through the CSSOM by Icon. */
 [data-slot="icon"]{display:inline-flex;flex:none;color:inherit}
@@ -140,3 +139,8 @@ code,pre,kbd{font-family:var(--font-mono)}
    component may carry an !important outline: tests/md78-forced-colors-focus.test.mjs
    scans them. Highlight is a system colour, so it survives the forced palette. */
 @media (forced-colors:active){:focus-visible{outline:2px solid Highlight!important;outline-offset:2px}.ef-glass{background:Canvas;border-color:CanvasText;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}.ef-glass-field::before{display:none}}
+/* Page transition: a page change in one origin cross-fades over --dur-base on --ease-enter, opacity only (the browser's default is 250 ms
+   ease). One number for every page: the pages carry only the opt-in line. Opt out with data-page-transition="off" on <html>. Under reduce the rule above runs the 120 ms fade. Unlayered: an at-rule cannot sit in a layer. */
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:no-preference){::view-transition-group(*),::view-transition-old(root),::view-transition-new(root){animation-duration:var(--dur-base);animation-timing-function:var(--ease-enter)}}
+html[data-page-transition="off"]::view-transition-group(*),html[data-page-transition="off"]::view-transition-old(*),html[data-page-transition="off"]::view-transition-new(*){animation:none!important}
