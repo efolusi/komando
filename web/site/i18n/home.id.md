@@ -5,7 +5,7 @@ The Indonesian copy of `index.html`, in its order. Each block names the English 
 ## Head
 
 - title: komando, command line DevOps untuk Anda dan agen AI Anda
-- description: Server, database, cache, storage, dan VPN dalam satu inventaris, hanya-baca sampai Anda izinkan. Gratis dan open source.
+- description: Server, database, cache, storage, dan VPN dalam satu inventaris, dan yang Anda lindungi bertanya dulu. Gratis dan open source.
 
 ## Navigation
 
@@ -13,7 +13,7 @@ The Indonesian copy of `index.html`, in its order. Each block names the English 
 - Product: Produk
 - Command line: Command line
 - Inventory, "One list for every service": Inventaris, "Satu daftar untuk semua layanan"
-- Safety, "Read-only until you say so": Keamanan, "Hanya-baca sampai Anda izinkan"
+- Safety, "Targets you protect ask first": Keamanan, "Target yang Anda lindungi bertanya dulu"
 - Install, "macOS, Linux and Windows": Instal, "macOS, Linux, dan Windows"
 - Komando apps: Aplikasi Komando
 - Agent, "Runs komando, asks first": Agen, "Menjalankan komando, bertanya dulu"
@@ -26,7 +26,7 @@ The Indonesian copy of `index.html`, in its order. Each block names the English 
 ## Hero
 
 - h1: Command line DevOps untuk Anda dan agen AI Anda
-- lede: Server, database, cache, storage, dan VPN dalam satu inventaris, hanya-baca sampai Anda izinkan. Command line-nya, komando, gratis dan open source. Aplikasi Komando (K besar) untuk Mac, iPhone, dan iPad yang menjalankannya juga gratis. Aplikasinya sudah dibuat dan sedang diuji.
+- lede: Server, database, cache, storage, dan VPN dalam satu inventaris, dan yang Anda lindungi bertanya dulu sebelum ada perubahan. Command line-nya, komando, gratis dan open source. Aplikasi Komando (K besar) untuk Mac, iPhone, dan iPad yang menjalankannya juga gratis. Aplikasinya sudah dibuat dan sedang diuji.
 - button: Baca panduan
 
 ## One command (statement)
@@ -44,7 +44,7 @@ The Indonesian copy of `index.html`, in its order. Each block names the English 
 
 ## Safety
 
-- h2: Setiap target mulai dalam mode hanya-baca
+- h2: Target yang Anda lindungi bertanya dulu
 - p: Perintah berbahaya diblokir. Target produksi bisa dilindungi, jadi komando bertanya dulu. Log audit lengkap mencatat apa yang dijalankan dan oleh siapa.
 - steps: Lihat dulu / Tanya dulu / Cek catatannya
 - link: Lihat apa yang gratis dan apa yang akan datang
@@ -61,7 +61,7 @@ The Indonesian copy of `index.html`, in its order. Each block names the English 
 ## Agent
 
 - h2: Agen yang menjalankan komando dan bertanya dulu
-- p: Tekan ⌘J di Mac, atau buka tab Agent di iPhone, lalu jelaskan masalahnya. Agen menjalankan komando, menampilkan setiap perintah, dan bertanya sebelum mengubah apa pun, dengan Claude Opus 5.5 dan API key Anthropic milik Anda sendiri.
+- p: Di aplikasi Mac dan iPhone, yang sedang diuji: tekan ⌘J di Mac, atau buka tab Agent di iPhone, lalu jelaskan masalahnya. Agen menjalankan komando, menampilkan setiap perintah, dan bertanya sebelum mengubah apa pun, dengan Claude Opus 5.5 dan API key Anthropic milik Anda sendiri.
 - link: Lihat apa yang dilakukan aplikasinya
 - demo lines: Aplikasi di web-1 sedang menunggu prod-db. / Query 48213 sudah menahan tabel orders selama 14 menit.
 
@@ -78,7 +78,7 @@ The Indonesian copy of `index.html`, in its order. Each block names the English 
 - h2: Instal komando di macOS, Linux, atau Windows
 - p: Satu baris menginstal rilis v0.19.0. Datang dari v0.17? Baca dulu Update ke v0.18.0 di halaman instal: pemindahan ke format store baru dimulai dengan dry run.
 - h3: macOS, Linux, dan Windows
-- p: Buka terminal dan jalankan baris ini. Di Windows, komando berjalan lewat WSL: buka terminal WSL dan jalankan baris yang sama.
+- p: Buka terminal dan jalankan baris ini. Di Windows, unduh komando_windows_amd64.zip (atau _arm64.zip) dari rilisnya dan simpan komando.exe di folder yang ada di PATH, atau jalankan baris ini di dalam WSL.
 - button: Salin perintah
 - p (the label before the verify step): Periksa installer-nya dulu.
 - p: Installer memastikan rilisnya ditandatangani dengan kunci proyek komando, pemeriksaan yang sama dengan komando update.

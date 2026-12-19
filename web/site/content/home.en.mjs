@@ -9,7 +9,7 @@ export const meta = {
   lang: 'en',
   title: 'Komando · a DevOps command line for you and your AI agent',
   description: 'Free, open-source command line for servers, databases, caches, storage and VPNs, with free Komando apps for Mac, iPhone and iPad built and in testing.',
-  ogDescription: 'One inventory, read-only by default, passwords out of the agent’s reach. Free and open source. The free Komando apps for Mac, iPhone and iPad are built and in testing.',
+  ogDescription: 'One inventory, protected targets that ask first, passwords out of the agent’s reach. Free and open source. The free Komando apps for Mac, iPhone and iPad are built and in testing.',
 };
 
 export const shell = {
@@ -64,7 +64,7 @@ export const notFound = {
 export const hero = {
   releaseLabel: 'Latest komando release:',
   title: 'DevOps command line for you and your AI agent',
-  sub: 'Servers, databases, caches, storage and VPNs in one inventory, read-only until you say otherwise. The command line, komando, is free and open source. Komando with a capital K, the free app for Mac, iPhone and iPad that runs it, is built and in testing.',
+  sub: 'Servers, databases, caches, storage and VPNs in one inventory, and the ones you protect ask before a change. The command line, komando, is free and open source. Komando with a capital K, the free app for Mac, iPhone and iPad that runs it, is built and in testing.',
   primary: 'Install komando',
   secondary: 'Read the docs',
 };
@@ -121,10 +121,10 @@ export const inventory = {
 };
 
 export const safety = {
-  title: 'Every target starts read-only',
+  title: 'Targets you protect ask first',
   lede: 'Dangerous commands are blocked. Production targets can be protected, so they ask first. A full audit log keeps what was done and by whom.',
   rows: [
-    ['Look first', '<span class="nw">read-only</span> by default'],
+    ['Look first', 'queries <span class="nw">read-only</span> by default'],
     ['Ask first', 'protected targets'],
     ['Check the record', '<code>komando audit check</code>'],
   ],
@@ -147,7 +147,7 @@ export const features = {
 
 export const agent = {
   title: 'An agent that runs komando and asks first',
-  lede: 'Press ⌘J on the Mac, or open the Agent tab on iPhone, and describe the problem. The agent runs komando, shows every command and asks before any change, on Claude Opus 5.5 with your own Anthropic API key.',
+  lede: 'In the Mac and iPhone apps, in testing: press ⌘J on the Mac, or open the Agent tab on iPhone, and describe the problem. The agent runs komando, shows every command and asks before any change, on Claude Opus 5.5 with your own Anthropic API key.',
   link: 'See what the apps do',
 };
 
@@ -175,7 +175,7 @@ export const install = {
   ledeHtml: 'One line installs release <a href="https://github.com/sgnd/komando/releases/tag/{release}" data-release>{release}</a>. Then run <code>komando version</code> to check it. Coming from v0.17? Read <a href="docs/shared/install/#update-to-v0180">Update to v0.18.0</a> first: the move to the new store format starts with a dry run. The source is on <a href="https://github.com/sgnd/komando">GitHub</a>.',
   unix: {
     title: 'macOS, Linux and Windows',
-    body: 'Open a terminal and run this line. On Windows, komando runs through WSL: open a WSL terminal and run the same line.',
+    body: 'Open a terminal and run this line. On Windows, download komando_windows_amd64.zip (or _arm64.zip) from the release and put komando.exe in a folder on your PATH, or run this line inside WSL.',
     checkHtml: '<b>Check it first.</b> Download the script, read it, then run it. Its sha256 is',
     signed: 'The installer checks that the release is signed with the komando project\'s key (the check <code>komando update</code> makes) and installs nothing otherwise.',
   },

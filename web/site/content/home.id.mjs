@@ -8,8 +8,8 @@ export { release, installSha } from './home.en.mjs';
 export const meta = {
   lang: 'id',
   title: 'Komando · command line DevOps untuk Anda dan agen AI Anda',
-  description: 'Server, database, cache, storage, dan VPN dalam satu inventaris, hanya-baca sampai Anda izinkan. Gratis dan open source.',
-  ogDescription: 'Satu inventaris, hanya-baca secara default, kata sandi di luar jangkauan agen. Gratis dan open source. Aplikasi Komando gratis untuk Mac, iPhone, dan iPad sudah dibuat dan sedang diuji.',
+  description: 'Server, database, cache, storage, dan VPN dalam satu inventaris, dan yang Anda lindungi bertanya dulu. Gratis dan open source.',
+  ogDescription: 'Satu inventaris, target yang dilindungi bertanya dulu, kata sandi di luar jangkauan agen. Gratis dan open source. Aplikasi Komando gratis untuk Mac, iPhone, dan iPad sudah dibuat dan sedang diuji.',
 };
 
 export const shell = {
@@ -64,7 +64,7 @@ export const notFound = {
 export const hero = {
   releaseLabel: 'Rilis komando terbaru:',
   title: 'Command line DevOps untuk Anda dan agen AI Anda',
-  sub: 'Server, database, cache, storage, dan VPN dalam satu inventaris, hanya-baca sampai Anda izinkan. Command line-nya, komando, gratis dan open source. Aplikasi Komando (K besar) untuk Mac, iPhone, dan iPad yang menjalankannya juga gratis. Aplikasinya sudah dibuat dan sedang diuji.',
+  sub: 'Server, database, cache, storage, dan VPN dalam satu inventaris, dan yang Anda lindungi bertanya dulu sebelum ada perubahan. Command line-nya, komando, gratis dan open source. Aplikasi Komando (K besar) untuk Mac, iPhone, dan iPad yang menjalankannya juga gratis. Aplikasinya sudah dibuat dan sedang diuji.',
   primary: 'Instal komando',
   secondary: 'Baca dokumentasi',
 };
@@ -119,10 +119,10 @@ export const inventory = {
 };
 
 export const safety = {
-  title: 'Setiap target mulai dalam mode hanya-baca',
+  title: 'Target yang Anda lindungi bertanya dulu',
   lede: 'Perintah berbahaya diblokir. Target produksi bisa dilindungi, jadi komando bertanya dulu. Log audit lengkap mencatat apa yang dijalankan dan oleh siapa.',
   rows: [
-    ['Lihat dulu', '<span class="nw">hanya-baca</span> secara default'],
+    ['Lihat dulu', 'query <span class="nw">hanya-baca</span> secara default'],
     ['Tanya dulu', 'target yang dilindungi'],
     ['Cek catatannya', '<code>komando audit check</code>'],
   ],
@@ -145,7 +145,7 @@ export const features = {
 
 export const agent = {
   title: 'Agen yang menjalankan komando dan bertanya dulu',
-  lede: 'Tekan ⌘J di Mac, atau buka tab Agent di iPhone, lalu jelaskan masalahnya. Agen menjalankan komando, menampilkan setiap perintah, dan bertanya sebelum mengubah apa pun, dengan Claude Opus 5.5 dan API key Anthropic milik Anda sendiri.',
+  lede: 'Di aplikasi Mac dan iPhone, yang sedang diuji: tekan ⌘J di Mac, atau buka tab Agent di iPhone, lalu jelaskan masalahnya. Agen menjalankan komando, menampilkan setiap perintah, dan bertanya sebelum mengubah apa pun, dengan Claude Opus 5.5 dan API key Anthropic milik Anda sendiri.',
   link: 'Lihat apa yang dilakukan aplikasinya',
 };
 
@@ -172,7 +172,7 @@ export const install = {
   ledeHtml: 'Satu baris menginstal rilis <a href="https://github.com/sgnd/komando/releases/tag/{release}" data-release>{release}</a>. Lalu jalankan <code>komando version</code> untuk memeriksanya. Datang dari v0.17? Baca dulu <a href="docs/shared/install/#update-to-v0180">Update ke v0.18.0</a>: pemindahan ke format store baru dimulai dengan dry run. Kode sumbernya ada di <a href="https://github.com/sgnd/komando">GitHub</a>.',
   unix: {
     title: 'macOS, Linux, dan Windows',
-    body: 'Buka terminal dan jalankan baris ini. Di Windows, komando berjalan lewat WSL: buka terminal WSL dan jalankan baris yang sama.',
+    body: 'Buka terminal dan jalankan baris ini. Di Windows, unduh komando_windows_amd64.zip (atau _arm64.zip) dari rilisnya dan simpan komando.exe di folder yang ada di PATH, atau jalankan baris ini di dalam WSL.',
     checkHtml: '<b>Periksa installer-nya dulu.</b> Unduh skripnya, baca, lalu jalankan. sha256-nya adalah',
     signed: 'Installer memastikan rilisnya ditandatangani dengan kunci proyek komando (pemeriksaan yang sama dengan <code>komando update</code>) dan tidak menginstal apa pun jika gagal.',
   },
