@@ -304,7 +304,7 @@ const MAX_ROWS = 8;
 // matches it says so and offers the feature guide. The status region tells a screen reader how many pages match.
 // Ctrl-/ (Cmd-/ on a Mac) puts the cursor in the field: a shortcut with a modifier, so dictated or stray text never
 // moves the focus (WCAG 2.1.4); the key hint in the field says which.
-function setupSearch(doc, win) {
+export function setupSearch(doc, win) {
   const form = doc.querySelector('[data-search]');
   if (!form) return;
   const input = form.querySelector('input');
@@ -331,7 +331,8 @@ function setupSearch(doc, win) {
     }));
   };
   const setActive = (n) => {
-    shown.forEach((i, k) => rows[i].setAttribute('aria-selected', String(k === n)));
+    // every row, not only the shown ones: a row hidden by the next key must not stay selected
+    rows.forEach((r) => r.setAttribute('aria-selected', String(n >= 0 && r === rows[shown[n]])));
     active = n;
     if (n >= 0) {
       const r = rows[shown[n]];
@@ -348,8 +349,9 @@ function setupSearch(doc, win) {
     if (!on) setActive(-1);
   };
   const render = () => {
-    const q = input.value.trim();
-    const words = queryWords(q);
+    const words = queryWords(input.value.trim());
+    // a field with no word worth a search yet (one letter, blanks) keeps the open state: no "No page matches" on the first key
+    const q = words.length ? input.value.trim() : '';
     const hits = rankPages(q, pages);
     shown = hits.slice(0, MAX_ROWS);
     rows.forEach((r, i) => {
@@ -377,7 +379,8 @@ function setupSearch(doc, win) {
       setActive((active + step + shown.length) % shown.length);
     } else if (e.key === 'Escape') {
       if (!pop.hidden) { e.preventDefault(); open(false); } else if (input.value) { e.preventDefault(); input.value = ''; }
-    } else if (e.key === 'Tab') open(false);
+    } else if (e.key === 'Tab' && !(none[0] && !none[0].hidden && !pop.hidden && !e.shiftKey)) open(false);
+    // with no match, Tab moves on to the list's own link to the feature guide; the list closes when the focus leaves it
   });
   form.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -396,6 +399,8 @@ function setupSearch(doc, win) {
   const mac = /Mac|iPhone|iPad/.test(win.navigator.platform || win.navigator.userAgent);
   const kbd = form.querySelector('kbd');
   if (kbd) kbd.textContent = mac ? '⌘ /' : 'Ctrl /';
+  // a touch screen has no keyboard shortcut to show
+  if (kbd && win.matchMedia && win.matchMedia('(hover: none) and (pointer: coarse)').matches) kbd.hidden = true;
   doc.addEventListener('keydown', (e) => {
     if (e.key !== '/' || !(mac ? e.metaKey : e.ctrlKey) || e.altKey || e.shiftKey) return;
     e.preventDefault();
@@ -409,15 +414,23 @@ function setupToc(doc, win) {
   const links = [...doc.querySelectorAll('.g-toc a[href^="#"]')];
   if (!links.length) return;
   const heads = links.map((a) => doc.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
+  // a contents link the reader chose stays marked until the reader scrolls on (a short section's heading would
+  // otherwise be passed by the next one's)
+  let chosen = -1;
   const mark = () => {
     const line = win.innerHeight * 0.2;
     let n = 0;
     heads.forEach((h, i) => { if (h.getBoundingClientRect().top <= line) n = i; });
+    if (chosen >= 0) n = chosen;
     links.forEach((a, i) => { if (i === n) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
   };
   // on every scroll, once a frame: a jump (End, a link) passes headings without ever crossing a watched line
   let queued = false;
   win.addEventListener('scroll', () => { if (queued) return; queued = true; win.requestAnimationFrame(() => { queued = false; mark(); }); }, { passive: true });
+  links.forEach((a, i) => a.addEventListener('click', () => { chosen = i; mark(); }));
+  const release = () => { chosen = -1; };
+  for (const type of ['wheel', 'touchmove']) win.addEventListener(type, release, { passive: true });
+  win.addEventListener('keydown', (e) => { if (/^(Arrow(Up|Down)|Page(Up|Down)|Home|End| )$/.test(e.key)) release(); });
   mark();
 }
 

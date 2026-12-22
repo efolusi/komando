@@ -93,3 +93,20 @@ test('every docs page loads the docs stylesheet after the site\'s and the site s
     assert.match(page, /<nav class="g-crumbs"/, p.url);
   }
 });
+
+test('a chosen contents link stays marked until the reader scrolls on, and the Docs header link marks every docs page', () => {
+  assert.match(JS, /links\.forEach\(\(a, i\) => a\.addEventListener\('click', \(\) => \{ chosen = i; mark\(\); \}\)\);/);
+  assert.match(JS, /for \(const type of \['wheel', 'touchmove'\]\) win\.addEventListener\(type, release, \{ passive: true \}\);/);
+  assert.match(JS, /if \(chosen >= 0\) n = chosen;/);
+  for (const p of docsPages('en').concat(docsPages('id'))) {
+    assert.match(read(join(p.url, 'index.html')), /<a href="[^"]*" data-nav="docs" aria-current="page">/, p.url);
+  }
+  // the shortcut hint is hidden on a touch screen
+  assert.match(JS, /matchMedia\('\(hover: none\) and \(pointer: coarse\)'\)\.matches\) kbd\.hidden = true;/);
+});
+
+test('the docs say what the error codes page lists without "example" or "contoh"', () => {
+  for (const f of ['docs/cli/error-codes/index.html', 'id/docs/cli/error-codes/index.html', 'docs/cli/output/index.html', 'id/docs/cli/output/index.html', 'docs/index.html', 'id/docs/index.html']) {
+    assert.doesNotMatch(read(f), /example message|contoh pesan/i, f);
+  }
+});

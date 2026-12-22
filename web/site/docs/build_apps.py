@@ -509,7 +509,7 @@ def head(title, description, path, lang):
 <!-- built by docs/build_apps.py from docs/src/; edit the source, not this file -->
 </head>
 <body>
-{shell("header", root, lang, switch)}
+{shell("header", root, lang, switch, "docs")}
 """
 
 

@@ -941,10 +941,8 @@ func alternates(path string, hasTwin bool) string {
 // head starts a docs page; path is the page's own path under the site, such as "docs/" or "docs/install/"; hasTwin says
 // whether the page exists in both languages (the docs home always does)
 func head(title, description, path string, l *lang, hasTwin bool) string {
-	root, current := rootOf(path, l), ""
-	if path == "docs/" {
-		current = "docs"
-	}
+	// every docs page marks the header's Docs link as the current one
+	root, current := rootOf(path, l), "docs"
 	description = html.UnescapeString(tagRe.ReplaceAllString(inline(description, "", nil, l), ""))
 	switchTo := switchHref(path, l, hasTwin)
 	return fmt.Sprintf(`<!doctype html>
