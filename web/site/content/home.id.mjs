@@ -83,7 +83,6 @@ export const common = {
   play: 'Putar gerakan',
   ready: 'Tersedia sekarang',
   soon: 'Segera hadir',
-  sample: 'Harga contoh, belum final',
 };
 
 export const drawings = {
@@ -209,9 +208,9 @@ export const plans = {
   plans: [
     { name: 'Gratis', price: '$0', per: '', note: 'Baris perintah hari ini, aplikasinya saat dirilis.', ready: true,
       points: ['Setiap jenis target', 'Brankas, persetujuan, log audit', 'Skill agen untuk agen AI Anda'], action: 'Unduh', page: 'download/' },
-    { name: 'Pro', pop: true, price: '$9', per: 'per bulan, contoh', note: 'Untuk satu orang di beberapa perangkat.', ready: false,
+    { name: 'Pro', pop: true, price: '$9', per: 'per bulan', note: 'Untuk satu orang di beberapa perangkat.', ready: false,
       points: ['Semua yang ada di Gratis', 'Sinkronisasi antarperangkat', 'Setujui dari ponsel, asisten AI'], action: 'Lihat Pro', page: 'pricing/' },
-    { name: 'Tim', price: '$15', per: 'per pengguna per bulan, contoh', note: 'Untuk tim yang berbagi server.', ready: false,
+    { name: 'Tim', price: '$15', per: 'per pengguna per bulan', note: 'Untuk tim yang berbagi server.', ready: false,
       points: ['Semua yang ada di Pro', 'Brankas bersama dengan peran', 'Persetujuan tim, kit pemulihan'], action: 'Lihat Tim', page: 'pricing/' },
   ],
   compare: 'Bandingkan semua paket',
