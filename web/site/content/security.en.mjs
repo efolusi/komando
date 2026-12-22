@@ -1,10 +1,10 @@
-// The English copy of the security page (design round 4). Every claim is from sgnd/komando at the release the home
-// page names: docs/features/safety.md, security-standards.md, README.md and SECURITY.md (file and line in the README of
-// this site, "Where the facts come from"). The Indonesian twin is security.id.mjs.
+// The English copy of the security page, word for word the approved design of round 4 (2026-12-22), except the fourth
+// check: the design's "A key press never allows" is false on Windows (docs/features/settings.md:125 at the release), so
+// the sentence says what holds everywhere and names Touch ID for the Mac only. The Indonesian twin is security.id.mjs.
 
 export const meta = {
-  title: 'Security · Komando',
-  description: 'How komando lets an AI agent help without holding the keys: a sealed vault, post-quantum SSH, signed releases, a chained audit log, and the limits in plain words.',
+  title: 'Security · komando',
+  description: 'How komando lets an AI agent help without holding the keys: a sealed vault, post-quantum SSH, signed updates, a chained audit log, and the limits in plain words.',
 };
 
 export const hero = {
@@ -14,9 +14,9 @@ export const hero = {
 };
 
 export const facts = [
-  ['key', 'Sealed vault', 'Passwords and keys are sealed with AES-256-GCM, with the key in your OS keychain. Only names are ever shown.'],
-  ['shield-check', 'Post-quantum SSH', 'SSH asks first for the hybrid key exchange <code>mlkem768x25519-sha256</code>. If a server\'s host key changes, komando does not connect.'],
-  ['badge-check', 'Signed releases', 'Every release signs its <code>checksums.txt</code> with Ed25519, and the installer checks the signature before it installs.'],
+  ['key', 'Sealed vault', 'Passwords, keys and tokens are sealed with AES-256-GCM. The key lives in your OS keychain. Only names are ever shown.'],
+  ['shield-check', 'Post-quantum SSH', 'SSH prefers the hybrid key exchange <code>mlkem768x25519-sha256</code>. If a server\'s host key changes, komando will not connect.'],
+  ['badge-check', 'Signed updates', 'Every release signs its <code>checksums.txt</code> with Ed25519, and the installer checks the signature.'],
   ['eye-off', 'Nothing about you is sent', 'No usage statistics, no crash reports. At most once a day it asks GitHub for the newest release tag, and you can turn that off.'],
   ['file-text', 'A chained audit log', 'Each record carries the hash of the one before. <code>komando audit check</code> finds a record that was edited, added or removed.'],
   ['code', 'Open source', 'The command line is AGPL-3.0. Every safety check can be read, tested and built from source.'],
@@ -26,10 +26,10 @@ export const checks = {
   title: 'Four checks before anything changes',
   lede: 'They apply to you, your scripts and your agent, each in its own way.',
   items: [
-    ['It reads unless you say otherwise', 'Database queries, Redis commands and Kubernetes commands only read until you add `--write`. `--dry-run` shows what would run and changes nothing.'],
-    ['Dangerous commands stop', 'Rules stop `rm -rf /var/lib`, `reboot` or `DROP DATABASE` before they run. At your terminal you type the name of what goes; a script adds `--allow-dangerous`.'],
-    ['Protected targets ask first', 'A change on a protected server, connection or VPN needs a yes. A script that has none stops with exit 6.'],
-    ['A person allows it once', 'An agent\'s `--yes` opens komando\'s window on your screen with the whole command. On a Mac, Allow once counts only after Touch ID, an Apple Watch or your login password.'],
+    ['It reads unless you say otherwise', 'Database queries and cache commands only read until you add --write. --dry-run changes nothing.'],
+    ['Dangerous commands stop', 'rm -rf /, reboot or DROP TABLE wait until a person allows them, and you type the name of what goes.'],
+    ['Protected targets ask first', 'Any change on a protected server or connection needs a yes. One protected target stops the whole command before anything runs.'],
+    ['A person allows it once', 'An agent\'s --yes opens komando\'s window on your screen. You click Allow once, then on a Mac confirm with Touch ID.'],
   ],
 };
 
@@ -39,8 +39,8 @@ export const limits = {
   items: [
     'The vault is not sealed against other programs that run as your user, your agent\'s shell included.',
     'Hiding a value in what a server sends back is a best effort: a value sent in another form can slip through.',
-    'The guard stops mistakes and prompt injection. It does not stop a program that deliberately hides what it is, and it is not a sandbox.',
-    'The dangerous-command rules read a command as text. A line written so that no rule reads it is not stopped.',
+    'The agent guard checks the commands an agent runs. It is not a sandbox.',
+    'A match on text can miss a path built from variables; the approval window still shows the command whole.',
   ],
   report: { title: 'Found a flaw?', body: 'Report it privately, as SECURITY.md describes. Please do not open a public issue.', action: 'Read SECURITY.md' },
 };

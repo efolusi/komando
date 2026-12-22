@@ -1,9 +1,10 @@
-// The English copy of the download page (design round 4). The install line, the Windows zip and the first steps are the
-// command line's README at the release the home page names. The Indonesian twin is download.id.mjs.
+// The English copy of the download page, word for word the approved design of round 4 (2026-12-22). The install line,
+// the Windows zip and the first steps are the command line's README at the release the home page names. The Indonesian
+// twin is download.id.mjs.
 
 export const meta = {
-  title: 'Download · Komando',
-  description: 'Install the komando command line in one line on macOS and Linux, or from the release zip on Windows. The apps for Mac, iPhone and iPad are coming soon.',
+  title: 'Download · komando',
+  description: 'Install the komando command line in one line on macOS and Linux, or from the release zip on Windows. The apps are coming soon.',
 };
 
 export const hero = {
@@ -15,24 +16,21 @@ export const hero = {
 export const unix = {
   title: 'macOS and Linux',
   body: 'Open a terminal and paste:',
-  label: 'Install command for macOS and Linux',
-  checkHtml: 'Then check it: <code>komando version</code>',
+  checkHtml: 'Then check it: <span class="mono ink">komando version</span>',
 };
 
 export const windows = {
   title: 'Windows',
-  bodyHtml: 'Download <code>komando_windows_amd64.zip</code> (or <code>_arm64.zip</code>) from Releases and put <code>komando.exe</code> in a folder on your <code>PATH</code>. Or run the line above inside WSL.',
+  bodyHtml: 'Download <span class="mono ink">komando_windows_amd64.zip</span> from Releases and put komando.exe in a folder on your PATH.',
   action: 'Open Releases',
 };
-
-export const releaseLabel = 'Release';
 
 export const steps = {
   title: 'Your first three steps',
   items: [
-    ['Add a server', 'Run <code>komando host ssh add</code>. It asks one question per line and shows the command it made.'],
-    ['Test it', 'Run <code>komando test web1</code> to see that komando can reach it and log in.'],
-    ['Give it to your agent', 'Run <code>komando agent skill install</code>, restart the agent and ask in your own words.'],
+    ['Add a server', 'Run <span class="mono ink">komando host ssh add</span>. It asks one question per line and shows the command it made.'],
+    ['Test it', 'Run <span class="mono ink">komando test web1</span> to see that komando can reach it and log in.'],
+    ['Give it to your agent', 'Run <span class="mono ink">komando agent skill install</span>, restart the agent and ask in your own words.'],
   ],
 };
 
@@ -44,5 +42,5 @@ export const apps = {
     ['smartphone', 'iPhone and iPad', 'Reach a server on the go and approve your agent\'s request.'],
     ['monitor', 'Windows and Linux', 'Desktop apps for the other two systems the command line runs on.'],
   ],
-  watchHtml: 'To hear when an app ships, watch the <a href="https://github.com/sgnd/komando/releases">releases on GitHub</a>.',
+  watchHtml: 'To hear when an app ships, watch the repository\'s releases on GitHub.',
 };

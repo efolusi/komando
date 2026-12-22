@@ -256,7 +256,7 @@ test('the trail is as deep as the page: a landing 2, a page 3, and the first ite
       if (parts[1] === 'shared') {
         const home = pages.find((x) => x.rel === (p.id ? 'id/docs/index.html' : 'docs/index.html'));
         assert.equal(resolve(dirname(p.path), file), dirname(home.path), `${p.rel}: Shared by all links the docs home`);
-        assert.ok(home.html.includes(`<section class="g-group" id="${frag}">`), `${p.rel}: the anchor #${frag} is not on the docs home`);
+        assert.ok(home.html.includes(` id="${frag}"`), `${p.rel}: the anchor #${frag} is not on the docs home`);
       } else {
         assert.equal(resolve(dirname(p.path), file), join(SITE, p.id ? 'id' : '', 'docs', parts[1]), `${p.rel}: the second item is not the platform's landing`);
       }

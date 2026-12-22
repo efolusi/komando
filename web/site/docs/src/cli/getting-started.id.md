@@ -4,7 +4,7 @@ komando adalah satu program yang dijalankan di terminal. Di halaman ini Anda men
 
 ## 1. Instal komando
 
-Salin baris instal dari [Instal komando](site:index.html#install) di halaman utama, lalu tempel ke terminal (di macOS, aplikasi **Terminal**). Untuk Windows dan cara instal lain, baca [Instal, update, hapus](install.md).
+Salin baris instal dari [Instal komando dalam satu baris](site:download/) di halaman unduhan, lalu tempel ke terminal (di macOS, aplikasi **Terminal**). Untuk Windows dan cara instal lain, baca [Instal, update, hapus](install.md).
 
 Lalu periksa bahwa komando berjalan:
 

@@ -1,213 +1,256 @@
-// Render the site's pages with Meridian's marketing components, to static HTML, in English and Indonesian: the home
-// page, the pricing, security, compare and download pages (pages.mjs), the not-found page and the page shell.
+// Render the site's pages to static HTML, in English and Indonesian: the home page, the docs home, the pricing, security,
+// compare and download pages (pages.mjs), the not-found page and the page shell.
 //
 //   cd web/site && pnpm install && node build.mjs
 //
-// Writes index.html, 404.html, <page>/index.html and the same under id/, the shell partials _shell/{en,id}/{head,header,footer}.html
-// that docs/build_apps.py and scripts/docsgen read, and copies Meridian's CSS, fonts and plain browser scripts (browser/theme-init.js, theme.js and
-// marketing.js) from the pinned package into assets/meridian/. Every output is
-// committed, so serving the site needs no build step. Decision: brainOS 05-Knowledge/.../komando/2026-11-20-site-on-meridian-decision.md.
-// The look is design round 4, approved by the owner on 2026-12-22.
+// Writes index.html, 404.html, docs/index.html, <page>/index.html and the same under id/, the shell partials
+// _shell/{en,id}/{head,header,footer}.html that docs/build_apps.py and scripts/docsgen read, and copies Meridian's CSS,
+// fonts and plain browser scripts (browser/theme-init.js, theme.js and marketing.js) from the pinned package into
+// assets/meridian/. Every output is committed, so serving the site needs no build step.
+// The look is design round 4, approved by the owner on 2026-12-22, built 1:1: the markup is the design's, class for class,
+// and assets/site.css its CSS on Meridian's tokens.
 
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
-import { Hero } from '@efolusi/meridian/marketing/Hero.js';
-import { Section, SectionHead } from '@efolusi/meridian/marketing/Section.js';
-import { FeatureCard } from '@efolusi/meridian/marketing/FeatureCard.js';
-import { Stage } from '@efolusi/meridian/marketing/Stage.js';
-import { Tag } from '@efolusi/meridian/display/Tag.js';
-import { Badge } from '@efolusi/meridian/display/Badge.js';
-import { Card } from '@efolusi/meridian/display/Card.js';
-import { Timeline } from '@efolusi/meridian/display/Timeline.js';
-import { Terminal } from '@efolusi/meridian/code/Terminal.js';
 import * as en from './content/home.en.mjs';
 import * as id from './content/home.id.mjs';
+import * as docsEn from './content/docs.en.mjs';
+import * as docsId from './content/docs.id.mjs';
 import { renderDrafts } from './content/drafts/render.mjs';
-import { BASE, HERE, art, btn, copyLine, footer, frag, h, header, headShared, icon, logo, raw, render, renderPage } from './parts.mjs';
-import { PAGES, suiteArt } from './pages.mjs';
+import { BASE, GITHUB, HERE, INSTALL, art, esc, footer, header, headShared, href, icon, inline, logo, renderPage } from './parts.mjs';
+import { PAGES, copyButton } from './pages.mjs';
 
 export { header, footer };
 const LANGS = { en, id };
 
-/** The picture on the hero's stage: the drawing, the agent's message, komando's window, the targets and the record. */
+/** The hero's stage: the drawing, the agent's message, komando's window, the targets, the Pause button and the record. */
 function stage(c) {
   const s = c.hero;
   const w = s.window;
-  const targets = s.chips.map(([name, kind], i) => h(Tag, { key: name, className: `site-target site-target--${i + 1}${kind === 'protected' ? ' site-target--protected' : ''}` },
-    kind === 'protected' ? icon('shield-check', 14) : null, h('b', null, name), kind));
-  return frag(h('div', { className: 'site-stage' },
-    h(Stage, { art: raw('div', art('hero'), { className: 'site-world site-flow' }), role: 'img', 'aria-label': s.stageLabel, id: 'world' },
-      h(Card, { className: 'site-bubble' },
-        h('p', { className: 'site-bubble__who' }, h('span', null, icon('message-square', 14)), s.bubble.author),
-        h('p', { className: 'site-bubble__text' }, s.bubble.text),
-        h('code', null, s.command)),
-      h('div', { className: 'site-window' },
-        h('div', { className: 'site-window__bar' }, h('i', null, h('b'), h('b'), h('b')), h('span', null, w.panel)),
-        h('div', { className: 'site-window__in' },
-          h('p', { className: 'site-window__title' }, h('span', null, icon('shield-check', 18)), w.title),
-          h('p', { className: 'site-window__meta' }, w.askedBy, h('br'), w.status),
-          h('code', null, s.command),
-          h('div', { className: 'site-window__buttons' },
-            h('span', { className: 'site-window__deny' }, w.deny),
-            h('span', { className: 'site-window__allow' }, icon('fingerprint', 16), w.allow)))),
-      ...targets,
-      h('p', { className: 'site-audit' }, h('span', null, icon('file-text', 14)), s.audit)),
-    h('button', { type: 'button', className: 'ef-btn ef-btn--secondary ef-btn--md site-pause', 'aria-pressed': 'false', 'data-pause': 'world', 'data-label-pause': c.common.pause, 'data-label-play': c.common.play },
-      icon('pause', 16), h('span', null, c.common.pause))),
-    // the same labels under the drawing where it is too small to carry them (the stage's label already says them)
-    h('ul', { className: 'site-stage__key', 'aria-hidden': 'true' },
-      s.chips.map(([name, kind]) => h('li', { key: name }, h(Tag, { className: `site-target${kind === 'protected' ? ' site-target--protected' : ''}` },
-        kind === 'protected' ? icon('shield-check', 14) : null, h('b', null, name), kind))),
-      h('li', null, h('p', { className: 'site-audit' }, h('span', null, icon('file-text', 14)), s.audit))));
+  const chip = ([name, kind], i) => kind === 'protected'
+    ? `<div class="tchip prot right tc${i + 1}">${icon('shield-check', 14)}<b>${name}</b>${kind}</div>`
+    : `<div class="tchip${i === 4 ? ' left' : ''} tc${i + 1}"><b>${name}</b>${kind}</div>`;
+  return `<div class="stage" data-stage>
+      <div class="world flow" id="world">${art('hero', c.drawings.hero)}</div>
+      <div class="bubble"><div class="who"><span>${icon('message-square', 14)}</span>${esc(s.bubble.author)}</div><p>${esc(s.bubble.text)}</p><code>${esc(s.command)}</code></div>
+      <div class="win" role="img" aria-label="${esc(w.label)}"><div class="bar"><i><b></b><b></b><b></b></i><span>${esc(w.panel)}</span></div><div class="in"><p class="wt"><span>${icon('shield-check', 18)}</span>${esc(w.title)}</p><div class="f">${esc(w.askedBy)}<br>${esc(w.status)}</div><code>${esc(s.command)}</code><div class="bt"><span class="deny">${esc(w.deny)}</span><span class="allow"><span class="fp">${icon('fingerprint', 16)}${icon('circle-check', 16, 'fp-ok')}</span>${esc(w.allow)}<span class="ptr">${icon('pointer', 20)}</span></span></div></div></div>
+      ${s.chips.map(chip).join('\n      ')}
+      <button class="pause" type="button" aria-pressed="false" aria-controls="world" data-label-pause="${esc(c.common.pause)}" data-label-play="${esc(c.common.play)}">${icon('pause', 16, 'i-pause')}${icon('play', 16, 'i-play')}<span>${esc(c.common.pause)}</span></button>
+      <div class="audit"><span>${icon('file-text', 14)}</span>${esc(s.audit)}</div>
+    </div>
+    <ul class="stage-key" aria-label="${esc(s.chipsLabel)}">${s.chips.map(([name, kind]) => `<li class="tchip${kind === 'protected' ? ' prot' : ''}">${kind === 'protected' ? icon('shield-check', 14) : ''}<b>${name}</b>${kind}</li>`).join('')}<li class="audit">${'<span>' + icon('file-text', 14) + '</span>'}${esc(s.audit)}</li></ul>`;
 }
 
-/** A section heading: Meridian's SectionHead with the title's id, so the section can name itself by it. */
-const head = (id, title, lede, props = {}) => h(SectionHead, { title: h('span', { id: `${id}-h` }, title), lede, ...props });
+/** The session terminal: komando's real answers in the order the command line gives them; site.js types it once in view. */
+function sessionTerm(c) {
+  const ss = c.session;
+  const p = '<span class="p">$ </span>';
+  const json = `<span class="m">{ "ok": false,
+  "error": { "code": <span class="k">"PROTECTED_TARGET"</span>,
+    "message": "this changes protected server: web1",
+    "hint": "check with --dry-run, ask the user; once they agree, run it again with --yes (komando then asks them in a window on their screen)" } }</span>`;
+  return `<div class="term"><div class="tb"><div class="dots"><b></b><b></b><b></b></div><div class="tab">${icon('terminal', 14)}${esc(ss.tab)}</div>${copyButton(c, 'cpy', 'session-cmd', 'komando host ssh exec web1 --yes -- systemctl restart nginx', icon('copy', 14), true)}</div>
+<pre id="session-cmd" data-type><span class="ln">${p}<span class="cmd">komando host ssh exec web1 -o json -- systemctl restart nginx</span></span>
+<span class="ln out">${json}</span>
+<span class="ln">${p}<span class="cmd">echo $?</span></span>
+<span class="ln out"><span class="p">6</span></span>
+<span class="ln div" data-step="2"><i></i>${icon('message-square', 14)}${esc(ss.asks)}<i></i></span><span class="ln">${p}<span class="cmd">komando host ssh exec web1 --yes -- systemctl restart nginx</span></span>
+<span class="ln div" data-step="3"><i></i>${icon('fingerprint', 14)}${esc(ss.screen)}<i></i></span><span class="ln" data-step="4">${p}<span class="cmd">komando host ssh exec web1 -- systemctl is-active nginx</span></span>
+<span class="ln out"><span class="ok">active</span></span></pre></div>`;
+}
 
 function homeBody(c, root) {
-  const r = c.release;
-  const home = h(Hero, {
-    id: 'hero', className: 'site-hero', align: 'center', 'aria-labelledby': 'hero-h', 'data-enter': '',
-    title: h('span', { id: 'hero-h' }, c.hero.title),
-    sub: c.hero.sub,
-    actions: frag(btn('primary', 'download/', c.hero.primary, 'download', 'xl'), btn('secondary', '#session', c.hero.secondary, 'terminal', 'xl')),
-    proof: copyLine('cmd-hero', 'curl --proto \'=https\' --tlsv1.2 -fsSL https://raw.githubusercontent.com/sgnd/komando/main/install.sh | sh', c, c.hero.installLabel),
-  }, stage(c),
-  h('ul', { className: 'site-facts' }, c.hero.facts.map(([i, text]) => h('li', { key: i }, icon(i, 16), text))));
-
-  const works = h(Section, { id: 'works', className: 'site-works', 'aria-label': c.works.title, ruled: true },
-    h('p', { className: 'site-works__title' }, c.works.title),
-    raw('div', c.works.logos.map(([n, label]) => logo(n, label, 28)).join(''), { className: 'site-logos' }),
-    h('p', { className: 'site-small site-works__more' }, c.works.more));
-
-  const oneCommand = h(Section, { id: 'one-command', 'aria-labelledby': 'one-command-h' },
-    h(SectionHead, { title: raw('span', c.oneCommand.titleHtml, { id: 'one-command-h' }), className: 'site-statement' },
-      raw('p', c.oneCommand.ledeHtml, { className: 'ef-section-head__lede' })),
-    h('ul', { className: 'site-swap', 'aria-label': c.oneCommand.swapLabel },
-      c.oneCommand.swap.map(([was, line]) => h('li', { key: was }, h('span', { className: 'site-swap__was' }, was), h('code', null, line)))),
-    h('div', { className: 'site-agents' },
-      raw('p', c.oneCommand.agentsHtml, { id: 'agents-l', className: 'site-small' }),
-      h('ul', { className: 'site-chips', 'aria-labelledby': 'agents-l' },
-        c.oneCommand.agents.map(([file, name]) => h('li', { key: file },
-          h(Tag, null, h('img', { src: `${root}assets/icons/${file}.svg`, alt: '', width: 16, height: 16, loading: 'lazy' }), name))))));
-
+  const to = (page) => href(page, root, c.meta.lang);
   const s = c.suite;
-  const product = h(Section, { id: 'product', 'aria-labelledby': 'product-h', ruled: true },
-    h('div', { className: 'site-split site-split--art' },
-      head('product', s.title, s.lede),
-      suiteArt(c)),
-    h('div', { className: 'site-suite' },
-      h(Card, { className: 'site-cli' },
-        h('div', { className: 'site-cli__top' }, h('span', { className: 'site-disc' }, icon('terminal', 22)), h(Badge, { variant: 'success' }, icon('circle-check', 12), c.common.ready)),
-        h('h3', null, s.cli.title), h('p', { className: 'site-muted' }, s.cli.body),
-        h(Terminal, { host: s.cli.host, lines: s.cli.lines.map((text) => ({ type: 'cmd', text })) }),
-        h('ul', { className: 'site-checks' }, s.cli.points.map((p) => h('li', { key: p }, icon('check', 18), raw('span', p)))),
-        h('div', { className: 'site-actions' }, btn('primary', 'download/', s.cli.primary, 'download'), btn('secondary', 'docs/', s.cli.secondary, 'book-open'))),
-      h('div', { className: 'site-suite__list' }, s.items.map(([i, title, body]) => h(FeatureCard, {
-        key: i, icon: i, title, body, className: 'site-coming', badge: h(Badge, { variant: 'soon', lang: c.meta.lang }),
-      })))));
-
   const ss = c.session;
-  const session = h(Section, { id: 'session', className: 'site-sunken', 'aria-labelledby': 'session-h' },
-    head('session', ss.title, ss.lede, { align: 'center' }),
-    h('div', { className: 'site-session' },
-      h(Terminal, { size: 'display', host: ss.host, maxHeight: 640, lines: ss.lines, className: 'site-session__term' }),
-      h(Timeline, { 'aria-label': ss.stepsLabel, className: 'site-steps', items: ss.steps.map(([i, title, description], n) => ({ id: i, icon: i, title, description, tone: n === 2 ? 'success' : 'neutral' })) })));
+  const p = c.plans;
+  const hero = `<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy" data-enter>
+      <h1 class="t-display">${esc(c.hero.title)}</h1>
+      <p class="t-lead">${esc(c.hero.sub)}</p>
+      <div class="actions"><a class="btn btn-primary" href="${to('download/')}">${icon('download', 18)}${esc(c.hero.primary)}</a><a class="btn btn-secondary" href="#session"><span class="lnk-ic">${icon('play', 18)}</span>${esc(c.hero.secondary)}</a></div>
+      <div class="install-line"><span class="p">$</span><span id="hero-install" data-copy-text="${esc(INSTALL)}">${esc(c.hero.installShort)}</span>${copyButton(c, 'ib', 'hero-install', INSTALL, icon('copy', 16), false)}</div>
+    </div>
+    ${stage(c)}
+    <div class="facts">${c.hero.factsHtml.map(([i, t]) => `<div>${icon(i, 16)}<span>${t}</span></div>`).join('')}</div>
+  </div>
+</section>`;
 
-  const callers = h(Section, { id: 'callers', 'aria-labelledby': 'callers-h' },
-    head('callers', c.callers.title, c.callers.lede),
-    h('div', { className: 'site-grid3' }, c.callers.cards.map((k) => h(FeatureCard, { key: k.icon, icon: k.icon, title: k.title, body: k.body, className: 'site-caller' },
-      h(Terminal, { host: k.host, lines: k.lines, live: k.lines.some((l) => l.type === 'question') })))));
+  const works = `<section class="works" aria-label="${esc(c.works.title)}">
+  <div class="wrap">
+    <p class="t-label">${esc(c.works.title)}</p>
+    <div class="logos">${c.works.logos.map((n) => logo(n, 28)).join('')}</div>
+    <p class="t-small more">${esc(c.works.more)}</p>
+  </div>
+</section>`;
 
-  const kinds = h(Section, { id: 'targets', 'aria-labelledby': 'targets-h', ruled: true },
-    head('targets', c.kinds.title, c.kinds.lede),
-    h('div', { className: 'site-split site-split--kinds' },
-      raw('div', art('reach', c.drawings.reach), { className: 'site-art site-flow' }),
-      h('ul', { className: 'site-kinds' }, c.kinds.rows.map(([i, name, logos, text]) => h('li', { key: i },
-        h('span', { className: 'site-kinds__icon' }, icon(i, 20)), h('b', null, name),
-        raw('span', `${logos.map((n) => logo(n, c.works.logos.find(([k]) => k === n)[1], 20)).join('')}<span>${text}</span>`, { className: 'site-kinds__list' }))))));
+  const product = `<section class="sec" id="product">
+  <div class="wrap">
+    <div class="grid mid"><div class="sec-head half" data-reveal><h2 class="t-h2">${esc(s.title)}</h2><p class="t-lead">${esc(s.lede)}</p></div><div class="illo flow suite-art" data-reveal>${art('suite', c.drawings.suite)}<span class="badge badge-soon art-soon" aria-hidden="true">${esc(c.common.soon)}</span></div></div>
+    <div class="grid sec-body">
+      <article class="card cli-card">
+        <div class="row-sb"><div class="disc">${icon('terminal', 22)}</div><span class="badge badge-ready">${icon('circle-check', 12)}${esc(c.common.ready)}</span></div>
+        <div><h3 class="t-h3">${esc(s.cli.title)}</h3><p class="t-body mt8">${esc(s.cli.body)}</p></div>
+        <pre class="code">${s.cli.lines.map((l) => `<span class="copper">$ </span>${esc(l)}`).join('\n')}</pre>
+        <ul>${s.cli.points.map((t) => `<li>${icon('check', 18)}<span>${esc(t)}</span></li>`).join('')}</ul>
+        <div class="actions mt-auto"><a class="btn btn-primary" href="${to('download/')}">${icon('download', 18)}${esc(s.cli.primary)}</a><a class="btn btn-secondary" href="${to('docs/')}">${esc(s.cli.secondary)}</a></div>
+      </article>
+      <div class="suite-list">
+        ${s.items.map(([i, t, b]) => `<div class="card suite-item lift"><div class="disc">${icon(i, 22)}</div><div><h3 class="t-h4">${esc(t)}</h3><p>${esc(b)}</p></div><span class="badge badge-soon">${esc(c.common.soon)}</span></div>`).join('\n        ')}
+      </div>
+    </div>
+  </div>
+</section>`;
+
+  const session = `<section class="sec sunken" id="session">
+  <div class="wrap">
+    <div class="sec-head center" data-reveal><h2 class="t-h2">${esc(ss.title)}</h2><p class="t-lead">${esc(ss.lede)}</p></div>
+    <div class="grid sec-body">
+      ${sessionTerm(c)}
+      <ol class="rail" aria-label="${esc(ss.stepsLabel)}">
+        ${ss.steps.map(([i, t, b], n) => `<li class="step${n === 2 ? ' on' : ''}" data-step="${n + 1}"><div class="sd">${icon(i, 20)}</div><div><p class="t-label">${esc(ss.step)} ${n + 1}</p><h3 class="t-h4">${esc(t)}</h3><p class="t-small">${esc(b)}</p></div></li>`).join('\n        ')}
+      </ol>
+    </div>
+  </div>
+</section>`;
+
+  const callers = `<section class="sec" id="callers">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2 class="t-h2">${esc(c.callers.title)}</h2><p class="t-lead">${esc(c.callers.lede)}</p></div>
+    <div class="grid sec-body rows24">
+      ${c.callers.cards.map(([i, t, b, pre]) => `<article class="card caller lift"><div class="disc">${icon(i, 22)}</div><h3 class="t-h3">${esc(t)}</h3><p class="t-body">${esc(b)}</p><pre>${esc(pre)}</pre></article>`).join('\n      ')}
+    </div>
+  </div>
+</section>`;
+
+  const k = c.kinds;
+  const targets = `<section class="sec ruled" id="targets">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2 class="t-h2">${esc(k.title)}</h2><p class="t-lead">${esc(k.lede)}</p></div>
+    <div class="grid sec-body mid">
+      <div class="reach-art flow" data-reveal>${art('reach', c.drawings.reach)}</div>
+      <div class="kinds">
+        ${k.rows.map(([i, name, logos, text]) => `<div class="kind"><span class="ib">${icon(i, 20)}</span><b>${esc(name)}</b><span class="who-list">${logos.map((n) => logo(n, 20)).join('')}${esc(text)}</span></div>`).join('\n        ')}
+      </div>
+    </div>
+  </div>
+</section>`;
 
   const v = c.vault;
-  const rec = c.record;
-  const vault = h(Section, { id: 'vault', className: 'site-sunken', 'aria-labelledby': 'vault-h' },
-    h('div', { className: 'site-zig' },
-      h('div', { className: 'site-zig__copy' }, head('vault', v.title, v.lede),
-        h('ul', { className: 'site-points' }, v.points.map(([i, text, warn]) => h('li', { key: i, className: warn ? 'site-points--warn' : undefined }, h('span', null, icon(i, 16)), text)))),
-      h(Card, { className: 'site-zig__art' }, raw('div', art('safe', c.drawings.safe), { className: 'site-art' }), h('span', { className: 'site-tag site-tag--top' }, icon('eye-off', 16), v.chip))));
-  // the record is its own section, so each section has one heading; it sits on the same ground as the vault
-  const record = h(Section, { id: 'record', className: 'site-sunken site-sunken--next', 'aria-labelledby': 'record-h' },
-    h('div', { className: 'site-zig site-zig--flip' },
-      h(Card, { className: 'site-zig__art' }, raw('div', art('record', c.drawings.record), { className: 'site-art' }), h('span', { className: 'site-tag site-tag--bottom' }, icon('link', 16), rec.chip)),
-      h('div', { className: 'site-zig__copy' },
-        head('record', rec.title, rec.lede),
-        h(Terminal, { host: rec.host, lines: rec.lines }))));
+  const r = c.record;
+  const vault = `<section class="sec sunken" id="vault">
+  <div class="wrap">
+    <div class="grid zig">
+      <div class="zcopy" data-reveal><h2 class="t-h2">${esc(v.title)}</h2><p class="t-lead">${esc(v.lede)}</p>
+        <ul class="pts">${v.points.map(([i, t, warn]) => `<li${warn ? ' class="warn"' : ''}><span>${icon(i, 16)}</span>${esc(t)}</li>`).join('')}</ul></div>
+      <div class="zstage" data-reveal><div class="illo">${art('safe', c.drawings.safe)}</div><span class="chip chip-tr">${icon('eye-off', 16)}${esc(v.chip)}</span></div>
+      <div class="zstage first" data-reveal><div class="illo">${art('record', c.drawings.record)}</div><span class="chip chip-bl">${icon('link', 16)}${esc(r.chip)}</span></div>
+      <div class="zcopy" id="record" data-reveal><h2 class="t-h2">${esc(r.title)}</h2><p class="t-lead">${esc(r.lede)}</p>
+<pre class="code rec-code"><span class="copper">$ </span>komando audit check
+<span class="copper">AUDIT_TAMPERED  exit 1</span>
+<span class="muted">the audit log chain is broken at line …</span></pre></div>
+    </div>
+  </div>
+</section>`;
 
-  const p = c.plans;
-  const plans = h(Section, { id: 'plans', 'aria-labelledby': 'plans-h' },
-    head('plans', p.title, h('span', null, `${p.lede} `, h(Badge, { variant: 'outline' }, c.common.sample)), { align: 'center' }),
-    h('div', { className: 'site-grid3 site-plans' }, p.plans.map((plan) => h(Card, { key: plan.name, className: `site-plan${plan.ready ? '' : ' site-plan--soon'}${plan.pop ? ' site-plan--pop' : ''}` },
-      h('div', { className: 'site-plan__top' }, h('h3', null, plan.name), plan.ready ? h(Badge, { variant: 'success' }, c.common.ready) : h(Badge, { variant: 'soon', lang: c.meta.lang })),
-      h('p', { className: 'site-price' }, plan.price, plan.per ? h('small', null, plan.per) : null),
-      h('p', { className: 'site-small' }, plan.note),
-      h('ul', { className: 'site-checks site-checks--small' }, plan.points.map((t) => h('li', { key: t }, icon('check', 16), t))),
-      btn(plan.ready ? 'primary' : 'secondary', plan.page, plan.action, null, 'lg')))),
-    h('p', { className: 'site-center' }, h('a', { href: 'pricing/' }, p.compare)));
+  const plans = `<section class="sec" id="plans">
+  <div class="wrap">
+    <div class="sec-head center" data-reveal><h2 class="t-h2">${esc(p.title)}</h2><p class="t-lead">${esc(p.lede)} <span class="badge badge-sample">${esc(c.common.sample)}</span></p></div>
+    <div class="grid sec-body rows24">
+      ${p.plans.map((pl) => `<article class="card plan lift${pl.pop ? ' pop' : ''}"><div class="row-sb0"><h3 class="t-h3">${esc(pl.name)}</h3><span class="badge ${pl.ready ? 'badge-ready' : 'badge-soon'}">${esc(pl.ready ? c.common.ready : c.common.soon)}</span></div><div class="price">${esc(pl.price)}${pl.per ? `<small>${esc(pl.per)}</small>` : ''}</div><p class="t-small">${esc(pl.note)}</p><ul>${pl.points.map((t) => `<li>${icon('check', 16)}${esc(t)}</li>`).join('')}</ul><a class="btn ${pl.ready ? 'btn-primary' : 'btn-secondary'}" href="${to(pl.page)}">${esc(pl.action)}</a></article>`).join('\n      ')}
+    </div>
+    <p class="t-small center mt24"><a class="tap more-link" href="${to('pricing/')}">${esc(p.compare)}</a></p>
+  </div>
+</section>`;
 
-  const faq = h(Section, { id: 'faq', className: 'site-sunken', 'aria-labelledby': 'faq-h' },
-    h('div', { className: 'site-faq' },
-      head('faq', c.faq.title, c.faq.lede),
-      h('div', { className: 'site-faq__list' }, c.faq.items.map(([q, a], i) => h('details', { key: q, open: i === 0 ? true : undefined },
-        h('summary', null, q, h('span', { className: 'site-faq__mark' }, icon('chevron-down', 16))), raw('p', a))))));
+  const faq = `<section class="sec sunken" id="faq">
+  <div class="wrap grid">
+    <div class="faq-intro" data-reveal><h2 class="t-h2">${esc(c.faq.title)}</h2><p class="t-lead">${esc(c.faq.lede)}</p></div>
+    <div class="faq">
+      ${c.faq.items.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(q)}<span>${icon('chevron-down', 16)}</span></summary><div class="ans"><p class="t-body">${a}</p></div></details>`).join('\n      ')}
+    </div>
+  </div>
+</section>`;
 
-  const unixLine = `curl --proto '=https' --tlsv1.2 -fsSL https://<wbr>raw.githubusercontent.com/<wbr>sgnd/<wbr>komando/<wbr><span data-release>${r}</span>/<wbr>install.sh | <span class="nw">KOMANDO_VERSION=<span data-release>${r}</span></span> sh`;
-  const checkLines = `curl --proto '=https' --tlsv1.2 -fsSLO https://<wbr>raw.githubusercontent.com/<wbr>sgnd/<wbr>komando/<wbr><span data-release>${r}</span>/<wbr>install.sh\nshasum -a 256 install.sh\nless install.sh\nKOMANDO_VERSION=<span data-release>${r}</span> sh install.sh`;
-  const cmd = (cid, html, kind) => h('div', { className: 'site-cmd' },
-    raw('code', html, { id: cid }),
-    h('button', { className: `ef-btn ef-btn--${kind} ef-btn--md`, type: 'button', 'data-copy': cid, 'aria-describedby': `${cid}-status` }, c.install.copy));
-  const platforms = (list) => h('div', { className: 'site-platforms' }, list.map(([file, alt, wd]) =>
-    h('img', { key: file, src: `${root}assets/icons/${file}.svg`, alt, width: wd, height: 44, loading: 'lazy' })));
-  // the install card (approved 2026-12-03; stays)
-  const install = h(Section, { id: 'install', 'aria-labelledby': 'install-h', ruled: true },
-    h(SectionHead, { title: h('span', { id: 'install-h' }, c.install.title) },
-      raw('p', c.install.ledeHtml.replaceAll('{release}', r), { className: 'ef-section-head__lede' })),
-    h('div', { className: 'site-install' },
-      h('article', { className: 'site-card site-card--wide' },
-        platforms([['apple', 'Apple macOS', 44], ['linux-tux', 'Linux', 44], ['windows', 'Windows', 44]]),
-        h('h3', null, c.install.unix.title), h('p', null, c.install.unix.body),
-        cmd('cmd-unix', unixLine, 'primary'),
-        h('p', { className: 'site-cmd__status', id: 'cmd-unix-status', role: 'status' }),
-        h('div', { className: 'site-check' },
-          raw('p', `${c.install.unix.checkHtml} <code class="site-check__sha" data-install-sha>${c.installSha}</code>.`, { className: 'site-small' }),
-          raw('pre', `<code>${checkLines}</code>`, { className: 'site-check__code' }),
-          raw('p', c.install.unix.signed, { className: 'site-small site-muted' }))),
-      h('article', { className: 'site-card' },
-        platforms([['go', 'Go', 120]]),
-        h('h3', null, c.install.go.title), h('p', null, c.install.go.body),
-        cmd('cmd-go', 'go install github.com/<wbr>sgnd/<wbr>komando/<wbr>cmd/<wbr>komando@latest', 'secondary'),
-        h('p', { className: 'site-cmd__status', id: 'cmd-go-status', role: 'status' }))));
+  const closing = `<section class="sec" id="start">
+  <div class="wrap">
+    <div class="band" data-reveal>
+      <h2 class="t-h2">${esc(c.closing.title)}</h2>
+      <div class="rt"><div class="code"><span id="band-install">${esc(INSTALL)}</span>${copyButton(c, 'copy', 'band-install', INSTALL, icon('copy', 14), true)}</div>
+      <div class="actions"><a class="btn btn-primary" href="${to('download/')}">${icon('download', 18)}${esc(c.closing.primary)}</a><a class="btn btn-secondary" href="${to('docs/')}">${esc(c.closing.secondary)}</a></div></div>
+    </div>
+  </div>
+</section>`;
 
-  const closing = h(Section, { id: 'start', tone: 'band-dark', 'aria-labelledby': 'start-h' },
-    h('div', { className: 'site-closing' },
-      h('h2', { id: 'start-h', className: 'site-closing__title' }, c.closing.title),
-      h('div', { className: 'site-actions' }, btn('primary', 'download/', c.closing.primary, 'download'), btn('secondary', 'docs/', c.closing.secondary, 'book-open'))));
-
-  return render(h('main', { id: 'top', tabIndex: -1 }, home, works, oneCommand, product, session, callers, kinds, vault, record, plans, faq, install, closing));
+  return [hero, works, product, session, callers, targets, vault, plans, faq, closing].join('\n\n');
 }
 
 export function renderHome(c = en) {
-  return renderPage(c, { slug: '', title: c.meta.title, description: c.meta.description, ogDescription: c.meta.ogDescription, current: 'product', body: (root) => homeBody(c, root) });
+  return renderPage(c, { slug: '', page: 'home', title: c.meta.title, description: c.meta.description, ogDescription: c.meta.ogDescription, current: 'product', body: (root) => homeBody(c, root) });
+}
+
+/** The docs home of the design: the first five minutes, the agents card and the feature guide. */
+function docsBody(c, d, root) {
+  const to = (page) => href(page, root, c.meta.lang);
+  return `<section class="page-hero">
+  <div class="wrap"><div class="ph-grid" data-enter><div class="ph-copy">
+    <p class="t-label">${esc(d.hero.label)}</p>
+    <h1 class="t-display">${esc(d.hero.title)}</h1>
+    <p class="t-lead">${esc(d.hero.lede)}</p>
+    <form class="search" role="search" data-search data-no-match="${esc(d.hero.noMatch)}"><span class="nowrap s-ic">${icon('search', 20)}</span><input type="search" list="docs-pages" autocomplete="off" placeholder="${esc(d.hero.search)}" aria-label="${esc(d.hero.searchLabel)}"><kbd>/</kbd></form>
+    <datalist id="docs-pages">${docsPages(c.meta.lang).map(([t, u]) => `<option value="${esc(t)}" data-href="${root}${u}"></option>`).join('')}</datalist>
+  </div><div class="ph-art illo flow">${art('hero')}</div></div>
+  </div>
+</section>
+<section class="sec sec-top">
+  <div class="wrap grid rows24">
+    <div class="start"><h2 class="t-h2">${esc(d.start.title)}</h2>
+      <ol>
+        ${d.start.steps.map(([t, b, cmd], n) => `<li><span class="n">${n + 1}</span><div><h3 class="t-h4">${esc(t)}</h3><p class="t-small">${esc(b)}</p><code>${esc(cmd)}</code></div></li>`).join('\n        ')}
+      </ol></div>
+    <article class="card agent" id="agents"><div class="disc">${icon('message-square', 22)}</div><h2 class="t-h3">${esc(d.agents.title)}</h2><p class="t-body">${esc(d.agents.body)}</p><a class="btn btn-secondary" href="${to(d.agents.page)}">${esc(d.agents.action)}</a></article>
+  </div>
+</section>
+<section class="sec sunken" id="guides">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2 class="t-h2">${esc(d.guides.title)}</h2><p class="t-lead">${esc(d.guides.lede)}</p></div>
+    <div class="grid sec-body rows24">
+      ${d.guides.topics.map(([i, t, b, page]) => `<a class="card topic" href="${to(page)}"><span class="disc">${icon(i, 22)}</span><h3 class="t-h4">${esc(t)}</h3><p class="t-small">${esc(b)}</p><span class="go">${esc(d.guides.open)} ${icon('arrow-right', 16)}</span></a>`).join('\n      ')}
+    </div>
+  </div>
+</section>`;
+}
+
+/** Every docs page of a language, as [its title without the trailing names, its address from the site's root]. */
+function docsPages(lang) {
+  const base = join(HERE, BASE[lang], 'docs');
+  const out = [];
+  for (const group of ['cli', 'shared', 'desktop', 'tablet', 'mobile']) {
+    const dir = join(base, group);
+    if (!existsSync(dir)) continue;
+    const pages = [['', join(dir, 'index.html')], ...readdirSync(dir).sort().filter((n) => existsSync(join(dir, n, 'index.html'))).map((n) => [`${n}/`, join(dir, n, 'index.html')])];
+    for (const [slug, file] of pages.filter(([, f]) => existsSync(f))) {
+      const t = /<title>([^<]+)<\/title>/.exec(readFileSync(file, 'utf8'))[1].split(' · ');
+      out.push([t.slice(0, -2).join(' · '), `${BASE[lang]}docs/${group}/${slug}`]);
+    }
+  }
+  return out;
+}
+
+export function renderDocsHome(c = en, d = docsEn) {
+  return renderPage(c, { slug: 'docs/', page: 'docs', title: d.meta.title, description: d.meta.description, current: 'docs', body: (root) => docsBody(c, d, root) });
 }
 
 /**
  * The not-found page (rows W43 and W68). It is Meridian's shared 404.html (MD110, guidelines/frameworks.md "A 404
  * page on a static site"), both languages in it as the shared file has them: the mark, the product name in the title and
- * the home links are the things changed. The page's own language comes first (h1), the other second (h2). One language
- * alone is not used: Meridian's grid is two columns from 880 px, so a single section sits off centre (found in W68).
- * Cloudflare serves it for any unknown address, at any depth, and takes the nearest 404.html up the path, so /id/... gets
- * id/404.html. Every address in it is therefore from the site's root. It holds two stylesheets (styles.css and, since Meridian 2.8.0, not-found.css), no script, no <style>
- * and no style attribute, and follows the system's light or dark (a saved theme needs the theme script).
+ * the home links are the things changed. The page's own language comes first (h1), the other second (h2). Cloudflare
+ * serves it for any unknown address, at any depth, and takes the nearest 404.html up the path, so /id/... gets
+ * id/404.html. Every address in it is therefore from the site's root. It holds two stylesheets (styles.css and
+ * not-found.css), no script, no <style> and no style attribute, and follows the system's light or dark.
  */
 export function renderNotFound(c = en) {
   const lang = c.meta.lang;
@@ -248,7 +291,7 @@ ${sections}
 }
 
 export function renderShell(c = en, legalOn) {
-  return { head: headShared('{{root}}'), header: header(c, '{{root}}', false, '{{switch}}'), footer: footer(c, '{{root}}', false, '{{switch}}', legalOn) };
+  return { head: headShared('{{root}}'), header: header(c, '{{root}}'), footer: footer(c, '{{root}}', '{{switch}}', legalOn) };
 }
 
 function copyMeridian() {
@@ -256,7 +299,7 @@ function copyMeridian() {
   const out = join(HERE, 'assets', 'meridian');
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
-  for (const f of ['styles.css', 'components.css', 'landing.css', 'not-found.css', 'tokens']) cpSync(join(pkg, f), join(out, f), { recursive: true });
+  for (const f of ['styles.css', 'components.css', 'not-found.css', 'tokens']) cpSync(join(pkg, f), join(out, f), { recursive: true });
   cpSync(join(pkg, 'assets', 'fonts'), join(out, 'assets', 'fonts'), { recursive: true });
   mkdirSync(join(out, 'browser'));
   for (const f of ['theme-init.js', 'theme.js', 'marketing.js']) cpSync(join(pkg, 'browser', f), join(out, 'browser', f));
@@ -273,14 +316,16 @@ const write = (rel, html) => {
 
 function main() {
   const version = copyMeridian();
+  const DOCS = { en: docsEn, id: docsId };
   for (const [lang, c] of Object.entries(LANGS)) {
     write(`${BASE[lang]}index.html`, renderHome(c));
     write(`${BASE[lang]}404.html`, renderNotFound(c));
+    write(`${BASE[lang]}docs/index.html`, renderDocsHome(c, DOCS[lang]));
     for (const [slug, renderOne] of Object.entries(PAGES)) write(`${BASE[lang]}${slug}/index.html`, renderOne(lang));
     for (const [name, html] of Object.entries(renderShell(c))) write(join('_shell', lang, `${name}.html`), `${html}\n`);
   }
   const drafts = renderDrafts();
-  console.log(`build.mjs: ${drafts} draft pages (switched off) written to content/drafts/out/, the home, ${Object.keys(PAGES).join(', ')} and not-found pages in en and id, and _shell/{en,id}/ written with @efolusi/meridian ${version}`);
+  console.log(`build.mjs: ${drafts} draft pages (switched off) written to content/drafts/out/, the home, docs home, ${Object.keys(PAGES).join(', ')} and not-found pages in en and id, and _shell/{en,id}/ written with @efolusi/meridian ${version}`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();

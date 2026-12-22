@@ -1,11 +1,8 @@
-// The pricing, security, compare and download pages of design round 4, in English and Indonesian, on Meridian's parts.
-// Each page's words are content/<page>.<lang>.mjs; the shell and the shared words (common) are content/home.<lang>.mjs.
+// The pricing, security, compare and download pages of design round 4, in English and Indonesian, built 1:1 to the
+// approved design: its markup, class for class (assets/site.css styles it). Each page's words are
+// content/<page>.<lang>.mjs; the shell and the shared words (common) are content/home.<lang>.mjs.
 // build.mjs writes each to <page>/index.html and id/<page>/index.html.
 
-import { Section, SectionHead } from '@efolusi/meridian/marketing/Section.js';
-import { FeatureCard } from '@efolusi/meridian/marketing/FeatureCard.js';
-import { Badge } from '@efolusi/meridian/display/Badge.js';
-import { Card } from '@efolusi/meridian/display/Card.js';
 import * as homeEn from './content/home.en.mjs';
 import * as homeId from './content/home.id.mjs';
 import * as pricingEn from './content/pricing.en.mjs';
@@ -16,132 +13,172 @@ import * as compareEn from './content/compare.en.mjs';
 import * as compareId from './content/compare.id.mjs';
 import * as downloadEn from './content/download.en.mjs';
 import * as downloadId from './content/download.id.mjs';
-import { BASE, MARK_PATH, art, btn, copyLine, h, icon, raw, render, renderPage } from './parts.mjs';
+import { GITHUB, INSTALL, art, esc, href, icon, inline, mark, renderPage } from './parts.mjs';
 
 const HOME = { en: homeEn, id: homeId };
-const soon = (c) => h(Badge, { variant: 'soon', lang: c.meta.lang });
-// `code` in a plain string becomes <code>
-const inline = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/`([^`]+)`/g, '<code>$1</code>');
 
-/** The suite drawing: the command line drawn solid works today; the apps, the phone and the sync server are drawn dashed
- * and carry the soon badge on the drawing itself (its sentence for screen readers says the same). */
-export const suiteArt = (c) => h('div', { className: 'site-figure' },
-  raw('div', art('suite', c.drawings.suite), { className: 'site-art site-flow' }),
-  h('span', { className: 'site-figure__soon', 'aria-hidden': 'true' }, h(Badge, { variant: 'soon', lang: c.meta.lang })));
-
-/** The first block of a page: its name, its title (the page's h1), its lede, an extra part, and its drawing. */
-function pageHero(c, p, drawing, extra = null) {
-  return h(Section, { id: 'hero', className: 'site-page-hero', 'aria-labelledby': 'hero-h' },
-    h('div', { className: 'site-page-hero__grid', 'data-enter': '' },
-      h('div', { className: 'site-zig__copy' },
-        h(SectionHead, { as: 'h1', eyebrow: p.hero.label, title: h('span', { id: 'hero-h' }, p.hero.title), lede: p.hero.lede }),
-        extra),
-      drawing === 'suite' ? suiteArt(c) : raw('div', art(drawing, c.drawings[drawing]), { className: 'site-art site-flow' })));
+/**
+ * A Copy button of the design (kind: the class it has there, ib for the hero's icon button). site.js copies the text of
+ * data-copy-text, or of the element named by data-copy, cross-fades the copy icon to a check, says "Copied" and tells the
+ * page's status region; under a blocked clipboard it selects the command instead.
+ */
+export function copyButton(c, kind, target, text, glyph, label) {
+  const cls = kind === 'ib' ? '' : ` class="${kind}"`;
+  const name = label ? '' : ` aria-label="${esc(c.common.copyInstall)}"`;
+  const words = label ? `<span class="cl">${esc(c.common.copy)}</span>` : '';
+  const size = /width="(\d+)"/.exec(glyph)[1];
+  return `<button type="button"${cls}${name} data-copy-text="${esc(text)}" data-label-copy="${esc(c.common.copy)}" data-label-copied="${esc(c.common.copied)}" data-status-copied="${esc(c.common.copiedStatus)}" data-status-blocked="${esc(c.common.blockedStatus)}" data-copy="${target}"><span class="ci">${glyph}${icon('check', Number(size), 'ci-ok')}</span>${words}</button>`;
 }
 
-const head = (id, title, lede, props = {}) => h(SectionHead, { title: h('span', { id: `${id}-h` }, title), lede, ...props });
-const main = (...sections) => render(h('main', { id: 'top', tabIndex: -1 }, ...sections));
-
-// a link to another page of the site, from this page (to), or an outside address or an anchor as it is
-const link = (to, href) => (/^(https?:|#)/.test(href) ? href : to(href));
+/** The first block of an inner page: its name, its title (the page's h1), its lede, an extra part, and its drawing. */
+function pageHero(p, drawing, label, extra = '') {
+  return `<section class="page-hero">
+  <div class="wrap"><div class="ph-grid" data-enter><div class="ph-copy">
+    <p class="t-label">${esc(p.hero.label)}</p>
+    <h1 class="t-display">${esc(p.hero.title)}</h1>
+    <p class="t-lead">${esc(p.hero.lede)}</p>${extra}
+  </div><div class="ph-art illo flow">${art(drawing, label)}${drawing === 'suite' ? `<span class="badge badge-soon art-soon" aria-hidden="true">${esc(p.soon)}</span>` : ''}</div></div>
+  </div>
+</section>`;
+}
 
 function pricing(c, p, to) {
-  const cell = (v, i) => {
-    const props = { key: i, 'data-h': p.table.head[i + 1], className: v === 'no' ? 'site-muted' : undefined };
-    // one span per cell, so on a phone the column name and the value are the row's two parts
-    return h('td', props, h('span', null, ...(v === 'yes' ? [icon('check', 16), ` ${p.table.yes}`] : v === 'no' ? [p.table.no] : [soon(c)])));
-  };
-  return main(
-    pageHero(c, p, 'suite', h('div', { className: 'site-note' }, icon('info', 18), raw('p', p.hero.noteHtml))),
-    h(Section, { id: 'plans', 'aria-label': p.hero.label },
-      h('div', { className: 'site-plans4' }, p.plans.map((plan) => h(Card, { key: plan.name, className: `site-plan${plan.pop ? ' site-plan--pop' : ''}` },
-        h('div', { className: 'site-plan__top' }, h('h2', null, plan.name),
-          plan.ready === true ? h(Badge, { variant: 'success' }, c.common.ready) : plan.ready === false ? soon(c) : null),
-        h('p', { className: /\d/.test(plan.price) ? 'site-price' : 'site-price site-price--words' }, plan.price),
-        h('p', { className: 'site-small' }, plan.per),
-        btn(plan.ready ? 'primary' : 'secondary', link(to, plan.href), plan.action, plan.icon, 'lg'),
-        h('ul', { className: 'site-checks site-checks--small' },
-          plan.points.map((t) => h('li', { key: t }, icon('check', 16), t)),
-          (plan.soon ?? []).map((t) => h('li', { key: t }, icon('check', 16), h('span', null, `${t} `, soon(c))))))))),
-    h(Section, { id: 'compare', className: 'site-sunken', 'aria-labelledby': 'compare-h' },
-      head('compare', p.table.title, p.table.lede),
-      h('div', { className: 'ef-table-wrap site-table' }, h('table', { className: 'ef-table' },
-        h('caption', { className: 'site-sr' }, p.table.caption),
-        h('thead', null, h('tr', null, p.table.head.map((t) => h('th', { key: t, scope: 'col' }, t)))),
-        p.table.groups.map(([group, rows]) => h('tbody', { key: group },
-          h('tr', { className: 'site-table__group' }, h('th', { colSpan: 4, scope: 'colgroup' }, group)),
-          rows.map(([name, ...v]) => h('tr', { key: name }, h('th', { scope: 'row' }, name), v.map(cell)))))))),
-    h(Section, { id: 'notify', 'aria-labelledby': 'notify-h' },
-      head('notify', p.questions.title),
-      h('div', { className: 'site-qa' }, p.questions.items.map(([q, a]) => h('div', { key: q }, h('h3', null, q), h('p', { className: 'site-muted' }, a)))),
-      h('p', { className: 'site-center' }, btn('secondary', 'https://github.com/sgnd/komando/releases', p.questions.watch, 'github'))));
+  const cell = (v, head) => (v === 'yes' ? `<td class="yes" data-h="${esc(head)}">${esc(p.table.yes)}</td>`
+    : `<td data-h="${esc(head)}">${esc(v === 'no' ? p.table.no : c.common.soon)}</td>`);
+  return [
+    pageHero({ ...p, soon: c.common.soon }, 'suite', c.drawings.suite, `
+    <div class="note">${icon('info', 18)}<p class="t-small">${p.hero.noteHtml}</p></div>`),
+    `<section class="sec sec-top">
+  <div class="wrap">
+    <div class="grid plans">
+      ${p.plans.map((pl) => `<article class="card plan lift${pl.pop ? ' pop' : ''}"><div class="top"><h2 class="t-h3">${esc(pl.name)}</h2>${pl.ready === null ? '' : `<span class="badge ${pl.ready ? 'badge-ready' : 'badge-soon'}">${esc(pl.ready ? c.common.ready : c.common.soon)}</span>`}</div><div class="price${/\d/.test(pl.price) ? '' : ' words'}">${esc(pl.price)}</div><p class="per">${esc(pl.per)}</p><a class="btn ${pl.ready ? 'btn-primary' : 'btn-secondary'}" href="${to(pl.href)}">${pl.icon ? icon(pl.icon, 18) : ''}${esc(pl.action)}</a>
+        <ul>${pl.points.map((t) => `<li>${icon('check', 16)}<span>${esc(t)}</span></li>`).join('')}</ul></article>`).join('\n      ')}
+    </div>
+  </div>
+</section>`,
+    `<section class="sec sunken sec-top96" id="compare">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2 class="t-h2">${esc(p.table.title)}</h2><p class="t-lead">${esc(p.table.lede)}</p></div>
+    <div class="tablewrap sec-body">
+      <table class="table">
+        <caption class="sr-only">${esc(p.table.caption)}</caption>
+        <thead><tr>${p.table.head.map((t) => `<th scope="col">${esc(t)}</th>`).join('')}</tr></thead>
+        <tbody>
+          ${p.table.groups.map(([g, rows]) => `<tr class="grp"><th colspan="4" scope="colgroup">${esc(g)}</th></tr>
+          ${rows.map(([name, ...v]) => `<tr><th scope="row">${esc(name)}</th>${v.map((x, i) => cell(x, p.table.head[i + 1])).join('')}</tr>`).join('\n          ')}`).join('\n          ')}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>`,
+    `<section class="sec" id="notify">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2 class="t-h2">${esc(p.questions.title)}</h2></div>
+    <div class="qa sec-body">
+      ${p.questions.items.map(([q, a]) => `<div><h3 class="t-h4">${esc(q)}</h3><p class="t-body">${a}</p></div>`).join('\n      ')}
+    </div>
+  </div>
+</section>`,
+  ].join('\n');
 }
 
 function security(c, p) {
-  return main(
-    pageHero(c, p, 'safe'),
-    h(Section, { id: 'facts', 'aria-label': p.hero.label },
-      h('div', { className: 'site-grid3 site-grid3--flush' }, p.facts.map(([i, title, body]) => h(FeatureCard, { key: i, icon: i, title, as: 'h2', body: raw('span', body) })))),
-    h(Section, { id: 'checks', className: 'site-sunken', 'aria-labelledby': 'checks-h' },
-      head('checks', p.checks.title, p.checks.lede),
-      h('div', { className: 'site-split site-split--checks' },
-        h('ol', { className: 'site-layers' }, p.checks.items.map(([title, body], n) => h('li', { key: title },
-          h('span', { className: 'site-layers__n', 'aria-hidden': 'true' }, n + 1), h('div', null, h('h3', null, title), raw('p', inline(body), { className: 'site-muted' }))))),
-        raw('div', art('record', c.drawings.record), { className: 'site-art' }))),
-    h(Section, { id: 'limits', 'aria-labelledby': 'limits-h' },
-      head('limits', p.limits.title, p.limits.lede),
-      h('div', { className: 'site-split site-split--limits' },
-        h('ul', { className: 'site-limits' }, p.limits.items.map((t) => h('li', { key: t }, icon('triangle-alert', 20), t))),
-        h(FeatureCard, { icon: 'life-buoy', title: p.limits.report.title, body: p.limits.report.body, className: 'site-report' },
-          btn('secondary', 'https://github.com/sgnd/komando/blob/main/SECURITY.md', p.limits.report.action, 'file-text', 'md')))));
+  return [
+    pageHero(p, 'safe', c.drawings.safe),
+    `<section class="sec sec-top">
+  <div class="wrap grid rows24">
+    ${p.facts.map(([i, t, b]) => `<article class="card fact lift"><div class="disc">${icon(i, 22)}</div><h2 class="t-h3">${esc(t)}</h2><p class="t-body">${b}</p></article>`).join('\n    ')}
+  </div>
+</section>`,
+    `<section class="sec sunken" id="checks">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2 class="t-h2">${esc(p.checks.title)}</h2><p class="t-lead">${esc(p.checks.lede)}</p></div>
+    <div class="grid sec-body rows32">
+      <ol class="layers">
+        ${p.checks.items.map(([t, b], n) => `<li class="layer"><span class="num">${n + 1}</span><div><h3 class="t-h4">${esc(t)}</h3><p class="t-body">${esc(b)}</p></div></li>`).join('\n        ')}
+      </ol>
+      <div class="safe-art" data-reveal><div class="illo">${art('record', c.drawings.record)}</div></div>
+    </div>
+  </div>
+</section>`,
+    `<section class="sec" id="limits">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2 class="t-h2">${esc(p.limits.title)}</h2><p class="t-lead">${esc(p.limits.lede)}</p></div>
+    <div class="grid sec-body rows24">
+      <ul class="limits">
+        ${p.limits.items.map((t) => `<li>${icon('triangle-alert', 20)}<span>${esc(t)}</span></li>`).join('\n        ')}
+      </ul>
+      <article class="card report"><div class="disc">${icon('life-buoy', 22)}</div><h3 class="t-h3">${esc(p.limits.report.title)}</h3><p class="t-body">${esc(p.limits.report.body)}</p><a class="btn btn-secondary" href="${GITHUB}/blob/main/SECURITY.md">${esc(p.limits.report.action)}</a></article>
+    </div>
+  </div>
+</section>`,
+  ].join('\n');
 }
 
 function compare(c, p) {
-  const side = (s, mark, kind) => h(Card, { className: `site-versus site-versus--${kind}` },
-    h('div', { className: 'site-versus__head' }, mark, h('h2', null, s.title)),
-    h('ul', null, s.points.map((t) => h('li', { key: t }, icon(kind === 'with' ? 'check' : 'minus', 20), t))));
-  return main(
-    pageHero(c, p, 'reach'),
-    h(Section, { id: 'versus', 'aria-label': p.hero.label },
-      h('div', { className: 'site-versus-grid' },
-        side(p.versus.byHand, h('span', { className: 'site-disc site-disc--muted' }, icon('files', 22)), 'hand'),
-        side(p.versus.withKomando, raw('span', `<svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="${MARK_PATH}"/></svg>`, { className: 'site-disc' }), 'with'))),
-    h(Section, { id: 'jobs', className: 'site-sunken', 'aria-labelledby': 'jobs-h' },
-      head('jobs', p.jobs.title, p.jobs.lede),
-      h('div', { className: 'ef-table-wrap site-table site-table--jobs' }, h('table', { className: 'ef-table' },
-        h('caption', { className: 'site-sr' }, p.jobs.caption),
-        h('thead', null, h('tr', null, p.jobs.head.map((t) => h('th', { key: t, scope: 'col' }, t)))),
-        h('tbody', null, p.jobs.rows.map(([job, hand, ko]) => h('tr', { key: job }, h('th', { scope: 'row' }, job),
-          raw('td', `<span>${inline(hand)}</span>`, { 'data-h': p.jobs.head[1] }), raw('td', `<span>${inline(ko)}</span>`, { 'data-h': p.jobs.head[2] }))))))),
-    h(Section, { id: 'not-for', 'aria-labelledby': 'not-for-h' },
-      head('not-for', p.notFor.title, p.notFor.lede),
-      h('div', { className: 'site-grid3' }, p.notFor.items.map(([i, title, body]) => h(FeatureCard, { key: i, icon: i, title, body })))));
+  const side = (s, disc, kind, glyph) => `<article class="card versus ${kind}"><div class="head">${disc}<h2 class="t-h3">${esc(s.title)}</h2></div>
+      <ul>${s.points.map((t) => `<li>${icon(glyph, 20)}<span>${esc(t)}</span></li>`).join('')}</ul></article>`;
+  return [
+    pageHero(p, 'reach', c.drawings.reach),
+    `<section class="sec sec-top">
+  <div class="wrap grid rows24">
+    ${side(p.versus.byHand, `<div class="disc disc-muted">${icon('files', 22)}</div>`, 'by-hand', 'minus')}
+    ${side(p.versus.withKomando, `<div class="disc">${mark(22)}</div>`, 'with', 'check')}
+  </div>
+</section>`,
+    `<section class="sec sunken sec-top96" id="jobs">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2 class="t-h2">${esc(p.jobs.title)}</h2><p class="t-lead">${esc(p.jobs.lede)}</p></div>
+    <div class="jobs sec-body">
+      <table class="table">
+        <caption class="sr-only">${esc(p.jobs.caption)}</caption>
+        <thead><tr>${p.jobs.head.map((t) => `<th scope="col">${esc(t)}</th>`).join('')}</tr></thead>
+        <tbody>
+          ${p.jobs.rows.map(([job, hand, ko]) => `<tr><th scope="row">${esc(job)}</th><td data-h="${esc(p.jobs.head[1])}">${inline(hand)}</td><td data-h="${esc(p.jobs.head[2])}">${inline(ko)}</td></tr>`).join('\n          ')}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>`,
+    `<section class="sec" id="not-for">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2 class="t-h2">${esc(p.notFor.title)}</h2><p class="t-lead">${esc(p.notFor.lede)}</p></div>
+    <div class="grid sec-body rows24">
+      ${p.notFor.items.map(([i, t, b]) => `<article class="card notfor lift"><div class="disc">${icon(i, 22)}</div><h3 class="t-h3">${esc(t)}</h3><p class="t-body">${esc(b)}</p></article>`).join('\n      ')}
+    </div>
+  </div>
+</section>`,
+  ].join('\n');
 }
 
 function download(c, p) {
   const r = c.release;
-  return main(
-    pageHero(c, p, 'install'),
-    h(Section, { id: 'get', 'aria-label': p.hero.label },
-      h('div', { className: 'site-dl' },
-        h(Card, { className: 'site-dl__card' },
-          h('div', { className: 'site-dl__head' }, h('span', { className: 'site-disc' }, icon('terminal', 22)), h('h2', null, p.unix.title),
-            h(Badge, { variant: 'success', 'data-release': '' }, r)),
-          h('p', null, p.unix.body),
-          copyLine('cmd-dl', 'curl --proto \'=https\' --tlsv1.2 -fsSL https://raw.githubusercontent.com/sgnd/komando/main/install.sh | sh', c, p.unix.label),
-          raw('p', p.unix.checkHtml, { className: 'site-small' })),
-        h(Card, { className: 'site-dl__card' },
-          h('div', { className: 'site-dl__head' }, h('span', { className: 'site-disc' }, icon('monitor', 22)), h('h2', null, p.windows.title),
-            h(Badge, { variant: 'success', 'data-release': '' }, r)),
-          raw('p', p.windows.bodyHtml),
-          h('div', { className: 'site-actions' }, btn('primary', `https://github.com/sgnd/komando/releases/tag/${r}`, p.windows.action, 'download')))),
-      h('h2', { className: 'site-dl__steps-title', id: 'steps-h' }, p.steps.title),
-      h('ol', { className: 'site-steps3', 'aria-labelledby': 'steps-h' }, p.steps.items.map(([title, body], n) => h('li', { key: title },
-        h('span', { className: 'site-layers__n', 'aria-hidden': 'true' }, n + 1), h('h3', null, title), raw('p', body, { className: 'site-small' }))))),
-    h(Section, { id: 'apps', className: 'site-sunken', 'aria-labelledby': 'apps-h' },
-      head('apps', p.apps.title, p.apps.lede),
-      h('div', { className: 'site-grid3' }, p.apps.items.map(([i, title, body]) => h(FeatureCard, { key: i, icon: i, title, body, badge: soon(c) }))),
-      raw('p', p.apps.watchHtml, { className: 'site-small site-center' })));
+  return [
+    pageHero(p, 'install', c.drawings.install),
+    `<section class="sec sec-top">
+  <div class="wrap grid rows24">
+    <article class="card dl"><div class="head"><div><span class="disc">${icon('terminal', 22)}</span><h2 class="t-h3">${esc(p.unix.title)}</h2></div><span class="badge badge-ready" data-release>${r}</span></div>
+      <p class="t-body">${esc(p.unix.body)}</p>
+      <div class="code cmd"><span><span class="p">$ </span><span id="dl-install">${esc(INSTALL)}</span></span>${copyButton(c, 'copy', 'dl-install', INSTALL, icon('copy', 14), true)}</div>
+      <p class="check">${icon('circle-check', 16)}${p.unix.checkHtml}</p></article>
+    <article class="card dl"><div class="head"><div><span class="disc">${icon('monitor', 22)}</span><h2 class="t-h3">${esc(p.windows.title)}</h2></div><span class="badge badge-ready" data-release>${r}</span></div>
+      <p class="t-body">${p.windows.bodyHtml}</p>
+      <div class="actions mt-auto"><a class="btn btn-primary" href="${GITHUB}/releases/tag/${r}">${icon('download', 18)}${esc(p.windows.action)}</a></div></article>
+    <ol class="steps" aria-label="${esc(p.steps.title)}">
+      ${p.steps.items.map(([t, b], n) => `<li><span class="n">${n + 1}</span><h3 class="t-h4">${esc(t)}</h3><p class="t-small">${b}</p></li>`).join('\n      ')}
+    </ol>
+  </div>
+</section>`,
+    `<section class="sec sunken" id="apps">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2 class="t-h2">${esc(p.apps.title)}</h2><p class="t-lead">${esc(p.apps.lede)}</p></div>
+    <div class="grid sec-body rows24">
+      ${p.apps.items.map(([i, t, b]) => `<article class="card app lift"><div class="head"><span class="disc">${icon(i, 22)}</span><span class="badge badge-soon">${esc(c.common.soon)}</span></div><h3 class="t-h4">${esc(t)}</h3><p class="t-small">${esc(b)}</p></article>`).join('\n      ')}
+    </div>
+    <p class="t-small mt24">${p.apps.watchHtml}</p>
+  </div>
+</section>`,
+  ].join('\n');
 }
 
 const BUILD = {
@@ -155,5 +192,5 @@ const BUILD = {
 export const PAGES = Object.fromEntries(Object.entries(BUILD).map(([slug, b]) => [slug, (lang) => {
   const c = HOME[lang];
   const p = b[lang];
-  return renderPage(c, { slug: `${slug}/`, title: p.meta.title, description: p.meta.description, current: b.current, body: (root) => b.body(c, p, (page) => `${root}${BASE[lang]}${page}`) });
+  return renderPage(c, { slug: `${slug}/`, page: slug, title: p.meta.title, description: p.meta.description, current: b.current, body: (root) => b.body(c, p, (page) => href(page, root, lang)) });
 }]));

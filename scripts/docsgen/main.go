@@ -325,7 +325,7 @@ func groupLabel(l *lang, p *page) string {
 	return platformName(l, p.dir)
 }
 
-// writeLang builds the pages of one language, the CLI landing and the docs home. all is every English slug (a link to
+// writeLang builds the pages of one language and the CLI landing (the docs home is web/site/build.mjs's). all is every English slug (a link to
 // one that has no page in this language goes to the English page); twin is the slugs that have an Indonesian page. fixed
 // holds the English heading ids by slug while building Indonesian; it returns the heading ids of what it built.
 func writeLang(l *lang, pages []*page, all, twin map[string]bool, summary map[string]string, ref, out string, fixed map[string][]string) map[string][]string {
@@ -360,7 +360,7 @@ func writeLang(l *lang, pages []*page, all, twin map[string]bool, summary map[st
 		fmt.Fprintf(&b, `<main id="top" class="g-main" tabindex="-1"><div class="g-wrap g-grid">%s`, sidebar(l, pages, path, p.dir))
 		groupHome := rel(path, "docs/cli/") + ""
 		if p.dir == "shared" {
-			groupHome = rel(path, "docs/") + "#" + anchor(sharedName)
+			groupHome = rel(path, "docs/") + "#guides" // the feature guide of the docs home (web/site/build.mjs)
 		}
 		trail := []crumb{{l.ui("Docs"), rel(path, "docs/")}, {groupLabel(l, p), groupHome}, {p.title, ""}}
 		fmt.Fprintf(&b, `<article class="g-article">%s`, breadcrumb(l, trail))
@@ -376,7 +376,6 @@ func writeLang(l *lang, pages []*page, all, twin map[string]bool, summary map[st
 	}
 
 	writeCLIHome(l, pages, summary, ref, out)
-	writeDocsHome(l, pages, summary, out)
 	return ids
 }
 
@@ -454,35 +453,6 @@ func cards(l *lang, pages []*page, summary map[string]string, path string) strin
 		b.WriteString("</div></section>")
 	}
 	return b.String()
-}
-
-// writeDocsHome writes /docs/: the four platforms, then what every platform shares.
-func writeDocsHome(l *lang, pages []*page, summary map[string]string, out string) {
-	path := "docs/"
-	var b strings.Builder
-	b.WriteString(head(l.ui("Docs")+" · "+productName, l.ui("Docs for the komando command line and the Komando apps, by platform: CLI, Desktop, Tablet and Mobile."), path, l, true))
-	fmt.Fprintf(&b, `<main id="top" class="g-main" tabindex="-1"><div class="g-wrap g-grid">%s`, sidebar(l, pages, path, ""))
-	fmt.Fprintf(&b, `<article class="g-article g-article--index"><h1 class="ef-page-title">%s</h1><div class="g-body g-intro">`, esc(l.ui("Docs")))
-	fmt.Fprintf(&b, `<p>%s</p><p>%s</p></div>`, esc(l.ui("Pick the platform you use. Each one has its own pages; what all of them rely on is under Shared by all.")),
-		esc(l.ui("The command line is free and works today. The apps are built and in testing, with no download link and no date yet.")))
-	fmt.Fprintf(&b, `<section class="g-group" id="platforms"><h2>%s</h2><div class="g-cards">`, esc(l.ui("Platforms")))
-	for _, id := range nav.Platforms {
-		fmt.Fprintf(&b, `<a class="g-card" href="%s/"><span class="g-card__title">%s</span><span class="g-small g-muted">%s</span></a>`,
-			id, esc(platformName(l, id)), esc(l.ui(platformSummary[id])))
-	}
-	b.WriteString("</div></section>")
-	b.WriteString(cards(l, pagesOf(pages, "shared"), summary, path))
-	b.WriteString("</article></div></main>\n")
-	b.WriteString(foot(l, path, true))
-	write(filepath.Join(out, "index.html"), b.String())
-}
-
-// platformSummary is the one line under each platform on the docs home (English; Indonesian is in docs.id.json).
-var platformSummary = map[string]string{
-	"cli":     "The komando command line, on macOS, Linux and Windows.",
-	"desktop": "Komando for Mac. Windows and Linux apps are planned.",
-	"tablet":  "Komando on iPad. Android tablets are planned.",
-	"mobile":  "Komando on iPhone. Android phones are planned.",
 }
 
 // headingIDs lists the anchors of a page's headings. It is never nil, so a page without headings (the glossary) still
@@ -889,7 +859,7 @@ func (r *renderer) href(target string) string {
 	switch {
 	case file == "README.md":
 		return rel(from, "docs/cli/") + frag
-	case strings.HasPrefix(file, "site:"): // a page of this site, in this language: site:docs/desktop/ or site:index.html#install
+	case strings.HasPrefix(file, "site:"): // a page of this site, in this language: site:docs/desktop/ or site:download/
 		to := strings.TrimPrefix(file, "site:")
 		if strings.HasSuffix(to, "/") || to == "" {
 			return rel(from, to) + frag
