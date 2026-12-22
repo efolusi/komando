@@ -52,7 +52,6 @@ svg.i{flex-shrink:0;display:block}
 .badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font:600 12px/1 var(--font-sans);white-space:nowrap}
 .badge-soon{border:1px solid var(--accent);color:var(--accent-subtle-fg);background:var(--accent-subtle)}
 .badge-ready{color:var(--ok);background:var(--ok-bg)}
-.badge-sample{border:1px dashed var(--text-muted);color:var(--text-muted)}
 
 .site-header{position:relative;border-bottom:1px solid var(--border-default);background:var(--surface-page)}
 .site-header .wrap{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}

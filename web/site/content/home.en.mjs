@@ -85,7 +85,6 @@ export const common = {
   play: 'Play motion',
   ready: 'Available now',
   soon: 'Coming soon',
-  sample: 'Sample prices, not final',
 };
 
 // What each drawing shows, read out by a screen reader (one sentence each).
@@ -214,9 +213,9 @@ export const plans = {
   plans: [
     { name: 'Free', price: '$0', per: '', note: 'The command line today, the apps when they ship.', ready: true,
       points: ['Every target kind', 'Vault, approvals, audit log', 'Agent skill for your AI agent'], action: 'Download', page: 'download/' },
-    { name: 'Pro', pop: true, price: '$9', per: 'a month, sample', note: 'For one person on several devices.', ready: false,
+    { name: 'Pro', pop: true, price: '$9', per: 'a month', note: 'For one person on several devices.', ready: false,
       points: ['Everything in Free', 'Sync between your devices', 'Approve from your phone, AI assistant'], action: 'See Pro', page: 'pricing/' },
-    { name: 'Team', price: '$15', per: 'a user a month, sample', note: 'For teams that share servers.', ready: false,
+    { name: 'Team', price: '$15', per: 'a user a month', note: 'For teams that share servers.', ready: false,
       points: ['Everything in Pro', 'Shared vaults with roles', 'Team approvals, recovery kit'], action: 'See Team', page: 'pricing/' },
   ],
   compare: 'Compare every plan',
