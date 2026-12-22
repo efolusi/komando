@@ -108,6 +108,11 @@ test('pages are fetched ahead and the page change does not move under reduced mo
   const js = readFileSync(join(SITE, 'assets', 'site.js'), 'utf8');
   const css = readFileSync(join(SITE, 'assets', 'site.css'), 'utf8');
   assert.match(js, /s\.type = 'speculationrules';/);
+  // nothing is fetched ahead while the page loads, and a prerender starts only on a press, never for every link a
+  // phone shows
+  assert.match(js, /afterLoad\(win, \(\) => \{\n      const s = doc\.createElement\('script'\);/);
+  assert.match(js, /prerender: \[\{ where: \{ and: SAME_SITE_PAGE \}, eagerness: 'conservative' \}\]/);
+  assert.doesNotMatch(js, /prerender:[^\]]*'(moderate|eager|immediate)'/);
   assert.match(js, /l\.rel = 'prefetch';/);
   assert.match(css, /@media \(prefers-reduced-motion:reduce\)\{@view-transition\{navigation:none\}\}/);
   assert.match(readFileSync(join(out, '_headers'), 'utf8'), /script-src [^;]*'inline-speculation-rules'/);
