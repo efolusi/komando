@@ -17,7 +17,7 @@ test('the theme button sits in the footer, not in the header', () => {
 });
 
 test('the footer controls keep a visible focus ring: no outline is removed', () => {
-  assert.match(SITE_CSS, /\.site-footer button:focus-visible[^{]*\{outline:2px solid var\(--text-primary\);outline-offset:2px/);
+  assert.match(SITE_CSS, /\.site-footer button:focus-visible[^{]*\{outline:2px solid var\(--focus-ring-color\);outline-offset:2px/);
   const own = SITE_CSS.split('\n').filter((line) => /foot-theme|foot-lang/.test(line)).join('\n');
   assert.doesNotMatch(own, /outline\s*:\s*none/);
 });

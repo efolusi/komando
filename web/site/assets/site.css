@@ -17,9 +17,12 @@
   --illo-shade:#7a4e2b;--stage:#f4e9d2;
   --sec:128px;--head-gap:48px;--card-pad:32px;--gap:24px;
   --press:.98; /* the press scale of the motion spec (Meridian's --motion-press) */
+  /* an icon on the ink tile (a tile filled with --text-primary: the lit step, the protected chip): copper on the dark
+     tile of the light theme, the ink on the cream tile of the dark theme (it was copper on cream there, 1.61:1) */
+  --ink-tile-icon:var(--copper-fill);
 }
-@media (prefers-color-scheme:dark){:root:not(:where([data-theme="light"])){--cocoa:#2a1a12;--ok:#5fb86e;--ok-bg:#1c2b1f;--stage:#2a1d15;--brand-ink:#f3efe7}}
-:root[data-theme="dark"]{--cocoa:#2a1a12;--ok:#5fb86e;--ok-bg:#1c2b1f;--stage:#2a1d15;--brand-ink:#f3efe7}
+@media (prefers-color-scheme:dark){:root:not(:where([data-theme="light"])){--cocoa:#2a1a12;--ok:#5fb86e;--ok-bg:#1c2b1f;--stage:#2a1d15;--brand-ink:#f3efe7;--ink-tile-icon:var(--accent-contrast)}}
+:root[data-theme="dark"]{--cocoa:#2a1a12;--ok:#5fb86e;--ok-bg:#1c2b1f;--stage:#2a1d15;--brand-ink:#f3efe7;--ink-tile-icon:var(--accent-contrast)}
 
 /* ---------------------------------------------------------------- shell: header, footer, buttons, badges */
 
@@ -35,11 +38,14 @@ svg.i{flex-shrink:0;display:block}
 .btn svg{width:18px;height:18px}
 .btn-m{height:40px;padding:0 16px;border-radius:10px;font-size:var(--text-md)}
 .btn-m svg{width:16px;height:16px}
-.btn-primary{background:var(--accent);color:var(--accent-contrast);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 2px rgba(46,41,34,.12),0 6px 16px rgba(205,143,105,.32)}
+/* the primary button is flat: no glow and no shadow in any size or state (owner, after trying the live site) */
+.btn-primary{background:var(--accent);color:var(--accent-contrast);box-shadow:none}
 .btn-secondary{background:var(--surface-card);color:var(--text-primary);border-color:var(--border-strong)}
 .btn:not(:disabled):active{transform:scale(var(--press))}
-.btn:focus-visible,.site-header a:focus-visible,.site-footer a:focus-visible,.site-footer button:focus-visible,.pg a:focus-visible,.pg button:focus-visible,.pg summary:focus-visible{outline:2px solid var(--text-primary);outline-offset:2px;box-shadow:none}
-.btn-primary:focus-visible{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 2px rgba(46,41,34,.12),0 6px 16px rgba(205,143,105,.32)}
+/* keyboard focus: Meridian's focus colour as a 2 px ring, on :focus-visible only, on every element that can take focus
+   (never the browser's own blue); a mouse click draws no ring. No landmark takes focus on a click: main has no tabindex. */
+:focus-visible,.btn:focus-visible,.site-header a:focus-visible,.site-footer a:focus-visible,.site-footer button:focus-visible,.pg a:focus-visible,.pg button:focus-visible,.pg summary:focus-visible{outline:2px solid var(--focus-ring-color);outline-offset:2px}
+:focus:not(:focus-visible){outline:none}
 /* hover, pointer only (motion spec 7): a step darker and a 1 px lift, 120 ms */
 @media (hover:hover){
   .btn-primary:hover{filter:brightness(.96)}
@@ -220,18 +226,20 @@ h2+.t-lead{margin-top:16px}
   /* 3 command pulse: the dashed paths run 2.8 s a cycle, linear, three cycles, when the picture comes into view */
   .flow.run path[stroke-dasharray="5 6"]{animation:flow 2.8s linear 3}
   .flow.paused path{animation-play-state:paused}
-  @keyframes flow{to{stroke-dashoffset:-44}}
+  @keyframes flow{to{stroke-dashoffset:-48}} /* four 12 px dash periods a cycle */
 }
 @media (prefers-reduced-motion:reduce){
   [data-enter]>*{animation:fade 120ms linear both}
   @keyframes fade{from{opacity:0}}
 }
 
-/* 8 cards with a link: lift 2 px, shadow sm to md, the icon disc warms to copper, 200 ms; pointer only */
+/* 8 cards with a link: lift 2 px, shadow sm to md, the icon disc warms to copper, 200 ms; pointer only. On the copper
+   fill the icon's line turns to the ink (--accent-contrast, the text colour on copper): 9.4:1 in both themes, where the
+   light copper line of the dark theme was 1.25:1 */
 @media (hover:hover){
   a.card,.card.lift{transition:transform var(--dur-base) var(--ease-enter),box-shadow var(--dur-base) var(--ease-enter),border-color var(--dur-base)}
   a.card:hover,.card.lift:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:var(--border-strong)}
-  a.card:hover .disc,.card.lift:hover .disc{background:var(--copper-fill);color:var(--accent-subtle-fg)}
+  a.card:hover .disc,.card.lift:hover .disc{background:var(--copper-fill);color:var(--accent-contrast)}
 }
 @media (prefers-reduced-motion:reduce){a.card:hover,.card.lift:hover{transform:none}}
 
@@ -248,8 +256,26 @@ p.center{text-align:center}
 .ul{text-decoration:underline;text-underline-offset:3px}
 .half{grid-column:span 6}
 
+/* the drawings' lines (owner, after trying the live site: "the lines are not precise"): every line has a kind and each
+   kind one width in screen pixels, whatever the drawing's size (non-scaling stroke). Before, every width scaled with its
+   drawing, so one page showed edges from 1.4 to 2.45 px and the docs picture 0.8 px. Two sizes of drawing: the hero
+   stage on a wide screen (1104 px) keeps the approved weight, every other picture (at most 608 px) the finer set.
+   Kinds: edge (no class), k-fine (inner details), k-flow (the dashed command paths; a dash period divides the 48 px the
+   pulse moves a cycle), k-bar (lines on screens, links, checks). The padlock's shackle is a shape drawn as two strokes,
+   so it scales with its drawing; it stands on its box's top face. */
+:root{--k-edge:1.5px;--k-fine:1px;--k-flow:2px;--k-bar:2px;--k-dash:6px}
+@media (min-width:761px){.stage{--k-edge:2px;--k-fine:1.5px;--k-flow:3px;--k-bar:3px;--k-dash:8px}}
+svg.art{stroke-width:var(--k-edge)}
+svg.art *{vector-effect:non-scaling-stroke}
+svg.art .k-fine{stroke-width:var(--k-fine)}
+svg.art .k-flow{stroke-width:var(--k-flow);stroke-dasharray:var(--k-dash)}
+svg.art .k-bar{stroke-width:var(--k-bar)}
+svg.art .k-shackle,svg.art .k-shackle-in{vector-effect:none}
+svg.art .k-shackle{stroke-width:4.2}
+svg.art .k-shackle-in{stroke-width:2}
+
 /* the "Coming soon" parts of the suite drawing: dashed and faint, with the badge on the drawing (illustration check) */
-.illo .site-soon:not([stroke-dasharray]){stroke-dasharray:3 2.5;fill-opacity:.35;stroke:var(--text-muted)}
+.illo .site-soon:not([stroke-dasharray]){stroke-dasharray:3 3;fill-opacity:.35;stroke:var(--text-muted)}
 .illo .site-soon[stroke-dasharray]{opacity:.5}
 .suite-art,.ph-art{position:relative}
 .art-soon{position:absolute;right:2%;top:44%}
@@ -279,9 +305,14 @@ p.center{text-align:center}
 
 /* ---------------------------------------------------------------- FAQ (motion spec 10) */
 
-.pg-home .faq details{transition:border-color var(--dur-fast) var(--ease-enter),box-shadow var(--dur-base) var(--ease-enter)}
-.pg-home .faq summary span{transition:transform var(--dur-base) var(--ease-enter),background-color var(--dur-base),color var(--dur-base)}
+/* light and quick (owner, after trying the live site): the answer's height opens in 180 ms and closes in 150 ms, ease-out,
+   from site.js; its bottom space is inside the answer's text, so the answer goes down to 0 px and nothing jumps
+   when the height starts or ends; an open item
+   takes a stronger edge, no shadow; the chevron turns in the same 180 ms */
+.pg-home .faq details{transition:border-color var(--dur-fast) var(--ease-enter)}
+.pg-home .faq summary span{transition:transform 180ms var(--ease-enter),background-color var(--dur-fast),color var(--dur-fast)}
 .pg-home .faq .ans{overflow:hidden}
+.pg-home .faq .ans>p{padding-bottom:var(--space-6)}
 @media (hover:hover){.pg-home .faq details:not([open]):hover{border-color:var(--border-strong)}}
 
 /* ---------------------------------------------------------------- the hero stage: targets, the phone key, the motion */
@@ -352,14 +383,14 @@ p.center{text-align:center}
 @keyframes blink{50%{opacity:0}}
 .pg-home .term .ln.div.show{animation:fade 200ms linear both}
 .pg-home .rail::after{content:"";position:absolute;left:39px;top:48px;bottom:48px;width:2px;background:var(--copper-fill);transform:scaleY(var(--fill,0));transform-origin:top;transition:transform 250ms var(--ease-standard)}
-.pg-home .step{transition:background-color var(--dur-base) var(--ease-enter),box-shadow var(--dur-base) var(--ease-enter)}
+.pg-home .step{transition:background-color var(--dur-base) var(--ease-enter),box-shadow var(--dur-base) var(--ease-enter),transform var(--dur-fast) var(--ease-enter)}
 .pg-home .step .sd{transition:background-color var(--dur-base) var(--ease-enter),border-color var(--dur-base),color var(--dur-base)}
 @media (max-width:760px){.pg-home .rail::after{display:none}}
 @media (prefers-reduced-motion:reduce){.pg-home .rail::after{display:none}}
 @keyframes fade{from{opacity:0}}
 
 /* ---------------------------------------------------------------- docs search */
-.pg-docs .search:focus-within{outline:2px solid var(--text-primary);outline-offset:2px}
+.pg-docs .search:focus-within{outline:2px solid var(--focus-ring-color);outline-offset:2px}
 .pg-docs .search input{align-self:stretch}
 .pg-docs .search{transition:border-color var(--dur-fast),box-shadow var(--dur-base) var(--ease-enter)}
 
@@ -436,7 +467,7 @@ p.center{text-align:center}
 .pg-home .tchip b{font:600 12px/1 var(--font-mono);color:var(--text-primary)}
 .pg-home .tchip.prot{background:var(--text-primary);color:var(--border-strong)}
 .pg-home .tchip.prot b{color:var(--surface-page)}
-.pg-home .tchip.prot svg{color:var(--copper-fill)}
+.pg-home .tchip.prot svg{color:var(--ink-tile-icon)}
 .pg-home .audit{position:absolute;left:96px;top:504px;display:inline-flex;align-items:center;gap:12px;height:40px;padding:0 16px 0 8px;border-radius:12px;background:var(--surface-card);box-shadow:var(--shadow-md);font:500 var(--text-md)/1 var(--font-sans)}
 .pg-home .audit span{width:24px;height:24px;border-radius:8px;background:var(--ok-bg);color:var(--ok);display:flex;align-items:center;justify-content:center}
 .pg-home .facts{display:flex;justify-content:center;flex-wrap:wrap;gap:16px 32px;margin-top:32px}
@@ -473,11 +504,26 @@ p.center{text-align:center}
 .pg-home .term .div svg{color:var(--accent)}
 .pg-home .rail{grid-column:span 5;display:flex;flex-direction:column;gap:8px;position:relative}
 .pg-home .rail:before{content:"";position:absolute;left:39px;top:48px;bottom:48px;width:2px;background:var(--border-strong)}
-.pg-home .step{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:16px;border-radius:18px}
+/* the rail and its copper fill (::before, ::after) lie behind the steps: each step is a layer above them, so the line
+   runs behind the icon boxes, never over them */
+.pg-home .rail{isolation:isolate}
+.pg-home .rail:before,.pg-home .rail:after{z-index:0}
+.pg-home .step{z-index:1;position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:16px;border-radius:18px}
 .pg-home .step.on{background:var(--surface-card);box-shadow:var(--shadow-md)}
 .pg-home .step .sd{width:48px;height:48px;border-radius:14px;border:1px solid var(--border-strong);background:var(--surface-card);color:var(--text-link);display:flex;align-items:center;justify-content:center}
-.pg-home .step.on .sd{background:var(--text-primary);border-color:var(--text-primary);color:var(--copper-fill)}
+.pg-home .step.on .sd{background:var(--text-primary);border-color:var(--text-primary);color:var(--ink-tile-icon)}
 .pg-home .step .t-h4{margin:4px 0}
+/* each step is a button (owner, after trying the live site): the title is the button and its box covers the whole step,
+   so a click anywhere on the step, Enter or Space jumps the session to that step and stops the typing */
+.pg-home .step-go{all:unset;cursor:pointer;color:inherit;font:inherit}
+.pg-home .step-go::after{content:"";position:absolute;inset:0;border-radius:18px}
+.pg-home .step-go:focus-visible{outline:none}
+.pg-home .step-go:focus-visible::after{outline:2px solid var(--focus-ring-color);outline-offset:2px}
+@media (hover:hover){
+  .pg-home .step:not(.on):has(.step-go:hover){background:var(--surface-card)}
+  .pg-home .step:has(.step-go:hover) .sd{border-color:var(--text-muted)}
+}
+@media (prefers-reduced-motion:no-preference){.pg-home .step:has(.step-go:active){transform:scale(var(--press))}}
 .pg-home .caller{grid-column:span 4;display:flex;flex-direction:column;gap:16px}
 .pg-home .caller pre{margin-top:auto;padding:16px;border-radius:14px;background:var(--surface-code);color:var(--text-code);font:13px/1.6 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere}
 .pg-home .reach-art{grid-column:span 6;align-self:center}
@@ -511,13 +557,16 @@ p.center{text-align:center}
 .pg-home .plan .btn{margin-top:auto;width:100%}
 .pg-home .plan.pop{border-color:var(--accent);box-shadow:var(--shadow-md)}
 .pg-home .faq-intro{grid-column:span 4}
-.pg-home .faq{grid-column:span 8;display:flex;flex-direction:column;gap:8px}
+.pg-home .faq{grid-column:span 8;display:flex;flex-direction:column;gap:var(--space-4)}
 .pg-home .faq details{background:var(--surface-card);border:1px solid var(--border-default);border-radius:var(--radius-md);padding:0 24px}
-.pg-home .faq details[open]{border-color:var(--border-strong);box-shadow:var(--shadow-md);padding-bottom:24px}
+.pg-home .faq details[open]{border-color:var(--border-strong)}
 .pg-home .faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;font:600 var(--text-lg)/1.4 var(--font-sans);cursor:pointer}
 .pg-home .faq summary::-webkit-details-marker{display:none}
 .pg-home .faq summary span{width:32px;height:32px;border-radius:50%;background:var(--surface-sunken);color:var(--text-secondary);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .pg-home .faq details[open] summary span{background:var(--text-primary);color:var(--surface-page);transform:rotate(180deg)}
+/* while it closes the item already looks closed: the chevron turns back at the start, not at the end */
+.pg-home .faq details.closing{border-color:var(--border-default)}
+.pg-home .faq details.closing summary span{background:var(--surface-sunken);color:var(--text-secondary);transform:none}
 .pg-home .band{background:var(--cocoa);color:var(--cocoa-on);border-radius:var(--radius-xl);padding:64px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center}
 .pg-home .band .t-h2{color:var(--cocoa-on);grid-column:span 6}
 .pg-home .band .rt{grid-column:8 / span 5;display:flex;flex-direction:column;gap:16px}
@@ -558,7 +607,7 @@ p.center{text-align:center}
   .pg-home .zstage .chip{display:none}
   .pg-home .zig .zstage.first{order:2}
   .pg-home .faq details{padding:0 16px}
-  .pg-home .faq details[open]{padding-bottom:16px}
+  .pg-home .faq .ans>p{padding-bottom:var(--space-4)}
   .pg-home .band{padding:24px;grid-template-columns:minmax(0,1fr);row-gap:24px}
   .pg-home .band .t-h2,.pg-home .band .rt{grid-column:1}
   .pg-home .band .actions .btn{width:100%}
@@ -613,7 +662,13 @@ p.center{text-align:center}
 .pg-security .limits{grid-column:span 8}
 .pg-security .limits li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;font-size:var(--text-lg);line-height:1.5;color:var(--text-secondary);padding-block:12px;border-bottom:1px solid var(--border-default)}
 .pg-security .limits li svg{color:var(--accent-subtle-fg);margin-top:3px}
+/* the first row has a rule on top, as the layers list above has, so the list visibly starts on the line where the
+   "Found a flaw?" card starts (owner, after trying the live site: the card looked lower than the list) */
+.pg-security .limits li:first-child{border-top:1px solid var(--border-default)}
 .pg-security .report{grid-column:span 4;display:flex;flex-direction:column;gap:16px;align-self:start}
+/* the disc beside the title, as the compare and download cards have it: the card's first line sits level with the
+   list's first row and the card ends near where the list ends */
+.pg-security .report .head{display:flex;align-items:center;gap:16px}
 @media (max-width:760px){
   .pg-security .safe-art{height:248px}
   .pg-security .safe-art .illo{inset:16px}

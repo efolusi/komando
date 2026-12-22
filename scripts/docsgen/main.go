@@ -357,7 +357,7 @@ func writeLang(l *lang, pages []*page, all, twin map[string]bool, summary map[st
 		}
 		var b strings.Builder
 		b.WriteString(head(p.title+" · "+groupLabel(l, p)+" · "+l.ui("Docs")+" · "+productName, p.lead, path, l, l.code == "id" || twin[p.slug]))
-		fmt.Fprintf(&b, `<main id="top" class="g-main" tabindex="-1"><div class="g-wrap g-grid">%s`, sidebar(l, pages, path, p.dir))
+		fmt.Fprintf(&b, `<main id="top" class="g-main"><div class="g-wrap g-grid">%s`, sidebar(l, pages, path, p.dir))
 		groupHome := rel(path, "docs/cli/") + ""
 		if p.dir == "shared" {
 			groupHome = rel(path, "docs/") + "#guides" // the feature guide of the docs home (web/site/build.mjs)
@@ -395,7 +395,7 @@ func writeCLIHome(l *lang, pages []*page, summary map[string]string, ref, out st
 	path := "docs/cli/"
 	var b strings.Builder
 	b.WriteString(head(l.ui("CLI")+" · "+l.ui("Docs")+" · "+productName, l.ui("How to use the komando command line, one page per feature."), path, l, true))
-	fmt.Fprintf(&b, `<main id="top" class="g-main" tabindex="-1"><div class="g-wrap g-grid">%s`, sidebar(l, pages, path, "cli"))
+	fmt.Fprintf(&b, `<main id="top" class="g-main"><div class="g-wrap g-grid">%s`, sidebar(l, pages, path, "cli"))
 	fmt.Fprintf(&b, `<article class="g-article g-article--index">%s<h1 class="ef-page-title">%s</h1><div class="g-body g-intro">`,
 		breadcrumb(l, []crumb{{l.ui("Docs"), rel(path, "docs/")}, {l.ui("CLI"), ""}}), esc(l.ui("CLI")))
 	start, agent := "Getting started", ""

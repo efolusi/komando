@@ -60,9 +60,13 @@ export function logo(name, size = 28) {
   return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" role="img" aria-label="${esc(title)}"><path fill="currentColor" d="${d}"/></svg>`;
 }
 
-/** A drawing of art/, with one sentence that says what it shows, or hidden when the words beside it say it all. */
+/**
+ * A drawing of art/, with one sentence that says what it shows, or hidden when the words beside it say it all. Its lines
+ * carry a kind (k-fine, k-flow, k-bar, k-shackle; an edge has none) and site.css gives each kind one width in screen
+ * pixels, so a line is as wide on a small page picture as on the hero stage.
+ */
 export const art = (name, label) => readFileSync(join(HERE, 'art', `${name}.svg`), 'utf8').trim()
-  .replace('<svg ', label ? `<svg role="img" aria-label="${esc(label)}" focusable="false" width="100%" height="100%" ` : '<svg aria-hidden="true" focusable="false" width="100%" height="100%" ');
+  .replace('<svg ', label ? `<svg class="art" role="img" aria-label="${esc(label)}" focusable="false" width="100%" height="100%" ` : '<svg class="art" aria-hidden="true" focusable="false" width="100%" height="100%" ');
 
 /** Where a link goes from a page: a site page ('' is the home page, 'pricing/', 'docs/#guides') or an outside address. */
 export function href(link, root, lang) {
@@ -160,7 +164,7 @@ ${headShared(root)}
 </head>
 <body class="pg pg-${page}">
 ${header(c, root, current)}
-<main id="top" tabindex="-1">
+<main id="top">
 ${body(root)}
 </main>
 <p class="sr-only" role="status" data-copy-status></p>
