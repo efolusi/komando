@@ -39,8 +39,8 @@ test('Meridian\'s marketing.js runs before site.js, as modules', () => {
 });
 
 test('the theme button is the plain markup marketing.js wires: two icons, no data-ef-react', () => {
-  const button = /<button[^>]*data-slot="theme-toggle"[^>]*>.*?<\/button>/s.exec(shell.header)[0];
-  assert.doesNotMatch(shell.header, /data-ef-react/);
+  const button = /<button[^>]*data-slot="theme-toggle"[^>]*>.*?<\/button>/s.exec(shell.footer)[0];
+  assert.doesNotMatch(shell.footer, /data-ef-react/);
   assert.deepEqual([...button.matchAll(/data-theme-icon="([a-z]+)"/g)].map((m) => m[1]).sort(), ['dark', 'light']);
   assert.match(button, /data-theme-shown="light"/);
   assert.match(button, /aria-label="Switch to dark theme"/);
@@ -74,12 +74,13 @@ test('no em dash in the copy', () => {
 test('one h1, a main landmark and the skip link target', () => {
   assert.equal(home.match(/<h1[\s>]/g).length, 1);
   assert.match(home, /<main id="top"/);
-  assert.match(home, /class="ef-skip" href="#top"|href="#top" class="ef-skip"/);
+  assert.match(home, /<a class="skip" href="#top">/);
 });
 
 test('the release is still written in by set_release.py', () => {
-  assert.ok((home.match(/data-release/g) || []).length >= 5);
-  assert.match(home, /data-install-sha/);
+  // the hero's "Production ready: CLI vX.Y.Z"; the install line is the README's /main/ line, so it names no tag
+  assert.equal((home.match(/<span data-release>v\d+\.\d+\.\d+<\/span>/g) || []).length, 1);
+  assert.match(home, /raw\.githubusercontent\.com\/sgnd\/komando\/main\/install\.sh/);
 });
 
 test('the shell partials carry the root and the current-page markers the builders replace', () => {
@@ -108,45 +109,34 @@ test('both home pages have the same sections, the same ids and the same release'
   const ids = (html) => [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]).sort();
   assert.deepEqual(ids(idHome), ids(home));
   assert.equal(id.release, en.release);
-  assert.equal(id.installSha, en.installSha);
   assert.equal((idHome.match(/data-release/g) || []).length, (home.match(/data-release/g) || []).length);
   assert.doesNotMatch(idHome, /\{release\}|\{\{/);
 });
 
 test('the Indonesian page keeps its root: assets and links resolve from /id/', () => {
   assert.match(idHome, /href="\.\.\/assets\/meridian\/styles\.css"/);
-  assert.match(idHome, /src="\.\.\/assets\/icons\/claude-code\.svg"/);
+  assert.match(idHome, /href="\.\.\/id\/download\/"/);
   assert.match(idHome, /<script type="module" src="\.\.\/assets\/site\.js">/);
   assert.match(idHome, /href="\.\.\/id\/docs\/"/);
   assert.doesNotMatch(idHome, /\/guide\//);
 });
 
-test('the header switch is Meridian\'s LanguageSwitch, EN and ID, and the footer keeps the full name', () => {
-  // W68: the page's own language is marked and not a link; the other is a link named in its own language, the code in the name
-  assert.match(home, /<nav aria-label="Language" data-slot="language-switch" data-size="md" class="ef-language-switch">/);
-  assert.match(home, /<span class="ef-language-switch__item" role="link" aria-disabled="true" aria-current="true" lang="en" aria-label="English \(EN\)">EN<\/span>/);
-  assert.match(home, /<a class="ef-language-switch__item" href="id\/" hreflang="id" lang="id" aria-label="Bahasa Indonesia \(ID\)">ID<\/a>/);
-  assert.match(idHome, /<nav aria-label="Bahasa" data-slot="language-switch"/);
-  assert.match(idHome, /<a class="ef-language-switch__item" href="\.\.\/" hreflang="en" lang="en" aria-label="English \(EN\)">EN<\/a>/);
-  assert.match(idHome, /<span class="ef-language-switch__item" role="link" aria-disabled="true" aria-current="true" lang="id" aria-label="Bahasa Indonesia \(ID\)">ID<\/span>/);
-  assert.match(home, /<a class="ef-site-footer__link" href="id\/" hreflang="id" lang="id" aria-label="Baca halaman ini dalam bahasa Indonesia">Bahasa Indonesia<\/a>/);
-  assert.match(idHome, /<a class="ef-site-footer__link" href="\.\.\/" hreflang="en" lang="en" aria-label="Read this page in English">English<\/a>/);
+test('the footer carries the language link, named in the language it goes to; the header names no language', () => {
+  assert.match(home, /<a class="foot-lang" href="id\/" hreflang="id" lang="id" aria-label="Baca halaman ini dalam bahasa Indonesia"><svg[^>]*>.*?<\/svg>Bahasa Indonesia<\/a>/s);
+  assert.match(idHome, /<a class="foot-lang" href="\.\.\/" hreflang="en" lang="en" aria-label="Read this page in English"><svg[^>]*>.*?<\/svg>English<\/a>/s);
   for (const page of [home, idHome]) {
     const header = page.slice(page.indexOf('<header'), page.indexOf('</header>'));
-    assert.doesNotMatch(header, />(?:Bahasa Indonesia|English)</, 'the full language name is in the header text');
+    assert.doesNotMatch(header, /hreflang|>(?:Bahasa Indonesia|English)</, 'the header has no language switch');
   }
   assert.doesNotMatch(home + idHome, / hrefLang=/);
 });
 
 test('the shell leaves the switch and the root for the docs builders', () => {
-  for (const s of [shell, idShell]) {
-    assert.match(s.header, /href="\{\{switch\}\}"/);
-    assert.match(s.footer, /href="\{\{switch\}\}"/);
-  }
+  for (const s of [shell, idShell]) assert.match(s.footer, /href="\{\{switch\}\}"/);
   assert.match(idShell.header, /href="\{\{root\}\}id\/docs\/" data-nav="docs"/);
-  assert.match(idShell.header, /href="\{\{root\}\}id\/index\.html" data-nav="product"/);
-  assert.match(idShell.header, /href="\{\{root\}\}id\/download\/">Instal komando<\/a>/);
-  assert.match(idShell.header, /<a href="#top" class="ef-skip">Langsung ke konten<\/a>/);
+  assert.match(idShell.header, /href="\{\{root\}\}id\/" data-nav="product"/);
+  assert.match(idShell.header, /href="\{\{root\}\}id\/download\/"><svg[^>]*>.*?<\/svg>Unduh<\/a>/s);
+  assert.match(idShell.header, /<a class="skip" href="#top">Langsung ke konten<\/a>/);
 });
 
 // komando's own window on the hero's stage speaks the command line's own words (internal/cli/approval_words_id.go).
@@ -168,42 +158,41 @@ test('the header mark and the favicon are the system komando mark, and the K-car
   const favicon = readFileSync(join(HERE, '..', 'favicon.svg'), 'utf8');
   assert.ok(favicon.includes(MARK_PATH), 'favicon.svg does not carry the system mark');
   assert.doesNotMatch(favicon, /6090ff|linearGradient/i, 'the K-caret is still in favicon.svg');
+  // the mark sits on its square in the header and the footer of every page, in the colour the square gives it
   for (const page of [home, renderHome(id), shell.header, shell.footer]) {
-    // the drawn app screens keep the apps' own blue; only the product mark (class site-logo) is checked
-    for (const logo of page.match(/<svg class="site-logo"[^>]*>.*?<\/svg>/g) ?? []) {
-      assert.ok(logo.includes(MARK_PATH), 'a site-logo is not the system mark');
-      assert.doesNotMatch(logo, /<rect|1659ff|1c1c1e/i, 'the K-caret is still in a site-logo');
-    }
+    const marks = page.match(/<span class="mark"><svg viewBox="0 0 64 64"[^>]*><path fill="currentColor" d="([^"]+)"\/><\/svg><\/span>/g) ?? [];
+    assert.ok(marks.length >= 1, 'no mark');
+    for (const m of marks) assert.ok(m.includes(MARK_PATH), 'a mark is not the system mark');
   }
-  assert.ok((home.match(/<svg class="site-logo"/g) ?? []).length >= 2, 'the home page shows the mark in the header and in the flow');
+  assert.ok((home.match(/<span class="mark">/g) ?? []).length >= 2, 'the home page shows the mark in the header and the footer');
+  assert.doesNotMatch(home, /1659ff|6090ff/i, 'the K-caret blue is on the page');
 });
 
-// The drawings of round 4 (art/) take their colours from Meridian's tokens, so they change with the theme, and say
-// nothing to a screen reader: the words beside them carry the meaning.
-test('the drawings use Meridian tokens only, and each says what it shows in one sentence or is inside a named picture', () => {
+// The drawings of round 4 (art/) take the colours of the approved design: Meridian's tokens and the site's own few
+// (--illo-shade, --copper-fill, --copper-edge, --ok), so they change with the theme. Each says what it shows in one
+// sentence, or is hidden where the words beside it say it all.
+test('the drawings use tokens only, and each says what it shows in one sentence', () => {
   const ART = join(HERE, '..', 'art');
   for (const name of readdirSync(ART)) {
     const svg = readFileSync(join(ART, name), 'utf8');
     assert.doesNotMatch(svg, /#[0-9a-f]{3,6}\b|rgb\(/i, `${name} holds a colour that is not a token`);
-    assert.match(svg, /var\(--illustration-ink\)/, `${name} does not draw with the illustration ink`);
+    assert.match(svg, /stroke="var\(--text-primary\)"/, `${name} does not draw with the text ink`);
   }
   for (const page of [home, idHome]) {
     const drawings = page.match(/<svg[^>]*viewBox="-[^"]*"[^>]*>/g) ?? [];
     assert.ok(drawings.length >= 5, 'the home page has its drawings');
     for (const svg of drawings) {
-      if (/aria-hidden="true"/.test(svg)) continue; // the hero's drawing: the stage around it is the picture with the name
       const label = svg.match(/role="img" aria-label="([^"]+)"/)?.[1] ?? '';
       assert.ok(label.length > 60 && /[.]$/.test(label), `a drawing has no sentence of its own: "${label}"`);
       assert.doesNotMatch(label, /isometric|drawing|illustration|gambar/i, 'the name says what the drawing shows, not that it is a drawing');
     }
-    assert.match(page, /role="img" aria-label="[^"]{60,}"[^>]*id="world"|id="world"[^>]*role="img" aria-label="[^"]{60,}"/, 'the hero stage carries its sentence');
-    assert.doesNotMatch(page, /6090ff|1659ff|kcg|M70\.5 31/i, 'the K-caret is still drawn on the page');
+    assert.match(page, /id="world"><svg role="img" aria-label="[^"]{60,}"/, 'the hero stage carries its sentence');
   }
 });
 
 // Light and dark only; the vendored copy is Meridian v2.16.0.
 test('the theme switch has two choices in both languages, and the vendored copy is 2.16.0', () => {
-  for (const page of [home, renderHome(id), shell.header]) {
+  for (const page of [home, renderHome(id), shell.footer]) {
     assert.doesNotMatch(page, /data-preference|data-theme-icon="system"|system theme|tema sistem/i, 'a system theme option is still on the page');
     assert.match(page, /data-theme-shown="(light|dark)"/);
   }
@@ -232,18 +221,21 @@ test('the social card is 1200 by 630 and its source shows the Komando mark and n
 
 // W26: Meridian 2.1.0 sets one gap between a label and its icon.
 test('the vendored CSS carries the label and icon gap tokens', () => {
-  const css = ['tokens/base.css', 'components.css', 'landing.css', 'styles.css'].map((f) => {
+  const css = ['tokens/base.css', 'components.css', 'styles.css'].map((f) => {
     try { return readFileSync(join(HERE, '..', 'assets', 'meridian', f), 'utf8'); } catch { return ''; }
   }).join('\n');
   assert.match(css, /--gap-label-icon:\s*var\(--space-2\)/);
   assert.match(css, /--gap-label-icon-sm:\s*var\(--space-1\)/);
 });
 
-// W48: the footer's year is computed, the owner is the company, and efolusi.com's legal links wait for the draft pages.
-test('the footer reads © <year> PT Efolusi Dunia Teknologi, with the year from the build and Indonesian "Hak cipta dilindungi"', () => {
+// W48: the footer's year is computed; the site under efolusi names the company as its holder (the holder decision of
+// 2026-12-20, no dot after PT), then the command line's licence, as the approved design's line does; efolusi.com's legal
+// links wait for the draft pages.
+test('the footer reads © <year> PT Efolusi Dunia Teknologi and the licence, with the year from the build', () => {
   const year = new Date().getFullYear();
-  assert.ok(renderShell(en).footer.includes(`© ${year} PT Efolusi Dunia Teknologi. All rights reserved.`));
-  assert.ok(renderShell(id).footer.includes(`© ${year} PT Efolusi Dunia Teknologi. Hak cipta dilindungi.`));
+  assert.ok(renderShell(en).footer.includes(`© ${year} PT Efolusi Dunia Teknologi. The command line is free software under AGPL-3.0.`));
+  assert.ok(renderShell(id).footer.includes(`© ${year} PT Efolusi Dunia Teknologi. Baris perintahnya perangkat lunak bebas dengan lisensi AGPL-3.0.`));
+  for (const c of [en, id]) assert.doesNotMatch(c.shell.footer.rights, /PT\./, 'no dot after PT');
   for (const c of [en, id]) assert.doesNotMatch(c.shell.footer.rights, /\b20\d\d\b/, 'the year is not typed in the copy');
 });
 
@@ -261,14 +253,14 @@ test('Platform terms, Privacy notice and Status appear in the footer only when t
   assert.ok(renderShell(id, true).footer.includes('href="https://efolusi.com/id/privacy"'));
 });
 
-// W44 and W68: the sizes are Meridian's. Header action md, both hero actions xl (one row, one size), Copy md.
-test('buttons take Meridian sizes: header md, both hero actions xl, Copy md', () => {
-  assert.match(shell.header, /ef-btn ef-btn--primary ef-btn--md/);
+// The buttons of the approved design: 40 px (btn-m) in the header, 48 px in the hero, both hero actions one size; every
+// Copy button carries the whole command it copies.
+test('buttons take the design sizes: header 40 px, both hero actions 48 px, Copy buttons carry their command', () => {
+  assert.match(shell.header, /class="btn btn-m btn-primary hide-s"/);
   const hero = /<section[^>]*id="hero"[\s\S]*?<\/section>/.exec(home)[0];
-  assert.match(hero, /ef-btn ef-btn--primary ef-btn--xl/);
-  assert.match(hero, /ef-btn ef-btn--secondary ef-btn--xl/);
-  assert.doesNotMatch(hero, /ef-btn--lg/, 'two buttons in one row are one size');
-  assert.equal(home.match(/<button[^>]*data-copy[^>]*>/g).every((b) => b.includes('ef-btn--md')), true);
-  assert.doesNotMatch(home + shell.header, /ef-btn--sm/);
+  const actions = /<div class="actions">(.*?)<\/div>/s.exec(hero)[1];
+  assert.deepEqual([...actions.matchAll(/class="(btn [^"]+)"/g)].map((m) => m[1]), ['btn btn-primary', 'btn btn-secondary']);
+  const copies = home.match(/<button[^>]*data-copy-text="[^"]*"[^>]*>/g);
+  assert.ok(copies.length >= 3);
+  for (const b of copies) assert.match(b, /data-copy-text="curl --proto &#39;=https&#39;|data-copy-text="curl --proto '=https'|data-copy-text="komando /);
 });
-

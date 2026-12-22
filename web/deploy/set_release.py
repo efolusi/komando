@@ -6,17 +6,16 @@ Run it from the repository root, with the tag that was just released:
 
 What it changes:
 
-- web/site/download/index.html and web/site/id/download/index.html: every data-release element and the releases/tag
-  link, as on the home pages below (they name no sha256).
-- web/site/index.html and web/site/id/index.html (the Indonesian home page): every element with a data-release attribute holds the tag as its whole text (the hero's
-  "Latest komando release" line, the Install link and its address (releases/tag/<tag>), the tag inside the install one-liner's URL,
-  .../sgnd/komando/<tag>/install.sh, and its pin, KOMANDO_VERSION=<tag>, so the line installs exactly that release). Every element with data-install-sha holds the sha256 of that tag's
-  install.sh.
-- web/site/content/home.en.mjs: `release` and `installSha`, the copy web/site/build.mjs renders both home pages from
-  (home.id.mjs takes them from there), so a later build keeps the same tag and sha256.
+- web/site/index.html and web/site/id/index.html (the home pages): every element with a data-release attribute holds the
+  tag as its whole text (the "Production ready: CLI vX.Y.Z" line of the hero). The install line on the home pages is the
+  README's /main/ line, so it names no tag and no sha256.
+- web/site/download/index.html and web/site/id/download/index.html: every data-release element (the two release badges)
+  and the link to releases/tag/<tag>, so the Windows button opens that release, not "latest", which moves.
+- web/site/content/home.en.mjs: `release`, the copy web/site/build.mjs renders every page from (home.id.mjs takes it
+  from there), so a later build keeps the same tag.
 - web/site/docs/src/desktop/first-ten-minutes.md and first-ten-minutes.id.md: the tag in each install.sh URL, in "release vX.Y.Z"
-  ("rilis" in Indonesian) and in each KOMANDO_VERSION= pin, and the sha256 after "should be" ("harus"). Then it builds the
-  Desktop docs again, English and Indonesian (docs/build_apps.py).
+  ("rilis" in Indonesian) and in each KOMANDO_VERSION= pin, and the sha256 of that tag's install.sh after "should be"
+  ("harus"). Then it builds the Desktop docs again, English and Indonesian (docs/build_apps.py).
 
 The sha256 is worked out here from the public file, https://raw.githubusercontent.com/sgnd/komando/<tag>/install.sh,
 so it always belongs to the tag the page names. The script stops with an error, and changes nothing, if that file
@@ -34,7 +33,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 PAGES = [REPO / "web" / "site" / "index.html", REPO / "web" / "site" / "id" / "index.html"]
-# the download pages (design round 4) name the tag too, in their release badges and the Releases link, but no sha256
+# the download pages name the tag in their release badges and the Releases link
 DOWNLOAD_PAGES = [REPO / "web" / "site" / "download" / "index.html", REPO / "web" / "site" / "id" / "download" / "index.html"]
 CONTENT = REPO / "web" / "site" / "content" / "home.en.mjs"
 GUIDE_DIR = REPO / "web" / "site" / "docs" / "src" / "desktop"
@@ -90,20 +89,16 @@ def main():
     for path in PAGES + DOWNLOAD_PAGES:
         page = path.read_text(encoding="utf-8")
         page, tags = swap_elements(page, "data-release", TAG, tag, "a vX.Y.Z tag")
-        if path in PAGES:
-            page, _ = swap_elements(page, "data-install-sha", SHA, sha, "a sha256")
-        # the link that shows the tag goes to that release, not to "latest", which moves with the next release
-        page, n_link = re.subn(r"(sgnd/komando/releases/tag/)v\d+\.\d+\.\d+", r"\g<1>" + tag, page)
-        if not n_link:
-            raise SystemExit(f"set_release: {path.name} has no link to releases/tag/vX.Y.Z")
+        if path in DOWNLOAD_PAGES:
+            # the link that shows the tag goes to that release, not to "latest", which moves with the next release
+            page, n_link = re.subn(r"(sgnd/komando/releases/tag/)v\d+\.\d+\.\d+", r"\g<1>" + tag, page)
+            if not n_link:
+                raise SystemExit(f"set_release: {path.name} has no link to releases/tag/vX.Y.Z")
         pages[path] = page
-
     content = CONTENT.read_text(encoding="utf-8")
     content, n_tag = re.subn(r"(export const release = ')v\d+\.\d+\.\d+(';)", r"\g<1>" + tag + r"\g<2>", content)
-    content, n_csha = re.subn(r"(export const installSha = ')[0-9a-f]{64}(';)", r"\g<1>" + sha + r"\g<2>", content)
-    if not (n_tag == 1 and n_csha == 1):
-        raise SystemExit("set_release: home.en.mjs lost its release or its installSha line")
-
+    if n_tag != 1:
+        raise SystemExit("set_release: home.en.mjs lost its release line")
     guides = {}
     for path, release_word, sha_words in GUIDES:
         guide = path.read_text(encoding="utf-8")
@@ -122,8 +117,8 @@ def main():
     for path, guide in guides.items():
         path.write_text(guide, encoding="utf-8")
     subprocess.run([sys.executable, str(GUIDE_BUILD)], check=True)
-    print(f"set_release: both home pages ({len(tags)} places each) and the Desktop docs' first page say {tag}; "
-          f"install.sh sha256 {sha}")
+    print(f"set_release: the home and download pages ({len(tags)} places on the last) and the Desktop docs' first page "
+          f"say {tag}; install.sh sha256 {sha}")
 
 
 if __name__ == "__main__":

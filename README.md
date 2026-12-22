@@ -38,8 +38,9 @@ They are not the komando release the page names: site tag `v0.16.2` shipped koma
 
 ## Release
 
-The komando release the site names lives in one place, `web/site/content/home.en.mjs` (`release` and `installSha`).
-Only `web/deploy/set_release.py` writes it, and it writes the same tag into both home pages and both first Desktop pages.
+The komando release the site names lives in one place, `web/site/content/home.en.mjs` (`release`).
+Only `web/deploy/set_release.py` writes it, and it writes the same tag into the home and download pages, in both languages,
+and into both first Desktop pages (with the sha256 of that tag's `install.sh`).
 The page never asks GitHub at build or visit time.
 
 Checklist for each komando release (CLI tag `vX.Y.Z` in sgnd/komando), the same day, by the site coordinator:

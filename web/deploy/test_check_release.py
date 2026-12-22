@@ -21,7 +21,7 @@ spec.loader.exec_module(check_release)
 
 def home(release):
     path = Path(tempfile.mkdtemp()) / "home.en.mjs"
-    path.write_text(f"export const release = '{release}';\nexport const installSha = 'x';\n")
+    path.write_text(f"export const release = '{release}';\n")
     return path
 
 
@@ -51,7 +51,7 @@ class CheckRelease(unittest.TestCase):
 
     def test_the_page_must_name_a_release_at_all(self):
         path = Path(tempfile.mkdtemp()) / "home.en.mjs"
-        path.write_text("export const installSha = 'x';\n")
+        path.write_text("")
         code, message = check_release.check(path, lambda: "v0.17.0")
         self.assertEqual(code, 1)
 

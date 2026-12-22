@@ -36,15 +36,11 @@ test('every generator and every committed page sets data-shape="pill" on the htm
   for (const rel of pages) assert.match(read(rel), /^<!doctype html>\n<html lang="[a-z]+" data-shape="pill">/, rel);
 });
 
-test('the site draws no pill, no ember token, no link underline, no forced-colors focus and no 16 px phone rule', () => {
+// Since design round 4 (approved 2026-12-22) the marketing pages draw the design's own badges, buttons and links in
+// assets/site.css (the design wins over Meridian's defaults); the docs pages keep Meridian's parts.
+test('the site layer holds no ember token and no forced-colors rule, and the docs keep Meridian\'s page title', () => {
   assert.doesNotMatch(ownCss, /--ember-/, 'ember tokens are removed in 2.5.0');
-  assert.doesNotMatch(ownCss, /radius-full|999px/, 'the pill shape is data-shape="pill"');
-  // the breadcrumb and the contents list are navigation lists, not running text, so they underline their links themselves;
-  // Meridian underlines classless links in p, li, td, dd, blockquote, figcaption, caption and label
-  const underlined = ownCss.split('\n').filter((l) => /text-decoration:\s*underline/.test(l) && !/^\.g-(crumbs|toc) /.test(l));
-  assert.deepEqual(underlined, [], 'links in running text are underlined by Meridian');
   assert.doesNotMatch(ownCss, /forced-colors/, 'one focus rule in Meridian base.css');
-  assert.doesNotMatch(ownCss, /(input|textarea|select)[^{}]*\{[^}]*font-size/, 'text controls are 16 px at phone width in Meridian');
   assert.doesNotMatch(ownCss, /\.g-article h1/, 'the page title is .ef-page-title');
 });
 
@@ -55,16 +51,16 @@ test('no page or generator uses a hand-rolled pill, chip or link class', () => {
 });
 
 test('the docs page titles are .ef-page-title, one per page, and the home page keeps the Hero title', () => {
-  for (const rel of pages.filter((p) => /(^|\/)docs\//.test(p))) {
+  // the docs home is the design's page (build.mjs), with the design's page title
+  for (const rel of pages.filter((p) => /(^|\/)docs\//.test(p) && !/(^|\/)docs\/index\.html$/.test(p))) {
     const h1s = read(rel).match(/<h1[^>]*>/g) || [];
     assert.deepEqual(h1s, ['<h1 class="ef-page-title">'], rel);
   }
   assert.doesNotMatch(read('index.html'), /ef-page-title/);
 });
 
-test('a "Coming" marker is a Meridian warning Badge and an agent name is a Meridian Tag', () => {
+test('a "Coming" marker in the docs is a Meridian warning Badge', () => {
   assert.match(read('docs/desktop/coming/index.html'), /class="ef-badge ef-badge--warning"/);
-  assert.match(read('index.html'), /<li><span class="ef-tag"><img /);
 });
 
 test('a link in a list item or table cell of the page text has no site rule; Meridian underlines it', () => {

@@ -73,8 +73,9 @@ test('every docs page has the platform switch in the order CLI, Desktop, Tablet,
     const m = /<p class="g-label g-side__group">[^<]*(?:Shared by all|Dipakai semua platform)<\/p><ul>(.*?)<\/ul>/s.exec(p.html);
     return m ? [...m[1].matchAll(/<a href="([^"]+)"/g)].map((x) => relative(join(SITE, p.id ? 'id' : '', 'docs', 'shared'), resolve(dirname(p.path), x[1]))) : null;
   };
-  const docs = pages.filter((p) => p.english.startsWith('docs/'));
-  const first = sharedOf(docs.find((p) => p.rel === 'docs/index.html'));
+  // the docs home is the design's page (build.mjs), not a docs shell page
+  const docs = pages.filter((p) => p.english.startsWith('docs/') && p.english !== 'docs/index.html');
+  const first = sharedOf(docs.find((p) => p.rel === 'docs/cli/index.html'));
   assert.equal(first.length, 8, 'the Shared by all list has 8 pages');
   for (const p of docs) {
     const sw = /<ul class="g-switch">(.*?)<\/ul>/s.exec(p.html);
@@ -105,16 +106,13 @@ test('hreflang: en, x-default on the English page, and id when the page has a tw
   }
 });
 
-test('the header and the footer each carry a language switch that goes somewhere', () => {
+test('the footer carries a language switch that goes somewhere', () => {
   for (const p of pages) {
     const to = p.id ? 'en' : 'id';
-    const header = p.html.slice(p.html.indexOf('<header'), p.html.indexOf('</header>'));
     const footer = p.html.slice(p.html.indexOf('<footer'), p.html.indexOf('</footer>'));
-    for (const [name, part] of [['header', header], ['footer', footer]]) {
-      const links = switches(part, to);
-      assert.ok(links.length >= 1, `${p.rel}: no ${to} switch in the ${name}`);
-      for (const href of links) assert.ok(exists(p, href), `${p.rel}: the ${name} switch ${href} goes nowhere`);
-    }
+    const links = switches(footer, to);
+    assert.ok(links.length >= 1, `${p.rel}: no ${to} switch in the footer`);
+    for (const href of links) assert.ok(exists(p, href), `${p.rel}: the footer switch ${href} goes nowhere`);
     const target = switches(footer, to)[0];
     if (p.id) assert.equal(resolve(dirname(p.path), target.split('#')[0]).replace(/\/$/, ''), resolve(SITE, dirname(p.english)).replace(/\/$/, ''), `${p.rel}: switch goes to its English page`);
     else if (existsSync(join(SITE, 'id', p.english))) assert.equal(resolve(dirname(p.path), target.split('#')[0]).replace(/\/$/, ''), resolve(SITE, 'id', dirname(p.english)).replace(/\/$/, ''), `${p.rel}: switch goes to its twin`);
@@ -256,7 +254,7 @@ test('the trail is as deep as the page: a landing 2, a page 3, and the first ite
       if (parts[1] === 'shared') {
         const home = pages.find((x) => x.rel === (p.id ? 'id/docs/index.html' : 'docs/index.html'));
         assert.equal(resolve(dirname(p.path), file), dirname(home.path), `${p.rel}: Shared by all links the docs home`);
-        assert.ok(home.html.includes(`<section class="g-group" id="${frag}">`), `${p.rel}: the anchor #${frag} is not on the docs home`);
+        assert.ok(home.html.includes(` id="${frag}"`), `${p.rel}: the anchor #${frag} is not on the docs home`);
       } else {
         assert.equal(resolve(dirname(p.path), file), join(SITE, p.id ? 'id' : '', 'docs', parts[1]), `${p.rel}: the second item is not the platform's landing`);
       }
@@ -271,19 +269,18 @@ test('the home pages and the docs home have no breadcrumb', () => {
 });
 
 // W46 and W68: the header switch is Meridian's LanguageSwitch: the other language is a link, the page's own is marked.
-test('the header switch of every page is EN and ID, the other language a link named in its own language with the code in the name', () => {
+// The approved design's header has no language switch: the footer link is the switch, named in the language it goes to
+// (its full name, its own lang), on every page.
+test('the footer switch of every page is the other language, named in its own language', () => {
+  const names = { en: 'English', id: 'Bahasa Indonesia' };
   for (const p of pages) {
     const to = p.id ? 'en' : 'id';
-    const own = p.id ? 'id' : 'en';
     const header = p.html.slice(p.html.indexOf('<header'), p.html.indexOf('</header>'));
-    const links = [...header.matchAll(new RegExp(`<a class="ef-language-switch__item" [^>]*hreflang="${to}"[^>]*>([^<]*)</a>`, 'g'))];
-    assert.ok(links.length >= 1, p.rel);
-    for (const m of links) {
-      assert.equal(m[1], to.toUpperCase(), `${p.rel}: header switch text`);
-      assert.match(m[0], new RegExp(`aria-label="[^"]+ \\(${to.toUpperCase()}\\)"`), `${p.rel}: the visible code is not in the name`);
-      assert.match(m[0], new RegExp(`lang="${to}"`), p.rel);
-    }
-    assert.ok(header.includes(`aria-current="true" lang="${own}"`), `${p.rel}: the page's own language is not marked`);
+    assert.doesNotMatch(header, /hreflang=/, `${p.rel}: a language switch in the header`);
+    const footer = p.html.slice(p.html.indexOf('<footer'), p.html.indexOf('</footer>'));
+    const m = new RegExp(`<a class="foot-lang" [^>]*hreflang="${to}" lang="${to}"[^>]*>(?:<svg[^>]*>.*?</svg>)?([^<]*)</a>`, 's').exec(footer);
+    assert.ok(m, p.rel);
+    assert.equal(m[1], names[to], `${p.rel}: footer switch text`);
   }
 });
 

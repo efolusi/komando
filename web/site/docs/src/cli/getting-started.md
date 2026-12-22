@@ -4,7 +4,7 @@ komando is one program you run in a terminal. In this page you install it, add o
 
 ## 1. Install komando
 
-Copy the install line from [Install komando](site:index.html#install) on the home page and paste it into a terminal (on macOS the **Terminal** app). On Windows, and for other ways to install, read [Install, update, remove](install.md).
+Copy the install line from [Install komando in one line](site:download/) on the download page and paste it into a terminal (on macOS the **Terminal** app). On Windows, and for other ways to install, read [Install, update, remove](install.md).
 
 Then check that it works:
 
