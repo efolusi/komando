@@ -96,6 +96,14 @@ test('every picture of the apps keeps its place and loads when it is near', () =
   }
 });
 
+test('the display font, which the largest paint of most pages waits for, is preloaded first at high priority', () => {
+  for (const file of pages(out)) {
+    const preloads = [...readFileSync(file, 'utf8').matchAll(/<link rel="preload" [^>]*as="font"[^>]*>/g)].map((m) => m[0]);
+    if (!preloads.length) continue;
+    assert.match(preloads[0], /BricolageGrotesque-Variable\.[0-9a-f]{10}\.woff2" as="font" type="font\/woff2" crossorigin fetchpriority="high">/, relative(out, file));
+  }
+});
+
 test('pages are fetched ahead and the page change does not move under reduced motion', () => {
   const js = readFileSync(join(SITE, 'assets', 'site.js'), 'utf8');
   const css = readFileSync(join(SITE, 'assets', 'site.css'), 'utf8');
