@@ -220,9 +220,12 @@ h2+.t-lead{margin-top:16px}
    motion the new page simply replaces the old one, with no fade (owner's point 12) */
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 
-/* 1 hero entrance: each part rises 12 px from opacity 0 and blur 4 px, 300 ms, 100 ms apart; reduced motion: opacity, 120 ms */
+/* 1 hero entrance: each part rises 12 px from opacity 0 and blur 4 px, 300 ms, 100 ms apart; reduced motion: opacity, 120 ms.
+   The headline and its lead (a page hero's whole text column) are drawn from the first frame: a text that fades in
+   from 0 counts as painted only once seen, so the page's largest paint waited for the entrance and the web font. The
+   buttons, the install line, the stage and the page drawings still rise in. */
 @media (prefers-reduced-motion:no-preference){
-  [data-enter]>*{animation:enter 300ms var(--ease-enter) both}
+  [data-enter]>:not(h1,.t-lead,.ph-copy){animation:enter 300ms var(--ease-enter) both}
   [data-enter]>:nth-child(2){animation-delay:100ms}
   [data-enter]>:nth-child(3){animation-delay:200ms}
   [data-enter]>:nth-child(4){animation-delay:300ms}
@@ -237,7 +240,7 @@ h2+.t-lead{margin-top:16px}
   @keyframes flow{to{stroke-dashoffset:-48}} /* four 12 px dash periods a cycle */
 }
 @media (prefers-reduced-motion:reduce){
-  [data-enter]>*{animation:fade 120ms linear both}
+  [data-enter]>:not(h1,.t-lead,.ph-copy){animation:fade 120ms linear both}
   @keyframes fade{from{opacity:0}}
 }
 

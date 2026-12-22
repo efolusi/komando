@@ -104,6 +104,13 @@ test('the display font, which the largest paint of most pages waits for, is prel
   }
 });
 
+test('the headline and its lead are drawn from the first frame; only the parts around them rise in', () => {
+  const css = readFileSync(join(SITE, 'assets', 'site.css'), 'utf8');
+  assert.match(css, /\n  \[data-enter\]>:not\(h1,\.t-lead,\.ph-copy\)\{animation:enter 300ms/);
+  assert.match(css, /\n  \[data-enter\]>:not\(h1,\.t-lead,\.ph-copy\)\{animation:fade 120ms/);
+  assert.doesNotMatch(css, /\[data-enter\]>\*\{animation/);
+});
+
 test('pages are fetched ahead and the page change does not move under reduced motion', () => {
   const js = readFileSync(join(SITE, 'assets', 'site.js'), 'utf8');
   const css = readFileSync(join(SITE, 'assets', 'site.css'), 'utf8');
