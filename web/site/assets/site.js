@@ -6,6 +6,10 @@
 
 const reduced = (win) => win.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// The typed session prints the rest of itself at once when this is called (a Copy while it types); it resolves when the
+// whole session is printed, so a selection made after it is not undone by the typing.
+let finishTyping = async () => {};
+
 // The menu panel of the header on a phone: the button opens and closes it, Escape closes it and gives the button focus.
 function setupMenu(doc) {
   const button = doc.querySelector('.menu-btn');
@@ -41,6 +45,7 @@ function setupCopy(doc, win) {
           if (label) label.textContent = button.dataset.labelCopy;
         }, 2000);
       } catch {
+        await finishTyping();
         const target = doc.getElementById(button.dataset.copy);
         if (target) {
           const r = doc.createRange();
@@ -131,8 +136,22 @@ function setupTyping(doc, win) {
   if (pre.getBoundingClientRect().top < win.innerHeight * 0.6) return;
   for (const l of lines) l.classList.add('wait');
   light(1);
+  // a Copy before the typing starts shows the whole session at once, and the typing never starts
+  let started = false;
+  finishTyping = async () => {
+    if (started) return;
+    started = true;
+    for (const l of lines) l.classList.remove('wait');
+    light(3);
+  };
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   once(win, [pre], 0.4, async () => {
+    if (started) return;
+    started = true;
+    let rush = false;
+    let printed;
+    const whole = new Promise((r) => { printed = r; });
+    finishTyping = () => { rush = true; return whole; };
     const caret = doc.createElement('span');
     caret.className = 'caret';
     caret.setAttribute('aria-hidden', 'true');
@@ -140,20 +159,22 @@ function setupTyping(doc, win) {
       if (l.dataset.step && Number(l.dataset.step) <= 3) light(Number(l.dataset.step));
       const cmd = l.querySelector('.cmd');
       l.classList.remove('wait');
-      if (l.classList.contains('div')) { l.classList.add('show'); await wait(200); continue; }
-      if (!cmd) { await wait(80); continue; }
+      if (l.classList.contains('div')) { l.classList.add('show'); if (!rush) await wait(200); continue; }
+      if (!cmd) { if (!rush) await wait(80); continue; }
       const text = cmd.textContent;
       const step = Math.min(28, 1200 / text.length);
       cmd.textContent = '';
       cmd.after(caret);
-      for (let i = 1; i <= text.length; i++) {
+      for (let i = 1; i <= text.length && !rush; i++) {
         cmd.textContent = text.slice(0, i);
         await wait(step);
       }
-      await wait(80);
+      cmd.textContent = text;
+      if (!rush) await wait(80);
     }
     caret.classList.add('done');
     lines[lines.length - 1].append(caret);
+    printed();
   });
 }
 
