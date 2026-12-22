@@ -216,6 +216,10 @@ h2+.t-lead{margin-top:16px}
 
 /* ---------------------------------------------------------------- motion (round 3 motion spec, Meridian tokens) */
 
+/* page changes: Meridian cross-fades one page into the next (@view-transition, 200 ms, opacity only); under reduced
+   motion the new page simply replaces the old one, with no fade (owner's point 12) */
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+
 /* 1 hero entrance: each part rises 12 px from opacity 0 and blur 4 px, 300 ms, 100 ms apart; reduced motion: opacity, 120 ms */
 @media (prefers-reduced-motion:no-preference){
   [data-enter]>*{animation:enter 300ms var(--ease-enter) both}

@@ -96,7 +96,7 @@ class SymlinkTests(unittest.TestCase):
 
     def test_plain_site_builds(self):
         build_dist.main()
-        self.assertTrue((self.out / "assets" / "site.css").is_file())
+        self.assertEqual(len(list((self.out / "assets").glob("site.*.css"))), 1)
         self.assertTrue((self.out / "_headers").is_file())
         self.assertTrue((self.out / "docs" / "shared" / "install" / "index.html").is_file())
         self.assertFalse(any(p.is_symlink() for p in self.out.rglob("*")))
@@ -149,8 +149,9 @@ class SymlinkTests(unittest.TestCase):
         p = self.site / "assets" / "meridian" / "styles.css"
         p.parent.mkdir(parents=True)
         p.write_text("@import './components.css';")
+        (p.parent / "components.css").write_text(".ef-x{color:red}")
         build_dist.main()
-        self.assertTrue((self.out / "assets" / "meridian" / "styles.css").is_file())
+        self.assertEqual(len(list((self.out / "assets" / "meridian").glob("styles.*.css"))), 1)
 
     def test_headers_hold_the_safety_headers(self):
         build_dist.main()
@@ -163,7 +164,7 @@ class SymlinkTests(unittest.TestCase):
         # Cloudflare Web Analytics runs on the zone; a CSP without these blocks its script and its reports.
         build_dist.main()
         headers = (self.out / "_headers").read_text()
-        self.assertRegex(headers, r"script-src 'self' https://static\.cloudflareinsights\.com( 'sha256-[^']+')*;")
+        self.assertRegex(headers, r"script-src 'self' https://static\.cloudflareinsights\.com 'inline-speculation-rules'( 'sha256-[^']+')*;")
         self.assertIn("connect-src 'self' https://cloudflareinsights.com;", headers)
 
     def test_csp_is_exactly_the_policy_with_style_src_self_only(self):
@@ -173,7 +174,7 @@ class SymlinkTests(unittest.TestCase):
         csp = re.search(r"^  Content-Security-Policy: (.*)$", headers, re.M).group(1)
         csp = re.sub(r"'sha256-[A-Za-z0-9+/=]+'", "'sha256-HASH'", csp)  # the one <script>1</script> of index.html
         self.assertEqual(csp, "default-src 'self'; "
-                              "script-src 'self' https://static.cloudflareinsights.com 'sha256-HASH'; "
+                              "script-src 'self' https://static.cloudflareinsights.com 'inline-speculation-rules' 'sha256-HASH'; "
                               "style-src 'self'; font-src 'self'; img-src 'self' data:; "
                               "connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; "
                               "form-action 'self'; object-src 'none'")
@@ -288,33 +289,67 @@ class SymlinkTests(unittest.TestCase):
         headers = (self.out / "_headers").read_text()
         self.assertEqual(len(re.findall(r"'sha256-", headers)), 1)  # still only the <script>1</script> of index.html
 
-    def test_assets_are_revalidated_on_every_use(self):
-        # a cached old script or stylesheet must never sit beside a new page, so /assets/* is never served from cache blind
+    def test_assets_are_cached_for_a_year_under_names_that_carry_their_content(self):
+        # a changed file is a new address, so a long immutable cache never keeps an old script beside a new page
         build_dist.main()
         headers = (self.out / "_headers").read_text()
         block = headers.split("/assets/*", 1)[1].split("\n\n", 1)[0]
-        self.assertIn("Cache-Control: no-cache", block)
-        self.assertNotIn("max-age", block)
-        self.assertNotIn("immutable", block)
+        self.assertIn("Cache-Control: public, max-age=31536000, immutable", block)
+        self.assertNotIn("no-cache", headers)
+        # the pages themselves get no long cache: the Workers default revalidates them, so a deploy is seen at once
+        self.assertEqual(headers.count("Cache-Control"), 1)
 
-    def test_local_scripts_and_styles_carry_a_version_from_their_content(self):
-        # assets keep one name and are sent no-cache; the link in the page changes when the file does
-        (self.site / "assets" / "site.js").write_text("one")
-        (self.site / "assets" / "site.css").write_text("css")
+    def test_assets_take_hashed_names_and_every_link_follows(self):
+        (self.site / "assets" / "site.js").write_text("import { x } from './lib.js';\n")
+        (self.site / "assets" / "lib.js").write_text("export const x = 1;\n")
+        (self.site / "assets" / "font.woff2").write_text("font")
+        (self.site / "assets" / "site.css").write_text("@font-face{src:url('font.woff2')}")
         page_text = page("x").replace("</head>", '<link rel="stylesheet" href="../../../assets/site.css">\n'
                                       '<script type="module" src="../../../assets/site.js"></script>\n'
                                       '<script src="https://static.cloudflareinsights.com/beacon.min.js"></script>\n</head>')
         (self.site / "docs" / "shared" / "install" / "index.html").write_text(page_text)
         build_dist.main()
+        h = lambda b: __import__("hashlib").sha256(b).hexdigest()[:10]
+        lib = f"lib.{h(b'export const x = 1;' + bytes([10]))}.js"
+        self.assertTrue((self.out / "assets" / lib).is_file())
+        site_js = next((self.out / "assets").glob("site.*.js"))
+        self.assertIn(f"from './{lib}'", site_js.read_text())  # a module link keeps its ./
+        font = next((self.out / "assets").glob("font.*.woff2")).name
+        css = next((self.out / "assets").glob("site.*.css"))
+        self.assertIn(f"url('{font}')", css.read_text())
         first = (self.out / "docs" / "shared" / "install" / "index.html").read_text()
-        want = __import__("hashlib").sha256(b"one").hexdigest()[:10]
-        self.assertIn(f'src="../../../assets/site.js?v={want}"', first)
-        self.assertRegex(first, r'href="\.\./\.\./\.\./assets/site\.css\?v=[0-9a-f]{10}"')
+        self.assertIn(f'src="../../../assets/{site_js.name}"', first)
+        self.assertIn(f'href="../../../assets/{css.name}"', first)
         self.assertIn('src="https://static.cloudflareinsights.com/beacon.min.js"', first)  # outside links stay as they are
-        (self.site / "assets" / "site.js").write_text("two")
+        self.assertFalse((self.out / "assets" / "site.js").exists())  # no copy under the old name
+        # a change in the imported file renames it and the file that imports it
+        (self.site / "assets" / "lib.js").write_text("export const x = 2;\n")
         build_dist.main()
         second = (self.out / "docs" / "shared" / "install" / "index.html").read_text()
-        self.assertNotIn(f"site.js?v={want}", second)
+        self.assertNotIn(site_js.name, second)
+
+    def test_meridian_styles_become_one_file_with_only_the_used_component_rules(self):
+        m = self.site / "assets" / "meridian"
+        (m / "tokens").mkdir(parents=True)
+        (m / "styles.css").write_text('@import "./tokens/colors.css";\n@import "./components.css";\n')
+        (m / "tokens" / "colors.css").write_text(":root{--a:#000}@font-face{src:url('../f.woff2')}")
+        (m / "f.woff2").write_text("f")
+        (m / "components.css").write_text("@layer meridian{.ef-badge{color:red}.ef-unused{color:blue}"
+                                          "@media (min-width:1px){.ef-unused .ef-badge{margin:0}.ef-badge--warning{margin:1px}}"
+                                          ":where(.ef-spin):not(.ef-x) p{a:b}@keyframes ef-unused-spin{to{opacity:1}}}")
+        (self.site / "index.html").write_text(page("t").replace("</head>", '<link rel="stylesheet" href="assets/meridian/styles.css">\n</head>')
+                                             .replace("<body></body>", '<body><span class="ef-badge ef-badge--warning"></span></body>'))
+        build_dist.main()
+        bundle = next((self.out / "assets" / "meridian").glob("styles.*.css")).read_text()
+        self.assertNotIn("@import", bundle)
+        self.assertIn(":root{--a:#000}", bundle)
+        self.assertRegex(bundle, r"url\('f\.[0-9a-f]{10}\.woff2'\)")  # the font's link, from the new place
+        self.assertIn(".ef-badge{color:red}", bundle)
+        self.assertIn(".ef-badge--warning{margin:1px}", bundle)
+        self.assertNotIn("ef-unused", bundle)
+        self.assertIn(":where(.ef-spin):not(.ef-x) p{a:b}", bundle)  # classes in parentheses never decide
+        self.assertFalse((self.out / "assets" / "meridian" / "components.css").exists())
+        self.assertFalse(any((self.out / "assets" / "meridian" / "tokens").glob("*.css")))
 
     def test_a_link_to_a_missing_script_stops_the_build(self):
         (self.site / "docs" / "shared" / "install" / "index.html").write_text(
@@ -324,13 +359,13 @@ class SymlinkTests(unittest.TestCase):
         self.assertIn("gone.js", str(stop.exception))
 
     def test_the_not_found_page_links_its_assets_from_the_site_root(self):
-        # W43: Cloudflare serves 404.html at any depth, so its links start at "/"; they get a version like any other
+        # W43: Cloudflare serves 404.html at any depth, so its links start at "/"; they take the hashed names like any other
         (self.site / "assets" / "site.css").write_text("css")
         (self.site / "id" / "404.html").write_text(
             page("n", "id").replace("</head>", '<link rel="stylesheet" href="/assets/site.css">\n</head>'))
         build_dist.main()
         text = (self.out / "id" / "404.html").read_text()
-        self.assertRegex(text, r'href="/assets/site\.css\?v=[0-9a-f]{10}"')
+        self.assertRegex(text, r'href="/assets/site\.[0-9a-f]{10}\.css"')
 
     def test_a_root_link_in_any_other_page_stops_the_build(self):
         # only the not-found pages may link from "/"; every other page stays relative, even to a file that exists
@@ -493,7 +528,7 @@ class RealSiteTests(unittest.TestCase):
             text = svg.read_text(encoding="utf-8")
             if re.search(r"<style|\sstyle=", text):
                 styled.add(svg.name)
-        self.assertIn("gemini.svg", styled)  # the known one; the check below covers any other
+        self.assertTrue(any(re.fullmatch(r"gemini\.[0-9a-f]{10}\.svg", n) for n in styled), styled)  # the known one; the check below covers any other
         for name, text in self.html.items():
             for tag, attr, value in self.scan(text).svg_uses:
                 if Path(value.split("?")[0].split("#")[0]).name in styled:

@@ -540,6 +540,57 @@ export function setupToc(doc, win) {
   mark(false);
 }
 
+// Page changes that feel instant (owner, after trying the live site: "it feels heavy"; no skeletons, the pages are
+// static): the browser fetches a page of the site before the click. Chrome and Edge get speculation rules: a link
+// held under the pointer or the finger (about 200 ms, or a press) is prerendered, so the click shows a page already
+// drawn; the header links and previous/next are fetched as soon as they are on screen. Other browsers get a
+// <link rel="prefetch"> on hover, focus or touch, and for those same links when they come into view. Only same-site
+// pages: never a file, never another site, never the page itself.
+export const SPECULATION_RULES = {
+  prerender: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/*.*' } }] }, eagerness: 'moderate' }],
+  prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/*.*' } }, { selector_matches: '.nav a, .mnav a, .g-pn, .logo' }] }, eagerness: 'eager' }],
+};
+
+// a link worth fetching ahead: same site, a page (no file extension), not this page, not a download
+export function isPageLink(a, loc) {
+  if (!a || !a.href || a.hasAttribute('download') || (a.target && a.target !== '_self')) return false;
+  let u;
+  try { u = new URL(a.href, loc.href); } catch { return false; }
+  if (u.origin !== loc.origin) return false;
+  if (/\.[a-z0-9]+$/i.test(u.pathname)) return false;
+  return u.pathname !== loc.pathname;
+}
+
+function setupPrefetch(doc, win) {
+  const S = win.HTMLScriptElement;
+  if (S && typeof S.supports === 'function' && S.supports('speculationrules')) {
+    const s = doc.createElement('script');
+    s.type = 'speculationrules';
+    s.textContent = JSON.stringify(SPECULATION_RULES);
+    doc.head.append(s);
+    return;
+  }
+  const done = new Set();
+  const fetchAhead = (a) => {
+    if (!isPageLink(a, win.location)) return;
+    const url = new URL(a.href, win.location.href).href.split('#')[0];
+    if (done.has(url)) return;
+    done.add(url);
+    const l = doc.createElement('link');
+    l.rel = 'prefetch';
+    l.href = url;
+    doc.head.append(l);
+  };
+  const near = (e) => fetchAhead(e.target.closest && e.target.closest('a[href]'));
+  doc.addEventListener('pointerover', near, { passive: true });
+  doc.addEventListener('focusin', near);
+  doc.addEventListener('touchstart', near, { passive: true });
+  if ('IntersectionObserver' in win) {
+    const io = new win.IntersectionObserver((entries) => { for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); fetchAhead(e.target); } });
+    doc.querySelectorAll('.nav a, .g-pn, .logo').forEach((a) => io.observe(a));
+  }
+}
+
 // On a narrow screen the docs' page list starts folded, so the page's own text comes first.
 function setupSideFold(doc, win) {
   const fold = doc.querySelector('.g-side__fold');
@@ -557,6 +608,7 @@ export function init(doc = globalThis.document, win = globalThis.window) {
   setupToc(doc, win);
   setupCodeBlocks(doc, win);
   setupSideFold(doc, win);
+  setupPrefetch(doc, win);
 }
 
 if (typeof document !== 'undefined') init();
