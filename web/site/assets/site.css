@@ -717,6 +717,8 @@ svg.art .k-shackle-in{stroke-width:2}
 }
 
 /* ---------------------------------------------------------------- docs */
+/* the copy column, with the search list, is a layer above the drawing: on a phone the list opens over the drawing below */
+.pg-docs .ph-copy{position:relative;z-index:2}
 .pg-docs .search-wrap{position:relative;margin-top:32px;max-width:648px}
 .pg-docs .search{display:flex;align-items:center;gap:12px;height:56px;padding:0 8px 0 20px;border-radius:14px;background:var(--surface-card);border:1px solid var(--border-strong);box-shadow:var(--shadow-sm)}
 .pg-docs .search svg{color:var(--text-muted)}

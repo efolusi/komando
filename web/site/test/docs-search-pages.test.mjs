@@ -52,6 +52,8 @@ test('the search finds the pages that hold every word, the title first, a plural
 
 test('the search list keeps the keyboard and the site\'s look', () => {
   for (const k of ["e.key === 'ArrowDown' || e.key === 'ArrowUp'", "e.key === 'Escape'", "input.setAttribute('aria-activedescendant'", "input.setAttribute('aria-expanded'", 'const MAX_ROWS = 8;']) assert.ok(JS.includes(k), k);
+  // the list opens over the drawing that follows the field on a phone
+  assert.match(CSS, /\.pg-docs \.ph-copy\{position:relative;z-index:2\}/);
   // typing never scrolls the page: the active row is kept in view inside the list only
   const search = JS.slice(JS.indexOf('function setupSearch'), JS.indexOf('function setupToc'));
   assert.doesNotMatch(search, /scrollIntoView/);
