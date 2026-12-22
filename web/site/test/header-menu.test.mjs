@@ -11,7 +11,7 @@ import * as id from '../content/home.id.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SITE_JS = readFileSync(join(HERE, '..', 'assets', 'site.js'), 'utf8');
-const BUILD = readFileSync(join(HERE, '..', 'build.mjs'), 'utf8');
+const BUILD = readFileSync(join(HERE, '..', 'parts.mjs'), 'utf8');
 const headers = { en: renderShell().header, id: renderShell(id).header };
 
 const panelOf = (header) => header.slice(header.indexOf('class="ef-site-header__panel"'), header.indexOf('class="ef-site-header__scrim"'));

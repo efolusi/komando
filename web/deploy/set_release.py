@@ -6,6 +6,8 @@ Run it from the repository root, with the tag that was just released:
 
 What it changes:
 
+- web/site/download/index.html and web/site/id/download/index.html: every data-release element and the releases/tag
+  link, as on the home pages below (they name no sha256).
 - web/site/index.html and web/site/id/index.html (the Indonesian home page): every element with a data-release attribute holds the tag as its whole text (the hero's
   "Latest komando release" line, the Install link and its address (releases/tag/<tag>), the tag inside the install one-liner's URL,
   .../sgnd/komando/<tag>/install.sh, and its pin, KOMANDO_VERSION=<tag>, so the line installs exactly that release). Every element with data-install-sha holds the sha256 of that tag's
@@ -32,6 +34,8 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 PAGES = [REPO / "web" / "site" / "index.html", REPO / "web" / "site" / "id" / "index.html"]
+# the download pages (design round 4) name the tag too, in their release badges and the Releases link, but no sha256
+DOWNLOAD_PAGES = [REPO / "web" / "site" / "download" / "index.html", REPO / "web" / "site" / "id" / "download" / "index.html"]
 CONTENT = REPO / "web" / "site" / "content" / "home.en.mjs"
 GUIDE_DIR = REPO / "web" / "site" / "docs" / "src" / "desktop"
 # (the Desktop page source, the word before the tag in "release vX.Y.Z", the words before the sha256)
@@ -83,10 +87,11 @@ def main():
     sha = script_sha(tag)
 
     pages = {}
-    for path in PAGES:
+    for path in PAGES + DOWNLOAD_PAGES:
         page = path.read_text(encoding="utf-8")
         page, tags = swap_elements(page, "data-release", TAG, tag, "a vX.Y.Z tag")
-        page, _ = swap_elements(page, "data-install-sha", SHA, sha, "a sha256")
+        if path in PAGES:
+            page, _ = swap_elements(page, "data-install-sha", SHA, sha, "a sha256")
         # the link that shows the tag goes to that release, not to "latest", which moves with the next release
         page, n_link = re.subn(r"(sgnd/komando/releases/tag/)v\d+\.\d+\.\d+", r"\g<1>" + tag, page)
         if not n_link:

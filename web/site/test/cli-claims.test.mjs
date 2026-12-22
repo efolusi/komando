@@ -13,14 +13,14 @@ import * as id from '../content/home.id.mjs';
 
 const SITE = join(dirname(fileURLToPath(import.meta.url)), '..');
 
-const CLI = { tag: 'v0.32.0', commit: 'a1e9c5140686d47f700e64dd9c7c682fe63cb21f' };
+const CLI = { tag: 'v0.33.0', commit: '91e29307cd4cf67f5aa90602101b52c711a8e325' };
 
 // docs/features/safety.md:36: read-only by default covers three commands, not every target.
 const READ_ONLY_BY_DEFAULT = ['database KIND query', 'cache redis raw', 'cluster kubernetes raw'];
 // docs/features/safety.md:62-64: a protected target asks before every command komando does not know only reads.
 const PROTECTED_ASKS = 'A server that matters is marked protected. There komando asks before every command it does not know only reads';
 
-// The assets of release v0.32.0 (gh release view v0.32.0 -R sgnd/komando --json assets).
+// The assets of release v0.33.0 (gh release view v0.33.0 -R sgnd/komando --json assets).
 const RELEASE_ASSETS = [
   'checksums.txt', 'checksums.txt.sig',
   'komando_darwin_amd64.tar.gz', 'komando_darwin_arm64.tar.gz',
@@ -54,7 +54,7 @@ test('read-only is claimed only for queries, as the safety page of the command l
     for (const m of page.matchAll(w.ro)) {
       assert.match(near(page, m.index, 50), w.scope, `${lang}: "${near(page, m.index, 50)}" says read-only without saying it is the queries`);
     }
-    assert.match(text(section(renderHome(c), 'safety')), w.protect, `${lang}: the safety section does not name protected targets`);
+    assert.match(text(section(renderHome(c), 'session')), w.protect, `${lang}: the session section does not name protected targets`);
     assert.match(c.hero.sub, w.protect, `${lang}: the hero does not say which targets ask first`);
   }
   assert.doesNotMatch(card, /read-only/i, 'the social card says read-only');
@@ -74,11 +74,14 @@ test('Windows is told the download the release has, with WSL as the other way', 
   }
 });
 
-test('while the apps are not released, the agent paragraph says it is in the apps, in testing', () => {
-  assert.equal(CONFIG.macApp.released, false, 'the Mac app is released: drop the label and test the sentence against the release');
-  const label = { en: /^In the Mac and iPhone apps, in testing:/, id: /^Di aplikasi Mac dan iPhone, yang sedang diuji:/ };
+// The owner, 2026-12-22: the product is shown as it will ship, and a part not built yet keeps its place with Meridian's
+// "Coming soon" mark. The apps, sync, phone approval, teams and the assistant are not released.
+test('while the apps are not released, every app and paid part on the home page carries the soon badge', () => {
+  assert.equal(CONFIG.macApp.released, false, 'the Mac app is released: drop its soon badge and test the sentence against the release');
   for (const [lang, c] of Object.entries(PAGES)) {
-    assert.match(c.agent.lede, label[lang], `${lang}: the agent paragraph tells the unreleased apps as present fact`);
-    assert.ok(text(section(renderHome(c), 'agent')).includes(c.agent.lede.split(':')[0]), `${lang}: the label is not on the page`);
+    const product = section(renderHome(c), 'product');
+    // one badge per coming part, and one on the key under the suite drawing (its dashed parts)
+    assert.equal((product.match(/ef-badge--soon/g) ?? []).length, c.suite.items.length + 1, `${lang}: a coming part has no soon badge`);
+    assert.doesNotMatch(text(renderHome(c)), /in testing|sedang diuji|no date|belum ada tanggal/i, `${lang}: the page hedges about the product's state`);
   }
 });
