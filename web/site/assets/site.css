@@ -376,6 +376,22 @@ p.center{text-align:center}
 /* a real fault of the design, fixed: the session's divider lines were --border-strong on the dark terminal, 1.7:1 in the
    dark theme; the terminal is dark in both themes, so the lines keep the light theme's colour (11:1) */
 .pg-home .term pre .div{color:#d5cfc0}
+
+/* scroll entrances of the parts that held still (owner, after the first build): the pricing and compare tables rise like a
+   section's main picture (spec 11: 12 px, opacity, 300 ms, once at 20% in view); the logo row and the limits list rise as
+   one block while their items follow 60 ms apart (the stage-build step of spec 2), never longer than 300 ms each */
+@media (prefers-reduced-motion:no-preference){
+  .js [data-reveal="stagger"]>*{opacity:0;transform:translateY(12px);transition:opacity 300ms var(--ease-enter),transform 300ms var(--ease-enter)}
+  .js [data-reveal="stagger"].in>*{opacity:1;transform:none}
+  .js [data-reveal="stagger"].in>:nth-child(2){transition-delay:60ms}.js [data-reveal="stagger"].in>:nth-child(3){transition-delay:120ms}
+  .js [data-reveal="stagger"].in>:nth-child(4){transition-delay:180ms}.js [data-reveal="stagger"].in>:nth-child(5){transition-delay:240ms}
+  .js [data-reveal="stagger"].in>:nth-child(6){transition-delay:300ms}.js [data-reveal="stagger"].in>:nth-child(7){transition-delay:360ms}
+  .js [data-reveal="stagger"].in>:nth-child(8){transition-delay:420ms}.js [data-reveal="stagger"].in>:nth-child(9){transition-delay:480ms}
+  .js [data-reveal="stagger"].in>:nth-child(10){transition-delay:540ms}.js [data-reveal="stagger"].in>:nth-child(11){transition-delay:600ms}
+  .js [data-reveal="stagger"].in>:nth-child(12){transition-delay:660ms}.js [data-reveal="stagger"].in>:nth-child(13){transition-delay:720ms}
+  .js [data-reveal="stagger"].in>:nth-child(14){transition-delay:780ms}
+  .js [data-reveal="stagger"]{opacity:1;transform:none}
+}
 /* ---------------------------------------------------------------- home */
 .pg-home .hero{padding-top:88px;padding-bottom:96px}
 .pg-home .hero-copy{text-align:center;max-width:1000px;margin-inline:auto}

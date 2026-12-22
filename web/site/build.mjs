@@ -82,7 +82,7 @@ function homeBody(c, root) {
   const works = `<section class="works" aria-label="${esc(c.works.title)}">
   <div class="wrap">
     <p class="t-label">${esc(c.works.title)}</p>
-    <div class="logos">${c.works.logos.map((n) => logo(n, 28)).join('')}</div>
+    <div class="logos" data-reveal="stagger">${c.works.logos.map((n) => logo(n, 28)).join('')}</div>
     <p class="t-small more">${esc(c.works.more)}</p>
   </div>
 </section>`;

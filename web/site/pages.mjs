@@ -59,7 +59,7 @@ function pricing(c, p, to) {
     `<section class="sec sunken sec-top96" id="compare">
   <div class="wrap">
     <div class="sec-head" data-reveal><h2 class="t-h2">${esc(p.table.title)}</h2><p class="t-lead">${esc(p.table.lede)}</p></div>
-    <div class="tablewrap sec-body">
+    <div class="tablewrap sec-body" data-reveal>
       <table class="table">
         <caption class="sr-only">${esc(p.table.caption)}</caption>
         <thead><tr>${p.table.head.map((t) => `<th scope="col">${esc(t)}</th>`).join('')}</tr></thead>
@@ -105,7 +105,7 @@ function security(c, p) {
   <div class="wrap">
     <div class="sec-head" data-reveal><h2 class="t-h2">${esc(p.limits.title)}</h2><p class="t-lead">${esc(p.limits.lede)}</p></div>
     <div class="grid sec-body rows24">
-      <ul class="limits">
+      <ul class="limits" data-reveal="stagger">
         ${p.limits.items.map((t) => `<li>${icon('triangle-alert', 20)}<span>${esc(t)}</span></li>`).join('\n        ')}
       </ul>
       <article class="card report"><div class="disc">${icon('life-buoy', 22)}</div><h3 class="t-h3">${esc(p.limits.report.title)}</h3><p class="t-body">${esc(p.limits.report.body)}</p><a class="btn btn-secondary" href="${GITHUB}/blob/main/SECURITY.md">${esc(p.limits.report.action)}</a></article>
@@ -129,7 +129,7 @@ function compare(c, p) {
     `<section class="sec sunken sec-top96" id="jobs">
   <div class="wrap">
     <div class="sec-head" data-reveal><h2 class="t-h2">${esc(p.jobs.title)}</h2><p class="t-lead">${esc(p.jobs.lede)}</p></div>
-    <div class="jobs sec-body">
+    <div class="jobs sec-body" data-reveal>
       <table class="table">
         <caption class="sr-only">${esc(p.jobs.caption)}</caption>
         <thead><tr>${p.jobs.head.map((t) => `<th scope="col">${esc(t)}</th>`).join('')}</tr></thead>
