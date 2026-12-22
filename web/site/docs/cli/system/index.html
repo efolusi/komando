@@ -32,16 +32,20 @@
 <main id="top" class="g-main"><div class="g-wrap g-grid"><nav class="g-side" aria-label="Docs"><details class="g-side__fold" open><summary>All docs pages</summary><p class="g-side__home"><a href="../../">Docs home</a></p><p class="g-label g-side__group">Platform</p><ul class="g-switch"><li><a href="../">CLI</a></li><li><a href="../../desktop/">Desktop</a></li><li><a href="../../tablet/">Tablet</a></li><li><a href="../../mobile/">Mobile</a></li></ul><p class="g-label g-side__group">Start here</p><ul><li><a href="../getting-started/">Getting started</a></li><li><a href="../switch-from-termius/">Switch from Termius</a></li><li><a href="../import/">Moving in and moving computers</a></li></ul><p class="g-label g-side__group">What komando manages</p><ul><li><a href="../servers/">Servers</a></li><li><a href="../databases/">Databases</a></li><li><a href="../caches/">Caches</a></li><li><a href="../queues/">Queues</a></li><li><a href="../storage/">Storage: buckets and file servers</a></li><li><a href="../files/">Files</a></li><li><a href="../cluster/">Clusters (Kubernetes and Docker Swarm)</a></li><li><a href="../registry/">Container registries</a></li><li><a href="../sites/">Web sites</a></li><li><a href="../vpn/">VPNs</a></li><li><a href="../cloud/">Cloud logins</a></li><li><a href="../tunnels/">Private servers and tunnels</a></li><li><a href="../windows/">Windows servers</a></li><li><a href="./" aria-current="page">Services, logs, Docker, packages, users</a></li><li><a href="../health/">Health and network checks</a></li></ul><p class="g-label g-side__group">Safety and secrets</p><ul><li><a href="../rotate/">Rotate keys and passwords, and when someone leaves</a></li><li><a href="../agent-skill/">Agent skill</a></li></ul><p class="g-label g-side__group">Reference</p><ul><li><a href="../commands/">Running commands</a></li><li><a href="../output/">Results and errors</a></li><li><a href="../answers/">The JSON answers of backup, restore, user changes and the queue commands</a></li><li><a href="../error-codes/">Error codes</a></li></ul><p class="g-label g-side__group">Shared by all</p><ul><li><a href="../../shared/install/">Install, update, remove</a></li><li><a href="../../shared/targets/">Targets</a></li><li><a href="../../shared/safety/">Safety</a></li><li><a href="../../shared/secrets/">Secrets</a></li><li><a href="../../shared/settings/">Settings and files</a></li><li><a href="../../shared/security-standards/">Security standards</a></li><li><a href="../../shared/glossary/">Glossary</a></li><li><a href="../../shared/cloud-plan/">Cloud plan</a></li></ul></details></nav><article class="g-article"><nav class="g-crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Docs</a></li><li><a href="../">CLI</a></li><li aria-current="page">Services, logs, Docker, packages, users</li></ol></nav><h1 class="ef-page-title">Services, logs, Docker, packages, users</h1><p class="g-lead">Day-to-day server administration, with structured results instead of raw terminal output.</p><nav class="g-toc" aria-label="On this page"><p class="g-label g-muted">On this page</p><ul><li><a href="#check-and-restart-a-service">Check and restart a service</a></li><li><a href="#logs">Logs</a></li><li><a href="#docker">Docker</a></li><li><a href="#packages">Packages</a></li><li><a href="#reboot">Reboot</a></li><li><a href="#users">Users</a></li><li><a href="#scheduled-jobs-cron">Scheduled jobs (cron)</a></li><li><a href="#sudo">Sudo</a></li><li><a href="#whole-jobs-step-by-step">Whole jobs, step by step</a></li><li><a href="#limits">Limits</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul></nav><div class="g-body"><h2 id="check-and-restart-a-service">Check and restart a service</h2>
 <p>Most Linux servers start and watch their services with systemd. systemd calls each service a unit (<code>nginx</code>, <code>php8.2-fpm</code>).</p>
 <p>Two snippets read a service, and <code>systemctl</code> through <code>host ssh exec</code> changes it:</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando snippet exec svc-status @web --var unit=nginx          # state, main PID, restarts, memory
+<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code># state, main PID, restarts, memory
+komando snippet exec svc-status @web --var unit=nginx
 komando host ssh exec @web --sudo -- systemctl restart nginx
-komando snippet exec svc-status @web --var unit=nginx          # active again?</code></pre>
+# active again?
+komando snippet exec svc-status @web --var unit=nginx</code></pre>
 <p>Typed alone at your terminal, <code>komando snippet exec</code> asks for the snippet (from the list), then the server.</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando snippet exec svc-list web1                             # every service, with its state
+<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code># every service, with its state
+komando snippet exec svc-list web1
 komando host ssh exec web1 --sudo -- systemctl enable --now nginx
 komando host ssh exec web1 --sudo -- systemctl stop old-worker
 komando host ssh exec web1 --sudo -- systemctl start worker
 komando host ssh exec web1 --sudo -- systemctl disable --now old-worker
-komando snippet exec logs web1 --var unit=nginx                # the unit&#39;s journal (see Logs)</code></pre>
+# the unit&#39;s journal (see Logs)
+komando snippet exec logs web1 --var unit=nginx</code></pre>
 <ul class="g-list g-list--ul"><li><code>systemctl</code> runs as the server&#39;s own program, so there is no <code>--wait</code>: read <code>svc-status</code> afterwards to see that the service is active.</li><li>A change through <code>host ssh exec</code> is a change like any other: a protected server asks first. <code>--dry-run</code> shows the line without running it.</li><li>Stopping, disabling or masking the SSH server (<code>ssh</code>, <code>sshd</code>, <code>ssh.socket</code>) stops with <code>POLICY_BLOCKED</code> until a person adds <code>--allow-dangerous</code>: it locks you out.</li></ul>
 <p>After you write or change a unit file, reload systemd so it reads it:</p>
 <pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando host ssh exec web1 --sudo -- systemctl daemon-reload</code></pre>
@@ -62,57 +66,78 @@ komando host ssh exec web1 -- docker logs --since 10m --timestamps api</code></p
 <p>Without <code>--sudo</code>, the journal shows only your own entries, and komando warns you. A server without a journal gives <code>NO_SYSTEMD</code> or <code>NO_JOURNAL</code> (exit 3).</p>
 <h2 id="docker">Docker</h2>
 <p>komando has no docker command. Five snippets read docker, and <code>host ssh exec</code> runs everything else, under the same destructive-command rules as any other command on a server.</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando snippet exec docker-ps web1                                  # running containers
-komando snippet exec docker-stats web1                               # CPU, memory, network and disk use
+<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code># running containers
+komando snippet exec docker-ps web1
+# CPU, memory, network and disk use
+komando snippet exec docker-stats web1
 komando snippet exec docker-images web1
 komando snippet exec docker-logs web1 --var container=api --var limit=100
-komando snippet exec docker-prune-preview web1                       # what a prune would free</code></pre>
-<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando host ssh exec web1 --read-only -- docker ps -a               # stopped containers too
+# what a prune would free
+komando snippet exec docker-prune-preview web1</code></pre>
+<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code># stopped containers too
+komando host ssh exec web1 --read-only -- docker ps -a
 komando host ssh exec web1 --read-only -- docker inspect api
 komando host ssh exec web1 -- docker restart api
 komando host ssh exec web1 -- docker compose -f /srv/shop/compose.yaml up -d --pull always
-komando host ssh exec web1 --sudo -- docker ps                       # your user is not in the docker group</code></pre>
+# your user is not in the docker group
+komando host ssh exec web1 --sudo -- docker ps</code></pre>
 <ul class="g-list g-list--ul"><li>The snippets only read, so a protected server asks nothing.</li><li><code>docker start</code>, <code>stop</code>, <code>restart</code>, <code>pull</code>, <code>compose up</code> and a <code>docker run</code> change things, so a protected server asks first.</li><li>Before <code>compose up</code> (or <code>create</code>, <code>run</code>, <code>start</code>, <code>restart</code>, <code>pull</code>, <code>build</code>), komando reads the compose file on the server (<code>-f</code>, or compose&#39;s own names in the folder the line changed to; at most 1 MiB, without sudo). A service that gets the server (privileged, added capabilities or devices, the host&#39;s network or processes, a bind of <code>/</code> or the docker socket) needs <code>--allow-dangerous</code>, as does a file komando cannot read or one that pulls in files it does not check (override files are read too; see <a href="../cluster/">Clusters</a> for the full list and the moment between komando&#39;s read and docker&#39;s).</li><li><code>docker rm</code>, <code>docker system prune</code>, <code>compose down -v</code> and other deletes delete for good: at your terminal komando asks you to type the server&#39;s name; an AI agent or a script adds <code>--allow-dangerous</code> after a person agrees (<a href="../../shared/safety/">Safety</a>).</li><li><code>docker exec</code> runs a command in a container: komando checks the command it runs as well, so a destructive command inside the container stops too.</li><li>On a Swarm manager use <code>komando cluster swarm raw NAME -- ...</code>, under the same rules.</li></ul>
 <h3 id="free-disk-space">Free disk space</h3>
 <pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando snippet exec docker-prune-preview web1
-komando host ssh exec web1 -- docker system prune -f --filter until=720h   # asks you to type web1</code></pre>
+# asks you to type web1
+komando host ssh exec web1 -- docker system prune -f --filter until=720h</code></pre>
 <p>The preview asks docker on the server (only commands that list) and shows each stopped container and dangling image that a plain <code>docker system prune</code> would remove, the build cache docker can free, and a total. Image sizes count shared layers in every image, so the space really freed can be less. The preview has no age, <code>--all</code> or volume options: read those with <code>docker image ls</code> and <code>docker volume ls</code> through <code>host ssh exec --read-only</code>.</p>
 <h2 id="packages">Packages</h2>
 <p>komando has no command for packages. Ready-made snippets read the pending upgrades and the security updates (they know apt, dnf, yum, apk, zypper and pacman, and find out which one each server uses), and the package manager runs through <code>host ssh exec</code>.</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando snippet exec pkg-upgradable web1                  # pending upgrades, and how old the package index is
-komando snippet exec pkg-security @web                    # pending security updates and each server&#39;s state
-komando snippet exec pkg-security-refresh @web            # the same, with a refreshed package index (a change)
-komando host ssh exec web1 --sudo -- apt-get install -y htop      # the server&#39;s own package manager
+<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code># pending upgrades, and how old the package index is
+komando snippet exec pkg-upgradable web1
+# pending security updates and each server&#39;s state
+komando snippet exec pkg-security @web
+# the same, with a refreshed package index (a change)
+komando snippet exec pkg-security-refresh @web
+# the server&#39;s own package manager
+komando host ssh exec web1 --sudo -- apt-get install -y htop
 komando host ssh exec web1 --sudo -- apt-get remove -y htop</code></pre>
 <ul class="g-list g-list--ul"><li><code>pkg-upgradable</code> says how old the package index is, and warns when it is more than a day old. <code>pkg-security-refresh</code> rewrites the server&#39;s package index as root, so it is a change: on a protected server it needs a yes.</li><li>Removing packages a server needs (openssh-server, sudo, systemd, libc and the like), or an upgrade that removes packages it does not name (<code>dist-upgrade</code>, <code>autoremove</code>), stops with <code>POLICY_BLOCKED</code> until a person adds <code>--allow-dangerous</code>.</li><li>The snippets take no package names. For a local <code>.deb</code> or <code>.rpm</code>, use <code>komando copy</code> and <code>komando host ssh exec</code>.</li></ul>
 <h3 id="security-updates">Security updates</h3>
 <p><code>pkg-security</code> is the first step of a patch round: it lists only the security updates and looks at each server. It only looks.</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando snippet exec pkg-security-refresh @web   # what is pending, and each server&#39;s state
-komando snippet exec pkg-security @web           # the same, from the package index as it is</code></pre>
+<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code># what is pending, and each server&#39;s state
+komando snippet exec pkg-security-refresh @web
+# the same, from the package index as it is
+komando snippet exec pkg-security @web</code></pre>
 <ul class="g-list g-list--ul"><li>It lists the security updates (apt: packages from the <code>-security</code> pocket; dnf and yum: updates with a security notice; zypper: security patches; pacman: what <code>arch-audit</code> names, when it is installed) and the server&#39;s state: running containers, failed units, pending updates, whether a reboot is required, and services that still run old code (from <code>needrestart</code> or <code>needs-restarting</code>). These come from the same check as the <code>facts</code> snippet, so both say the same.</li><li>Some repositories say nothing about which update fixes a security hole: apk, pacman without <code>arch-audit</code>, and dnf/yum repositories without security notices (for example CentOS). There <code>security_notices</code> is false, <code>unclassified_updates</code> lists every pending update, and <code>warnings</code> says why the security list is empty.</li><li>It also judges the OS (<code>os_support</code>, as in the <code>facts</code> snippet). On an OS past end of life the list can be empty while the server is not safe: the repositories publish no new fixes for it. komando then says so in <code>warnings</code>.</li><li><code>would_remove</code> lists the packages the security updates would take with them (apt only, from a simulated install of the listed updates). When one of them is a package the server needs (openssh-server, sudo, systemd, libc and the like), <code>warnings</code> says so. komando does not stop that install through <code>host ssh exec</code>: its rules read only the names on the line, not what an upgrade removes. Do not install those updates without a person.</li><li>Install the updates with the server&#39;s package manager through <code>komando host ssh exec TARGET --sudo -- ...</code>, one server at a time, and read <code>pkg-security</code> again after each. Restart the services in <code>services_need_restart</code> with <code>komando host ssh exec TARGET --sudo -- systemctl restart UNIT</code> when it suits you.</li><li>komando never reboots by itself. <code>reboot_required</code> says when a server needs one; see <a href="#reboot">Reboot</a>.</li><li>A stale package index hides new fixes: komando warns when it is more than a day old; use <code>pkg-security-refresh</code>.</li></ul>
 <h2 id="reboot">Reboot</h2>
 <p>A reboot is <code>systemctl reboot</code> through <code>host ssh exec</code>. It is destructive, so the power rule stops it with <code>POLICY_BLOCKED</code> until a person agrees and adds <code>--allow-dangerous</code>.</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando host ssh exec web1 --sudo --dry-run -- systemctl reboot   # what would run, and whether it would be blocked
+<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code># what would run, and whether it would be blocked
+komando host ssh exec web1 --sudo --dry-run -- systemctl reboot
 komando host ssh exec web1 --sudo --allow-dangerous -- systemctl reboot
-komando test web1 --wait 10m                                      # waits until SSH answers again</code></pre>
+# waits until SSH answers again
+komando test web1 --wait 10m</code></pre>
 <ul class="g-list g-list--ul"><li>Reboot one server per command. komando no longer goes through a group one at a time or checks the boot ID: run the reboot on the first server, wait with <code>komando test SERVER --wait 10m</code>, then take the next.</li><li>A reboot ends the connection, so the command may stop with <code>CONNECTION_LOST</code> (exit 4) although the server restarts.</li></ul>
 <h2 id="users">Users</h2>
 <p>komando has no command for accounts: <code>useradd</code>, <code>usermod</code> and <code>userdel</code> run through <code>host ssh exec</code>, and the rules for locking an account and deleting one still apply.</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando host ssh exec web1 -- getent passwd                   # NAME:x:UID:GID:comment:HOME:SHELL
+<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code># NAME:x:UID:GID:comment:HOME:SHELL
+komando host ssh exec web1 -- getent passwd
 komando host ssh exec web1 --sudo -- useradd --create-home --shell /bin/bash alice
-komando host ssh exec web1 --sudo -- usermod --append --groups sudo alice   # wheel on RHEL and Alpine
-komando host ssh exec web1 --sudo -- usermod --lock --expiredate 1 alice    # SSH keys stop working too
+# wheel on RHEL and Alpine
+komando host ssh exec web1 --sudo -- usermod --append --groups sudo alice
+# SSH keys stop working too
+komando host ssh exec web1 --sudo -- usermod --lock --expiredate 1 alice
 komando host ssh exec web1 --sudo -c &#34;usermod --unlock --expiredate &#39;&#39; alice&#34;
 komando host ssh exec web1 --sudo --dry-run -- userdel --remove alice</code></pre>
 <ul class="g-list g-list--ul"><li>Write a user&#39;s key as that user (<code>su alice -c &#39;...&#39;</code>), not as root: a link in the home folder could then not point the write at a root file.</li><li>Locking or deleting <code>root</code> or the user komando logs in as stops with <code>POLICY_BLOCKED</code> until a person adds <code>--allow-dangerous</code>: komando could not log in afterwards to undo it, and root is the account that repairs a server.</li><li><code>userdel</code> deletes for good: the rule stops it the same way. Try <code>--dry-run</code> first.</li><li><code>getent passwd</code> lists system accounts too; filter on the UID column.</li></ul>
 <h2 id="scheduled-jobs-cron">Scheduled jobs (cron)</h2>
 <p>A scheduled job is a crontab line. Read the entries with the <code>cron-all</code> snippet or <code>crontab</code>:</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando snippet exec cron-all db1                           # system and users, every entry
-komando host ssh exec db1 -- crontab -l                     # the login user&#39;s crontab
-komando host ssh exec db1 --sudo -- crontab -l -u www-data  # another user&#39;s crontab</code></pre>
+<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code># system and users, every entry
+komando snippet exec cron-all db1
+# the login user&#39;s crontab
+komando host ssh exec db1 -- crontab -l
+# another user&#39;s crontab
+komando host ssh exec db1 --sudo -- crontab -l -u www-data</code></pre>
 <p>To add one, put a file in <code>/etc/cron.d</code> with <code>komando copy</code>. Run it again to change it; the file is written whole, never half:</p>
 <pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando copy ./nightly-backup db1:/etc/cron.d/nightly-backup --sudo --mode 0644
-komando host ssh exec db1 --sudo -- rm /etc/cron.d/nightly-backup   # remove it again (a delete: a person confirms)</code></pre>
+# remove it again (a delete: a person confirms)
+komando host ssh exec db1 --sudo -- rm /etc/cron.d/nightly-backup</code></pre>
 <ul class="g-list g-list--ul"><li>A file in <code>/etc/cron.d</code> has a user field after the five time fields and ends with a newline.</li><li><code>%</code> in the command must be written <code>\%</code>: cron reads a bare <code>%</code> as a newline.</li><li><code>crontab -l -u USER</code> needs sudo for another user.</li></ul>
 <h2 id="sudo">Sudo</h2>
 <p>Commands that change something use sudo unless you add <code>--no-sudo</code> (<code>snippet exec</code>): add it when you log in as root. <code>host ssh exec</code> and the commands that read use sudo only when you ask: <code>--sudo</code> for <code>host ssh exec</code>.</p>
@@ -120,22 +145,29 @@ komando host ssh exec db1 --sudo -- rm /etc/cron.d/nightly-backup   # remove it 
 <h2 id="whole-jobs-step-by-step">Whole jobs, step by step</h2>
 <p>Every step is a command; a person and an AI agent type the same ones.</p>
 <pre class="d-code" tabindex="0" role="region" aria-label="Code"><code># a service misbehaves
-komando snippet exec svc-list web1                   # what is broken?
+# what is broken?
+komando snippet exec svc-list web1
 komando host ssh exec web1 --sudo -c &#34;journalctl --no-pager -u nginx --since &#39;30m ago&#39;&#34;
 komando host ssh exec web1 --sudo --dry-run -- sed -i.bak &#39;s/A/B/&#39; /etc/nginx/nginx.conf
 komando host ssh exec web1 --sudo --dry-run -- systemctl restart nginx
 komando host ssh exec web1 --sudo -- systemctl restart nginx
-komando snippet exec svc-status web1 --var unit=nginx   # active again?
+# active again?
+komando snippet exec svc-status web1 --var unit=nginx
 
 # a patch round
-komando snippet exec pkg-security-refresh @web       # what is pending, and each server&#39;s state
-komando host ssh exec web1 --sudo -- apt-get install -y --only-upgrade openssl   # one server at a time
-komando snippet exec pkg-security web1               # what is left
-komando host ssh exec web1 --sudo --dry-run -- systemctl reboot   # when reboot_required says so
+# what is pending, and each server&#39;s state
+komando snippet exec pkg-security-refresh @web
+# one server at a time
+komando host ssh exec web1 --sudo -- apt-get install -y --only-upgrade openssl
+# what is left
+komando snippet exec pkg-security web1
+# when reboot_required says so
+komando host ssh exec web1 --sudo --dry-run -- systemctl reboot
 
 # a person joins, then leaves
 komando host ssh exec web1 --sudo -- useradd --create-home --shell /bin/bash alice
-komando host ssh exec web1 --sudo -- usermod --lock --expiredate 1 alice   # stops logins, keeps the files
+# stops logins, keeps the files
+komando host ssh exec web1 --sudo -- usermod --lock --expiredate 1 alice
 komando host ssh exec web1 --sudo --dry-run -- userdel --remove alice
 
 # a nightly job
@@ -145,7 +177,8 @@ komando host ssh exec db1 --sudo -- rm /etc/cron.d/nightly-backup
 
 # a full disk on a Docker server
 komando snippet exec disk web1
-komando snippet exec docker-prune-preview web1       # what would go, and how much</code></pre>
+# what would go, and how much
+komando snippet exec docker-prune-preview web1</code></pre>
 <h2 id="limits">Limits</h2>
 <ul class="g-list g-list--ul"><li>The <code>svc-list</code>, <code>svc-status</code> and <code>logs</code> snippets need systemd; a server without it (most containers) stops with <code>NO_SYSTEMD</code>.</li><li><code>pkg-security</code> cannot pick only the security updates on apk, pacman, or dnf/yum repositories without security notices: it lists every pending update as unclassified.</li><li>komando never reboots as part of a patch round.</li><li>On Alpine, <code>useradd</code>, <code>usermod</code> and <code>userdel</code> need the <code>shadow</code> package.</li><li>The <code>logs</code> snippet reads the system journal, not a user&#39;s own units.</li></ul>
 <h2 id="troubleshooting">Troubleshooting</h2>

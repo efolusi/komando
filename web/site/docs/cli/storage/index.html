@@ -31,7 +31,8 @@
 </header>
 <main id="top" class="g-main"><div class="g-wrap g-grid"><nav class="g-side" aria-label="Docs"><details class="g-side__fold" open><summary>All docs pages</summary><p class="g-side__home"><a href="../../">Docs home</a></p><p class="g-label g-side__group">Platform</p><ul class="g-switch"><li><a href="../">CLI</a></li><li><a href="../../desktop/">Desktop</a></li><li><a href="../../tablet/">Tablet</a></li><li><a href="../../mobile/">Mobile</a></li></ul><p class="g-label g-side__group">Start here</p><ul><li><a href="../getting-started/">Getting started</a></li><li><a href="../switch-from-termius/">Switch from Termius</a></li><li><a href="../import/">Moving in and moving computers</a></li></ul><p class="g-label g-side__group">What komando manages</p><ul><li><a href="../servers/">Servers</a></li><li><a href="../databases/">Databases</a></li><li><a href="../caches/">Caches</a></li><li><a href="../queues/">Queues</a></li><li><a href="./" aria-current="page">Storage: buckets and file servers</a></li><li><a href="../files/">Files</a></li><li><a href="../cluster/">Clusters (Kubernetes and Docker Swarm)</a></li><li><a href="../registry/">Container registries</a></li><li><a href="../sites/">Web sites</a></li><li><a href="../vpn/">VPNs</a></li><li><a href="../cloud/">Cloud logins</a></li><li><a href="../tunnels/">Private servers and tunnels</a></li><li><a href="../windows/">Windows servers</a></li><li><a href="../system/">Services, logs, Docker, packages, users</a></li><li><a href="../health/">Health and network checks</a></li></ul><p class="g-label g-side__group">Safety and secrets</p><ul><li><a href="../rotate/">Rotate keys and passwords, and when someone leaves</a></li><li><a href="../agent-skill/">Agent skill</a></li></ul><p class="g-label g-side__group">Reference</p><ul><li><a href="../commands/">Running commands</a></li><li><a href="../output/">Results and errors</a></li><li><a href="../answers/">The JSON answers of backup, restore, user changes and the queue commands</a></li><li><a href="../error-codes/">Error codes</a></li></ul><p class="g-label g-side__group">Shared by all</p><ul><li><a href="../../shared/install/">Install, update, remove</a></li><li><a href="../../shared/targets/">Targets</a></li><li><a href="../../shared/safety/">Safety</a></li><li><a href="../../shared/secrets/">Secrets</a></li><li><a href="../../shared/settings/">Settings and files</a></li><li><a href="../../shared/security-standards/">Security standards</a></li><li><a href="../../shared/glossary/">Glossary</a></li><li><a href="../../shared/cloud-plan/">Cloud plan</a></li></ul></details></nav><article class="g-article"><nav class="g-crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Docs</a></li><li><a href="../">CLI</a></li><li aria-current="page">Storage: buckets and file servers</li></ol></nav><h1 class="ef-page-title">Storage: buckets and file servers</h1><p class="g-lead">Browse, copy, move, delete and share files in S3-compatible buckets, Google Cloud Storage, Azure Blob Storage, on WebDAV, FTPS, SFTP and FTP servers, and on Windows (SMB) shares, all with the same commands.</p><nav class="g-toc" aria-label="On this page"><p class="g-label g-muted">On this page</p><ul><li><a href="#add-a-bucket">Add a bucket</a></li><li><a href="#browse-and-read-files">Browse and read files</a></li><li><a href="#download-and-upload">Download and upload</a></li><li><a href="#share-a-file-with-a-temporary-link">Share a file with a temporary link</a></li><li><a href="#make-folders-move-and-rename-files">Make folders, move and rename files</a></li><li><a href="#delete-files">Delete files</a></li><li><a href="#add-a-google-cloud-or-azure-bucket">Add a Google Cloud or Azure bucket</a></li><li><a href="#add-a-file-server-webdav-ftps-sftp-ftp">Add a file server (WebDAV, FTPS, SFTP, FTP)</a></li><li><a href="#add-a-windows-share-smb">Add a Windows share (SMB)</a></li><li><a href="#check-change-rename-or-remove-a-storage">Check, change, rename or remove a storage</a></li><li><a href="#limits">Limits</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul></nav><div class="g-body"><h2 id="add-a-bucket">Add a bucket</h2>
 <pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando storage s3 add backups &#39;s3://AKIAEXAMPLE@my-bucket/db?region=eu-west-1&#39; --ask-password
-komando test backups                          # can komando reach it and log in?</code></pre>
+# can komando reach it and log in?
+komando test backups</code></pre>
 <p>Typed alone, <code>komando storage s3 add</code> asks for each part step by step.</p>
 <p>For S3, the user part of the URL is the access key ID. The secret access key goes in the vault, like a password: <code>--ask-password</code> asks for it (hidden), or store it first and point at it:</p>
 <pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando credential password add backups-secret
@@ -49,47 +50,65 @@ komando storage s3 add minio &#39;s3://AKIAEXAMPLE@media?endpoint=https://minio.
 <ul class="g-list g-list--ul"><li><code>AWS_LOGIN_REQUIRED</code>: the SSO login has expired. A person runs <code>komando login aws --profile prod</code> once. It opens the sign-in page and saves the login where the aws CLI keeps it, so both share it.</li><li><code>AWS_PROFILE_NOT_FOUND</code>: the profile is not in <code>~/.aws/config</code>.</li></ul>
 <p>Amazon ECR registries use AWS logins the same way (see <a href="../registry/">Container registries</a>).</p>
 <h2 id="browse-and-read-files">Browse and read files</h2>
-<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando storage s3 object list backups                  # one level (up to 1000 entries; -n/--limit)</code></pre>
+<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code># one level (up to 1000 entries; -n/--limit)
+komando storage s3 object list backups</code></pre>
 <pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>SIZE      MODIFIED              KEY
 DIR       -                     2026/
 48.2 MiB  2026-11-12 02:00 UTC  app.sql.gz</code></pre>
-<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando storage s3 object list backups 2026/ --recursive        # everything under 2026/
-komando storage s3 object read backups logs/app.log --tail 50    # read text without downloading it
+<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code># everything under 2026/
+komando storage s3 object list backups 2026/ --recursive
+# read text without downloading it
+komando storage s3 object read backups logs/app.log --tail 50
 komando storage s3 object read backups config/app.env --head 20</code></pre>
 <ul class="g-list g-list--ul"><li><code>storage s3 object list backups 2026</code> and <code>storage s3 object list backups 2026/</code> both list what is in the folder 2026, on every kind of storage. On a bucket, a prefix that names no folder (<code>storage s3 object list backups logs/app-2026-11</code>) lists the keys that start with it.</li><li>Listing a folder that is empty or does not exist is <code>FOLDER_NOT_FOUND</code> (exit 3), on every kind of storage. The empty &#34;folder marker&#34; objects that S3 consoles create are left out of listings and downloads.</li><li><code>cat</code> shows text only; binary is <code>NOT_TEXT</code> (exit 2), so download it instead. Use <code>--head</code> or <code>--tail</code> (one of them, 1 or more lines). It reads at most <code>--max-bytes</code> (1 MiB by default) and says on stderr when it cut the file.</li></ul>
 <h2 id="download-and-upload">Download and upload</h2>
-<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando copy backups:2026/app.sql.gz .                    # into the current folder
+<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code># into the current folder
+komando copy backups:2026/app.sql.gz .
 komando copy ./app.sql.gz backups:2026/app.sql.gz</code></pre>
 <pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>backups: app.sql.gz (48.2 MiB)
 uploaded ./app.sql.gz -&gt; 2026/app.sql.gz (48.2 MiB), replaced the old object</code></pre>
 <p>Typed alone, <code>komando copy</code> asks where from and where to.</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando copy backups:reports/q3.pdf ~/Downloads/   # into a folder
-komando copy backups:logs/app.log - | less         # to stdout
-komando copy backups:reports ./reports -r          # a whole folder
-komando copy ./a.pdf backups:reports/                     # stores reports/a.pdf
-komando copy ./reports backups:reports -r                 # a whole folder</code></pre>
+<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code># into a folder
+komando copy backups:reports/q3.pdf ~/Downloads/
+# to stdout
+komando copy backups:logs/app.log - | less
+# a whole folder
+komando copy backups:reports ./reports -r
+# stores reports/a.pdf
+komando copy ./a.pdf backups:reports/
+# a whole folder
+komando copy ./reports backups:reports -r</code></pre>
 <p>A copy into a folder (<code>-r</code>) sends only new and changed files with <code>--sync</code>: <code>komando copy ./reports backups:reports --sync</code>.</p>
 <ul class="g-list g-list--ul"><li>A copy to your computer never overwrites a file there unless you add <code>--overwrite</code>. The file is readable only by you. The destination takes a file name, a folder (one that exists, or a name ending in <code>/</code>: the file keeps its name inside), or <code>-</code> to stream it to stdout (any <code>-o</code>: komando&#39;s own answer then goes to stderr). A folder download keeps files that are already there.</li><li><code>komando copy - CONN:KEY</code> streams stdin into KEY; <code>--size N</code> makes a stream of another length fail with <code>SIZE_CONFLICT</code> and replace nothing. See <a href="../files/#stream-a-file-through-stdout-or-stdin">Stream a file through stdout or stdin</a>.</li><li>Uploads replace an object with the same key; the result says <code>&#34;replaced&#34;: true</code>. A key ending in <code>/</code> is a folder.</li><li>On a protected conn, a copy to it asks a person at a terminal first; an AI agent or a script adds <code>--yes</code> after a person agrees.</li><li><code>--dry-run</code> sends nothing, but checks: a copy to the conn shows the key and whether it would replace an object, a copy from it where the file would go and its size.</li><li><code>--continue</code> goes on with one file that was cut off. A download keeps the part already on your computer when it matches the object (sha256), fetches the rest and checks the whole file. An upload can go on only on an SFTP, FTP, FTPS or SMB conn; S3, Google Cloud Storage, Azure Blob and WebDAV store a file whole and cannot add to one, so a cut file there stops with <code>RESUME_UNSUPPORTED</code> (upload it again without <code>--continue</code>). Storage cannot work out the sum of part of an object, so komando reads the part already copied once more to check it.</li><li><code>komando copy</code> also copies between two storage conns, or between a conn and a server: <code>komando copy backups:2026/db.sql.gz dr-backups:2026/</code>. The data streams through your computer and is never saved on its disk.</li><li>To keep a folder in step and send only new and changed files, use <code>komando copy --sync</code> (see <a href="../files/">Files</a>):</li></ul>
 <pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando copy ./site backups:site --sync --exclude &#39;*.tmp&#39;
 komando copy backups:2026/ ./restore --sync</code></pre>
 <h2 id="share-a-file-with-a-temporary-link">Share a file with a temporary link</h2>
-<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando storage s3 object link backups 2026/app.sql.gz --expires 24h   # default 1h, at most 7d</code></pre>
+<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code># default 1h, at most 7d
+komando storage s3 object link backups 2026/app.sql.gz --expires 24h</code></pre>
 <pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>https://my-bucket.s3.eu-west-1.amazonaws.com/db/2026/app.sql.gz?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;...</code></pre>
-<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando storage s3 object link media site/report.pdf                   # Google Cloud and Azure too
+<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code># Google Cloud and Azure too
+komando storage s3 object link media site/report.pdf
 komando storage s3 object link backups 2026/app.sql.gz --endpoint https://files.example.com</code></pre>
 <ul class="g-list g-list--ul"><li>For an AI agent, <code>storage s3 object link</code> needs a person&#39;s yes (<code>--reveal</code>): a link is the file as it is, past the hiding that <code>storage s3 object read</code> and <code>copy</code> apply. Without it the command stops with <code>SENSITIVE_FILE</code>; for a file that is a secret by its name (<code>.env</code>, a key) it always does.</li><li>The link works for anyone who has it until it expires. Share it like a password. It is not written to the audit history.</li><li>On a protected conn, <code>link</code> asks a person at a terminal first; an AI agent or a script adds <code>--yes</code> after a person agrees.</li><li>The link uses the address in the conn URL. When komando reaches the storage through <code>--via</code>, the result warns that people outside that network cannot open it. Use <code>--endpoint</code> to sign it for the public address.</li><li>The download keeps the file&#39;s name, also with non-ASCII letters.</li><li>A conn that logs in with an AWS profile (SSO, an assumed role) signs the link with temporary keys, so the link stops working when they expire, often after an hour, whatever <code>--expires</code> says. The result warns about it. For a link that lasts, give the conn an access key of its own.</li></ul>
 <h2 id="make-folders-move-and-rename-files">Make folders, move and rename files</h2>
-<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando storage s3 object create backups reports/2026 --dry-run       # check first
-komando storage s3 object create backups reports/2026                 # missing parents too
-komando storage s3 object move backups db/old.sql.gz archive/          # into a folder, same name
+<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code># check first
+komando storage s3 object create backups reports/2026 --dry-run
+# missing parents too
+komando storage s3 object create backups reports/2026
+# into a folder, same name
+komando storage s3 object move backups db/old.sql.gz archive/
 komando storage s3 object move backups reports/draft.pdf reports/q3.pdf --overwrite
-komando storage sftp object move backups config/app.yml --mode 0640   # SFTP only</code></pre>
+# SFTP only
+komando storage sftp object move backups config/app.yml --mode 0640</code></pre>
 <pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>would move db/old.sql.gz -&gt; archive/old.sql.gz (48.1 MiB, by a copy that is checked before the original is deleted; replaces a file: no)</code></pre>
 <ul class="g-list g-list--ul"><li><code>mkdir</code> makes the folder and any missing folders above it. A folder that is already there is fine. S3, Google Cloud and Azure have no real folders: <code>mkdir</code> stores an empty folder marker (<code>reports/2026/</code>), as their web consoles do, so <code>storage s3 object list</code> shows the empty folder.</li><li><code>mv</code> moves one file or folder inside one conn. A <code>DST</code> ending in <code>/</code> is a folder: the file moves into it and keeps its name. A file already at <code>DST</code> stops the move (<code>FILE_EXISTS</code>) unless you add <code>--overwrite</code>; a folder at <code>DST</code> is never replaced.</li><li>On a file server (SFTP, FTP, FTPS, WebDAV, SMB) <code>mv</code> is one rename on the server, and it moves folders too. Where the server cannot rename over a file, <code>--overwrite</code> first moves the old file aside (<code>.komando-old-NAME</code>) and puts it back if the rename fails, so a failed move never loses it.</li><li>A path is written plainly: <code>.</code> or <code>//</code> in it stops with <code>USAGE</code>.</li><li>S3, Google Cloud and Azure cannot rename. There <code>mv</code> copies the object on the server, checks that the copy has the same size and checksum, and only then deletes the original (<code>method: copy_then_delete</code> in the result). If the check fails, the original stays and the copy is deleted (<code>MOVE_FAILED</code>). It moves one object at a time, not a folder (<code>STORAGE_UNSUPPORTED</code>). In a bucket that keeps old versions, the original&#39;s old versions stay.</li><li><code>chmod</code> sets the Unix mode of a file or folder, in digits (<code>0644</code>, <code>640</code>, <code>2775</code>), and the result says the old mode too. Only SFTP servers have modes; on any other kind it stops with <code>STORAGE_UNSUPPORTED</code> before komando contacts the storage.</li><li>All three are changes, like <code>copy</code>: try them with <code>--dry-run</code>, a protected conn asks a person first (an AI agent or a script adds <code>--yes</code> after a person agrees), and each run is in <code>komando audit list</code>.</li></ul>
 <h2 id="delete-files">Delete files</h2>
-<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando storage s3 object delete backups --prefix daily/ --older-than 30d --dry-run   # list old backups
-komando storage s3 object delete backups --prefix daily/ --older-than 30d             # delete them
-komando storage s3 object delete backups 2026/old.sql.gz                              # exact keys</code></pre>
+<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code># list old backups
+komando storage s3 object delete backups --prefix daily/ --older-than 30d --dry-run
+# delete them
+komando storage s3 object delete backups --prefix daily/ --older-than 30d
+# exact keys
+komando storage s3 object delete backups 2026/old.sql.gz</code></pre>
 <pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>SIZE      MODIFIED              KEY
 48.1 MiB  2026-10-01 02:00 UTC  daily/app-2026-10-01.sql.gz
 48.0 MiB  2026-10-02 02:00 UTC  daily/app-2026-10-02.sql.gz
@@ -98,16 +117,21 @@ would delete 2 objects (96.1 MiB)</code></pre>
 <ul class="g-list g-list--ul"><li>Without <code>--prefix</code>, <code>rm</code> takes exact keys only, no patterns.</li><li><code>--prefix</code> removes everything under a folder (<code>/</code> for the whole conn); <code>--older-than</code> (<code>30d</code>, <code>12h</code>, <code>90m</code>) keeps the newer ones.</li><li><code>--prefix</code> refuses to remove more than <code>--max-remove</code> objects (1000 by default; <code>TOO_MANY</code>). Check the dry-run list, and raise the cap if that is what you mean.</li><li><code>--dry-run</code> lists the objects one per line with size and date.</li></ul>
 <h3 id="old-versions-s3-versioning">Old versions (S3 versioning)</h3>
 <p>A bucket with versioning keeps every overwritten or deleted object, and <code>rm</code> leaves those behind (S3 adds a delete marker). See them, and remove a key with every version:</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando storage s3 object list backups app/ --all-versions               # every version and delete marker
+<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code># every version and delete marker
+komando storage s3 object list backups app/ --all-versions
 komando storage s3 object delete backups app/config.json --all-versions --dry-run
-komando storage s3 object delete backups app/config.json --all-versions      # really gone</code></pre>
+# really gone
+komando storage s3 object delete backups app/config.json --all-versions</code></pre>
 <p><code>--all-versions</code> takes exact keys and works on S3 and S3-compatible stores; it asks first like any <code>rm</code>.</p>
 <h2 id="add-a-google-cloud-or-azure-bucket">Add a Google Cloud or Azure bucket</h2>
-<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando storage gcs add media gs://my-bucket/site                     # logs in like gcloud
-komando credential token add media-sa &lt; key.json                            # or a service account key
+<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code># logs in like gcloud
+komando storage gcs add media gs://my-bucket/site
+# or a service account key
+komando credential token add media-sa &lt; key.json
 komando storage gcs edit media --credential media-sa
 
-komando credential password add files-key                                      # key1 from the portal, or a SAS token
+# key1 from the portal, or a SAS token
+komando credential password add files-key
 komando storage azblob add files azblob://mystorageacct@uploads/2026 --credential files-key</code></pre>
 <ul class="g-list g-list--ul"><li>Google Cloud Storage without <code>--credential</code> uses the login gcloud keeps (<code>gcloud auth application-default login</code>), the <code>GOOGLE_APPLICATION_CREDENTIALS</code> file, or the server&#39;s own account on Google Cloud. <code>STORAGE_AUTH</code> says when there is none. A service account key is the JSON file from the console.</li><li>Azure Blob Storage takes the storage account&#39;s key (<code>key1</code> or <code>key2</code>) or a SAS token (the part after <code>?</code>, starting with <code>sv=</code>). A SAS token that can only read and list keeps komando to reading.</li><li>Links (<code>storage s3 object link</code>) need a key that can sign them: a service account key for Google Cloud, the account key for Azure. gcloud&#39;s own login and a SAS token cannot.</li><li>An emulator or another cloud takes <code>?endpoint=URL</code>, for example <code>azblob://devstoreaccount1@media?endpoint=http://127.0.0.1:10000/devstoreaccount1</code> for Azurite. An <code>http://</code> endpoint on another computer sends the files (and for S3 the AWS session token) unencrypted, so it is refused (<code>INSECURE_PROTOCOL</code>) unless the conn goes <code>--via</code> an SSH server or the URL adds <code>&amp;insecure=1</code>. One on this computer (localhost, 127.0.0.1) is fine.</li><li>gcloud&#39;s own login goes only to Google (<code>https://…googleapis.com</code>), never to an emulator or another endpoint. A service account key needs an <code>https://</code> endpoint: over <code>http://</code> its token would travel unencrypted, so komando refuses it (<code>INSECURE_PROTOCOL</code>). A SAS token is refused over <code>http://</code> for the same reason; the Azure account key only signs, so an emulator like Azurite works with it.</li></ul>
 <h2 id="add-a-file-server-webdav-ftps-sftp-ftp">Add a file server (WebDAV, FTPS, SFTP, FTP)</h2>
@@ -127,14 +151,20 @@ komando copy ./q3.pdf team:2026/q3.pdf</code></pre>
 <ul class="g-list g-list--ul"><li><b>The URL:</b> <code>smb://USER@HOST/SHARE/FOLDER</code>. The first part of the path is the share&#39;s name (<code>team</code>); the rest is the folder the conn starts in. <code>cifs://</code> means the same.</li><li><b>A domain account</b> (<code>CORP\alice</code>): add <code>?domain=CORP</code>. The usual SMB form <code>smb://CORP;alice@host/share</code> works too; use one of them, not both. A local account on the server needs no domain.</li><li><b>The password</b> goes in the vault (<code>--credential</code>), never in the URL. komando logs in with NTLMv2.</li><li><b>Safe on the wire:</b> komando speaks SMB 2 and 3 and signs every message, so nobody on the way can change what the server sends. The traffic is encrypted when the server asks for it (SMB 3 encryption, which Azure Files turns on by default; on Windows, &#34;Encrypt data access&#34; on the share; on Samba, <code>smb encrypt = required</code>). Without it, <code>komando doctor</code> warns about conns that cross the network.</li><li><b>Port 445 is often blocked</b> across the internet. Reach the server <code>--via</code> an SSH server in its network, or through a VPN, like any other conn.</li><li><b>Azure Files:</b> <code>smb://STORAGEACCOUNT@STORAGEACCOUNT.file.core.windows.net/SHARE</code> with the storage account&#39;s key as the password.</li><li>Uploads go to a temporary name first. An existing file is moved aside, the new one renamed into place, and the old one removed only then; if the rename fails, the old file comes back.</li></ul>
 <h2 id="check-change-rename-or-remove-a-storage">Check, change, rename or remove a storage</h2>
 <p>A storage is a conn, and its provider has the same commands for it (<code>storage s3</code> here):</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando list kind:storage                     # your storages
-komando test backups                          # can komando reach it and log in?
-komando storage s3 show backups               # its URL, way in and password reference
+<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code># your storages
+komando list kind:storage
+# can komando reach it and log in?
+komando test backups
+# its URL, way in and password reference
+komando storage s3 show backups
 komando storage s3 edit backups --url &#39;s3://AKIAEXAMPLE@my-bucket/db?region=eu-central-1&#39;
-komando storage s3 edit backups --via web1    # reach it through a bastion or a VPN
-komando storage s3 edit backups --protected   # every change then needs a person&#39;s yes
+# reach it through a bastion or a VPN
+komando storage s3 edit backups --via web1
+# every change then needs a person&#39;s yes
+komando storage s3 edit backups --protected
 komando storage s3 rename backups db-backups
-komando storage s3 remove backups             # komando forgets it; the files stay</code></pre>
+# komando forgets it; the files stay
+komando storage s3 remove backups</code></pre>
 <p><code>--via</code> works the same as for other conns: through a bastion or a VPN.</p>
 <h2 id="limits">Limits</h2>
 <ul class="g-list g-list--ul"><li>Keys cannot leave the conn&#39;s folder (<code>../</code> is refused).</li><li><code>storage s3 object move</code> stays inside one conn, and on S3, Google Cloud and Azure it moves one object at a time; <code>object move --mode</code> is for SFTP conns only.</li><li><code>storage s3 object read</code> shows text only, at most <code>--max-bytes</code> (1 MiB by default).</li><li><code>storage s3 object delete</code> without <code>--prefix</code> takes exact keys, no patterns; with <code>--prefix</code> it stops above <code>--max-remove</code> objects (1000 by default) and above a million objects under the prefix.</li><li><b>Buckets that keep old versions</b> (S3 versioning, Google Cloud object versioning or soft delete, Azure blob versioning or soft delete): <code>rm</code> removes the current object only. The provider keeps the old versions (S3 adds a delete marker), they still cost storage, and they can be brought back in the provider&#39;s console or CLI. On S3, <code>--all-versions</code> lists and removes them (see <a href="#old-versions-s3-versioning">Old versions</a>); on Google Cloud and Azure komando does not, and a lifecycle rule on the bucket does.</li><li>File servers (WebDAV, FTPS, SFTP, FTP, SMB) have no temporary links: <code>storage s3 object link</code> is for S3, Google Cloud and Azure. gcloud&#39;s own login and an Azure SAS token cannot sign a link either.</li><li>A link signed with temporary AWS keys stops working when they expire.</li><li>SMB: Kerberos tickets are not used, and a guest login cannot sign, so a user name is required.</li><li>FTP and FTPS: a listing can end early and still look complete. On plain FTP, and on FTPS when the connection closes after the encryption is set up, the only sign is the server&#39;s answer at the end, and a server that says &#34;226 Transfer complete&#34; anyway is believed. komando stops when the connection closes before the encryption is set up, and <code>copy --sync --delete</code> stops before it empties a folder the source lists as empty (<code>EMPTY_FOLDER_CONFIRM_REQUIRED</code>, see <a href="../files/">files.md</a>). A folder that only lists some of its files is not caught: run <code>copy --sync --delete</code> from an FTP or FTPS source with <code>--dry-run</code> first and read what it would delete.</li></ul>

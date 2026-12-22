@@ -32,7 +32,8 @@
 <main id="top" class="g-main"><div class="g-wrap g-grid"><nav class="g-side" aria-label="Dokumentasi"><details class="g-side__fold" open><summary>Semua halaman dokumentasi</summary><p class="g-side__home"><a href="../../">Beranda dokumentasi</a></p><p class="g-label g-side__group">Platform</p><ul class="g-switch"><li><a href="../">CLI</a></li><li><a href="../../desktop/">Desktop</a></li><li><a href="../../tablet/">Tablet</a></li><li><a href="../../mobile/">Ponsel</a></li></ul><p class="g-label g-side__group">Mulai di sini</p><ul><li><a href="../getting-started/">Mulai</a></li><li><a href="../switch-from-termius/">Pindah dari Termius</a></li><li><a href="../import/">Pindah ke komando dan pindah komputer</a></li></ul><p class="g-label g-side__group">Yang dikelola komando</p><ul><li><a href="./" aria-current="page">Server</a></li><li><a href="../databases/">Database</a></li><li><a href="../caches/">Cache</a></li><li><a href="../queues/">Queue</a></li><li><a href="../storage/">Storage: bucket dan file server</a></li><li><a href="../files/">File</a></li><li><a href="../cluster/">Cluster (Kubernetes dan Docker Swarm)</a></li><li><a href="../registry/">Container registry</a></li><li><a href="../sites/">Situs web</a></li><li><a href="../vpn/">VPN</a></li><li><a href="../cloud/">Login cloud</a></li><li><a href="../tunnels/">Server privat dan tunnel</a></li><li><a href="../windows/">Server Windows</a></li><li><a href="../system/">Service, log, Docker, package, user</a></li><li><a href="../health/">Pemeriksaan kesehatan dan jaringan</a></li></ul><p class="g-label g-side__group">Keamanan dan rahasia</p><ul><li><a href="../rotate/">Rotasi key dan kata sandi, dan saat seseorang pergi</a></li><li><a href="../agent-skill/">Skill agen</a></li></ul><p class="g-label g-side__group">Referensi</p><ul><li><a href="../commands/">Menjalankan perintah</a></li><li><a href="../output/">Hasil dan kesalahan</a></li><li><a href="../answers/">Jawaban JSON untuk backup, restore, perubahan user, dan perintah queue</a></li><li><a href="../error-codes/">Kode kesalahan</a></li></ul><p class="g-label g-side__group">Dipakai semua platform</p><ul><li><a href="../../shared/install/">Instal, update, hapus</a></li><li><a href="../../shared/targets/">Target</a></li><li><a href="../../shared/safety/">Keamanan</a></li><li><a href="../../shared/secrets/">Secret</a></li><li><a href="../../shared/settings/">Pengaturan dan file</a></li><li><a href="../../shared/security-standards/">Standar keamanan</a></li><li><a href="../../shared/glossary/">Glosarium</a></li><li><a href="../../shared/cloud-plan/">Paket cloud</a></li></ul></details></nav><article class="g-article"><nav class="g-crumbs" aria-label="Jejak navigasi"><ol><li><a href="../../">Dokumentasi</a></li><li><a href="../">CLI</a></li><li aria-current="page">Server</li></ol></nav><h1 class="ef-page-title">Server</h1><p class="g-lead">Tambahkan server, pilih cara komando login ke sana, dan jaga daftarnya tetap rapi.</p><nav class="g-toc" aria-label="Di halaman ini"><p class="g-label g-muted">Di halaman ini</p><ul><li><a href="#add-a-server">Menambah server</a></li><li><a href="#add-many-servers-from-a-spreadsheet">Menambah banyak server dari spreadsheet</a></li><li><a href="#change-a-server">Mengubah server</a></li><li><a href="#protect-a-production-server">Melindungi server production</a></li><li><a href="#rename-a-server">Mengganti nama server</a></li><li><a href="#remove-a-server">Menghapus server</a></li><li><a href="#log-in-with-a-key">Login dengan key</a></li><li><a href="#remove-a-key-from-servers">Mencabut key dari server</a></li><li><a href="#use-a-password">Memakai kata sandi</a></li><li><a href="#passwords-from-your-password-manager">Kata sandi dari password manager</a></li><li><a href="#servers-with-no-open-ssh-port-aws-ssm-gcp-iap-cloudflare">Server tanpa port SSH terbuka (AWS SSM, GCP IAP, Cloudflare)</a></li><li><a href="#server-keys-host-keys">Key server (host key)</a></li><li><a href="#limits">Batasan</a></li><li><a href="#troubleshooting">Pemecahan masalah</a></li></ul></nav><div class="g-body"><h2 id="add-a-server">Menambah server</h2>
 <p>Beri setiap server nama pendek, lalu user dan alamatnya:</p>
 <pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando host ssh add web1 ubuntu@203.0.113.10
-komando test web1                                # bisakah komando login?</code></pre>
+# bisakah komando login?
+komando test web1</code></pre>
 <pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>added web1
   address: 203.0.113.10
   user: ubuntu
@@ -42,8 +43,10 @@ web1  host  ok      48ms     ubuntu  yes   -</code></pre>
 <p>Jika diketik tanpa argumen di terminal, <code>komando host ssh add</code> menanyakan setiap bagian, satu baris sekali waktu: nama, alamat, user, port, cara komando login, dan apakah ini production. Perintah apa pun yang diketik dengan argumen yang kurang menanyakannya dengan cara yang sama (lihat <a href="../commands/#at-your-terminal-komando-asks-for-what-is-missing">Menjalankan perintah</a>); script dan agen AI mendapat kesalahan penggunaan dengan contoh.</p>
 <p>Cara penulisan lainnya:</p>
 <pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando host ssh add web2 ubuntu@203.0.113.11 --group web --tag prod
-komando host ssh add web2 ubuntu@203.0.113.11:2222               # port SSH lain
-komando host ssh add db1 admin@10.0.0.5 --via bastion            # dijangkau lewat bastion
+# port SSH lain
+komando host ssh add web2 ubuntu@203.0.113.11:2222
+# dijangkau lewat bastion
+komando host ssh add db1 admin@10.0.0.5 --via bastion
 komando host ssh add web2 --address 203.0.113.11 --user deploy --key deploy</code></pre>
 <p>Flag yang paling sering dipakai:</p>
 <div class="d-table" role="region" aria-label="Tabel" tabindex="0"><table><thead><tr><th scope="col">Flag</th><th scope="col">Fungsinya</th></tr></thead><tbody><tr><td><code>-g</code>, <code>--group</code> / <code>-t</code>, <code>--tag</code> / <code>--label KEY=VALUE</code></td><td>Mengelompokkan server agar satu <a href="../../shared/targets/">target</a> bisa memilih banyak.</td></tr><tr><td><code>--key NAME</code> / <code>--identity PATH</code></td><td>Login dengan key dari daftar key komando (<code>komando credential key</code>), atau dengan file key.</td></tr><tr><td><code>--credential</code> / <code>--sudo-credential</code></td><td>Credential tersimpan yang memuat kata sandi login atau sudo (lihat <a href="#use-a-password">Memakai kata sandi</a>).</td></tr><tr><td><code>--login ask|password|key|agent</code></td><td>Cara komando login, dengan kata yang sama dengan yang dicetak <code>host ssh show</code>: <code>ask</code> (kata sandi diketik di setiap koneksi, tidak pernah disimpan: lihat <a href="#type-the-password-each-time---login-ask">Mengetik kata sandi setiap kali</a>), <code>password</code> (yang tersimpan, dengan <code>--ask-password</code> atau <code>--password-ref</code>), <code>key</code> (dengan <code>--key</code> atau <code>--identity</code>), <code>agent</code> (hanya ssh-agent dan <code>~/.ssh</code>).</td></tr><tr><td><code>--via bastion</code></td><td>Jangkau server lewat server lain atau VPN lebih dulu (<a href="../tunnels/">tunnel</a>).</td></tr><tr><td><code>--protected</code></td><td>Tandai server production (lihat <a href="#protect-a-production-server">Melindungi server production</a>).</td></tr><tr><td><code>-e</code>, <code>--env KEY=VALUE</code></td><td>Ekspor variabel sebelum setiap perintah di server ini. Nilai dari vault (<code>KEY=credential:NAME</code>) dikeluarkan dari perintah agen AI: agen bisa membacanya kembali tanpa disamarkan (<code>printenv KEY | rev</code>). Nilai itu menuju <code>exec</code> milik agen hanya bila agen menambahkan <code>--yes</code> dan Anda mengizinkannya di jendela komando.</td></tr><tr><td><code>--notes TEXT</code></td><td>Catatan bebas; agen melihatnya di <code>host ssh show</code>.</td></tr><tr><td><code>--port N</code></td><td>Port SSH (default 22); sama dengan <code>:N</code> setelah alamat.</td></tr><tr><td><code>--overwrite</code></td><td>Menggantikan server yang sudah punya nama ini (yang dilindungi tetap dilindungi).</td></tr></tbody></table></div>
@@ -58,8 +61,10 @@ komando host ssh add web2 --address 203.0.113.11 --user deploy --key deploy</cod
 komando host winrm add win2 winrm://Administrator@10.0.0.9 --ask-password</code></pre>
 <h3 id="a-new-server-that-is-still-starting">Server baru yang masih dimulai</h3>
 <p>Tepat setelah server cloud dibuat atau dibangun ulang, SSH mungkin belum menjawab. <code>--wait</code> menguji lagi setiap beberapa detik sampai setiap server lolos:</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando test @new --wait 5m                                  # sampai SSH menjawab dan login berfungsi
-komando host ssh exec @new --read-only -- cloud-init status --wait    # lalu: sampai start-up miliknya selesai</code></pre>
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code># sampai SSH menjawab dan login berfungsi
+komando test @new --wait 5m
+# lalu: sampai start-up miliknya selesai
+komando host ssh exec @new --read-only -- cloud-init status --wait</code></pre>
 <p>Perintah ini tidak menunggu host key yang berubah (<code>HOSTKEY_MISMATCH</code>) atau login yang ditolak (<code>AUTH_FAILED</code>: mencoba lagi bisa membuat alamat Anda diblokir): keduanya gagal seketika. <code>data.waited_ms</code> (di <code>-o json</code>) menyatakan berapa lama menunggu.</p>
 <h2 id="add-many-servers-from-a-spreadsheet">Menambah banyak server dari spreadsheet</h2>
 <p>Menyiapkan sepuluh atau dua puluh server? Tulis di spreadsheet, simpan sebagai CSV, dan impor sekaligus. Baris pertama menamai kolomnya:</p>
@@ -67,18 +72,23 @@ komando host ssh exec @new --read-only -- cloud-init status --wait    # lalu: sa
 bastion,203.0.113.10,ubuntu,,edge,prod,credential:ubuntu-sudo,,no,
 web1,10.0.0.11,ubuntu,2222,&#34;web,ubuntu&#34;,prod,credential:ubuntu-sudo,bastion,yes,front end
 web2,10.0.0.12,ubuntu,,&#34;web,ubuntu&#34;,prod,credential:ubuntu-sudo,bastion,yes,</code></pre>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando import csv servers.csv --dry-run      # periksa setiap baris, tidak mengubah apa pun
-komando import csv servers.csv --group fleet  # tambahkan semuanya (dan ke grup fleet)</code></pre>
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code># periksa setiap baris, tidak mengubah apa pun
+komando import csv servers.csv --dry-run
+# tambahkan semuanya (dan ke grup fleet)
+komando import csv servers.csv --group fleet</code></pre>
 <p>Hanya <code>name</code> dan <code>address</code> yang dibutuhkan. Kolomnya adalah <code>name</code>, <code>address</code> (atau <code>ip</code>), <code>user</code>, <code>port</code>, <code>key</code>, <code>identity</code>, <code>credential</code>, <code>sudo-credential</code>, <code>via</code>, <code>groups</code> (atau <code>role</code>), <code>tags</code>, <code>protected</code> (yes atau no), dan <code>notes</code>; sel dengan beberapa grup atau tag memisahkannya dengan koma, <code>;</code>, atau spasi. Setiap baris diperiksa seperti <code>host add</code>, dan baris boleh saling memakai di <code>via</code>. komando memeriksa setiap baris sebelum menulis apa pun: satu baris yang buruk (kolom yang tidak dikenal, port yang buruk, <code>via</code> ke server yang tidak ada) menghentikan seluruh impor dan mencantumkan setiap masalah. Server yang sudah ada dilewati; <code>--overwrite</code> menggantikannya (yang dilindungi bertanya dulu dan tetap dilindungi). Baris yang diawali <code>#</code> adalah komentar.</p>
 <p>Kata sandi tidak pernah masuk ke file: arahkan <code>credential</code> dan <code>sudo-credential</code> ke vault (<code>komando credential password add ubuntu-sudo</code> dulu).</p>
 <h2 id="change-a-server">Mengubah server</h2>
 <p><code>host ssh edit</code> hanya mengubah opsi yang diberikan:</p>
 <pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando host ssh edit web1 --add-tag canary --port 2222
-komando host ssh edit web1 --rm-group old --label dc=jkt         # nilai kosong menghapus label
-komando host ssh edit web1 --unset via,sudo-credential            # kosongkan pengaturan (lihat `--help` untuk daftarnya)</code></pre>
+# nilai kosong menghapus label
+komando host ssh edit web1 --rm-group old --label dc=jkt
+# kosongkan pengaturan (lihat `--help` untuk daftarnya)
+komando host ssh edit web1 --unset via,sudo-credential</code></pre>
 <pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>changed: web1</code></pre>
 <p>Untuk mengubah banyak server sekaligus, berikan beberapa nama atau sebuah <a href="../../shared/targets/">target</a>. Setiap server mendapat perubahan yang sama, dan perintah mengubah semuanya atau tidak sama sekali:</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando host ssh edit @web --sudo-credential ubuntu-sudo --dry-run   # server mana yang akan berubah
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code># server mana yang akan berubah
+komando host ssh edit @web --sudo-credential ubuntu-sudo --dry-run
 komando host ssh edit @web --sudo-credential ubuntu-sudo
 komando host ssh edit web1 web2 db1 --add-tag canary</code></pre>
 <p>Satu jawaban ya mencakup seluruh perintah. Saat agen AI meminta, jendela komando mencantumkan setiap server yang diubah perintah dan mana di antaranya yang dilindungi, sehingga orangnya menjawab ya sekali, dengan mengetahui semuanya. <code>--address</code> hanya berfungsi pada satu server (dua server tidak pernah berbagi satu).</p>
@@ -88,7 +98,8 @@ komando host ssh edit web1 web2 db1 --add-tag canary</code></pre>
 <p>Di terminal, komando bertanya dulu (`<code>web1 (protected): about to run </code>komando ...<code>, which can change it. Continue? [y/N]</code><code>); agen AI atau script menambahkan </code>--yes<code> setelah seseorang setuju, dan </code>--yes` milik agen membuka jendela persetujuan komando. Lihat <a href="../../shared/safety/">Keamanan</a> untuk detailnya.</p>
 <h2 id="rename-a-server">Mengganti nama server</h2>
 <p><code>host rename</code> memberi server nama baru dan mempertahankan yang lainnya:</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando host ssh rename web1 web-01 --dry-run   # apa yang akan berubah
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code># apa yang akan berubah
+komando host ssh rename web1 web-01 --dry-run
 komando host ssh rename web1 web-01</code></pre>
 <p>Alamat, login, rujukan, tanda dilindungi, grup, tag, dan label tetap. Server, conn, dan tunnel yang lewat dengannya (<code>--via</code>), serta sesi exec dan tunnel-nya, mengikuti nama baru dalam langkah yang sama. Host key yang di-pin milik alamat, jadi <code>host ssh trust</code> tidak dibutuhkan lagi. Mengganti nama server yang dilindungi bertanya dulu. <code>database KIND rename</code> (dan hal yang sama di setiap jenis lain) serta <code>vpn KIND rename</code> melakukan hal yang sama untuk conn dan VPN, <code>credential key rename</code> untuk key, dan <code>group rename</code> untuk grup.</p>
 <p>Tidak ada perintah yang mengganti nama hanya dengan nama atau dengan prefix: pakai perintah rename dari setiap jenis. <code>komando list</code> dan <code>komando credential list</code> menampilkan namanya.</p>
@@ -96,7 +107,8 @@ komando host ssh rename web1 web-01</code></pre>
 <p><code>group rename OLD NEW</code> mengganti nama grup pada setiap anggota (bertanya dulu bila ada server atau conn yang dilindungi di dalamnya). Untuk menggabungkan dua grup, pakai <code>group create NEW @OLD</code> lalu <code>group remove OLD</code>.</p>
 <h2 id="remove-a-server">Menghapus server</h2>
 <p><code>host ssh remove</code> menghapus server dari daftar komando. Perintah ini tidak menyentuh server itu sendiri. Perintah ini menerima nama atau <a href="../../shared/targets/">target</a>:</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando host ssh remove @old --dry-run         # daftarkan apa yang akan dihapus
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code># daftarkan apa yang akan dihapus
+komando host ssh remove @old --dry-run
 komando host ssh remove web2
 komando host ssh remove &#39;tmp-*&#39;</code></pre>
 <p>Server yang dilindungi bertanya dulu. Server yang masih dijangkau server lain lewat <code>--via</code> dipertahankan (<code>HOST_IN_USE</code>, yang mencantumkan semuanya). <code>database KIND remove</code> bekerja dengan cara yang sama untuk database, begitu juga <code>cache</code> dan <code>storage</code>.</p>
@@ -105,21 +117,31 @@ komando host ssh remove &#39;tmp-*&#39;</code></pre>
 <p>Bila <code>ssh</code> sudah berfungsi di komputer ini, komando biasanya berfungsi juga: komando memakai key yang sama (file seperti <code>~/.ssh/id_ed25519</code>, dan ssh-agent yang menyimpan key yang terbuka).</p>
 <p>Key dengan passphrase berfungsi selama ssh-agent menyimpannya (setelah <code>ssh-add</code>, atau dari Keychain macOS), juga saat itu adalah <code>--key</code> atau <code>--identity</code> server (yang diatur <code>import ssh-config</code> dari <code>IdentityFile</code>): komando menemukan salinan agent menurut public key-nya, seperti <code>ssh</code>. Bila agent tidak menyimpannya, server gagal dengan <code>KEY_PASSPHRASE_REQUIRED</code>, dan hint menyatakan cara memuatnya atau menyimpan passphrase-nya di vault.</p>
 <p>Untuk memakai key baru, buat dan pasang di server. komando login dengan login server saat ini (misalnya kata sandi) untuk memasangnya:</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando credential key create deploy                  # ed25519; --type rsa|ecdsa, -b BITS, -C COMMENT
-komando credential key install deploy @web --set-default     # pasang, lalu login dengannya
-komando credential key install ~/.ssh/id_ed25519.pub web1    # file .pub juga berfungsi
-komando credential key install web1 --user anna --public-key-file komando-phone-anna.pub  # key ponsel, di balik gate (hanya seseorang)
-komando credential key list                                 # NAME TYPE FINGERPRINT USED BY
-komando credential key show deploy                          # bagian publiknya
-komando credential key show deploy --reveal                 # seseorang: private key dari key yang dibuat komando</code></pre>
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code># ed25519; --type rsa|ecdsa, -b BITS, -C COMMENT
+komando credential key create deploy
+# pasang, lalu login dengannya
+komando credential key install deploy @web --set-default
+# file .pub juga berfungsi
+komando credential key install ~/.ssh/id_ed25519.pub web1
+# key ponsel, di balik gate (hanya seseorang)
+komando credential key install web1 --user anna --public-key-file komando-phone-anna.pub
+# NAME TYPE FINGERPRINT USED BY
+komando credential key list
+# bagian publiknya
+komando credential key show deploy
+# seseorang: private key dari key yang dibuat komando
+komando credential key show deploy --reveal</code></pre>
 <p>Key yang dibuat dengan <code>credential key create</code> disegel di store komando (<code>store.db</code>); tidak pernah ditulis ke file, jadi <code>ssh</code>, <code>scp</code>, atau <code>git</code> biasa tidak bisa memakainya: untuk itu, pakai file key milik Anda sendiri. Key RSA butuh paling sedikit 3072 bit.</p>
 <p>Untuk memakai file key yang sudah ada, tambahkan ke daftar key komando. File tetap di tempatnya. Bila punya passphrase, simpan passphrase-nya di vault dulu:</p>
 <pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando credential password add work-pass
 komando credential key add work ~/.ssh/id_work --passphrase-credential work-pass
-komando credential key edit work --passphrase-credential new-pass      # ubah nanti (--unset passphrase-credential mengosongkannya)</code></pre>
+# ubah nanti (--unset passphrase-credential mengosongkannya)
+komando credential key edit work --passphrase-credential new-pass</code></pre>
 <p>Key yang hanya Anda punya sebagai teks (disalin dari password manager, konsol cloud, atau chat dengan tim) tidak butuh file. Berikan nama saja kepada <code>credential key add</code>, lalu tempel key itu di pertanyaan tersembunyi, atau kirim lewat pipe:</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando credential key add deploy               # tempel; tidak ada yang ditampilkan
-komando credential key add deploy &lt; deploy.key  # atau lewat pipe
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code># tempel; tidak ada yang ditampilkan
+komando credential key add deploy
+# atau lewat pipe
+komando credential key add deploy &lt; deploy.key
 pbpaste | komando credential key add deploy</code></pre>
 <p>komando menyimpan key seperti itu di store tersegel, sama seperti key yang dibuatnya (<code>credential key show NAME --reveal</code> mengembalikannya kepada seseorang, <code>--delete-file</code> pada <code>credential key remove</code> menghapusnya). Key itu tetap di komputer ini: komando tidak mengirimnya ke perangkat lain. Yang ditampilkan hanya jenis, fingerprint, dan bagian publiknya, tidak pernah teks privatnya.</p>
 <ul class="g-list g-list--ul"><li>Pertanyaan selesai sendiri setelah baris <code>-----END ... PRIVATE KEY-----</code>, tanpa Enter. Esc, Ctrl-C, atau Ctrl-D sebelum ada isi menghentikannya dan tidak menyimpan apa pun.</li><li>Yang ikut tertempel setelah key dibuang. Bila itu teks (lebih dari baris baru terakhir tempelan), satu baris menyebut berapa byte, tidak pernah isinya. komando menyalakan bracketed paste terminal (lewat stderr, tempat pertanyaan tampil), jadi ia tahu di mana tempelan berakhir dan membaca sampai akhir itu. Ctrl-C selama itu menghentikannya, dan tidak ada yang disimpan; bila tempelan belum berakhir, peringatan menyebut bahwa sisanya masuk ke shell Anda.</li><li>Penantian itu dibatasi 5 detik dan 1 MiB setelah key. Tempelan yang lebih panjang (koneksi yang sangat lambat, clipboard yang sangat besar) tidak lagi dibuang: komando menyimpan key, dan peringatan menyebut bahwa shell Anda menjalankan setiap baris sisanya begitu tiba, langsung, tanpa Enter. Tekan Ctrl-C saat itu atau tutup terminal, lalu periksa apa yang berjalan.</li><li>Terminal yang tidak menandai tempelan, atau stderr yang bukan terminal, tidak memberi akhir: komando lalu membuang yang datang sampai tidak ada yang baru selama 0,3 detik (paling lama 5 detik). Lewat koneksi lambat, sisanya bisa tiba belakangan dan dijalankan shell, jadi di sana tempel key itu saja.</li><li>Teks lewat pipe berisi satu key: key kedua ditolak dengan <code>KEY_INVALID</code>, dan teks setelah baris END key tidak diikutkan, dengan peringatan. Sertifikat setelah key juga ditolak: berikan sebagai file dengan <code>--cert</code>.</li><li>Akhir baris Windows dan baris baru terakhir yang hilang tidak masalah. Public key (<code>.pub</code>), sertifikat, key PuTTY (<code>.ppk</code>), atau security key (FIDO2) ditolak dengan <code>KEY_INVALID</code>, dan penolakannya tidak mengulang teksnya. Paling banyak 32 KiB.</li><li>Key dengan passphrase disimpan seperti diberikan, tetap terenkripsi. Dengan <code>--passphrase-credential NAME</code>, kata sandi itu wajib bisa membukanya. Bila ditempel di pertanyaan tanpa opsi itu, komando menanyakan passphrase (tersembunyi, paling banyak tiga kali) dan menyimpannya sebagai <code>NAME-passphrase</code>, bersama key-nya atau tidak sama sekali. Bila <code>NAME-passphrase</code> sudah dipakai, komando berhenti sebelum bertanya (<code>SECRET_EXISTS</code>). Lewat pipe tanpa opsi itu, key OpenSSH disimpan dengan peringatan; key PEM lama yang terenkripsi ditolak.</li><li>Key yang diketik di command line (<code>credential key add NAME &#34;$(cat key)&#34;</code>) ditolak dengan <code>SECRET_IN_ARGS</code>, tanpa mengulangnya: key itu sudah ada di riwayat shell Anda, jadi hapus dari sana.</li><li>Agen AI tidak pernah memberikan teks private key, juga tidak lewat pipe (berbeda dengan <code>credential password add</code>, yang menerima nilai buatan program lewat pipe): agen mendapat <code>NEEDS_PERSON</code> dan meminta Anda menjalankan perintahnya sendiri.</li></ul>
@@ -130,13 +152,16 @@ pbpaste | komando credential key add deploy</code></pre>
 <h3 id="keys-with-a-certificate">Key dengan sertifikat</h3>
 <p>Di tempat server mempercayai certificate authority (SSH CA, <code>TrustedUserCAKeys</code>) sebagai ganti setiap key, komando login dengan sertifikat user OpenSSH milik key itu, seperti <code>ssh</code>: <code>KEY-cert.pub</code> di samping file key (<code>credential key add</code>, <code>--identity</code>, <code>~/.ssh/id_*</code>) ditawarkan lebih dulu, lalu key saja. Untuk sertifikat yang disimpan di tempat lain, atau untuk key yang dibuat komando, sebut namanya:</p>
 <pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando credential key add corp ~/.ssh/id_corp --cert ~/certs/id_corp-cert.pub
-komando credential key edit deploy --cert ~/Downloads/deploy-cert.pub   # --unset cert kembali ke KEY-cert.pub</code></pre>
+# --unset cert kembali ke KEY-cert.pub
+komando credential key edit deploy --cert ~/Downloads/deploy-cert.pub</code></pre>
 <p>komando membaca sertifikat pada setiap login, jadi file yang diperbarui langsung dipakai. Sertifikat untuk key lain ditolak (<code>KEY_INVALID</code>); yang tidak valid sekarang dikeluarkan (<code>credential key add</code> memperingatkan), dan key saja yang ditawarkan. ssh-agent yang menyimpan sertifikat juga menawarkannya.</p>
 <h3 id="servers-with-a-host-certificate">Server dengan sertifikat host</h3>
 <p>Di tempat server punya host key yang ditandatangani certificate authority (baris <code>@cert-authority</code> di <code>known_hosts</code>), percayai CA itu sekali, tanpa mem-pin tiap server:</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando credential certificate add corp --key ~/corp-host-ca.pub --hosts &#39;*.corp.example&#39; --dry-run   # server yang cocok sekarang
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code># server yang cocok sekarang
+komando credential certificate add corp --key ~/corp-host-ca.pub --hosts &#39;*.corp.example&#39; --dry-run
 komando credential certificate add corp --key ~/corp-host-ca.pub --hosts &#39;*.corp.example&#39;
-komando credential certificate add corp --from ~/.ssh/known_hosts   # baris @cert-authority dan @revoked di dalamnya
+# baris @cert-authority dan @revoked di dalamnya
+komando credential certificate add corp --from ~/.ssh/known_hosts
 komando credential certificate list
 komando credential certificate remove corp</code></pre>
 <p>Untuk menaruh host key atau key CA di daftar jangan-percayai, tulis sebagai baris <code>@revoked</code> di file <code>known_hosts</code> dan berikan file itu ke <code>credential certificate add --from</code>. File yang hanya berisi baris <code>@revoked</code> tidak menambah CA dan menyatakan <code>revoked</code>; setiap key mendapat baris audit (<code>revoked: true</code>). Untuk berhenti memercayai sebuah CA, hapus (<code>credential certificate remove</code>) dan tandatangani ulang key server dengan CA lain.</p>
@@ -144,26 +169,35 @@ komando credential certificate remove corp</code></pre>
 <p>Pola menyebut domain paling sedikit: <code>*.corp.example</code>, <code>web*.corp.example</code>, <code>10.1.2.*</code>. <code>*</code>, <code>*.*</code>, <code>*.com</code>, dan public suffix lain, seperti <code>*.co.uk</code> atau <code>*.github.io</code>, ditolak (<code>CA_HOSTS_INVALID</code>). Sertifikat yang tidak menyebut server ditolak. Nama dicocokkan apa pun huruf besar atau kecilnya dan dengan satu titik di akhir. Menambah CA berarti memercayai setiap server yang pernah ditandatanganinya, jadi hanya orang di terminal yang bisa menambahnya (<code>NEEDS_PERSON</code>); agen AI boleh melihat pratinjaunya dengan <code>--dry-run</code> dan menghapus CA, yang hanya mempersempit kepercayaan.</p>
 <h3 id="lend-a-jump-host-your-ssh-agent">Meminjamkan ssh-agent ke jump host</h3>
 <p>Sebagian pekerjaan butuh key di server itu sendiri, misalnya <code>git pull</code> di sana lewat SSH, atau hop yang tidak dibuat komando. <code>--forward-agent</code> meminjamkan key di ssh-agent ke server selama komando tersambung, seperti <code>ssh -A</code>:</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando host ssh edit bastion --forward-agent        # bertanya dulu
-komando host ssh edit bastion --unset forward-agent  # berhenti meminjamkan</code></pre>
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code># bertanya dulu
+komando host ssh edit bastion --forward-agent
+# berhenti meminjamkan
+komando host ssh edit bastion --unset forward-agent</code></pre>
 <p>Siapa pun yang menjadi root di server itu bisa memakai key itu selama komando tersambung ke sana, jadi ini mati secara default, diatur per server, dan menyalakannya bertanya dulu kepada Anda (<code>SAFETY_SETTING</code>; agen AI butuh jawaban ya Anda di jendela). Agent hanya menyimpan key yang ditambahkan (<code>ssh-add</code>); key yang disimpan tersegel oleh komando tidak pernah ada di dalamnya.</p>
 <h3 id="security-keys-fido2">Security key (FIDO2)</h3>
 <p>Key pada security key (YubiKey, SoloKey, dibuat dengan <code>ssh-keygen -t ed25519-sk</code> atau <code>-t ecdsa-sk</code>) ditandatangani oleh perangkat, jadi komando memakainya lewat ssh-agent, seperti <code>ssh</code>:</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>ssh-add ~/.ssh/id_ed25519_sk                     # sentuh key saat berkedip
-komando credential key add yubikey ~/.ssh/id_ed25519_sk     # membaca public key dari id_ed25519_sk.pub
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code># sentuh key saat berkedip
+ssh-add ~/.ssh/id_ed25519_sk
+# membaca public key dari id_ed25519_sk.pub
+komando credential key add yubikey ~/.ssh/id_ed25519_sk
 komando host ssh edit web1 --key yubikey</code></pre>
 <p>Pada setiap login key meminta sentuhan. Tanpa ssh-agent yang menyimpannya, server gagal dengan <code>KEY_PASSPHRASE_REQUIRED</code> dan hint menyuruh <code>ssh-add</code>. Simpan <code>id_ed25519_sk.pub</code> di samping file key: komando menemukan key di agent dengannya.</p>
 <h2 id="remove-a-key-from-servers">Mencabut key dari server</h2>
 <p>Saat seseorang pergi, atau key diganti, cabut di mana-mana sekaligus. <code>credential key uninstall</code> menerima key dari daftar key komando, file <code>.pub</code>, atau barisnya sendiri:</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando credential key uninstall ~/keys/alice.pub @web --dry-run   # berapa baris per server
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code># berapa baris per server
+komando credential key uninstall ~/keys/alice.pub @web --dry-run
 komando credential key uninstall ~/keys/alice.pub @web
-komando credential key uninstall old-deploy @web --user deploy     # file user lain (memakai sudo)
-komando credential key uninstall ~/keys/alice.pub @web --all-users --dry-run   # file setiap user: siapa yang memilikinya</code></pre>
+# file user lain (memakai sudo)
+komando credential key uninstall old-deploy @web --user deploy
+# file setiap user: siapa yang memilikinya
+komando credential key uninstall ~/keys/alice.pub @web --all-users --dry-run</code></pre>
 <p><code>--all-users</code> (dengan sudo) mencari di <code>authorized_keys</code> setiap user di server: orang yang pergi mungkin menaruh key itu di akun lain juga. Hasilnya mencantumkan setiap user yang filenya memuatnya (<code>users</code>). File <code>authorized_keys</code> mempertahankan pemilik dan modenya, dan dibaca serta ditulis sebagai user pemiliknya sendiri. Mencabut key yang dipakai komando sendiri untuk login butuh <code>--allow-dangerous</code>, karena Anda akan mengunci diri sendiri.</p>
 <h2 id="use-a-password">Memakai kata sandi</h2>
 <p>Di terminal, komando menanyakan kata sandi saat server menginginkannya, seperti <code>ssh</code> (<code>web1: Password:</code>, disembunyikan saat diketik). Simpan sekali untuk melewati pertanyaan itu, dan agar agen AI dan script bisa login: mereka tidak punya siapa pun untuk ditanya. Kata sandi diketik, tidak ada yang ditampilkan, dan disimpan terenkripsi di vault komando (lihat <a href="../../shared/secrets/">Secret</a>). Dalam satu langkah, saat menambah server atau nanti:</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando host ssh add web2 root@203.0.113.20 --ask-password   # disimpan sebagai credential:web2-pass
-komando host ssh edit web1 --ask-password                     # kata sandi baru (disimpan sebagai credential:web1-pass)</code></pre>
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code># disimpan sebagai credential:web2-pass
+komando host ssh add web2 root@203.0.113.20 --ask-password
+# kata sandi baru (disimpan sebagai credential:web1-pass)
+komando host ssh edit web1 --ask-password</code></pre>
 <p><code>--ask-password</code> untuk orang di terminal (agen AI meminta Anda menjalankannya). Perintah ini tidak pernah menggantikan secret yang dipakai server atau conn lain. Hal yang sama dalam dua langkah, dengan nama pilihan sendiri:</p>
 <pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando credential password add web1-pass
 komando host ssh edit web1 --credential web1-pass</code></pre>
@@ -172,10 +206,14 @@ komando host ssh edit web1 --credential web1-pass</code></pre>
 <p>komando mengirim kata sandi tersimpan paling banyak sekali per login, dan hanya saat server meminta kata sandi (disembunyikan saat diketik); yang ditolak tidak dikirim lagi, jadi kata sandi yang salah di vault tidak bisa mengunci akun.</p>
 <h3 id="type-the-password-each-time---login-ask">Mengetik kata sandi setiap kali (<code>--login ask</code>)</h3>
 <p>Sebagian kata sandi tidak boleh disimpan di laptop. Dengan <code>--login ask</code>, komando tidak menyimpan apa pun: seseorang mengetik kata sandi setiap kali komando tersambung, dan dipakai hanya untuk satu perintah itu.</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando host ssh add web2 root@203.0.113.21 --login ask   # tidak pernah disimpan
-komando host ssh edit web1 --login ask                    # berhenti memakai kata sandi tersimpan
-komando host ssh edit web1 --login agent                  # kembali ke ssh-agent dan ~/.ssh
-komando host ssh edit web1 --login password --ask-password   # kembali ke kata sandi tersimpan</code></pre>
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code># tidak pernah disimpan
+komando host ssh add web2 root@203.0.113.21 --login ask
+# berhenti memakai kata sandi tersimpan
+komando host ssh edit web1 --login ask
+# kembali ke ssh-agent dan ~/.ssh
+komando host ssh edit web1 --login agent
+# kembali ke kata sandi tersimpan
+komando host ssh edit web1 --login password --ask-password</code></pre>
 <p><code>--login</code> menerima kata yang dicetak <code>host ssh show</code> dan <code>host ssh list</code> di field <code>login</code>-nya, dan masing-masing terbaca kembali seperti ditulis:</p>
 <div class="d-table" role="region" aria-label="Tabel" tabindex="0"><table><thead><tr><th scope="col"><code>--login</code></th><th scope="col">Cara komando login</th><th scope="col">Butuh</th></tr></thead><tbody><tr><td><code>ask</code></td><td>seseorang mengetik kata sandi di setiap koneksi; tidak pernah disimpan</td><td>tanpa <code>--credential</code> atau <code>--ask-password</code></td></tr><tr><td><code>password</code></td><td>kata sandi tersimpan, tanpa key</td><td><code>--ask-password</code> atau <code>--credential</code> (atau yang sudah tersimpan)</td></tr><tr><td><code>key</code></td><td>key yang disebut komando, lalu kata sandi tersimpan bila ada</td><td><code>--key NAME</code> atau <code>--identity PATH</code> (atau yang sudah diatur)</td></tr><tr><td><code>agent</code></td><td>ssh-agent dan key di <code>~/.ssh</code></td><td>tanpa key, identity, atau kata sandi tersimpan</td></tr></tbody></table></div>
 <p>Pengaturannya juga menyatakannya sendiri: <code>--key</code> memberi <code>key</code>, <code>--credential</code> memberi <code>password</code>. <code>--login</code> mengosongkan apa yang bertentangan dengannya (<code>password</code> membuang key, <code>agent</code> membuang key dan kata sandi tersimpan). Server WinRM login dengan kata sandi: <code>password</code> atau <code>ask</code>.</p>
@@ -188,9 +226,12 @@ komando host ssh edit web1 --login password --ask-password   # kembali ke kata s
 <p>Mengubah server ke <code>--login ask</code> atau <code>--login agent</code> melepas kata sandi tersimpannya. komando tidak pernah menghapus secret itu sendiri: bila tidak ada server atau conn lain yang memakainya, hasilnya menyebutnya di <code>secrets_unused</code> beserta <code>komando credential password remove</code> yang menghapusnya. Mengatur kata sandi tersimpan nanti (<code>--credential</code>, <code>--ask-password</code>) mengakhiri <code>--login ask</code>. Mengubah login server yang dilindungi butuh jawaban ya yang sama dengan perubahan apa pun padanya.</p>
 <h3 id="two-factor-logins">Login dua faktor</h3>
 <p>Saat server juga meminta kode sekali pakai (atau pertanyaan lain), komando menampilkan pertanyaan server beserta namanya (<code>web1: Verification code:</code>) dan mengirim apa yang Anda ketik, disembunyikan kecuali server membiarkannya tampil. Server yang login sekaligus (<code>komando host ssh exec @web</code>) bertanya satu per satu. Ctrl-C menghentikan login (<code>CANCELLED</code>). Hanya orang di terminal yang ditanya: untuk agen AI atau script, login berhenti dengan <code>AUTH_FAILED</code>, pesan mengutip pertanyaan server, dan tidak ada kode salah yang dihitung terhadap akun. Agen meminta Anda login sekali untuknya:</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando test web1          # ketik kata sandi dan kode sekali
-komando test web1 --end    # akhiri lebih awal
-komando test --end         # akhiri setiap login yang disimpan</code></pre>
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code># ketik kata sandi dan kode sekali
+komando test web1
+# akhiri lebih awal
+komando test web1 --end
+# akhiri setiap login yang disimpan
+komando test --end</code></pre>
 <p><code>komando test</code> di terminal menanyakan apa yang ditanyakan server lalu menjaga login itu tetap terbuka di latar belakang selama 8 jam (pengaturan <code>login_for</code>). Setiap perintah ke web1 memakainya, milik agen AI juga, sehingga tidak ada yang mengetik kode lagi sampai berakhir; aturan, persetujuan, dan audit komando tetap berlaku untuk setiap perintah. Login ke jump host dipakai untuk setiap server di belakangnya. <code>komando status</code> mencantumkan login yang disimpan, dan login berakhir lebih awal saat server menutupnya atau alamatnya berubah.</p>
 <p>Hanya orang di terminal yang ditanya: <code>komando test web1</code> milik agen AI melaporkan kegagalan, dan hint-nya menyebut <code>komando test web1</code> untuk Anda jalankan. Mengakhiri login yang disimpan hanya mencabut akses, jadi agen AI boleh menjalankan <code>komando test web1 --end</code>; di server yang dilindungi perlu <code>--yes</code>.</p>
 <h3 id="sudo-passwords-and-the-vault">Kata sandi sudo dan vault</h3>
@@ -201,12 +242,14 @@ komando host ssh edit web1 --sudo-credential web1-sudo</code></pre>
 <h2 id="passwords-from-your-password-manager">Kata sandi dari password manager</h2>
 <p>Kata sandi yang disimpan komando untuk server, service, atau VPN (<code>--credential</code>, <code>--sudo-credential</code>, <code>--psk-credential</code>, <code>--passphrase-credential</code>) adalah sebuah credential: disimpan dengan <code>komando credential password add NAME</code> dan disebut dengan NAME (tersimpan sebagai <code>credential:NAME</code>). Rujukan ke store lain pada flag seperti itu (<code>env:VAR</code>, <code>op://...</code>) ditolak dengan <code>USAGE</code>. Store yang masih menyimpan satu rujukan seperti itu tidak pindah ke format 3: perpindahan tidak mengubah apa pun, menyebut setiap server, service, VPN, atau key menurut jenis dan field-nya, dan memberi langkah perbaikannya (rilis v0.17 terakhir dan baris instalnya, <code>secret set NAME</code> dan <code>secret:NAME</code> di sana, lalu <code>komando update</code> lagi). <code>komando doctor --dry-run</code> memberi hal yang sama, sehingga Anda bisa memperbaikinya sebelum update: lihat <a href="../../shared/install/#update-to-v0180">Update ke v0.18.0</a>.</p>
 <p>Di tempat komando membaca nilai hanya untuk satu perintah (<code>--env</code> milik <code>exec</code> dan <code>credential run</code>, serta <code>--env</code> milik sebuah server), nilainya ditulis langsung, atau berupa credential tersimpan: <code>--env DB_PASSWORD=credential:db-main</code>. komando tidak membaca rujukan lain di sana. Nilai yang diawali seperti rujukan ke penyimpanan lain (<code>env:</code>, <code>file:</code>, <code>vault:</code>, <code>aws-sm:</code>, <code>gcp-sm:</code>, <code>azure-kv:</code>, <code>op://</code>, <code>bw://</code>, atau <code>kdbx:</code>) ditolak dengan <code>USAGE</code>, karena program atau server akan menerima teks itu sebagai nilainya:</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando credential password add db-main                    # menanyakan nilainya, tersembunyi
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code># menanyakan nilainya, tersembunyi
+komando credential password add db-main
 komando host ssh exec web1 --env DB_PASSWORD=credential:db-main -- ./migrate.sh</code></pre>
 <p>Password manager luar (HashiCorp Vault dan OpenBao, secret manager AWS, Google, dan Azure, Bitwarden, 1Password, dan file KeePass) rencananya masuk ke komando sebagai provider baca-saja di bawah <code>credential</code>, supaya satu tempat mencantumkan setiap credential di mana pun ia berada. Itu belum dibuat; sampai saat itu, simpan nilainya dengan <code>komando credential password add NAME</code>. Login yang akan dipakai komando untuk tiap penyimpanan dicatat di <a href="https://github.com/sgnd/komando/blob/main/docs/features/../design/outside-secret-stores.md">Outside secret stores</a>.</p>
 <h2 id="servers-with-no-open-ssh-port-aws-ssm-gcp-iap-cloudflare">Server tanpa port SSH terbuka (AWS SSM, GCP IAP, Cloudflare)</h2>
 <p>Sebagian server dijangkau lewat tool cloud sebagai ganti port SSH biasa. Berikan perintah tool itu ke komando, seperti <code>ProxyCommand</code> milik OpenSSH (<code>%h</code> adalah alamat, <code>%p</code> port, <code>%r</code> user):</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando host ssh add web1 ec2-user@i-0abc123 --ssm     # AWS Systems Manager: alamatnya adalah instance ID
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code># AWS Systems Manager: alamatnya adalah instance ID
+komando host ssh add web1 ec2-user@i-0abc123 --ssm
 komando host ssh add web2 me@web2 --proxy-command &#39;gcloud compute start-iap-tunnel %h %p --listen-on-stdin --zone europe-west1-b&#39;
 komando host ssh add db1 me@ssh.example.com --proxy-command &#39;cloudflared access ssh --hostname %h&#39;
 komando database postgres add prod-db postgres://app@mydb.xyz.rds.amazonaws.com/app --via web1 # database di belakangnya</code></pre>
@@ -219,21 +262,28 @@ komando database postgres add prod-db postgres://app@mydb.xyz.rds.amazonaws.com/
 <p>Audit log juga menyimpannya (event <code>host.key-pinned</code> di <code>komando audit list</code>), dan jawaban JSON mencantumkannya di <code>meta.host_keys_pinned</code>, sehingga agen AI bisa menunjukkannya kepada Anda. Bandingkan fingerprint itu dengan milik server sendiri: jalankan <code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code> di konsol server, atau lihat di konsol cloud (banyak yang menampilkan fingerprint host key di log boot pertama). Bila berbeda, berhenti memakai server itu dan tanyakan kepada yang menjalankannya: mungkin ada yang berada di tengah.</p>
 <h3 id="replace-a-key-after-a-rebuild">Mengganti key setelah dibangun ulang</h3>
 <p>Setelah pembangunan ulang yang sebenarnya, periksa fingerprint baru dengan cara lain (konsol cloud atau konsol server sendiri), lalu ganti key lama:</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando host ssh trust web1 --reset --dry-run   # berapa key yang di-pin akan hilang
-komando host ssh trust web1 --reset             # menampilkan key lama dan baru, bertanya sekali</code></pre>
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code># berapa key yang di-pin akan hilang
+komando host ssh trust web1 --reset --dry-run
+# menampilkan key lama dan baru, bertanya sekali
+komando host ssh trust web1 --reset</code></pre>
 <p>Hanya orang di terminal yang mengganti key yang di-pin: komando menampilkan fingerprint lama dan baru dan bertanya sekali. Agen AI atau script mendapat <code>NEEDS_PERSON</code> (exit 6) flag apa pun yang ditambahkannya, karena agen yang mem-pin ulang key bisa sedang berbicara dengan penipu; hint-nya menyebut perintah untuk Anda jalankan. Tanpa <code>--reset</code>, <code>host ssh trust</code> tidak pernah menambah key kedua: key yang berbeda berhenti dengan <code>HOSTKEY_MISMATCH</code>, dan server yang tidak bisa dijangkau mempertahankan key lamanya.</p>
 <p>Setelah seluruh grup dibangun ulang (alamat sama, key baru), berikan grup itu ke <code>host ssh trust</code> sebagai ganti satu nama. Perintah ini menerima setiap jenis target, seperti <code>host ssh exec</code>: <code>@group</code>, <code>tag:</code>, <code>&#39;web*&#39;</code>, atau <code>a,b</code>.</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando host ssh trust @web                 # server baru di-pin; key yang berubah ditolak
-komando host ssh trust @web --reset         # setelah pembangunan ulang: satu jawaban ya untuk semuanya</code></pre>
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code># server baru di-pin; key yang berubah ditolak
+komando host ssh trust @web
+# setelah pembangunan ulang: satu jawaban ya untuk semuanya
+komando host ssh trust @web --reset</code></pre>
 <p><code>data.results</code> (di <code>-o json</code>) mencantumkan setiap server dengan <code>fingerprint</code> barunya dan, bila key berubah, <code>old_fingerprints</code>-nya. Dengan <code>--reset</code> Anda menjawab sekali: pertanyaan menyebut setiap server yang key-nya berubah, dengan awal fingerprint barunya. Bandingkan dengan konsol cloud dulu.</p>
 <p><code>komando host ssh remove</code> tidak melupakan key server. Bila server dihapus lalu ditambahkan lagi di alamat yang sama, ia tetap perlu menunjukkan key yang sama, jadi <code>rm</code> ditambah <code>add</code> bukan jalan untuk menghindari <code>HOSTKEY_MISMATCH</code>. <code>host ssh remove</code> menyatakan key mana yang dipertahankannya (<code>host_keys_kept</code>); setelah pembangunan ulang, ganti dengan <code>host ssh trust --reset</code>.</p>
 <h3 id="pin-a-key-before-the-first-connection">Mem-pin key sebelum koneksi pertama</h3>
 <p><code>komando host ssh trust web1</code> (tanpa <code>--reset</code>) mem-pin key sebelum koneksi pertama; key yang sama lagi tidak mengubah apa pun. Key diambil dengan cara komando menjangkau server: langsung, atau lewat jalur <code>--via</code>, VPN, atau proxy command-nya.</p>
 <p>Untuk memeriksa setiap server baru sebelum dipakai komando, tolak key yang tidak dikenal dan pin satu per satu, dengan lebih dulu membandingkan <code>fingerprint</code> di setiap jawaban dengan milik server sendiri:</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando config set host_key_policy strict   # key yang tidak dikenal berhenti dengan HOSTKEY_UNKNOWN
-komando host ssh trust web1                     # data.results[0] punya key_type dan fingerprint</code></pre>
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code># key yang tidak dikenal berhenti dengan HOSTKEY_UNKNOWN
+komando config set host_key_policy strict
+# data.results[0] punya key_type dan fingerprint
+komando host ssh trust web1</code></pre>
 <p>Bila fingerprint-nya sudah ada (dari konsol server atau penyedia cloud), biarkan komando membandingkannya sendiri: <code>--fingerprint</code> mem-pin key hanya bila server menunjukkan yang itu.</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando host ssh trust web1 --fingerprint SHA256:pVt2...   # di-pin hanya bila cocok</code></pre>
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code># di-pin hanya bila cocok
+komando host ssh trust web1 --fingerprint SHA256:pVt2...</code></pre>
 <p>Key lain berhenti dengan <code>HOSTKEY_MISMATCH</code> (exit 4) dan tidak ada yang di-pin; pesan menampilkan kedua fingerprint. Berikan fingerprint dari jenis key yang ditawarkan server (<code>key_type</code> di jawaban; <code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code> di server mencetaknya). Perintah ini menerima satu server, dan jawabannya punya <code>expected_fingerprint</code> di samping <code>fingerprint</code>. Aturan lain tetap: dengan <code>strict</code>, pin pertama agen AI tetap butuh jawaban ya Anda, dan mengganti key yang di-pin tetap butuh <code>--reset</code> di terminal.</p>
 <p><code>HOSTKEY_UNKNOWN</code> menyatakan fingerprint mana yang ditunjukkan server. Dengan <code>strict</code>, agen AI tidak bisa mem-pin key pertama sendiri: <code>host ssh trust</code> butuh jawaban ya Anda di jendela komando, yang menampilkan fingerprint untuk dibandingkan (dengan <code>accept-new</code> yang default, login pertama mem-pin-nya juga).</p>
 <h2 id="limits">Batasan</h2>

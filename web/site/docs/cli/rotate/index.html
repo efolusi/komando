@@ -31,27 +31,38 @@
 </header>
 <main id="top" class="g-main"><div class="g-wrap g-grid"><nav class="g-side" aria-label="Docs"><details class="g-side__fold" open><summary>All docs pages</summary><p class="g-side__home"><a href="../../">Docs home</a></p><p class="g-label g-side__group">Platform</p><ul class="g-switch"><li><a href="../">CLI</a></li><li><a href="../../desktop/">Desktop</a></li><li><a href="../../tablet/">Tablet</a></li><li><a href="../../mobile/">Mobile</a></li></ul><p class="g-label g-side__group">Start here</p><ul><li><a href="../getting-started/">Getting started</a></li><li><a href="../switch-from-termius/">Switch from Termius</a></li><li><a href="../import/">Moving in and moving computers</a></li></ul><p class="g-label g-side__group">What komando manages</p><ul><li><a href="../servers/">Servers</a></li><li><a href="../databases/">Databases</a></li><li><a href="../caches/">Caches</a></li><li><a href="../queues/">Queues</a></li><li><a href="../storage/">Storage: buckets and file servers</a></li><li><a href="../files/">Files</a></li><li><a href="../cluster/">Clusters (Kubernetes and Docker Swarm)</a></li><li><a href="../registry/">Container registries</a></li><li><a href="../sites/">Web sites</a></li><li><a href="../vpn/">VPNs</a></li><li><a href="../cloud/">Cloud logins</a></li><li><a href="../tunnels/">Private servers and tunnels</a></li><li><a href="../windows/">Windows servers</a></li><li><a href="../system/">Services, logs, Docker, packages, users</a></li><li><a href="../health/">Health and network checks</a></li></ul><p class="g-label g-side__group">Safety and secrets</p><ul><li><a href="./" aria-current="page">Rotate keys and passwords, and when someone leaves</a></li><li><a href="../agent-skill/">Agent skill</a></li></ul><p class="g-label g-side__group">Reference</p><ul><li><a href="../commands/">Running commands</a></li><li><a href="../output/">Results and errors</a></li><li><a href="../answers/">The JSON answers of backup, restore, user changes and the queue commands</a></li><li><a href="../error-codes/">Error codes</a></li></ul><p class="g-label g-side__group">Shared by all</p><ul><li><a href="../../shared/install/">Install, update, remove</a></li><li><a href="../../shared/targets/">Targets</a></li><li><a href="../../shared/safety/">Safety</a></li><li><a href="../../shared/secrets/">Secrets</a></li><li><a href="../../shared/settings/">Settings and files</a></li><li><a href="../../shared/security-standards/">Security standards</a></li><li><a href="../../shared/glossary/">Glossary</a></li><li><a href="../../shared/cloud-plan/">Cloud plan</a></li></ul></details></nav><article class="g-article"><nav class="g-crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Docs</a></li><li><a href="../">CLI</a></li><li aria-current="page">Rotate keys and passwords, and when someone leaves</li></ol></nav><h1 class="ef-page-title">Rotate keys and passwords, and when someone leaves</h1><p class="g-lead">Change a key or a password everywhere komando uses it, in the right order, and take away access when someone leaves.</p><nav class="g-toc" aria-label="On this page"><p class="g-label g-muted">On this page</p><ul><li><a href="#rotate-an-ssh-key">Rotate an SSH key</a></li><li><a href="#rotate-a-servers-password">Rotate a server&#39;s password</a></li><li><a href="#rotate-a-database-password">Rotate a database password</a></li><li><a href="#when-someone-leaves">When someone leaves</a></li><li><a href="#limits">Limits</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul></nav><div class="g-body"><h2 id="rotate-an-ssh-key">Rotate an SSH key</h2>
 <p>Make the new key, put it on the servers, check that every server logs in with it, and only then take the old one away:</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando credential key create deploy-2                          # a new key pair, sealed in komando&#39;s store
-komando credential key install deploy-2 @web --set-default    # on the servers, and komando logs in with it from then on
-komando test @web                                 # every server still logs in
-komando credential key uninstall deploy @web --dry-run          # how many lines the old key has
-komando credential key uninstall deploy @web                    # take the old key off the servers
-komando credential key remove deploy                             # and out of komando (refused while a server uses it)</code></pre>
+<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code># a new key pair, sealed in komando&#39;s store
+komando credential key create deploy-2
+# on the servers, and komando logs in with it from then on
+komando credential key install deploy-2 @web --set-default
+# every server still logs in
+komando test @web
+# how many lines the old key has
+komando credential key uninstall deploy @web --dry-run
+# take the old key off the servers
+komando credential key uninstall deploy @web
+# and out of komando (refused while a server uses it)
+komando credential key remove deploy</code></pre>
 <p>Typed alone, <code>komando credential key install</code> asks for the key, then the servers.</p>
 <p>A key that servers use under different users has a copy per user (<code>deploy-admin</code> beside <code>deploy</code>; <code>komando credential key list</code> shows them). Each copy is rotated and removed by its own name: <code>credential key remove deploy</code> leaves <code>deploy-admin</code>.</p>
 <p><code>credential key uninstall</code> stops before it removes the key komando itself still logs in with (you would lock yourself out): at your terminal you type the name to go on; an AI agent or a script adds <code>--allow-dangerous</code> after a person agrees.</p>
 <h2 id="rotate-a-servers-password">Rotate a server&#39;s password</h2>
 <p>Change the password on the server as you always do, then give komando the new one. It replaces the old value under the same name, so every server that uses it follows:</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando host ssh edit web1 --ask-password        # type the new one (stored as credential:web1-pass)
+<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code># type the new one (stored as credential:web1-pass)
+komando host ssh edit web1 --ask-password
 komando test web1</code></pre>
 <p>A password several servers share: <code>komando credential password add NAME</code> with the secret&#39;s name (<code>komando credential list</code> shows what uses each one).</p>
 <h2 id="rotate-a-database-password">Rotate a database password</h2>
 <p>Store the new password under a new name, let the database take it, point the conn at it, check, then remove the old one:</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando credential password add prod-db-pass-2                                 # the new password, typed once
-komando database postgres user edit prod-db app --credential prod-db-pass-2 --allow-dangerous   # the database takes it (as a SCRAM verifier)
-komando database postgres edit prod-db --credential prod-db-pass-2    # komando logs in with it from then on
+<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code># the new password, typed once
+komando credential password add prod-db-pass-2
+# the database takes it (as a SCRAM verifier)
+komando database postgres user edit prod-db app --credential prod-db-pass-2 --allow-dangerous
+# komando logs in with it from then on
+komando database postgres edit prod-db --credential prod-db-pass-2
 komando test prod-db
-komando credential password remove prod-db-pass                                    # the old one</code></pre>
+# the old one
+komando credential password remove prod-db-pass</code></pre>
 <p>On a protected conn, <code>database postgres user edit</code> and <code>database postgres edit</code> ask you first at your terminal; an AI agent or a script adds <code>--yes</code> after a person agrees (see <a href="../../shared/safety/#what-needs-a-yes">Safety</a>).</p>
 <h2 id="when-someone-leaves">When someone leaves</h2>
 <ol class="g-list g-list--ol"><li>Take their SSH key off every server, by its public key file or line:<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando credential key uninstall ~/keys/alice.pub all --dry-run

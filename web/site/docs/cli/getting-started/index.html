@@ -43,8 +43,10 @@
 komando import ssh-config</code></pre>
 <p>Other sources, such as a <code>.env</code> file, <code>~/.pgpass</code> or PuTTY, are in <a href="../import/">Moving in and moving computers</a>.</p>
 <h2 id="3-check-it-and-look-around">3. Check it and look around</h2>
-<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando test web1      # can komando log in?
-komando snippet exec facts web1     # what is this server, and what needs attention?</code></pre>
+<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code># can komando log in?
+komando test web1
+# what is this server, and what needs attention?
+komando snippet exec facts web1</code></pre>
 <p>The <code>facts</code> snippet reports the OS, CPU, memory, disk, load, the package manager and the tools that are installed. It also says what needs attention, such as an OS that no longer gets security updates. More in <a href="../health/">Health and network checks</a>.</p>
 <p>Run one command, or open a shell on the server:</p>
 <pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando host ssh exec web1 -- uptime

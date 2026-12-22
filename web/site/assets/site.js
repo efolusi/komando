@@ -408,6 +408,103 @@ export function setupSearch(doc, win) {
   });
 }
 
+// The commands of a docs code block, for its Copy button: the lines that start with a command (a "$ " prompt is
+// dropped), with a line that ends in a backslash carried on; comment lines, blank lines and output lines are left out,
+// and so is a comment after a command. An empty string: the block shows no command, so it gets no button.
+const COMMAND = /^(komando|curl|sh|bash|zsh|brew|go|export|sudo|ssh|scp|cd|mkdir|cat|echo|chmod|mv|cp|rm|git|docker|kubectl|helm|irm|iwr|winget|scoop|pwsh|powershell|tar|unzip|openssl|ls|launchctl|systemctl|setx|\$env:)(\s|$)/;
+export function commandsOf(text) {
+  const out = [];
+  let carry = false;
+  for (const raw of text.split('\n')) {
+    const line = raw.trim().replace(/^\$\s+/, '');
+    if (carry) { out.push(line); carry = /\\$/.test(line); continue; }
+    if (!line || line.startsWith('#') || !COMMAND.test(line)) continue;
+    const command = line.replace(/\s{2,}#\s.*$/, '');
+    out.push(command);
+    carry = /\\$/.test(command);
+  }
+  return out.join('\n');
+}
+
+const SVG = 'http://www.w3.org/2000/svg';
+const glyph = (doc, shapes, cls) => {
+  const svg = doc.createElementNS(SVG, 'svg');
+  for (const [k, v] of Object.entries({ class: `i ${cls}`, width: 14, height: 14, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' })) svg.setAttribute(k, v);
+  for (const [tag, attrs] of shapes) { const el = doc.createElementNS(SVG, tag); for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v); svg.append(el); }
+  return svg;
+};
+const CODE_WORDS = {
+  en: { copy: 'Copy', copied: 'Copied', status: 'Commands copied.', blocked: 'The browser blocked the clipboard. The block is selected: press Cmd-C or Ctrl-C.' },
+  id: { copy: 'Salin', copied: 'Tersalin', status: 'Perintah tersalin.', blocked: 'Browser memblokir clipboard. Blok ini sudah terpilih: tekan Cmd-C atau Ctrl-C.' },
+};
+
+// Docs code blocks: each sits in a box; a block with commands gets a Copy button as the home page has (the icon turns
+// into a check and the label says Copied for 2 s; the status region says so; a blocked clipboard selects the block).
+// A line longer than the box is cut at its right edge, so a wide block shows a fade there until it is scrolled to its
+// end, and its scrollbar on hover and focus; it scrolls by keyboard (it takes focus, tabindex 0 from the builder).
+function setupCodeBlocks(doc, win) {
+  const blocks = [...doc.querySelectorAll('pre.d-code')];
+  if (!blocks.length) return;
+  const words = CODE_WORDS[doc.documentElement.lang === 'id' ? 'id' : 'en'];
+  let status = doc.querySelector('[data-copy-status]');
+  if (!status) {
+    status = doc.createElement('p');
+    status.className = 'sr-only';
+    status.setAttribute('role', 'status');
+    doc.body.append(status);
+  }
+  const edges = [];
+  for (const pre of blocks) {
+    const box = doc.createElement('div');
+    box.className = 'd-codebox';
+    pre.before(box);
+    box.append(pre);
+    const commands = commandsOf(pre.textContent);
+    if (commands) {
+      const button = doc.createElement('button');
+      button.type = 'button';
+      button.className = 'd-copy';
+      const icons = doc.createElement('span');
+      icons.className = 'ci';
+      icons.append(glyph(doc, [['rect', { width: 14, height: 14, x: 8, y: 8, rx: 2, ry: 2 }], ['path', { d: 'M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2' }]], 'ci-copy'), glyph(doc, [['path', { d: 'M20 6 9 17l-5-5' }]], 'ci-ok'));
+      const label = doc.createElement('span');
+      label.className = 'cl';
+      label.textContent = words.copy;
+      button.append(icons, label);
+      let timer;
+      button.addEventListener('click', async () => {
+        try {
+          await win.navigator.clipboard.writeText(commands);
+          status.textContent = words.status;
+          button.classList.add('copied');
+          label.textContent = words.copied;
+          clearTimeout(timer);
+          timer = setTimeout(() => { button.classList.remove('copied'); label.textContent = words.copy; }, 2000);
+        } catch {
+          const r = doc.createRange();
+          r.selectNodeContents(pre);
+          const s = win.getSelection();
+          s.removeAllRanges();
+          s.addRange(r);
+          status.textContent = words.blocked;
+        }
+      });
+      box.classList.add('has-copy');
+      box.prepend(button);
+    }
+    const edge = () => {
+      const wide = pre.scrollWidth > pre.clientWidth + 1;
+      box.classList.toggle('is-wide', wide);
+      box.classList.toggle('at-end', !wide || pre.scrollLeft + pre.clientWidth >= pre.scrollWidth - 2);
+    };
+    pre.addEventListener('scroll', edge, { passive: true });
+    edges.push(edge);
+  }
+  const all = () => edges.forEach((e) => e());
+  all();
+  if ('ResizeObserver' in win) new win.ResizeObserver(all).observe(doc.body);
+}
+
 // On this page: the link of the section being read carries aria-current="location" (the last section whose heading has
 // passed the top fifth of the screen; the first before any has).
 function setupToc(doc, win) {
@@ -423,6 +520,8 @@ function setupToc(doc, win) {
     heads.forEach((h, i) => { if (h.getBoundingClientRect().top <= line) n = i; });
     if (chosen >= 0) n = chosen;
     links.forEach((a, i) => { if (i === n) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+    // a marked link inside the folded "Older versions" marks that entry while it is folded
+    for (const d of doc.querySelectorAll('.g-toc__older details')) d.classList.toggle('has-current', !!d.querySelector('a[aria-current]'));
   };
   // on every scroll, once a frame: a jump (End, a link) passes headings without ever crossing a watched line
   let queued = false;
@@ -449,6 +548,7 @@ export function init(doc = globalThis.document, win = globalThis.window) {
   setupFaq(doc, win);
   setupSearch(doc, win);
   setupToc(doc, win);
+  setupCodeBlocks(doc, win);
   setupSideFold(doc, win);
 }
 

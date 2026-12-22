@@ -31,20 +31,25 @@
 </header>
 <main id="top" class="g-main"><div class="g-wrap g-grid"><nav class="g-side" aria-label="Dokumentasi"><details class="g-side__fold" open><summary>Semua halaman dokumentasi</summary><p class="g-side__home"><a href="../../">Beranda dokumentasi</a></p><p class="g-label g-side__group">Platform</p><ul class="g-switch"><li><a href="../../cli/">CLI</a></li><li><a href="../../desktop/">Desktop</a></li><li><a href="../../tablet/">Tablet</a></li><li><a href="../../mobile/">Ponsel</a></li></ul><p class="g-label g-side__group">Dipakai semua platform</p><ul><li><a href="../install/">Instal, update, hapus</a></li><li><a href="./" aria-current="page">Target</a></li><li><a href="../safety/">Keamanan</a></li><li><a href="../secrets/">Secret</a></li><li><a href="../settings/">Pengaturan dan file</a></li><li><a href="../security-standards/">Standar keamanan</a></li><li><a href="../glossary/">Glosarium</a></li><li><a href="../cloud-plan/">Paket cloud</a></li></ul></details></nav><article class="g-article"><nav class="g-crumbs" aria-label="Jejak navigasi"><ol><li><a href="../../">Dokumentasi</a></li><li><a href="../../#guides">Dipakai semua platform</a></li><li aria-current="page">Target</li></ol></nav><h1 class="ef-page-title">Target</h1><p class="g-lead">Pilih server, conn, dan VPN yang dikerjakan sebuah perintah: satu nama, satu grup, satu tag, atau semuanya.</p><nav class="g-toc" aria-label="Di halaman ini"><p class="g-label g-muted">Di halaman ini</p><ul><li><a href="#write-a-target">Menulis target</a></li><li><a href="#check-what-a-target-picks">Periksa apa yang dipilih sebuah target</a></li><li><a href="#what-each-command-does-with-a-target">Apa yang dilakukan setiap perintah dengan sebuah target</a></li><li><a href="#groups-tags-and-labels">Grup, tag, dan label</a></li><li><a href="#limits">Batasan</a></li><li><a href="#troubleshooting">Pemecahan masalah</a></li></ul></nav><div class="g-body"><h2 id="write-a-target">Menulis target</h2>
 <p>Kebanyakan perintah menerima sebuah <i>target</i>. Satu target memilih server, conn (database, cache, queue, storage, cluster, registry), dan VPN sekaligus:</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando host ssh exec @web -- uptime            # jalankan di setiap server dalam grup web</code></pre>
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code># jalankan di setiap server dalam grup web
+komando host ssh exec @web -- uptime</code></pre>
 <div class="d-table" role="region" aria-label="Tabel" tabindex="0"><table><thead><tr><th scope="col">Tulis</th><th scope="col">Memilih</th></tr></thead><tbody><tr><td><code>web1</code></td><td>satu server atau conn, menurut namanya</td></tr><tr><td><code>web-*</code></td><td>nama yang diawali <code>web-</code></td></tr><tr><td><code>@prod</code></td><td>semua yang ada di grup <code>prod</code></td></tr><tr><td><code>tag:prod</code></td><td>semua yang diberi tag <code>prod</code></td></tr><tr><td><code>label:dc=jkt</code></td><td>semua yang berlabel <code>dc=jkt</code> (<code>label:dc</code> memilih semua yang punya label <code>dc</code>)</td></tr><tr><td><code>kind:database</code></td><td>setiap database (juga <code>kind:host</code>, <code>kind:vpn</code>, <code>kind:cache</code>, <code>kind:queue</code>, <code>kind:storage</code>, <code>kind:cluster</code>, <code>kind:registry</code>, <code>kind:postgres</code>, dan jenis lainnya)</td></tr><tr><td><code>os:windows</code></td><td>setiap server Windows (<code>os:linux</code>: setiap server lainnya)</td></tr><tr><td><code>all</code></td><td>semuanya</td></tr><tr><td><code>@prod,!web2</code></td><td>gabungkan dengan <code>,</code>; kecualikan dengan <code>!</code></td></tr><tr><td><code>!web2</code></td><td>semuanya kecuali <code>web2</code> (sama dengan <code>all,!web2</code>)</td></tr><tr><td><code>root@203.0.113.10:22</code></td><td>server sekali pakai yang tidak ada di daftar (<code>203.0.113.10</code> atau <code>203.0.113.10:22</code> memakai user default)</td></tr></tbody></table></div>
 <p>Beri tanda kutip pada target yang mengandung <code>*</code> atau <code>!</code> agar shell tidak mengubahnya: <code>&#39;web-*&#39;</code>, <code>&#39;@prod,!web2&#39;</code>.</p>
 <p>Nama, grup, dan tag cocok dalam huruf besar atau kecil: <code>WEB1</code> menemukan <code>web1</code> bila hanya ada satu. Nama, <code>@group</code>, atau <code>tag:</code> yang salah eja mendapat saran &#34;did you mean&#34;.</p>
 <p>Di terminal, perintah yang diketik tanpa target akan menanyakannya: pilih satu baris dengan nomornya, ketik sebagian nama untuk mempersempit daftar, atau ketik target seperti di atas (<a href="../../cli/commands/#at-your-terminal-komando-asks-for-what-is-missing">detail</a>).</p>
 <h2 id="check-what-a-target-picks">Periksa apa yang dipilih sebuah target</h2>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando list @prod           # hanya yang dipilih @prod</code></pre>
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code># hanya yang dipilih @prod
+komando list @prod</code></pre>
 <pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>NAME     KIND      WHERE                VIA      GROUPS  TAGS  LABELS     PROTECTED
 web1     host      ubuntu@203.0.113.10  -        prod    web   team=shop  yes
 prod-db  postgres  10.0.0.9:5432        bastion  prod    -     -          yes</code></pre>
 <p>Dalam JSON (<code>-o json</code>) setiap baris juga memuat <code>tags</code>, <code>labels</code>, kapan entri ditambahkan (<code>created_at</code>, RFC 3339 dalam UTC; dihilangkan bila store tidak punya waktunya) dan, untuk server, <code>transport</code>-nya (<code>ssh</code> atau <code>winrm</code>), sehingga aplikasi bisa memfilter dan mengurutkan daftar tanpa <code>show</code> untuk setiap entri.</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando list                 # semuanya: server, conn, dan VPN
-komando list kind:database   # hanya database
-komando test @prod           # jangkau dan login ke masing-masing</code></pre>
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code># semuanya: server, conn, dan VPN
+komando list
+# hanya database
+komando list kind:database
+# jangkau dan login ke masing-masing
+komando test @prod</code></pre>
 <h2 id="what-each-command-does-with-a-target">Apa yang dilakukan setiap perintah dengan sebuah target</h2>
 <p>Setiap perintah memakai apa yang bisa dikerjakannya dan memberi tahu apa yang dilewatinya. Misalnya, <code>komando host ssh exec @prod -- uptime</code> berjalan di server dalam <code>prod</code> dan mencantumkan database di bawah &#34;skipped&#34;. <code>komando database KIND query @prod &#34;...&#34;</code> melakukan sebaliknya: perintah ini memakai satu database di <code>@prod</code> (perintah <code>database</code> butuh tepat satu) dan melewati server. Jika target tidak memilih apa pun yang bisa dipakai perintah itu, kesalahan menyebut perintah yang sebaiknya dipakai. Target yang tidak memilih apa pun adalah kesalahan, bukan hasil kosong.</p>
 <h2 id="groups-tags-and-labels">Grup, tag, dan label</h2>
@@ -52,13 +57,20 @@ komando test @prod           # jangkau dan login ke masing-masing</code></pre>
 <pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando host ssh edit web1 --add-group prod --add-tag web --label dc=jkt
 komando host ssh edit web1 --rm-group prod --rm-tag web</code></pre>
 <p>Atau kelola satu grup untuk banyak entri sekaligus:</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando group create prod &#39;web-*&#39;       # tambahkan semua yang dipilih sebuah target
-komando group create prod web1 web2     # beberapa nama
-komando group list                      # setiap grup dan tag beserta anggotanya
-komando group list prod                 # anggota satu grup
-komando group remove prod web2          # keluarkan web2 dari prod
-komando group remove old --dry-run      # hapus seluruh grup: siapa yang akan keluar
-komando group remove old                # lebih dari 3 anggota: bertanya dulu</code></pre>
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code># tambahkan semua yang dipilih sebuah target
+komando group create prod &#39;web-*&#39;
+# beberapa nama
+komando group create prod web1 web2
+# setiap grup dan tag beserta anggotanya
+komando group list
+# anggota satu grup
+komando group list prod
+# keluarkan web2 dari prod
+komando group remove prod web2
+# hapus seluruh grup: siapa yang akan keluar
+komando group remove old --dry-run
+# lebih dari 3 anggota: bertanya dulu
+komando group remove old</code></pre>
 <p>Jika diketik tanpa argumen, <code>komando group create</code> menanyakan grup, lalu apa yang masuk ke dalamnya.</p>
 <p>Menghapus grup dengan lebih dari 3 anggota bertanya dulu: di terminal, komando bertanya <code>[y/N]</code>; agen AI atau script menambahkan <code>--yes</code> setelah seseorang setuju (<a href="../safety/">Keamanan</a>). Di terminal, <code>group remove</code> ditutup dengan jalan kembali: <code>Next: komando group create old TARGET...</code>.</p>
 <h2 id="limits">Batasan</h2>

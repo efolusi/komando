@@ -324,3 +324,21 @@ func TestAnyOtherEnOrEmDashStopsTheBuildWithItsLine(t *testing.T) {
 		t.Errorf("error = %v, want it to name line 2", err)
 	}
 }
+
+func TestLiftCommentsPutsATrailingCommentAboveItsCommand(t *testing.T) {
+	got := liftComments([]string{"komando doctor                # check the setup", "  komando x  # two spaces", "echo a#b", "# alone"})
+	want := []string{"# check the setup", "komando doctor", "  # two spaces", "  komando x", "echo a#b", "# alone"}
+	if strings.Join(got, "\n") != strings.Join(want, "\n") {
+		t.Fatalf("got %q", got)
+	}
+}
+
+func TestTocFoldsTheOlderReleasesOfARun(t *testing.T) {
+	l := &lang{code: "en"}
+	heads := []heading{{2, "a", "Install"}, {2, "u", "Update"}, {2, "v3", "Update to v0.3.0"}, {2, "v2", "Update to v0.2.0"}, {2, "v1", "Update to v0.1.0"}, {2, "t", "Troubleshooting"}}
+	got := toc(l, heads)
+	if !strings.Contains(got, `<li><a href="#v3">Update to v0.3.0</a></li><li class="g-toc__older"><details><summary>Older versions</summary><ul><li><a href="#v2">`) ||
+		!strings.Contains(got, `<li><a href="#v1">Update to v0.1.0</a></li></ul></details></li><li><a href="#t">`) {
+		t.Fatalf("got %s", got)
+	}
+}

@@ -9,7 +9,8 @@
 .g-wrap { width: min(var(--container-max), 100% - 32px); margin-inline: auto; }
 .g-main { padding-block: var(--space-16) var(--space-32); }
 .g-main:focus { outline: none; }
-.g-grid { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--space-12); align-items: start; }
+/* the side list and the contents column leave the text about 700 px at 1440 (it was 656 with the column's first width) */
+.g-grid { display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: var(--space-10); align-items: start; }
 .g-label { font-size: var(--text-sm); font-weight: 600; line-height: 1.4; color: var(--text-muted); }
 .g-small { font-size: var(--text-sm); }
 .g-muted { color: var(--text-secondary); }
@@ -30,7 +31,7 @@
 /* the article; with its contents column on a wide screen */
 .g-article { min-width: 0; }
 @media (min-width: 1280px) {
-  .g-article:has(> .g-toc) { display: grid; grid-template-columns: minmax(0, 1fr) 208px; column-gap: var(--space-12); align-items: start; }
+  .g-article:has(> .g-toc) { display: grid; grid-template-columns: minmax(0, 1fr) 192px; column-gap: var(--space-10); align-items: start; }
   .g-article:has(> .g-toc) > * { grid-column: 1; }
   .g-article > .g-toc { grid-column: 2; grid-row: 1 / span 30; position: sticky; top: var(--space-6); max-height: calc(100vh - var(--space-12)); overflow-y: auto;
     margin: 0; padding: 0 0 0 var(--space-4); border: 0; border-left: 1px solid var(--border-default); border-radius: 0; background: none; box-shadow: none; }
@@ -156,8 +157,40 @@
 
 /* code: the docs home's dark command boxes; a long line scrolls inside its own box */
 .d-code { font: 13px/1.6 var(--font-mono); padding: var(--space-3) var(--space-4); background: var(--surface-code); color: var(--text-code); border: 0;
-  border-radius: var(--radius-sm); overflow-x: auto; tab-size: 4; }
+  border-radius: var(--radius-sm); overflow-x: auto; tab-size: 4; scrollbar-width: none; }
 .d-code code { white-space: pre; padding: 0; border: 0; background: none; color: inherit; font: inherit; }
+/* site.js puts each block in a box. A block wider than its box fades at the right edge until it is scrolled to the end,
+   and shows its scrollbar on hover and keyboard focus. A block with commands carries a Copy button at its top right,
+   as the home page's: the icon turns into a check and the label says Copied for 2 s. */
+.d-codebox { position: relative; }
+.d-code::-webkit-scrollbar { height: 0; }
+.d-code:hover, .d-code:focus-visible { scrollbar-width: thin; scrollbar-color: var(--code-ink-faint) transparent; }
+.d-code:hover::-webkit-scrollbar, .d-code:focus-visible::-webkit-scrollbar { height: 8px; }
+.d-code::-webkit-scrollbar-thumb { background: var(--code-ink-faint); border-radius: 4px; }
+.d-codebox.is-wide:not(.at-end) .d-code { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); }
+.d-codebox.has-copy .d-code { padding-top: 44px; }
+.d-copy { position: absolute; top: 6px; right: 6px; z-index: 1; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border: 0;
+  border-radius: 8px; background: var(--copper-edge); color: var(--text-code); font: 500 13px/1 var(--font-sans); cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-enter), color var(--dur-fast) var(--ease-enter), transform var(--dur-fast) var(--ease-enter); }
+.d-copy .ci { display: grid; }
+.d-copy .ci > svg { grid-area: 1 / 1; transition: opacity 150ms var(--ease-enter), transform 150ms var(--ease-enter); }
+.d-copy .ci-ok { opacity: 0; transform: scale(.25); }
+.d-copy.copied { background: var(--ok-bg-dark); color: var(--ok-dark); }
+.d-copy.copied .ci-copy { opacity: 0; transform: scale(.25); }
+.d-copy.copied .ci-ok { opacity: 1; transform: none; }
+.d-copy:not(:disabled):active { transform: scale(var(--press)); }
+@media (hover: hover) { .d-copy:not(.copied):hover { background: var(--illo-shade); } }
+@media (prefers-reduced-motion: reduce) { .d-copy, .d-copy .ci > svg { transition: none; } .d-copy:active { transform: none; } }
+@media (pointer: coarse) { .d-copy { min-height: var(--tap-min); min-width: var(--tap-min); top: 2px; right: 2px; } .d-codebox.has-copy .d-code { padding-top: 52px; } }
+
+/* On this page: the older releases of a run (the install page's "Update to v0.31.0" and down) fold under one entry */
+.g-toc__older summary { padding: 4px 0; color: var(--text-secondary); cursor: pointer; list-style: none; display: flex; align-items: center; gap: var(--space-2); }
+.g-toc__older summary::-webkit-details-marker { display: none; }
+.g-toc__older summary::after { content: ""; width: 6px; height: 6px; margin-top: -3px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); transition: transform var(--dur-base) var(--ease-enter); }
+.g-toc__older details[open] > summary::after { margin-top: 3px; transform: rotate(225deg); }
+.g-toc__older details.has-current:not([open]) > summary { color: var(--text-primary); font-weight: 600; }
+@media (hover: hover) { .g-toc__older summary:hover { color: var(--text-primary); } }
+.g-toc__older ul { margin: 2px 0 0 var(--space-3); }
 
 /* a wide table scrolls inside its own box, so the page never scrolls sideways on a phone; the head row is sunken, as the
    site's tables have it */

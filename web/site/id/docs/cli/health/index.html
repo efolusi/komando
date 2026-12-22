@@ -45,9 +45,12 @@
 <p>komando punya tabel kecil bawaan untuk Ubuntu LTS, Debian, RHEL dan turunannya (Rocky, AlmaLinux, Oracle Linux, CentOS), Alpine, dan Amazon Linux, diambil dari halaman rilis tiap vendor (sumbernya dicantumkan di <code>internal/cli/host_facts_support.go</code>). JSON menampilkan tanggal pemeriksaannya (<code>os_support.dates_checked</code>). Rilis yang tidak ada di tabel, seperti rilis Ubuntu yang berumur pendek, adalah <code>unknown</code>. Untuk Ubuntu, komando juga bertanya ke <code>pro status</code> apakah ESM menyala.</p>
 <h2 id="check-server-health">Memeriksa kesehatan server</h2>
 <p>komando datang dengan pemeriksaan siap pakai (snippet bawaan). Jalankan salah satunya di target mana pun:</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando snippet exec health @web                  # uptime, beban, memori, disk, service yang gagal
-komando snippet list                              # semuanya, beserta apa yang dijalankannya
-komando snippet list --category security          # satu kategori
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code># uptime, beban, memori, disk, service yang gagal
+komando snippet exec health @web
+# semuanya, beserta apa yang dijalankannya
+komando snippet list
+# satu kategori
+komando snippet list --category security
 komando snippet exec top-mem web1
 komando snippet exec big-dirs web1 --var path=/srv
 komando snippet exec oom all --var since=-2h</code></pre>
@@ -59,11 +62,14 @@ komando snippet exec oom all --var since=-2h</code></pre>
 <p>Untuk menyimpan pemeriksaan sendiri, lihat <a href="../commands/#snippets-ready-made-and-saved-commands">Snippet</a>.</p>
 <h2 id="check-the-network-from-a-server">Memeriksa jaringan dari server</h2>
 <p>Pemeriksaan ini berjalan <i>dari</i> server Anda, jadi Anda melihat apa yang mereka lihat:</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando host ssh exec @web -- nc -z -w 5 10.0.0.5 5432    # bisakah tiap server membuka koneksi TCP?
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code># bisakah tiap server membuka koneksi TCP?
+komando host ssh exec @web -- nc -z -w 5 10.0.0.5 5432
 komando host ssh exec web1 -c &#34;curl -sS -o /dev/null -w &#39;%{http_code}\n&#39; https://example.com&#34;
-komando host ssh exec web1 --sudo --read-only -- ss -tlnp  # PROTO ... ADDRESS PROCESS
+# PROTO ... ADDRESS PROCESS
+komando host ssh exec web1 --sudo --read-only -- ss -tlnp
 komando host ssh exec web1 -- getent hosts api.example.com
-komando host ssh exec web1 -- dig +short MX example.com   # MX, TXT, CNAME, NS ... (butuh dig di server)</code></pre>
+# MX, TXT, CNAME, NS ... (butuh dig di server)
+komando host ssh exec web1 -- dig +short MX example.com</code></pre>
 <ul class="g-list g-list--ul"><li><code>ss</code> menampilkan port yang mendengarkan; tambahkan <code>--sudo</code> untuk melihat nama prosesnya. Sistem kecil seperti busybox memakai <code>netstat</code>.</li><li><code>getent hosts</code> menampilkan alamat yang akan dituju server. <code>dig</code> menerima jenis record (A, AAAA, CNAME, MX, NS, TXT, SOA, SRV, PTR, atau CAA) dan harus terinstal di server.</li><li>Batasnya adalah milik programnya sendiri: <code>nc -w 5</code> menyerah pada sebuah port setelah 5 detik, <code>curl --max-time 15</code> pada sebuah URL setelah 15 detik.</li><li>Perintah yang tidak dikenal komando sebagai perintah baca saja bukan read-only: server yang dilindungi bertanya dulu.</li></ul>
 <h2 id="limits">Batasan</h2>
 <ul class="g-list g-list--ul"><li><code>facts</code> memakai sudo hanya bila sudo bekerja tanpa kata sandi; tidak pernah memintanya. Tanpa root atau sudo tanpa kata sandi, hanya program milik user sendiri di <code>ports</code> yang punya nama.</li><li><code>facts</code> tidak pernah menyegarkan indeks package, jadi <code>updates</code> sesegar indeks milik server itu sendiri.</li><li>Tanggal dukungan mencakup Ubuntu LTS, Debian, RHEL dan turunannya, Alpine, dan Amazon Linux; rilis lain adalah <code>unknown</code>.</li><li><code>facts</code> hanya menyimpan nama, tidak pernah command line atau lingkungan.</li><li>Snippet dengan isian menolak nilai <code>--var</code> yang diawali <code>-</code>, kecuali angka atau waktu mundur dari sekarang (lihat <a href="../commands/#snippets-ready-made-and-saved-commands">Snippet</a>).</li></ul>

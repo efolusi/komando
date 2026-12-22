@@ -45,9 +45,12 @@
 <p>komando has a small built-in table for Ubuntu LTS, Debian, RHEL and its rebuilds (Rocky, AlmaLinux, Oracle Linux, CentOS), Alpine and Amazon Linux, taken from each vendor&#39;s release page (the sources are listed in <code>internal/cli/host_facts_support.go</code>). The JSON shows the date it was checked (<code>os_support.dates_checked</code>). A release that is not in the table, such as a short-lived Ubuntu release, is <code>unknown</code>. For Ubuntu, komando also asks <code>pro status</code> whether ESM is enabled.</p>
 <h2 id="check-server-health">Check server health</h2>
 <p>komando comes with ready-made checks (built-in snippets). Run one on any target:</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando snippet exec health @web                  # uptime, load, memory, disk, failed services
-komando snippet list                              # all of them, with what they run
-komando snippet list --category security          # one category
+<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code># uptime, load, memory, disk, failed services
+komando snippet exec health @web
+# all of them, with what they run
+komando snippet list
+# one category
+komando snippet list --category security
 komando snippet exec top-mem web1
 komando snippet exec big-dirs web1 --var path=/srv
 komando snippet exec oom all --var since=-2h</code></pre>
@@ -59,11 +62,14 @@ komando snippet exec oom all --var since=-2h</code></pre>
 <p>To save your own checks, see <a href="../commands/#snippets-ready-made-and-saved-commands">Snippets</a>.</p>
 <h2 id="check-the-network-from-a-server">Check the network from a server</h2>
 <p>These checks run <i>from</i> your servers, so you see what they see:</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code>komando host ssh exec @web -- nc -z -w 5 10.0.0.5 5432    # can each server open a TCP connection?
+<pre class="d-code" tabindex="0" role="region" aria-label="Code"><code># can each server open a TCP connection?
+komando host ssh exec @web -- nc -z -w 5 10.0.0.5 5432
 komando host ssh exec web1 -c &#34;curl -sS -o /dev/null -w &#39;%{http_code}\n&#39; https://example.com&#34;
-komando host ssh exec web1 --sudo --read-only -- ss -tlnp  # PROTO ... ADDRESS PROCESS
+# PROTO ... ADDRESS PROCESS
+komando host ssh exec web1 --sudo --read-only -- ss -tlnp
 komando host ssh exec web1 -- getent hosts api.example.com
-komando host ssh exec web1 -- dig +short MX example.com   # MX, TXT, CNAME, NS ... (needs dig on the server)</code></pre>
+# MX, TXT, CNAME, NS ... (needs dig on the server)
+komando host ssh exec web1 -- dig +short MX example.com</code></pre>
 <ul class="g-list g-list--ul"><li><code>ss</code> shows the listening ports; add <code>--sudo</code> to see the process names. Small systems such as busybox have <code>netstat</code> instead.</li><li><code>getent hosts</code> shows the addresses the server would connect to. <code>dig</code> takes the record type (A, AAAA, CNAME, MX, NS, TXT, SOA, SRV, PTR or CAA) and has to be installed on the server.</li><li>The limits are the program&#39;s own: <code>nc -w 5</code> gives up on a port after 5 seconds, <code>curl --max-time 15</code> on a URL after 15 seconds.</li><li>A command that is not one komando knows only reads is not read-only: protected servers ask for a yes first.</li></ul>
 <h2 id="limits">Limits</h2>
 <ul class="g-list g-list--ul"><li><code>facts</code> uses sudo only when it works without a password; it never asks for one. Without root or passwordless sudo, only your own programs in <code>ports</code> have names.</li><li><code>facts</code> never refreshes a package index, so <code>updates</code> is as fresh as the server&#39;s own index.</li><li>The support dates cover Ubuntu LTS, Debian, RHEL and its rebuilds, Alpine and Amazon Linux; any other release is <code>unknown</code>.</li><li><code>facts</code> keeps only names, never command lines or environments.</li><li>Snippets with blanks refuse a <code>--var</code> value that starts with <code>-</code>, except a number or a time back from now (see <a href="../commands/#snippets-ready-made-and-saved-commands">Snippets</a>).</li></ul>

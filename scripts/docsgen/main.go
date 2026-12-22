@@ -593,6 +593,23 @@ func (r *renderer) run(md string) (string, []heading, error) {
 func indent(s string) int { return len(s) - len(strings.TrimLeft(s, " ")) }
 
 // dedent takes n spaces (or fewer, on a short line) off the front of each line.
+// trailingComment is a command followed by two spaces or more and a # comment
+var trailingComment = regexp.MustCompile(`^(\s*)(\S.*?\S)\s{2,}(#\s.*)$`)
+
+// liftComments puts a comment that trails a command on its own line above it, at the same indent: a long line would
+// otherwise run past the right edge of the code box
+func liftComments(lines []string) []string {
+	var out []string
+	for _, l := range lines {
+		if m := trailingComment.FindStringSubmatch(l); m != nil {
+			out = append(out, m[1]+m[3], m[1]+m[2])
+			continue
+		}
+		out = append(out, l)
+	}
+	return out
+}
+
 func dedent(lines []string, n int) []string {
 	out := make([]string, len(lines))
 	for i, l := range lines {
@@ -625,7 +642,7 @@ func (r *renderer) blocks(lines []string) string {
 				i++
 			}
 			i++
-			out = append(out, `<pre class="d-code" tabindex="0" role="region" aria-label="`+esc(r.lang.ui("Code"))+`"><code>`+esc(strings.Join(dedent(code, n), "\n"))+`</code></pre>`)
+			out = append(out, `<pre class="d-code" tabindex="0" role="region" aria-label="`+esc(r.lang.ui("Code"))+`"><code>`+esc(strings.Join(liftComments(dedent(code, n)), "\n"))+`</code></pre>`)
 		case headRe.MatchString(line):
 			m := headRe.FindStringSubmatch(line)
 			level := len(m[1])
@@ -1025,18 +1042,50 @@ func breadcrumb(l *lang, trail []crumb) string {
 	return b.String()
 }
 
+// versionHead is a heading of one release, such as "Update to v0.32.0" ("Update ke v0.32.0")
+var versionHead = regexp.MustCompile(`\bv\d+\.\d+(\.\d+)?$`)
+
 func toc(l *lang, heads []heading) string {
 	var links []string
-	for _, h := range heads {
-		if h.level == 2 {
-			links = append(links, fmt.Sprintf(`<li><a href="#%s">%s</a></li>`, h.id, h.html))
+	var older []string
+	for i, h := range heads {
+		if h.level != 2 {
+			continue
 		}
+		link := fmt.Sprintf(`<li><a href="#%s">%s</a></li>`, h.id, h.html)
+		// a run of release headings keeps its newest; the older ones fold under one entry (the headings stay)
+		if versionHead.MatchString(h.html) && i > 0 && len(links) > 0 && versionHead.MatchString(prevH2(heads, i).html) {
+			older = append(older, link)
+			continue
+		}
+		if len(older) > 0 {
+			links = append(links, foldOlder(l, older))
+			older = nil
+		}
+		links = append(links, link)
+	}
+	if len(older) > 0 {
+		links = append(links, foldOlder(l, older))
 	}
 	if len(links) < 3 {
 		return ""
 	}
 	on := esc(l.ui("On this page"))
 	return `<nav class="g-toc" aria-label="` + on + `"><p class="g-label g-muted">` + on + `</p><ul>` + strings.Join(links, "") + `</ul></nav>`
+}
+
+// prevH2 is the level 2 heading before heads[i]
+func prevH2(heads []heading, i int) heading {
+	for j := i - 1; j >= 0; j-- {
+		if heads[j].level == 2 {
+			return heads[j]
+		}
+	}
+	return heading{}
+}
+
+func foldOlder(l *lang, links []string) string {
+	return `<li class="g-toc__older"><details><summary>` + esc(l.ui("Older versions")) + `</summary><ul>` + strings.Join(links, "") + `</ul></details></li>`
 }
 
 func pager(l *lang, group []*page, i int, path string) string {

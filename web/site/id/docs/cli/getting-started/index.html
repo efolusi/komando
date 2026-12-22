@@ -43,8 +43,10 @@
 komando import ssh-config</code></pre>
 <p>Sumber lain, seperti file <code>.env</code>, <code>~/.pgpass</code>, atau PuTTY, ada di <a href="../import/">Pindah ke komando dan pindah komputer</a>.</p>
 <h2 id="3-check-it-and-look-around">3. Periksa dan lihat-lihat</h2>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando test web1      # bisakah komando login?
-komando snippet exec facts web1     # server apa ini, dan apa yang perlu diperhatikan?</code></pre>
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code># bisakah komando login?
+komando test web1
+# server apa ini, dan apa yang perlu diperhatikan?
+komando snippet exec facts web1</code></pre>
 <p>Snippet <code>facts</code> melaporkan OS, CPU, memori, disk, beban, package manager, dan tool yang terinstal. Perintah ini juga menyebut apa yang perlu diperhatikan, misalnya OS yang tidak lagi mendapat update keamanan. Selengkapnya di <a href="../health/">Pemeriksaan kesehatan dan jaringan</a>.</p>
 <p>Jalankan satu perintah, atau buka shell di server:</p>
 <pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando host ssh exec web1 -- uptime

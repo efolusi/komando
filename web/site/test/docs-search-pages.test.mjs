@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { docsPages } from '../build.mjs';
-import { queryWords, rankPages } from '../assets/site.js';
+import { commandsOf, queryWords, rankPages } from '../assets/site.js';
 
 const SITE = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (f) => readFileSync(join(SITE, f), 'utf8');
@@ -108,5 +108,37 @@ test('a chosen contents link stays marked until the reader scrolls on, and the D
 test('the docs say what the error codes page lists without "example" or "contoh"', () => {
   for (const f of ['docs/cli/error-codes/index.html', 'id/docs/cli/error-codes/index.html', 'docs/cli/output/index.html', 'id/docs/cli/output/index.html', 'docs/index.html', 'id/docs/index.html']) {
     assert.doesNotMatch(read(f), /example message|contoh pesan/i, f);
+  }
+});
+
+test('Copy takes the commands of a block: no comments, no output, a continued line carried on', () => {
+  assert.equal(commandsOf('# every setting\nkomando config show\n# check the setup\nkomando doctor'), 'komando config show\nkomando doctor');
+  assert.equal(commandsOf('komando test web1\nNAME  KIND  RESULT\nweb1  host  ok'), 'komando test web1');
+  assert.equal(commandsOf('$ curl -fsSL https://x/install.sh \\\n  | sh'), 'curl -fsSL https://x/install.sh \\\n| sh');
+  assert.equal(commandsOf('komando config set vpn_idle 0   # never close a VPN'), 'komando config set vpn_idle 0');
+  assert.equal(commandsOf('added web1\n  address: 203.0.113.10\n  user: ubuntu'), '', 'an output block has no Copy');
+});
+
+test('a comment that trailed a command is on its own line above it, in every docs code block', () => {
+  const pages = docsPages('en').concat(docsPages('id')).map((p) => read(join(p.url, 'index.html')));
+  for (const page of pages) {
+    for (const m of page.matchAll(/<pre class="d-code"[^>]*><code>([\s\S]*?)<\/code><\/pre>/g)) {
+      for (const line of m[1].split('\n')) assert.doesNotMatch(line, /^\s*\S.*?\S\s{2,}#\s/, line);
+    }
+  }
+  assert.match(JS, /function setupCodeBlocks\(doc, win\)/);
+  assert.match(DOCS_CSS, /\.d-codebox\.is-wide:not\(\.at-end\) \.d-code \{ -webkit-mask-image: linear-gradient/);
+});
+
+test('the install page lists the newest release in On this page and folds the older ones under one entry', () => {
+  for (const [f, label, word] of [['docs/shared/install/index.html', 'Older versions', 'Update to v'], ['id/docs/shared/install/index.html', 'Versi lama', 'Update ke v']]) {
+    const toc = /<nav class="g-toc"[\s\S]*?<\/nav>/.exec(read(f))[0];
+    const top = toc.replace(/<li class="g-toc__older">[\s\S]*?<\/details><\/li>/, '');
+    assert.equal(top.split(word).length - 1, 1, `${f}: one release at the top`);
+    const older = /<li class="g-toc__older"><details><summary>([^<]+)<\/summary><ul>([\s\S]*?)<\/ul><\/details><\/li>/.exec(toc);
+    assert.equal(older[1], label);
+    assert.equal(older[2].split(word).length - 1, 22, `${f}: the 22 older releases folded`);
+    // every heading keeps its anchor
+    for (const id of toc.matchAll(/href="#([^"]+)"/g)) assert.match(read(f), new RegExp(`id="${id[1]}"`));
   }
 });

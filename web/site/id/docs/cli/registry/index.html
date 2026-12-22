@@ -30,26 +30,35 @@
 <div class="mnav" id="mnav" hidden><div class="wrap"><nav aria-label="Utama"><a href="../../../../id/" data-nav="product">Produk</a><a href="../../../../id/pricing/" data-nav="pricing">Harga</a><a href="../../../../id/compare/" data-nav="compare">Perbandingan</a><a href="../../../../id/security/" data-nav="security">Keamanan</a><a href="../../../../id/docs/" data-nav="docs" aria-current="page">Dokumentasi</a></nav><div class="mnav-actions"><a class="btn btn-primary" href="../../../../id/download/"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Unduh</a><a class="btn btn-secondary" href="https://github.com/sgnd/komando"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>GitHub</a></div></div></div>
 </header>
 <main id="top" class="g-main"><div class="g-wrap g-grid"><nav class="g-side" aria-label="Dokumentasi"><details class="g-side__fold" open><summary>Semua halaman dokumentasi</summary><p class="g-side__home"><a href="../../">Beranda dokumentasi</a></p><p class="g-label g-side__group">Platform</p><ul class="g-switch"><li><a href="../">CLI</a></li><li><a href="../../desktop/">Desktop</a></li><li><a href="../../tablet/">Tablet</a></li><li><a href="../../mobile/">Ponsel</a></li></ul><p class="g-label g-side__group">Mulai di sini</p><ul><li><a href="../getting-started/">Mulai</a></li><li><a href="../switch-from-termius/">Pindah dari Termius</a></li><li><a href="../import/">Pindah ke komando dan pindah komputer</a></li></ul><p class="g-label g-side__group">Yang dikelola komando</p><ul><li><a href="../servers/">Server</a></li><li><a href="../databases/">Database</a></li><li><a href="../caches/">Cache</a></li><li><a href="../queues/">Queue</a></li><li><a href="../storage/">Storage: bucket dan file server</a></li><li><a href="../files/">File</a></li><li><a href="../cluster/">Cluster (Kubernetes dan Docker Swarm)</a></li><li><a href="./" aria-current="page">Container registry</a></li><li><a href="../sites/">Situs web</a></li><li><a href="../vpn/">VPN</a></li><li><a href="../cloud/">Login cloud</a></li><li><a href="../tunnels/">Server privat dan tunnel</a></li><li><a href="../windows/">Server Windows</a></li><li><a href="../system/">Service, log, Docker, package, user</a></li><li><a href="../health/">Pemeriksaan kesehatan dan jaringan</a></li></ul><p class="g-label g-side__group">Keamanan dan rahasia</p><ul><li><a href="../rotate/">Rotasi key dan kata sandi, dan saat seseorang pergi</a></li><li><a href="../agent-skill/">Skill agen</a></li></ul><p class="g-label g-side__group">Referensi</p><ul><li><a href="../commands/">Menjalankan perintah</a></li><li><a href="../output/">Hasil dan kesalahan</a></li><li><a href="../answers/">Jawaban JSON untuk backup, restore, perubahan user, dan perintah queue</a></li><li><a href="../error-codes/">Kode kesalahan</a></li></ul><p class="g-label g-side__group">Dipakai semua platform</p><ul><li><a href="../../shared/install/">Instal, update, hapus</a></li><li><a href="../../shared/targets/">Target</a></li><li><a href="../../shared/safety/">Keamanan</a></li><li><a href="../../shared/secrets/">Secret</a></li><li><a href="../../shared/settings/">Pengaturan dan file</a></li><li><a href="../../shared/security-standards/">Standar keamanan</a></li><li><a href="../../shared/glossary/">Glosarium</a></li><li><a href="../../shared/cloud-plan/">Paket cloud</a></li></ul></details></nav><article class="g-article"><nav class="g-crumbs" aria-label="Jejak navigasi"><ol><li><a href="../../">Dokumentasi</a></li><li><a href="../">CLI</a></li><li aria-current="page">Container registry</li></ol></nav><h1 class="ef-page-title">Container registry</h1><p class="g-lead">Lihat image apa yang disimpan sebuah registry, salin image antar-registry, dan bersihkan yang lama. Berfungsi dengan Docker Hub, GHCR, GitLab, Harbor, Amazon ECR, Azure Container Registry, Google Artifact Registry, dan <code>registry:2</code> milik sendiri.</p><nav class="g-toc" aria-label="Di halaman ini"><p class="g-label g-muted">Di halaman ini</p><ul><li><a href="#see-the-tags-of-an-image">Melihat tag sebuah image</a></li><li><a href="#add-a-registry">Menambah registry</a></li><li><a href="#look-at-images">Melihat image</a></li><li><a href="#copy-images">Menyalin image</a></li><li><a href="#delete-images">Menghapus image</a></li><li><a href="#limits">Batasan</a></li><li><a href="#troubleshooting">Pemecahan masalah</a></li><li><a href="#reference">Referensi</a></li></ul></nav><div class="g-body"><h2 id="see-the-tags-of-an-image">Melihat tag sebuah image</h2>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando import docker                          # registry yang sudah Anda login
-komando list kind:registry                     # nama yang diberikan impor (ghcr.io -&gt; ghcr ...)
-komando registry oci image list ghcr myorg/api           # tag satu repository</code></pre>
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code># registry yang sudah Anda login
+komando import docker
+# nama yang diberikan impor (ghcr.io -&gt; ghcr ...)
+komando list kind:registry
+# tag satu repository
+komando registry oci image list ghcr myorg/api</code></pre>
 <p>Jika diketik tanpa argumen di terminal, <code>komando registry oci image list</code> menanyakan registry, dengan daftar untuk dipilih, lalu repository (kosong mencantumkan semua repository).</p>
 <pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>1.4.1
 1.4.2
 latest</code></pre>
 <p><code>list</code> dan <code>inspect</code> hanya membaca. <code>copy</code> menulis ke tujuan. <code>rm</code> dan <code>prune</code> menghapus image. Agen AI memberikan setiap argumen; argumen yang kurang adalah kesalahan <code>USAGE</code> (exit 2) yang hint-nya menunjukkan contoh.</p>
 <h2 id="add-a-registry">Menambah registry</h2>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando import docker                         # dari ~/.docker/config.json
-komando registry oci add ghcr registry://alice@ghcr.io --ask-password                         # menanyakan token, disembunyikan
-komando registry oci add ghcr registry://alice@ghcr.io --credential ghcr-token       # token yang Anda simpan dengan credential password add
-komando registry oci add harbor &#39;registry://alice@harbor.lan:5000?tls=false&#39; --via bastion    # tanpa TLS, di balik bastion</code></pre>
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code># dari ~/.docker/config.json
+komando import docker
+# menanyakan token, disembunyikan
+komando registry oci add ghcr registry://alice@ghcr.io --ask-password
+# token yang Anda simpan dengan credential password add
+komando registry oci add ghcr registry://alice@ghcr.io --credential ghcr-token
+# tanpa TLS, di balik bastion
+komando registry oci add harbor &#39;registry://alice@harbor.lan:5000?tls=false&#39; --via bastion</code></pre>
 <p>Kata sandinya biasanya sebuah access token. Token butuh hak baca untuk melihat, hak tulis untuk menyalin ke registry, dan hak hapus untuk menghapus. Untuk Docker Hub pakai <code>registry://alice@docker.io</code>.</p>
 <p><code>import docker</code> membaca setiap <code>docker login</code> dari <code>~/.docker/config.json</code>, dengan bertanya ke credential helper (<code>credsStore</code>, <code>credHelpers</code>) saat docker menyimpan login di sana. Amazon ECR, registry Google yang login lewat gcloud, dan registry Azure yang login dengan <code>az acr login</code> memegang token yang hanya bertahan beberapa jam: komando menambahkannya tanpa token itu dan login dengan login AWS, Google, atau Azure setiap kali (lihat di bawah).</p>
 <p>Untuk mengeluarkan registry dari daftar: <code>komando registry oci remove ghcr</code> (registry-nya sendiri tidak disentuh).</p>
 <h3 id="docker-hub">Docker Hub</h3>
 <pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando registry oci add dockerhub registry://alice@docker.io --ask-password
-komando registry oci image list dockerhub alice/app       # tag repository Anda
-komando registry oci image show dockerhub nginx        # image resmi: library/nginx:latest</code></pre>
+# tag repository Anda
+komando registry oci image list dockerhub alice/app
+# image resmi: library/nginx:latest
+komando registry oci image show dockerhub nginx</code></pre>
 <ul class="g-list g-list--ul"><li>Nama image resmi tanpa <code>/</code> (<code>nginx</code>) berarti <code>library/nginx</code>, seperti pada <code>docker pull</code>.</li><li>Docker Hub tidak punya daftar semua repository: <code>registry oci image list dockerhub</code> tanpa repository memberi <code>REGISTRY_UNSUPPORTED</code>; sebut satu.</li><li>Docker Hub membatasi pull (lebih sedikit tanpa login) dan menghitung setiap pembacaan manifest. Melewati batas, komando berhenti dengan <code>REGISTRY_RATE_LIMIT</code> dan menyatakan kapan mencoba lagi. <code>list</code> dan <code>rm</code> membaca tag dengan permintaan yang tidak dihitung Docker Hub; <code>prune</code> membaca setiap image sekali.</li></ul>
 <h3 id="amazon-ecr">Amazon ECR</h3>
 <p>Login ECR bertahan 12 jam, jadi komando mengambil yang baru dari AWS setiap kali, dengan login AWS yang lazim (tidak butuh aws CLI). Hilangkan <code>--credential</code> dan sebut profil AWS-nya:</p>
@@ -74,12 +83,15 @@ komando registry oci add gar registry://_json_key@europe-west1-docker.pkg.dev --
 <p>Login butuh role Artifact Registry Reader untuk melihat, Writer untuk menyalin image ke sana, dan Repository Administrator untuk menghapus. Tanpa login Google sama sekali, komando membaca tanpa login, jadi image publik tetap berfungsi; login yang sudah habis, atau file <code>GOOGLE_APPLICATION_CREDENTIALS</code> atau file login gcloud yang hilang atau rusak, memberi <code>GCP_LOGIN_REQUIRED</code>. Seperti Azure, token Google berlaku untuk seluruh project, jadi hanya dikirim lewat https ke registry yang sertifikatnya diperiksa: tidak dengan <code>?tls=false</code> atau <code>?tls=skip-verify</code>.</p>
 <h3 id="https-with-your-own-certificate">HTTPS dengan sertifikat sendiri</h3>
 <p>Secara default komando memeriksa sertifikat registry terhadap CA yang dipercayai komputer ini. Registry dengan sertifikat dari CA privat (mkcert, CA internal) ditolak dengan <code>REGISTRY_TLS</code>. Dua cara memperbaikinya:</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando credential token add harbor-ca &lt; ca.crt        # 1. lebih baik: percayai CA itu (sertifikat PEM-nya), pemeriksaan tetap menyala
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code># 1. lebih baik: percayai CA itu (sertifikat PEM-nya), pemeriksaan tetap menyala
+komando credential token add harbor-ca &lt; ca.crt
 komando registry oci add harbor &#39;registry://alice@harbor.lan?ca=credential:harbor-ca&#39; --credential harbor-token
-komando registry oci add harbor &#39;registry://alice@harbor.lan?tls=skip-verify&#39; --credential harbor-token   # 2. tanpa pemeriksaan sama sekali</code></pre>
+# 2. tanpa pemeriksaan sama sekali
+komando registry oci add harbor &#39;registry://alice@harbor.lan?tls=skip-verify&#39; --credential harbor-token</code></pre>
 <p>Opsi URL ada di <a href="#reference">Referensi</a>. Secret CA dihitung dipakai oleh conn: <code>credential list</code> menampilkannya, <code>credential password remove</code> menolaknya, <code>credential password rename</code> mengubah URL juga, dan <code>export</code> mencantumkannya di <code>secrets_needed</code>.</p>
 <p>Bila CA ada di tempat lain (mkcert di komputer lain) dan registry hanya mengirim sertifikatnya sendiri, simpan sertifikat itu sebagai <code>ca=</code>. komando lalu mempercayai persis sertifikat itu (di-pin), tetap memeriksa nama dan tanggalnya, dan menolak yang lain. Saat registry mendapat sertifikat baru, simpan yang baru.</p>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando credential token add harbor-cert &lt; registry.crt    # sertifikat registry sendiri, PEM
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code># sertifikat registry sendiri, PEM
+komando credential token add harbor-cert &lt; registry.crt
 komando registry oci add harbor &#39;registry://alice@harbor.lan?ca=credential:harbor-cert&#39;</code></pre>
 <h3 id="when-dns-points-somewhere-else">Saat DNS menunjuk ke tempat lain</h3>
 <p>Kadang DNS publik registry menunjuk ke tempat selain alamat yang dipakai server, atau nama itu tidak punya DNS sama sekali. Ada dua jalan memutarnya.</p>
@@ -91,9 +103,12 @@ komando registry oci add harbor &#39;registry://alice@harbor.lan?tls=skip-verify
 komando test harbor</code></pre>
 <p>Hanya koneksi ke nama registry sendiri yang menuju IP itu. Layanan login atau unduhan di host lain dicari seperti biasa. Dengan <code>--via</code>, server terakhir di jalur yang tersambung ke IP. <code>komando host ssh tunnel</code> juga memakai IP itu.</p>
 <h2 id="look-at-images">Melihat image</h2>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando registry oci image list harbor                    # repository (Docker Hub dan GHCR tidak mengizinkan ini)
-komando registry oci image list ghcr myorg/api            # tag satu repository
-komando registry oci image show ghcr myorg/api:1.4.2   # digest, ukuran, platform, waktu dibuat, label</code></pre>
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code># repository (Docker Hub dan GHCR tidak mengizinkan ini)
+komando registry oci image list harbor
+# tag satu repository
+komando registry oci image list ghcr myorg/api
+# digest, ukuran, platform, waktu dibuat, label
+komando registry oci image show ghcr myorg/api:1.4.2</code></pre>
 <p>Jika diketik tanpa argumen di terminal, <code>komando registry oci image show</code> menanyakan registry, lalu image.</p>
 <pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>myorg/api:1.4.2
   digest: sha256:4c2e...
@@ -106,13 +121,17 @@ komando registry oci image show ghcr myorg/api:1.4.2   # digest, ukuran, platfor
 <p><code>list</code> menampilkan paling banyak 1000 entri (<code>--limit</code> mengubahnya). Daftar yang terpotong punya <code>&#34;truncated&#34;: true</code> di JSON dan baris <code>(the first 1000 tags in shop/api; there are more: raise -n)</code> di terminal.</p>
 <p>Nama mengikuti aturan OCI: repository berupa huruf kecil, angka, <code>.</code>, <code>_</code>, <code>-</code>, dan <code>/</code> di antara bagian (<code>shop/api</code>); tag paling banyak 128 huruf, angka, <code>.</code>, <code>_</code>, dan <code>-</code>; digest adalah <code>sha256:</code> dan 64 digit heksadesimal. Selain itu ditolak dengan <code>USAGE</code> sebelum komando mengirim permintaan.</p>
 <h2 id="copy-images">Menyalin image</h2>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando registry oci image copy ghcr:myorg/api:1.4.2 harbor:prod/api:1.4.2   # antar-registry
-komando registry oci image copy ghcr:myorg/api:1.4.2 harbor:                  # pertahankan nama dan tag yang sama
-komando registry oci image copy harbor:app:latest harbor:app:stable           # tag lain di registry yang sama</code></pre>
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code># antar-registry
+komando registry oci image copy ghcr:myorg/api:1.4.2 harbor:prod/api:1.4.2
+# pertahankan nama dan tag yang sama
+komando registry oci image copy ghcr:myorg/api:1.4.2 harbor:
+# tag lain di registry yang sama
+komando registry oci image copy harbor:app:latest harbor:app:stable</code></pre>
 <p>Jika diketik tanpa argumen di terminal, <code>komando registry oci image copy</code> menanyakan dari mana (<code>ghcr:myorg/api:1.4.2</code>), lalu ke mana.</p>
 <ul class="g-list g-list--ul"><li>Kedua sisi ditulis <code>CONN:IMAGE</code>, seperti pada <code>komando copy</code>. Image adalah <code>REPO[:TAG]</code> atau <code>REPO@DIGEST</code>.</li><li>Setiap platform dari image multi-platform disalin, dan digest tetap sama, sehingga tanda tangan dan deployment yang di-pin tetap valid.</li><li>Layer yang sudah dimiliki tujuan dilewati. Di registry yang sama layer ditautkan, bukan disalin, bila registry mengizinkan.</li><li>Hanya tujuan yang berubah, jadi hanya tujuan yang dilindungi yang butuh <code>--yes</code>.</li><li>Hasilnya menyatakan <code>&#34;replaced&#34;: true</code> bila tag tujuan sebelumnya menunjuk ke image yang berbeda.</li><li><code>harbor:prod/api</code> (tanpa tag) mempertahankan tag sumber; sumber yang diberikan dengan digest butuh tag tujuan. Menyalin image ke dirinya sendiri ditolak.</li><li><code>--dry-run</code> membaca kedua registry: menampilkan image sumber (<code>source</code>) dan menyatakan <code>&#34;would_replace&#34;: true</code> bila tag tujuan sekarang menunjuk ke image lain.</li></ul>
 <h2 id="delete-images">Menghapus image</h2>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando registry oci image delete harbor shop/api:1.9 --dry-run     # mencantumkan setiap tag yang akan hilang
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code># mencantumkan setiap tag yang akan hilang
+komando registry oci image delete harbor shop/api:1.9 --dry-run
 komando registry oci image delete harbor shop/api:1.9</code></pre>
 <p><code>rm</code> menghapus image yang ditunjuk tag, jadi setiap tag lain pada image yang sama ikut hilang. Sebut tag atau digest: <code>rm</code> tidak pernah memilih <code>latest</code> sendiri. <code>--dry-run</code> menyebut setiap tag yang akan hilang (<code>would_remove_tags</code>) sebelum apa pun dihapus:</p>
 <pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>$ komando registry oci image delete harbor shop/api:1.9 --dry-run
@@ -123,7 +142,8 @@ latest is one of them: docker pull without a tag stops working</code></pre>
 <p>Penghapusan tidak bisa dibatalkan. Di terminal, komando bertanya dulu: komando menyebut image dan setiap tag yang akan hilang, dan Anda mengetik nama image (<code>Type the name shop/api:1.9 to continue</code>). Agen AI atau script menambahkan <code>--allow-dangerous</code> setelah seseorang setuju; registry yang dilindungi juga butuh <code>--yes</code>. Lihat <a href="../../shared/safety/#what-needs-a-yes">Keamanan</a>.</p>
 <p>Ruang disk kembali setelah registry menjalankan garbage collection-nya.</p>
 <h3 id="delete-old-images">Menghapus image lama</h3>
-<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code>komando registry oci image prune harbor shop/api --keep 10 --dry-run   # apa yang akan hilang, dan mengapa sisanya tetap
+<pre class="d-code" tabindex="0" role="region" aria-label="Kode"><code># apa yang akan hilang, dan mengapa sisanya tetap
+komando registry oci image prune harbor shop/api --keep 10 --dry-run
 komando registry oci image prune harbor shop/api --keep 10 --older-than 30d --match &#39;^v&#39;</code></pre>
 <p><code>prune</code> menghapus image lama dari satu repository. Di terminal, komando bertanya dulu: ketik nama repository. Agen AI atau script menambahkan <code>--allow-dangerous</code> setelah seseorang setuju. Berikan <code>--keep</code>, <code>--older-than</code>, atau keduanya:</p>
 <ul class="g-list g-list--ul"><li><code>--keep N</code> mempertahankan N tag terbaru yang cocok.</li><li><code>--older-than 30d</code> hanya menghapus image yang dibuat sebelum usia itu. Dengan keduanya, sebuah tag perlu lolos keduanya untuk dihapus.</li><li><code>--match REGEX</code> membatasi pada tag yang cocok dengan pola ini (regular expression, seperti <code>^v</code> untuk tag yang diawali v).</li></ul>
