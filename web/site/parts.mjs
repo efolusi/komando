@@ -160,7 +160,7 @@ ${headShared(root)}
 </head>
 <body class="pg pg-${page}">
 ${header(c, root, current)}
-<main id="top" tabindex="-1">
+<main id="top">
 ${body(root)}
 </main>
 <p class="sr-only" role="status" data-copy-status></p>

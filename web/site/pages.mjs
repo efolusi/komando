@@ -108,7 +108,7 @@ function security(c, p) {
       <ul class="limits" data-reveal="stagger">
         ${p.limits.items.map((t) => `<li>${icon('triangle-alert', 20)}<span>${esc(t)}</span></li>`).join('\n        ')}
       </ul>
-      <article class="card report"><div class="disc">${icon('life-buoy', 22)}</div><h3 class="t-h3">${esc(p.limits.report.title)}</h3><p class="t-body">${esc(p.limits.report.body)}</p><a class="btn btn-secondary" href="${GITHUB}/blob/main/SECURITY.md">${esc(p.limits.report.action)}</a></article>
+      <article class="card report"><div class="head"><div class="disc">${icon('life-buoy', 22)}</div><h3 class="t-h3">${esc(p.limits.report.title)}</h3></div><p class="t-body">${esc(p.limits.report.body)}</p><a class="btn btn-secondary" href="${GITHUB}/blob/main/SECURITY.md">${esc(p.limits.report.action)}</a></article>
     </div>
   </div>
 </section>`,

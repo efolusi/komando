@@ -699,7 +699,7 @@ def build_platform(platform, lang, english_ids):
             badge = (f'<p class="g-status">{pill(lang)} {lang.ui("Parts of this page are not built yet; they are marked.")} '
                      f'<a href="../coming/">{lang.ui("What is coming")}</a></p>')
         doc = (head(f"{title} · {lang.platform(platform)} · {docs_title} · {PRODUCT}", summary, page.path, lang)
-               + f'<main id="top" class="g-main" tabindex="-1"><div class="g-wrap g-grid">{sidebar(platform, slug, lang)}'
+               + f'<main id="top" class="g-main"><div class="g-wrap g-grid">{sidebar(platform, slug, lang)}'
                + f'<article class="g-article">{breadcrumb(trail_head(platform, page.path, lang) + [(title, None)], lang)}'
                + f'<h1 class="ef-page-title">{html.escape(title)}</h1><p class="g-lead">{html.escape(summary)}</p>{app_status(page.path, lang)}{badge}{toc(headings, lang)}'
                + f'<div class="g-body">{body}</div>{prev_next(platform, slug, lang)}'
@@ -737,7 +737,7 @@ def build_platform(platform, lang, english_ids):
     index_title = lang.platform(platform)
     lead_html = inline(lead, land)
     doc = (head(f"{index_title} · {docs_title} · {PRODUCT}", re.sub(r"<[^>]+>", "", lead_html), land.path, lang)
-           + f'<main id="top" class="g-main" tabindex="-1"><div class="g-wrap g-grid">{sidebar(platform, None, lang)}'
+           + f'<main id="top" class="g-main"><div class="g-wrap g-grid">{sidebar(platform, None, lang)}'
            + f'<article class="g-article g-article--index">{breadcrumb(trail_head(platform, land.path, lang, own=False), lang)}<h1 class="ef-page-title">{index_title}</h1>'
            + f'<p class="g-lead">{lead_html}</p>{app_status(land.path, lang)}'
            + f'<div class="g-body g-intro">{status_table(platform, lang)}{land_body}{where}{legend}</div>'
