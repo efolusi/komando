@@ -269,24 +269,30 @@ function setupFaq(doc, win) {
 // The words of a query: lower case, two letters or more, a plural's s dropped ("databases" finds "database").
 export const queryWords = (q) => q.toLowerCase().split(/[\s,./]+/).filter((w) => w.length > 1).map((w) => (w.length > 3 ? w.replace(/s$/, '') : w));
 
-// The docs pages that hold every word of the query, best first: a word in the title counts 3 (at the title's start 4),
+// The docs pages that hold every word of the query (or, when none does, the most of them), best first: a word in the title counts 3 (at the title's start 4),
 // in the group or the description 1; ties go to the shorter title. pages: [{ title, text }] (text: group and description).
 export function rankPages(q, pages) {
   const words = queryWords(q);
   if (!words.length) return [];
-  const hits = [];
+  const all = [];
+  const some = [];
   pages.forEach((p, i) => {
     const t = p.title.toLowerCase();
     const x = p.text.toLowerCase();
     let score = 0;
+    let found = 0;
     for (const w of words) {
       if (t.startsWith(w)) score += 4;
       else if (t.includes(w)) score += 3;
       else if (x.includes(w)) score += 1;
-      else return;
+      else continue;
+      found++;
     }
-    hits.push([i, score]);
+    if (found === words.length) all.push([i, score]);
+    else if (found) some.push([i, found * 10 + score]);
   });
+  // the pages that hold every word; when none does, the pages that hold the most of them ("vpn wireguard" finds VPNs)
+  const hits = all.length ? all : some;
   return hits.sort((a, b) => b[1] - a[1] || pages[a[0]].title.length - pages[b[0]].title.length).map(([i]) => i);
 }
 
@@ -396,7 +402,7 @@ function setupSearch(doc, win) {
 // passed the top fifth of the screen; the first before any has).
 function setupToc(doc, win) {
   const links = [...doc.querySelectorAll('.g-toc a[href^="#"]')];
-  if (!links.length || !('IntersectionObserver' in win)) return;
+  if (!links.length) return;
   const heads = links.map((a) => doc.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
   const mark = () => {
     const line = win.innerHeight * 0.2;
@@ -404,8 +410,9 @@ function setupToc(doc, win) {
     heads.forEach((h, i) => { if (h.getBoundingClientRect().top <= line) n = i; });
     links.forEach((a, i) => { if (i === n) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
   };
-  const io = new win.IntersectionObserver(mark, { rootMargin: '0px 0px -80% 0px' });
-  heads.forEach((h) => io.observe(h));
+  // on every scroll, once a frame: a jump (End, a link) passes headings without ever crossing a watched line
+  let queued = false;
+  win.addEventListener('scroll', () => { if (queued) return; queued = true; win.requestAnimationFrame(() => { queued = false; mark(); }); }, { passive: true });
   mark();
 }
 

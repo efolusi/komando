@@ -47,6 +47,9 @@ test('the search finds the pages that hold every word, the title first, a plural
   assert.deepEqual(rankPages('restore databases', pages), [0]);
   assert.deepEqual(rankPages('vpn', pages), [2]);
   assert.deepEqual(rankPages('zzqx', pages), []);
+  // no page holds both words: the pages that hold one of them
+  assert.deepEqual(rankPages('vpn wireguard', pages), [2]);
+  assert.deepEqual(rankPages('restore vpn', pages), [2, 0]);
   assert.deepEqual(rankPages('   ', pages), []);
 });
 
@@ -75,6 +78,11 @@ test('the docs pages take the docs home\'s look: display title, label breadcrumb
   assert.match(DOCS_CSS, /\.d-table:focus-visible, \.d-code:focus-visible \{ outline: 2px solid var\(--focus-ring-color\)/);
   assert.match(DOCS_CSS, /\.g-side summary::-webkit-details-marker \{ display: none; \}/);
   assert.match(JS, /a\.setAttribute\('aria-current', 'location'\)/);
+  // the mark follows a jump too: it is worked out on scroll, not when a heading crosses a line
+  assert.match(JS, /win\.addEventListener\('scroll', \(\) => \{ if \(queued\) return;/);
+  // the header folds before its links run past the screen
+  assert.match(CSS, /@media \(max-width:900px\)\{\n  \.nav,\.head-actions \.hide-s\{display:none\}\n  \.menu-btn\{display:flex\}\n\}/);
+  assert.match(CSS, /@media \(min-width:901px\)\{\.mnav\{display:none\}\}/);
 });
 
 test('every docs page loads the docs stylesheet after the site\'s and the site script', () => {

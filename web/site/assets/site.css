@@ -80,7 +80,7 @@ svg.i{flex-shrink:0;display:block}
 .mnav-actions{display:flex;flex-direction:column;gap:12px;margin-top:24px}
 .mnav-actions .btn{width:100%}
 .site-header .mnav .wrap{height:auto;display:block}
-@media (min-width:761px){.mnav{display:none}}
+@media (min-width:901px){.mnav{display:none}}
 /* the menu panel opens with a short drop, 250 ms ease-enter; it closes at once (better-motion: a menu opened often) */
 @media (prefers-reduced-motion:no-preference){.mnav:not([hidden]){animation:mnav-in 250ms var(--ease-enter)}@keyframes mnav-in{from{opacity:0;transform:translateY(-8px)}}}
 
@@ -106,10 +106,14 @@ svg.i{flex-shrink:0;display:block}
   .foot-col a:hover,.foot-lang:hover{color:var(--text-primary);text-decoration:underline;text-underline-offset:4px}
   .foot-theme:hover{border-color:var(--text-muted)}
 }
-@media (max-width:760px){
-  .site-header .wrap{height:64px}
+/* the page links fold into the menu at 900 px and below: the Indonesian links and buttons need about 835 px, so at
+   820 the bar ran 47 px past the screen */
+@media (max-width:900px){
   .nav,.head-actions .hide-s{display:none}
   .menu-btn{display:flex}
+}
+@media (max-width:760px){
+  .site-header .wrap{height:64px}
   .btn-m{height:44px}
   .logo{min-height:44px}
   .foot-brand{grid-column:1/-1}
