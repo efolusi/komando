@@ -8,8 +8,9 @@ Run it from the repository root:
 Only these parts of web/site are copied (an allowlist):
 
     index.html, 404.html, favicon.svg, share.jpg, assets/,
+    pricing/index.html, security/index.html, compare/index.html, download/index.html (the pages of design round 4),
     docs/index.html, docs/<platform>/index.html, docs/<platform>/<page>/index.html, docs/docs.css,
-    id/index.html, id/404.html, id/docs/index.html, id/docs/<platform>/index.html, id/docs/<platform>/<page>/index.html
+    id/index.html, id/404.html, id/<page>/index.html for the four pages above, id/docs/index.html, id/docs/<platform>/index.html, id/docs/<platform>/<page>/index.html
     (the Indonesian pages; they share docs.css and assets/ with the English ones; the platforms are cli, desktop, tablet,
     mobile and shared)
 
@@ -60,6 +61,9 @@ SITE_URL = "https://komando.efolusi.com/"
 
 # 404.html and id/404.html are the not-found pages (wrangler.jsonc: "404-page"): Cloudflare serves the nearest one up the path
 TOP_FILES = ["index.html", "404.html", "favicon.svg", "share.jpg"]
+# the product pages beside the home page (web/site/pages.mjs), in both languages
+PAGES = ["pricing", "security", "compare", "download"]
+PAGE_FILES = [f"{prefix}{page}/index.html" for prefix in ("", "id/") for page in PAGES]
 TOP_DIRS = ["assets"]
 DOCS_FILES = ["docs/index.html", "docs/docs.css"]
 # the Indonesian tree: the home page and the docs home; its pages are found like the English ones
@@ -149,7 +153,7 @@ def copy_file(src, out):
 
 
 def copy_site(out):
-    for name in TOP_FILES + DOCS_FILES + ID_FILES:
+    for name in TOP_FILES + PAGE_FILES + DOCS_FILES + ID_FILES:
         src = SITE / name
         refuse_link(src)
         if not src.is_file():

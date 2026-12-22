@@ -1,7 +1,7 @@
 // What web/site/build.mjs renders: the home page and the shell the guide and the docs read.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -144,16 +144,15 @@ test('the shell leaves the switch and the root for the docs builders', () => {
     assert.match(s.footer, /href="\{\{switch\}\}"/);
   }
   assert.match(idShell.header, /href="\{\{root\}\}id\/docs\/" data-nav="docs"/);
-  assert.match(idShell.header, /href="\{\{root\}\}id\/index\.html#inventory"/);
+  assert.match(idShell.header, /href="\{\{root\}\}id\/index\.html" data-nav="product"/);
+  assert.match(idShell.header, /href="\{\{root\}\}id\/download\/">Instal komando<\/a>/);
   assert.match(idShell.header, /<a href="#top" class="ef-skip">Langsung ke konten<\/a>/);
 });
 
-test('the drawn screens speak Indonesian only where home.id.mjs says so', () => {
-  assert.match(idHome, /aria-label="Halaman Servers Komando:/);
-  assert.match(idHome, /<p class="khosts__group">Produksi<\/p>/);
-  assert.doesNotMatch(home + idHome, /ksheet/, 'no drawn sheet of an upgrade that is not built');
-  assert.match(home, /aria-label="Komando’s Servers page:/);
-  assert.match(home, /<p class="khosts__group">Production<\/p>/);
+// komando's own window on the hero's stage speaks the command line's own words (internal/cli/approval_words_id.go).
+test('the window on the stage carries komando\'s own words in each language', () => {
+  for (const w of ['komando needs your OK', 'Run a command on web1', 'Asked by Claude Code', 'Status: Protected', '>Deny<', 'Allow once']) assert.ok(home.includes(w), w);
+  for (const w of ['komando minta persetujuan Anda', 'Jalankan perintah di web1', 'Diminta oleh Claude Code', 'Status: Dilindungi', '>Tolak<', 'Izinkan sekali']) assert.ok(idHome.includes(w), w);
 });
 
 test('no em dash in the Indonesian copy', () => {
@@ -179,14 +178,25 @@ test('the header mark and the favicon are the system komando mark, and the K-car
   assert.ok((home.match(/<svg class="site-logo"/g) ?? []).length >= 2, 'the home page shows the mark in the header and in the flow');
 });
 
-test('the app windows drawn on the page carry the system mark, the same path as the header, and no K-caret', () => {
-  for (const page of [home, renderHome(id)]) {
-    const marks = page.match(/<svg class="kc"[^>]*>.*?<\/svg>/g) ?? [];
-    assert.ok(marks.length >= 1, 'the Home window draws the mark');
-    for (const m of marks) {
-      assert.ok(m.includes(MARK_PATH), 'a drawn app mark is not the system mark');
-      assert.match(m, /viewBox="0 0 64 64"/);
+// The drawings of round 4 (art/) take their colours from Meridian's tokens, so they change with the theme, and say
+// nothing to a screen reader: the words beside them carry the meaning.
+test('the drawings use Meridian tokens only, and each says what it shows in one sentence or is inside a named picture', () => {
+  const ART = join(HERE, '..', 'art');
+  for (const name of readdirSync(ART)) {
+    const svg = readFileSync(join(ART, name), 'utf8');
+    assert.doesNotMatch(svg, /#[0-9a-f]{3,6}\b|rgb\(/i, `${name} holds a colour that is not a token`);
+    assert.match(svg, /var\(--illustration-ink\)/, `${name} does not draw with the illustration ink`);
+  }
+  for (const page of [home, idHome]) {
+    const drawings = page.match(/<svg[^>]*viewBox="-[^"]*"[^>]*>/g) ?? [];
+    assert.ok(drawings.length >= 5, 'the home page has its drawings');
+    for (const svg of drawings) {
+      if (/aria-hidden="true"/.test(svg)) continue; // the hero's drawing: the stage around it is the picture with the name
+      const label = svg.match(/role="img" aria-label="([^"]+)"/)?.[1] ?? '';
+      assert.ok(label.length > 60 && /[.]$/.test(label), `a drawing has no sentence of its own: "${label}"`);
+      assert.doesNotMatch(label, /isometric|drawing|illustration|gambar/i, 'the name says what the drawing shows, not that it is a drawing');
     }
+    assert.match(page, /role="img" aria-label="[^"]{60,}"[^>]*id="world"|id="world"[^>]*role="img" aria-label="[^"]{60,}"/, 'the hero stage carries its sentence');
     assert.doesNotMatch(page, /6090ff|1659ff|kcg|M70\.5 31/i, 'the K-caret is still drawn on the page');
   }
 });

@@ -51,6 +51,8 @@ class SymlinkTests(unittest.TestCase):
             "favicon.svg": "<svg/>",
             "share.jpg": "jpg",
             "glyphs/a.svg": "<svg/>",  # a build input, never published
+            "art/a.svg": "<svg/>",  # a build input too, inlined into the pages
+            **{f"{lang}{name}/index.html": page(name[0], lang.strip("/") or "en") for lang in ("", "id/") for name in ("pricing", "security", "compare", "download")},
             "assets/site.css": "body{}",
             "docs/desktop/index.html": page("g"),
             "docs/desktop/start/index.html": page("s"),
@@ -367,6 +369,12 @@ class SymlinkTests(unittest.TestCase):
         robots = (self.out / "robots.txt").read_text(encoding="utf-8")
         self.assertIn("User-agent: *\nAllow: /\n", robots)
         self.assertIn("Sitemap: https://komando.efolusi.com/sitemap.xml", robots)
+
+    def test_the_product_pages_are_published_in_both_languages(self):
+        build_dist.main()
+        for rel in ("pricing", "security", "compare", "download", "id/pricing", "id/download"):
+            self.assertTrue((self.out / rel / "index.html").is_file(), rel)
+        self.assertFalse((self.out / "art").exists())
 
     def test_glyphs_are_a_build_input_and_not_published(self):
         build_dist.main()

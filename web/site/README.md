@@ -1,6 +1,7 @@
 # komando website
 
-The static site for the free komando command line and the free Komando apps: the home page and the docs (`docs/`),
+The static site for the free komando command line and the free Komando apps: the home page, the pricing, security,
+compare and download pages, and the docs (`docs/`),
 grouped by platform (CLI, Desktop, Tablet, Mobile, and Shared by all), built on the Meridian design system, in English and
 Indonesian (`id/`, see "Languages"). The HTML is committed, so serving the site needs no build step.
 
@@ -8,15 +9,17 @@ Indonesian (`id/`, see "Languages"). The HTML is committed, so serving the site 
 
 | Part | Made by | From |
 |---|---|---|
-| `index.html`, `id/index.html`, `404.html`, `id/404.html` | `build.mjs` (Node 26.13.1, pnpm 11.24.0) | `content/home.en.mjs` and `content/home.id.mjs` (the copy, `notFound` for the 404 pages) and `content/screens/*.html` (the drawn app screens, shared), rendered with Meridian's marketing components (`Hero`, `Section`, `SectionHead`, `FeatureGrid`, `FeatureCard`, `Marquee`, `SiteHeader`, `SiteFooter`, `ThemeToggle`) through `renderToStaticMarkup` |
+| `index.html`, `id/index.html`, `404.html`, `id/404.html` | `build.mjs` (Node 26.13.1, pnpm 11.24.0) | `content/home.en.mjs` and `content/home.id.mjs` (the copy, `notFound` for the 404 pages, `common` for the words every page shares), rendered with Meridian's components (`Hero`, `Stage`, `Section`, `SectionHead`, `FeatureCard`, `Card`, `Badge`, `Tag`, `Timeline`, `Terminal`, `SiteHeader`, `SiteFooter`) through `renderToStaticMarkup`; the look is design round 4, approved by the owner on 2026-12-22 |
+| `pricing/`, `security/`, `compare/`, `download/` and the same under `id/` | `pages.mjs`, called by `build.mjs` | `content/<page>.en.mjs` and `content/<page>.id.mjs` |
+| the shared parts: head, header, footer, page frame, icons, drawings, logos, the command line with its Copy button | `parts.mjs` | `art/*.svg` (the round 4 drawings, on Meridian's `--illustration-*` tokens, inlined), `glyphs/*.svg` (product logos in the text colour, inlined; from the round 4 design folder) |
 | `_shell/en/` and `_shell/id/`: `head.html`, `header.html`, `footer.html` | `build.mjs` | the same components; `{{root}}` is the way up to `web/site/`, `{{switch}}` the address of the page in the other language, `data-nav="ID"` marks a link the builder sets `aria-current` on |
 | `assets/meridian/` | `build.mjs` | copied from the pinned `@efolusi/meridian` package: `styles.css`, `components.css`, `landing.css`, `not-found.css`, `tokens/`, the fonts and the licence |
 | `docs/desktop|tablet|mobile/…`, `id/docs/…` | `docs/build_apps.py` | `docs/src/<platform>/*.md` and `*.id.md`, framed by the shell partials; the Indonesian words are in `i18n/apps.id.json` |
 | `docs/index.html`, `docs/cli/…`, `docs/shared/…`, `id/docs/…` | `scripts/docsgen` | komando's `docs/features` and `docs/src/cli`, `docs/src/shared`, and their `*.id.md`, framed by the shell partials; the Indonesian words are in `i18n/docs.id.json` |
 | `_redirects` (in `web/dist`) | `web/deploy/build_dist.py` | `redirects.json`: see "Redirects" |
 | `assets/shots/<platform>/<name>-<theme>.png` | `web/deploy/sync_pictures.py` | the renders of the apps, listed in `pictures/pictures.json`: see "Pictures" |
-| `assets/site.css` | by hand | the site's layer on Meridian's tokens, and the drawn app screens (`.kmd`) on the apps' own tokens |
-| `assets/site.js` | by hand | what Meridian's plain `browser/marketing.js` does not cover: the Marquee pause icons, the Copy buttons and the folding page list. The theme button (light and dark only; a first visit follows the device; `localStorage` `efolusi-theme`, cookie `efolusi_theme`), the header menu and the Marquee pause are `marketing.js`, loaded before `site.js`; `build.mjs` copies it, `theme.js` and `theme-init.js` from the package into `assets/meridian/browser/` |
+| `assets/site.css` | by hand | the site's layer on Meridian's tokens: the layout of each page, the stage pieces and the motion (one hero entrance, the dashed command flow of the drawings), and what Meridian 2.16.0 lacks for this design: section headings at 700 and 44 px, card icons on a tinted disc, a 44 px floor for the header and page buttons on a phone |
+| `assets/site.js` | by hand | what Meridian's plain `browser/marketing.js` does not cover: the pause icons, the Copy buttons, the hero's Pause button (the drawings move 4.8 s; WCAG 2.2.2) and the folding page list. The theme button (light and dark only; a first visit follows the device; `localStorage` `efolusi-theme`, cookie `efolusi_theme`), the header menu and the Marquee pause are `marketing.js`, loaded before `site.js`; `build.mjs` copies it, `theme.js` and `theme-init.js` from the package into `assets/meridian/browser/` |
 
 Build everything, in this order (the docs read the shell, so build it first). Each builder writes
 both languages:
@@ -33,7 +36,7 @@ A Meridian upgrade is a version bump in `package.json` and `pnpm-workspace.yaml`
 
 ## Draft pages (switched off)
 
-Rows W28 and W32 (efolusi/komando#53, #58). The Mac download, privacy, support and pricing pages are drafts in `content/drafts/`, in both languages. They are not in the navigation, not in the sitemap and not deployed: `build_dist.py` copies an allowlist and `content/` is not on it. `node build.mjs` renders them to `content/drafts/out/<lang>/<page>.html`, only so a reviewer can open them (noindex, a visible "Draft" banner, every open point shown as TODO).
+Issues efolusi/komando#53 and #58. The Mac download, privacy, support and pricing pages are drafts in `content/drafts/`, in both languages. Since design round 4 (2026-12-22) the site has live pricing and download pages of its own (`pages.mjs`): the draft pricing page is superseded by the live one, and the draft Mac download page waits to become the Mac card of the live download page when the Mac app ships. A draft is told apart by its draft banner and its folder, never by its name. They are not in the navigation, not in the sitemap and not deployed: `build_dist.py` copies an allowlist and `content/` is not on it. `node build.mjs` renders them to `content/drafts/out/<lang>/<page>.html`, only so a reviewer can open them (noindex, a visible "Draft" banner, every open point shown as TODO).
 
 | File | Holds |
 |---|---|
@@ -88,9 +91,11 @@ lives; they are the addresses people and search engines hold, not a shim.
 
 ## Pictures
 
-The site's pictures of the apps are real renders, never a design card, with sample data and a stand-in profile name. The
-drawn windows on the home page are replaced by renders when they exist; until then the home page keeps its drawn windows,
-named in the apps' words (Servers, Databases, Snippets, Vault).
+The site's pictures of the apps are real renders, never a design card, with sample data and a stand-in profile name. They
+are on the docs pages. Since design round 4 the home page shows drawings of komando's world (`art/`), not app screens. Each drawing says what it
+shows in one sentence for a screen reader (`drawings` in `content/home.<lang>.mjs`); the hero's drawing is part of the
+stage, which carries its own sentence. A part that is not built yet is drawn dashed and faded (`class="site-soon"` in the
+SVG) with Meridian's soon badge on the drawing.
 
 | Part | Job |
 |---|---|
@@ -139,11 +144,13 @@ English is at `/`, Indonesian at `/id/`. Same slugs, so a switch between languag
 | Latest release (hero and Install), the tag in the install one-liner and its script's sha256 | Written in at release time, never fetched by the page: `python3 -I web/deploy/set_release.py vX.Y.Z` writes the tag and sha256 into `content/home.en.mjs` and swaps the tag in every `data-release` element of `index.html` (the one-liner runs `install.sh` from that tag, not `main`, and pins it with `KOMANDO_VERSION=<tag>`, so it installs exactly that release), writes the sha256 of that tag's `install.sh` into `data-install-sha`, does the same in `docs/src/desktop/first-ten-minutes.md`, and rebuilds the Desktop docs. Run it with each komando release, in a site pull request; the steps up to the live page are "Release" in the repository `README.md`, and `web/deploy/check_release.py --live` checks the live page. The install script (from sgnd/komando#183 on) checks that the release is signed with the komando project's key, as `komando update` does, and installs nothing otherwise; the page says so only once the tag it names holds that script |
 | The release marker in every page's head, `<meta name="release" content="<full git sha>">` | Written at build time by `web/deploy/build_dist.py`, never committed: `GITHUB_SHA` in CI (on a `v*` tag it is the tag's commit) or `git rev-parse HEAD` of the checkout. `curl -s https://komando.efolusi.com/ \| grep 'name="release"'` shows which commit is live, as `GET /healthz` does for the APIs |
 | Every `komando …` command | `komando schema` (v0.18.1): every command name on the English pages checked against the command list of the CLI repo on 2026-11-29 |
-| Safety: queries read-only by default, targets you protect ask first (never "every target starts read-only") | sgnd/komando `docs/features/safety.md` at v0.32.0: line 36 (only `database KIND query`, `cache redis raw` and `cluster kubernetes raw` read unless `--write`) and lines 62 to 64 (a protected target asks before every command komando does not know only reads); held by `test/cli-claims.test.mjs` |
-| Install on Windows: the zip from the release, or the one-line installer inside WSL | sgnd/komando `install.sh` lines 34 to 36 and `README.md` (Install) at v0.32.0, and the release's assets (`gh release view v0.32.0 -R sgnd/komando --json assets`); held by `test/cli-claims.test.mjs` |
+| Safety: queries read-only by default, targets you protect ask first (never "every target starts read-only") | sgnd/komando `docs/features/safety.md` at v0.33.0: line 36 (only `database KIND query`, `cache redis raw` and `cluster kubernetes raw` read unless `--write`) and lines 62 to 64 (a protected target asks before every command komando does not know only reads); held by `test/cli-claims.test.mjs` |
+| Install on Windows: the zip from the release, or the one-line installer inside WSL | sgnd/komando `install.sh` lines 34 to 36 and `README.md` (Install) at v0.33.0, and the release's assets (`gh release view v0.33.0 -R sgnd/komando --json assets`); held by `test/cli-claims.test.mjs` |
 | Go version for `go install` | `go.mod` in sgnd/komando (`go 1.27.5`) |
 | Apps: free, everything local; the upgrade (sync, teams, built-in AI, phone approval) coming, not built, no price, no buy link | The owner's decision of 2026-11-12. The apps implement it on their branches: Mac `bfe3f07` (no trial, one Upgrade sheet, no Buy link), iPhone and iPad `3a6e85c` and `aa04a63` (an Upgrade section, nothing for sale), and `docs/product.md` `afe7d6c` |
-| Agent: ⌘J, Agent tab on iPhone, Claude Opus 5.5, own API key, asks before a change; told as "in the Mac and iPhone apps, in testing" while `content/drafts/config.json` says the Mac app is not released | `Sources/KomandoKit/Agent`, `Sources/Komando/Shell/RootView.swift`, `Apps/iOS/.../Screens.swift` |
+| The apps, sync, approval from the phone, teams and the assistant carry Meridian's "Coming soon" badge while `content/drafts/config.json` says the Mac app is not released (owner, 2026-12-22: the product is shown as ready, an unbuilt part is labelled) | held by `test/cli-claims.test.mjs` |
+| komando's window on the hero (komando needs your OK, Run a command on, Asked by, Status: Protected, Deny, Allow once, and the Indonesian words) | sgnd/komando `internal/cli/approval_words_id.go` at v0.33.0; held by `test/build.test.mjs` |
+| Prices on the pricing page and the home page | sample prices, labelled on the page ("Sample prices, not final"); the paid plans are coming soon |
 
 ## Waiting on the owner
 
