@@ -221,7 +221,7 @@ test('the social card is 1200 by 630 and its source shows the Komando mark and n
 
 // W26: Meridian 2.1.0 sets one gap between a label and its icon.
 test('the vendored CSS carries the label and icon gap tokens', () => {
-  const css = ['tokens/base.css', 'components.css', 'landing.css', 'styles.css'].map((f) => {
+  const css = ['tokens/base.css', 'components.css', 'styles.css'].map((f) => {
     try { return readFileSync(join(HERE, '..', 'assets', 'meridian', f), 'utf8'); } catch { return ''; }
   }).join('\n');
   assert.match(css, /--gap-label-icon:\s*var\(--space-2\)/);
