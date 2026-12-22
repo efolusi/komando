@@ -304,11 +304,13 @@ svg.art .k-shackle-in{stroke-width:2}
 /* ---------------------------------------------------------------- FAQ (motion spec 10) */
 
 /* light and quick (owner, after trying the live site): the answer's height opens in 180 ms and closes in 150 ms, ease-out,
-   from site.js; its bottom space is inside the answer, so nothing jumps when the height starts or ends; an open item
+   from site.js; its bottom space is inside the answer's text, so the answer goes down to 0 px and nothing jumps
+   when the height starts or ends; an open item
    takes a stronger edge, no shadow; the chevron turns in the same 180 ms */
 .pg-home .faq details{transition:border-color var(--dur-fast) var(--ease-enter)}
 .pg-home .faq summary span{transition:transform 180ms var(--ease-enter),background-color var(--dur-fast),color var(--dur-fast)}
-.pg-home .faq .ans{overflow:hidden;padding-bottom:var(--space-6)}
+.pg-home .faq .ans{overflow:hidden}
+.pg-home .faq .ans>p{padding-bottom:var(--space-6)}
 @media (hover:hover){.pg-home .faq details:not([open]):hover{border-color:var(--border-strong)}}
 
 /* ---------------------------------------------------------------- the hero stage: targets, the phone key, the motion */
@@ -603,7 +605,7 @@ svg.art .k-shackle-in{stroke-width:2}
   .pg-home .zstage .chip{display:none}
   .pg-home .zig .zstage.first{order:2}
   .pg-home .faq details{padding:0 16px}
-  .pg-home .faq .ans{padding-bottom:var(--space-4)}
+  .pg-home .faq .ans>p{padding-bottom:var(--space-4)}
   .pg-home .band{padding:24px;grid-template-columns:minmax(0,1fr);row-gap:24px}
   .pg-home .band .t-h2,.pg-home .band .rt{grid-column:1}
   .pg-home .band .actions .btn{width:100%}

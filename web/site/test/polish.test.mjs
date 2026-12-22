@@ -83,7 +83,8 @@ test('the FAQ opens in 180 ms and closes in 150 ms, ease-out, with room between 
   assert.match(CSS, /\.pg-home \.faq details\[open\]\{border-color:var\(--border-strong\)\}/);
   assert.doesNotMatch(CSS, /\.faq details[^{]*\{[^}]*box-shadow/);
   // the space under an answer is inside it, so the height animation carries it and nothing jumps at the end
-  assert.match(CSS, /\.pg-home \.faq \.ans\{overflow:hidden;padding-bottom:var\(--space-6\)\}/);
+  assert.match(CSS, /\.pg-home \.faq \.ans\{overflow:hidden\}\n\.pg-home \.faq \.ans>p\{padding-bottom:var\(--space-6\)\}/);
+  assert.doesNotMatch(CSS, /\.faq \.ans\{[^}]*padding/);
   assert.doesNotMatch(CSS, /\.faq details\[open\]\{[^}]*padding-bottom/);
 });
 
