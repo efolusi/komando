@@ -591,10 +591,12 @@ function setupPrefetch(doc, win) {
   }
 }
 
-// On a narrow screen the docs' page list starts folded, so the page's own text comes first.
+// The docs' page list is folded in the HTML (a phone shows it folded from the first frame); from 1024 px the CSS shows it
+// whole, and where the browser has no ::details-content this opens it.
 function setupSideFold(doc, win) {
   const fold = doc.querySelector('.g-side__fold');
-  if (fold && win.matchMedia('(max-width: 1023px)').matches) fold.removeAttribute('open');
+  const css = win.CSS;
+  if (fold && win.matchMedia('(min-width: 1024px)').matches && !(css && css.supports && css.supports('selector(::details-content)'))) fold.open = true;
 }
 
 export function init(doc = globalThis.document, win = globalThis.window) {
