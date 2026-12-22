@@ -129,6 +129,12 @@ export function stepsOf(lines) {
   });
 }
 
+// The lines a step shows: a line of a later step than n is hidden (true), the others shown.
+export const hiddenLines = (lineSteps, n) => lineSteps.map((step) => step > n);
+
+// Whether a box (a client rect) is off the screen, partly or whole, so a change in it would go unseen.
+export const offScreen = (rect, height) => rect.top < 0 || rect.bottom > height;
+
 function setupTyping(doc, win) {
   const pre = doc.querySelector('[data-type]');
   if (!pre) return;
@@ -158,16 +164,20 @@ function setupTyping(doc, win) {
     started = true;
     stopped = true;
     finishTyping = async () => {};
+    const hide = hiddenLines(lineSteps, n);
     lines.forEach((l, i) => {
       const cmd = l.querySelector('.cmd');
       if (cmd && cmd.dataset.text) cmd.textContent = cmd.dataset.text;
-      l.classList.toggle('wait', lineSteps[i] > n);
+      l.classList.toggle('wait', hide[i]);
       if (l.classList.contains('div')) l.classList.add('show');
     });
-    const last = lines.filter((_, i) => lineSteps[i] <= n).pop();
+    const last = lines.filter((_, i) => !hide[i]).pop();
     caret.classList.add('done');
     if (last && !reduced(win)) last.append(caret); else caret.remove();
     light(n);
+    // on a phone the session sits above the steps: bring its last shown line into view when it is off the screen,
+    // and leave the page where it is when it is already in view
+    if (last && offScreen(last.getBoundingClientRect(), win.innerHeight)) last.scrollIntoView({ block: 'center', behavior: reduced(win) ? 'auto' : 'smooth' });
   };
   steps.forEach((s, i) => {
     const go = s.querySelector('.step-go');
@@ -222,6 +232,10 @@ function setupTyping(doc, win) {
 // The FAQ: the answer opens to its measured height in 180 ms and closes in 150 ms, ease-out, fading with it; one read of
 // the height per click, nothing else moves. A click mid-way turns it round from where it is (a running animation is
 // cancelled, never finished first).
+// What a click on a question does: an open item that is not closing yet closes; any other opens (a closed one, or one
+// on its way closed, which turns round).
+export const faqToggle = (open, closing) => (open && !closing ? 'close' : 'open');
+
 const FAQ_OPEN_MS = 180;
 const FAQ_CLOSE_MS = 150;
 const EASE_OUT = 'cubic-bezier(.22,1,.36,1)';
@@ -237,7 +251,7 @@ function setupFaq(doc, win) {
       const closing = d.classList.contains('closing');
       const from = d.open ? ans.getBoundingClientRect().height : 0;
       if (anim) anim.cancel();
-      if (d.open && !closing) {
+      if (faqToggle(d.open, closing) === 'close') {
         d.classList.add('closing');
         anim = ans.animate([{ height: `${from}px`, opacity: 1 }, { height: '0px', opacity: 0 }], { duration: FAQ_CLOSE_MS, easing: EASE_OUT });
         anim.finished.then(() => { d.open = false; d.classList.remove('closing'); anim = null; }, () => {});

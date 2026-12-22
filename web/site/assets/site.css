@@ -17,9 +17,12 @@
   --illo-shade:#7a4e2b;--stage:#f4e9d2;
   --sec:128px;--head-gap:48px;--card-pad:32px;--gap:24px;
   --press:.98; /* the press scale of the motion spec (Meridian's --motion-press) */
+  /* an icon on the ink tile (a tile filled with --text-primary: the lit step, the protected chip): copper on the dark
+     tile of the light theme, the ink on the cream tile of the dark theme (it was copper on cream there, 1.61:1) */
+  --ink-tile-icon:var(--copper-fill);
 }
-@media (prefers-color-scheme:dark){:root:not(:where([data-theme="light"])){--cocoa:#2a1a12;--ok:#5fb86e;--ok-bg:#1c2b1f;--stage:#2a1d15;--brand-ink:#f3efe7}}
-:root[data-theme="dark"]{--cocoa:#2a1a12;--ok:#5fb86e;--ok-bg:#1c2b1f;--stage:#2a1d15;--brand-ink:#f3efe7}
+@media (prefers-color-scheme:dark){:root:not(:where([data-theme="light"])){--cocoa:#2a1a12;--ok:#5fb86e;--ok-bg:#1c2b1f;--stage:#2a1d15;--brand-ink:#f3efe7;--ink-tile-icon:var(--accent-contrast)}}
+:root[data-theme="dark"]{--cocoa:#2a1a12;--ok:#5fb86e;--ok-bg:#1c2b1f;--stage:#2a1d15;--brand-ink:#f3efe7;--ink-tile-icon:var(--accent-contrast)}
 
 /* ---------------------------------------------------------------- shell: header, footer, buttons, badges */
 
@@ -464,7 +467,7 @@ svg.art .k-shackle-in{stroke-width:2}
 .pg-home .tchip b{font:600 12px/1 var(--font-mono);color:var(--text-primary)}
 .pg-home .tchip.prot{background:var(--text-primary);color:var(--border-strong)}
 .pg-home .tchip.prot b{color:var(--surface-page)}
-.pg-home .tchip.prot svg{color:var(--copper-fill)}
+.pg-home .tchip.prot svg{color:var(--ink-tile-icon)}
 .pg-home .audit{position:absolute;left:96px;top:504px;display:inline-flex;align-items:center;gap:12px;height:40px;padding:0 16px 0 8px;border-radius:12px;background:var(--surface-card);box-shadow:var(--shadow-md);font:500 var(--text-md)/1 var(--font-sans)}
 .pg-home .audit span{width:24px;height:24px;border-radius:8px;background:var(--ok-bg);color:var(--ok);display:flex;align-items:center;justify-content:center}
 .pg-home .facts{display:flex;justify-content:center;flex-wrap:wrap;gap:16px 32px;margin-top:32px}
@@ -508,7 +511,7 @@ svg.art .k-shackle-in{stroke-width:2}
 .pg-home .step{z-index:1;position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:16px;border-radius:18px}
 .pg-home .step.on{background:var(--surface-card);box-shadow:var(--shadow-md)}
 .pg-home .step .sd{width:48px;height:48px;border-radius:14px;border:1px solid var(--border-strong);background:var(--surface-card);color:var(--text-link);display:flex;align-items:center;justify-content:center}
-.pg-home .step.on .sd{background:var(--text-primary);border-color:var(--text-primary);color:var(--copper-fill)}
+.pg-home .step.on .sd{background:var(--text-primary);border-color:var(--text-primary);color:var(--ink-tile-icon)}
 .pg-home .step .t-h4{margin:4px 0}
 /* each step is a button (owner, after trying the live site): the title is the button and its box covers the whole step,
    so a click anywhere on the step, Enter or Space jumps the session to that step and stops the typing */

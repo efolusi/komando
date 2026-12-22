@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderHome } from '../build.mjs';
 import * as id from '../content/home.id.mjs';
-import { stepsOf } from '../assets/site.js';
+import { faqToggle, hiddenLines, offScreen, stepsOf } from '../assets/site.js';
 
 const SITE = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CSS = readFileSync(join(SITE, 'assets', 'site.css'), 'utf8');
@@ -141,4 +141,86 @@ test('a padlock shackle stands on its box: its ends lie in the box\'s top face, 
     }
   }
   assert.equal(seen, 4, 'the hero, the reach drawing (two) and the suite drawing each have a padlock');
+});
+
+test('a shackle is an exact isometric arch: its feet on one 30 degree axis, its curve a circle in that upright plane', () => {
+  const u = [Math.cos(Math.PI / 6), Math.sin(Math.PI / 6)];
+  for (const [n, s] of drawings) {
+    for (const m of s.matchAll(/<path class="k-shackle(?:-in)?" d="([^"]+)"/g)) {
+      const p = [...m[1].matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map((q) => [+q[1], +q[2]]);
+      const [f1, f2] = [p[0], p.at(-1)];
+      const angle = (Math.atan2(f2[1] - f1[1], f2[0] - f1[0]) * 180) / Math.PI;
+      assert.ok(Math.abs(angle - 30) < 0.6, `${n}: the feet lie at ${angle.toFixed(1)} degrees`);
+      const r = Math.hypot(f2[0] - f1[0], f2[1] - f1[1]) / 2;
+      const h = f1[1] - p[1][1];
+      const c = [(f1[0] + f2[0]) / 2, (f1[1] + f2[1]) / 2 - h];
+      // each point of the curve is c + r cos(t) u + r sin(t) up, for some t
+      for (const q of p.slice(2, -2)) {
+        const along = (q[0] - c[0]) / u[0];
+        const up = c[1] + along * u[1] - q[1];
+        assert.ok(Math.abs(Math.hypot(along, up) - r) < 0.35, `${n}: ${q} is off the arch by ${(Math.hypot(along, up) - r).toFixed(2)}`);
+      }
+    }
+  }
+});
+
+// an icon on a filled tile: its colour against the tile, in both themes, from the tokens (Meridian's and the site's)
+const tokens = (theme) => {
+  const t = {};
+  const take = (css) => { for (const m of css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/(--[a-z0-9-]+):\s*([^;}]+)/g)) t[m[1]] = m[2].trim(); };
+  const light = COLORS.split(/\[data-theme="dark"\]|@media \(prefers-color-scheme:\s*dark\)/)[0];
+  take(light);
+  take(CSS.slice(0, CSS.indexOf('@media (prefers-color-scheme:dark)')));
+  if (theme === 'dark') {
+    take(/\[data-theme="dark"\] \{([^}]*)\}/.exec(COLORS)[1]);
+    take(/:root\[data-theme="dark"\]\{([^}]*)\}/.exec(CSS)[1]);
+  }
+  const resolve = (v, depth = 0) => { const m = /^var\((--[a-z0-9-]+)\)$/.exec(v); return m && depth < 10 ? resolve(t[m[1]], depth + 1) : v; };
+  return (name) => resolve(`var(${name})`);
+};
+
+test('every icon on a filled tile stands out from it, at least 3:1, in both themes', () => {
+  // [rule, tile token, icon token]: the lit step, the protected chip on the stage, a hovered card's disc, the FAQ's open chevron
+  const pairs = [
+    [/\.pg-home \.step\.on \.sd\{background:var\((--[a-z-]+)\);border-color:var\(--[a-z-]+\);color:var\((--[a-z-]+)\)\}/],
+    [/\.pg-home \.tchip\.prot\{background:var\((--[a-z-]+)\)/, /\.pg-home \.tchip\.prot svg\{color:var\((--[a-z-]+)\)\}/],
+    [/\.card\.lift:hover \.disc\{background:var\((--[a-z-]+)\);color:var\((--[a-z-]+)\)\}/],
+    [/\.pg-home \.faq details\[open\] summary span\{background:var\((--[a-z-]+)\);color:var\((--[a-z-]+)\)/],
+  ];
+  for (const theme of ['light', 'dark']) {
+    const v = tokens(theme);
+    for (const [a, b] of pairs) {
+      const ma = a.exec(CSS);
+      assert.ok(ma, `${a} is in site.css`);
+      const tile = ma[1];
+      const icon = b ? b.exec(CSS)[1] : ma[2];
+      const [bg, fg] = [v(tile), v(icon)];
+      assert.match(bg, /^#[0-9a-f]{6}$/i, `${theme} ${tile} = ${bg}`);
+      assert.match(fg, /^#[0-9a-f]{6}$/i, `${theme} ${icon} = ${fg}`);
+      assert.ok(contrast(bg, fg) >= 3, `${theme}: ${icon} ${fg} on ${tile} ${bg} is ${contrast(bg, fg).toFixed(2)}:1`);
+    }
+  }
+});
+
+test('a step shows the session lines up to it and hides the lines of later steps', () => {
+  const steps = [1, 1, 1, 1, 2, 2, 3, 4, 4];
+  assert.deepEqual(hiddenLines(steps, 1), [false, false, false, false, true, true, true, true, true]);
+  assert.deepEqual(hiddenLines(steps, 3), [false, false, false, false, false, false, false, true, true]);
+  assert.deepEqual(hiddenLines(steps, 4), steps.map(() => false));
+  assert.match(JS, /const hide = hiddenLines\(lineSteps, n\);/);
+  assert.match(JS, /l\.classList\.toggle\('wait', hide\[i\]\);/);
+});
+
+test('a click on a question closes an open item and opens a closed one, and turns round one that is closing', () => {
+  assert.equal(faqToggle(true, false), 'close');
+  assert.equal(faqToggle(false, false), 'open');
+  assert.equal(faqToggle(true, true), 'open');
+  assert.match(JS, /if \(faqToggle\(d\.open, closing\) === 'close'\) \{/);
+});
+
+test('after a step jump the session is brought into view only when its last line is off the screen', () => {
+  assert.equal(offScreen({ top: 120, bottom: 140 }, 844), false);
+  assert.equal(offScreen({ top: -30, bottom: -10 }, 844), true);
+  assert.equal(offScreen({ top: 830, bottom: 850 }, 844), true);
+  assert.match(JS, /if \(last && offScreen\(last\.getBoundingClientRect\(\), win\.innerHeight\)\) last\.scrollIntoView\(/);
 });
