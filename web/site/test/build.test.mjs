@@ -186,7 +186,7 @@ test('the drawings use tokens only, and each says what it shows in one sentence'
       assert.ok(label.length > 60 && /[.]$/.test(label), `a drawing has no sentence of its own: "${label}"`);
       assert.doesNotMatch(label, /isometric|drawing|illustration|gambar/i, 'the name says what the drawing shows, not that it is a drawing');
     }
-    assert.match(page, /id="world"><svg role="img" aria-label="[^"]{60,}"/, 'the hero stage carries its sentence');
+    assert.match(page, /id="world"><svg class="art" role="img" aria-label="[^"]{60,}"/, 'the hero stage carries its sentence');
   }
 });
 

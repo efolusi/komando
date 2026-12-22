@@ -93,3 +93,51 @@ test('the "Found a flaw?" card starts on the list\'s first row line, its disc be
   assert.match(CSS, /\.pg-security \.limits li:first-child\{border-top:1px solid var\(--border-default\)\}/);
   assert.match(CSS, /\.pg-security \.report\{[^}]*align-self:start\}/);
 });
+
+const ART = join(SITE, 'art');
+const drawings = readdirSync(ART).filter((n) => n.endsWith('.svg')).map((n) => [n, readFileSync(join(ART, n), 'utf8')]);
+
+test('every line of the drawings has one width per kind, in screen pixels, from site.css', () => {
+  for (const [n, s] of drawings) {
+    assert.doesNotMatch(s, /stroke-width=/, `${n}: a width in the file scales with the drawing`);
+    for (const k of s.matchAll(/class="(k-[a-z-]+)/g)) assert.ok(['k-fine', 'k-flow', 'k-bar', 'k-shackle', 'k-shackle-in'].includes(k[1]), `${n}: ${k[1]}`);
+    for (const d of s.matchAll(/<path[^>]*stroke-dasharray="5 6"[^>]*>/g)) assert.match(d[0], /class="k-flow/, n);
+  }
+  assert.match(CSS, /svg\.art \*\{vector-effect:non-scaling-stroke\}/);
+  for (const k of ['edge', 'fine', 'flow', 'bar']) assert.match(CSS, new RegExp(`:root\\{[^}]*--k-${k}:[\\d.]+px`), k);
+  assert.match(readFileSync(join(SITE, 'parts.mjs'), 'utf8'), /<svg class="art" role="img"/);
+});
+
+test('the dashed command paths run on the isometric grid: 30, 150 or 90 degrees, or a floor diagonal', () => {
+  for (const [n, s] of drawings) {
+    for (const m of s.matchAll(/<path[^>]*stroke-dasharray="[^"]*"[^>]*>/g)) {
+      const pts = [...(/ d="([^"]+)"/.exec(m[0])[1]).matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map((p) => [+p[1], +p[2]]);
+      for (let i = 1; i < pts.length; i++) {
+        const a = ((Math.atan2(pts[i][1] - pts[i - 1][1], pts[i][0] - pts[i - 1][0]) * 180) / Math.PI + 180) % 180;
+        assert.ok([0, 30, 90, 150, 180].some((t) => Math.abs(a - t) < 0.6), `${n}: ${a.toFixed(1)} degrees in ${m[0].slice(0, 60)}`);
+      }
+    }
+  }
+});
+
+test('a padlock shackle stands on its box: its ends lie in the box\'s top face, and the face is drawn first', () => {
+  let seen = 0;
+  for (const [n, s] of drawings) {
+    for (const m of s.matchAll(/<path class="k-shackle" d="M(-?[\d.]+) (-?[\d.]+)[^"]*L(-?[\d.]+) (-?[\d.]+)"/g)) {
+      seen++;
+      const ends = [[+m[1], +m[2]], [+m[3], +m[4]]];
+      const faces = [...s.matchAll(/<path d="M(-?[\d.]+) (-?[\d.]+) L(-?[\d.]+) (-?[\d.]+) L(-?[\d.]+) (-?[\d.]+) L(-?[\d.]+) (-?[\d.]+) Z" fill="var\(--copper-fill\)"\/>/g)];
+      const under = faces.find((f) => {
+        const v = f.slice(1).map(Number);
+        const poly = [[v[0], v[1]], [v[2], v[3]], [v[4], v[5]], [v[6], v[7]]];
+        return ends.every(([x, y]) => {
+          const sides = poly.map((p, i) => { const q = poly[(i + 1) % 4]; return Math.sign((q[0] - p[0]) * (y - p[1]) - (q[1] - p[1]) * (x - p[0])); });
+          return sides.every((d) => d >= 0) || sides.every((d) => d <= 0);
+        });
+      });
+      assert.ok(under, `${n}: no top face holds the shackle's ends`);
+      assert.ok(under.index < m.index, `${n}: the box's top face is drawn over its shackle`);
+    }
+  }
+  assert.equal(seen, 4, 'the hero, the reach drawing (two) and the suite drawing each have a padlock');
+});

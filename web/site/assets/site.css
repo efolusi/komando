@@ -224,7 +224,7 @@ h2+.t-lead{margin-top:16px}
   /* 3 command pulse: the dashed paths run 2.8 s a cycle, linear, three cycles, when the picture comes into view */
   .flow.run path[stroke-dasharray="5 6"]{animation:flow 2.8s linear 3}
   .flow.paused path{animation-play-state:paused}
-  @keyframes flow{to{stroke-dashoffset:-44}}
+  @keyframes flow{to{stroke-dashoffset:-48}} /* four 12 px dash periods a cycle */
 }
 @media (prefers-reduced-motion:reduce){
   [data-enter]>*{animation:fade 120ms linear both}
@@ -254,8 +254,26 @@ p.center{text-align:center}
 .ul{text-decoration:underline;text-underline-offset:3px}
 .half{grid-column:span 6}
 
+/* the drawings' lines (owner, after trying the live site: "the lines are not precise"): every line has a kind and each
+   kind one width in screen pixels, whatever the drawing's size (non-scaling stroke). Before, every width scaled with its
+   drawing, so one page showed edges from 1.4 to 2.45 px and the docs picture 0.8 px. Two sizes of drawing: the hero
+   stage on a wide screen (1104 px) keeps the approved weight, every other picture (at most 608 px) the finer set.
+   Kinds: edge (no class), k-fine (inner details), k-flow (the dashed command paths; a dash period divides the 48 px the
+   pulse moves a cycle), k-bar (lines on screens, links, checks). The padlock's shackle is a shape drawn as two strokes,
+   so it scales with its drawing; it stands on its box's top face. */
+:root{--k-edge:1.5px;--k-fine:1px;--k-flow:2px;--k-bar:2px;--k-dash:6px}
+@media (min-width:761px){.stage{--k-edge:2px;--k-fine:1.5px;--k-flow:3px;--k-bar:3px;--k-dash:8px}}
+svg.art{stroke-width:var(--k-edge)}
+svg.art *{vector-effect:non-scaling-stroke}
+svg.art .k-fine{stroke-width:var(--k-fine)}
+svg.art .k-flow{stroke-width:var(--k-flow);stroke-dasharray:var(--k-dash)}
+svg.art .k-bar{stroke-width:var(--k-bar)}
+svg.art .k-shackle,svg.art .k-shackle-in{vector-effect:none}
+svg.art .k-shackle{stroke-width:4.2}
+svg.art .k-shackle-in{stroke-width:2}
+
 /* the "Coming soon" parts of the suite drawing: dashed and faint, with the badge on the drawing (illustration check) */
-.illo .site-soon:not([stroke-dasharray]){stroke-dasharray:3 2.5;fill-opacity:.35;stroke:var(--text-muted)}
+.illo .site-soon:not([stroke-dasharray]){stroke-dasharray:3 3;fill-opacity:.35;stroke:var(--text-muted)}
 .illo .site-soon[stroke-dasharray]{opacity:.5}
 .suite-art,.ph-art{position:relative}
 .art-soon{position:absolute;right:2%;top:44%}
