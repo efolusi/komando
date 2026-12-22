@@ -268,13 +268,13 @@ p.center{text-align:center}
 .pg .band .code .copy span,.pg .cmd .copy span,.pg .term .cpy span{flex:none}
 .pg-home .term .cpy .ci{display:grid}
 .copy,.cpy{transition:background-color var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter),transform var(--dur-fast) var(--ease-enter)}
-.copy.copied,.cpy.copied{background:var(--ok-bg-dark);color:var(--ok-dark)}
+.pg .code .copy.copied,.pg .term .tb .cpy.copied{background:var(--ok-bg-dark);color:var(--ok-dark)}
 .install-line button{transition:background-color var(--dur-fast),border-color var(--dur-fast),color var(--dur-fast),transform var(--dur-fast) var(--ease-enter)}
-.install-line button.copied{color:var(--ok);border-color:var(--ok)}
+.pg-home .install-line button.copied{color:var(--ok);border-color:var(--ok)}
 .copy:active,.cpy:active,.install-line button:active{transform:scale(var(--press))}
 @media (hover:hover){
-  .copy:not(.copied):hover,.cpy:not(.copied):hover{background:var(--illo-shade)}
-  .install-line button:not(.copied):hover{border-color:var(--border-strong);color:var(--text-primary)}
+  .pg .code .copy:not(.copied):hover,.pg .term .tb .cpy:not(.copied):hover{background:var(--illo-shade)}
+  .pg-home .install-line button:not(.copied):hover{border-color:var(--border-strong);color:var(--text-primary)}
 }
 @media (prefers-reduced-motion:reduce){.ci>svg,.copied .ci>svg{transition:none}}
 
@@ -360,7 +360,8 @@ p.center{text-align:center}
 @keyframes fade{from{opacity:0}}
 
 /* ---------------------------------------------------------------- docs search */
-.pg-docs .search:focus-within{border-color:var(--text-muted);box-shadow:var(--shadow-md)}
+.pg-docs .search:focus-within{outline:2px solid var(--text-primary);outline-offset:2px}
+.pg-docs .search input{align-self:stretch}
 .pg-docs .search{transition:border-color var(--dur-fast),box-shadow var(--dur-base) var(--ease-enter)}
 
 /* ---------------------------------------------------------------- more of the design's inline styles */
@@ -371,6 +372,10 @@ p.center{text-align:center}
 .pg-pricing .plan .price.words{font-size:var(--text-4xl)}
 .pg-download .steps{margin-top:40px}
 .pg-docs .s-ic{display:flex}
+
+/* a real fault of the design, fixed: the session's divider lines were --border-strong on the dark terminal, 1.7:1 in the
+   dark theme; the terminal is dark in both themes, so the lines keep the light theme's colour (11:1) */
+.pg-home .term pre .div{color:#d5cfc0}
 /* ---------------------------------------------------------------- home */
 .pg-home .hero{padding-top:88px;padding-bottom:96px}
 .pg-home .hero-copy{text-align:center;max-width:1000px;margin-inline:auto}

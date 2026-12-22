@@ -184,12 +184,17 @@ function setupSearch(doc, win) {
   if (!form) return;
   const input = form.querySelector('input');
   const options = [...doc.querySelectorAll(`#${input.getAttribute('list')} option`)];
+  // the page whose title holds the most of the words (a plural counts), the shorter title first
   const find = (q) => {
-    const words = q.toLowerCase().split(/\s+/).filter(Boolean);
-    if (!words.length) return null;
-    return options.find((o) => o.value.toLowerCase() === q.toLowerCase())
-      || options.find((o) => words.every((w) => o.value.toLowerCase().includes(w)))
-      || options.find((o) => words.some((w) => w.length > 2 && o.value.toLowerCase().includes(w)));
+    const words = q.toLowerCase().split(/\s+/).filter((w) => w.length > 2).map((w) => w.replace(/s$/, ''));
+    let best = null;
+    let score = 0;
+    for (const o of options) {
+      const t = o.value.toLowerCase();
+      const n = words.filter((w) => t.includes(w)).length;
+      if (n > score || (n === score && n > 0 && t.length < best.value.length)) { best = o; score = n; }
+    }
+    return best;
   };
   input.addEventListener('input', () => {
     input.setCustomValidity('');
