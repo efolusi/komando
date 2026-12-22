@@ -319,11 +319,16 @@ function setupSearch(doc, win) {
   const pages = rows.map((r) => ({ title: r.querySelector('.o-t').textContent, text: `${r.querySelector('.o-g').textContent} ${r.querySelector('.o-d').textContent}` }));
   let shown = [];
   let active = -1;
-  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const mark = (title, words) => {
-    if (!words.length) return esc(title);
-    const re = new RegExp(`(${words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi');
-    return title.split(re).map((part, i) => (i % 2 ? `<mark>${esc(part)}</mark>` : esc(part))).join('');
+  // the title with the typed words marked, built from text nodes and <mark> elements (never a string of markup)
+  const mark = (el, title, words) => {
+    const parts = words.length ? title.split(new RegExp(`(${words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi')) : [title];
+    // a split on a group keeps the matches at the odd places
+    el.replaceChildren(...parts.map((part, i) => {
+      if (i % 2 === 0) return doc.createTextNode(part);
+      const m = doc.createElement('mark');
+      m.textContent = part;
+      return m;
+    }));
   };
   const setActive = (n) => {
     shown.forEach((i, k) => rows[i].setAttribute('aria-selected', String(k === n)));
@@ -350,7 +355,7 @@ function setupSearch(doc, win) {
     rows.forEach((r, i) => {
       const on = shown.includes(i);
       r.hidden = !on;
-      if (on) r.querySelector('.o-t').innerHTML = mark(pages[i].title, words);
+      if (on) mark(r.querySelector('.o-t'), pages[i].title, words);
     });
     // the rows in rank order
     for (const i of shown) list.append(rows[i]);
