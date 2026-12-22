@@ -23,6 +23,9 @@ export const INSTALL = "curl --proto '=https' --tlsv1.2 -fsSL https://raw.github
 // are switched on (content/drafts/config.json, README "Draft pages").
 export const DRAFTS_ON = JSON.parse(readFileSync(join(HERE, 'content', 'drafts', 'config.json'), 'utf8')).switchedOn === true;
 
+// The year in the footer is worked out at build time; the pages are committed, so rebuild in January.
+const YEAR = new Date().getFullYear();
+
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // `code` in a plain string becomes <code>
 export const inline = (s) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
@@ -101,7 +104,7 @@ export function footer(c, root, switchHref, legalOn = DRAFTS_ON) {
 <div class="foot-brand"><a class="logo" href="${href('', root, lang) || './'}" aria-label="${esc(c.shell.brandLabel)}"><span class="mark">${mark(22)}</span>komando</a><p>${esc(f.tagline)}</p></div>
 ${cols}
 </div>
-<div class="foot-bottom"><span>${esc(f.rights)}</span><div class="foot-end">${legal}<a class="foot-lang" href="${switchHref}" hreflang="${s.hrefLang}" lang="${s.hrefLang}" aria-label="${esc(s.ariaLabel)}">${icon('globe', 16)}${esc(s.label)}</a>${themeButton(lang)}<a class="btn btn-m btn-secondary" href="${GITHUB}" aria-label="${esc(f.starLabel)}">${icon('github', 16)}${esc(f.star)}</a></div></div>
+<div class="foot-bottom"><span>${esc(f.rights.replace('{year}', YEAR))}</span><div class="foot-end">${legal}<a class="foot-lang" href="${switchHref}" hreflang="${s.hrefLang}" lang="${s.hrefLang}" aria-label="${esc(s.ariaLabel)}">${icon('globe', 16)}${esc(s.label)}</a>${themeButton(lang)}<a class="btn btn-m btn-secondary" href="${GITHUB}" aria-label="${esc(f.starLabel)}">${icon('github', 16)}${esc(f.star)}</a></div></div>
 </div></footer>
 <script type="module" src="${root}assets/meridian/browser/marketing.js"></script>
 <script type="module" src="${root}assets/site.js"></script>`;

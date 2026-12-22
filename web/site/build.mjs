@@ -66,7 +66,7 @@ function homeBody(c, root) {
   const s = c.suite;
   const ss = c.session;
   const p = c.plans;
-  const hero = `<section class="hero">
+  const hero = `<section class="hero" id="hero">
   <div class="wrap">
     <div class="hero-copy" data-enter>
       <h1 class="t-display">${esc(c.hero.title)}</h1>

@@ -8,7 +8,7 @@ export const release = 'v0.33.0';
 
 export const meta = {
   lang: 'en',
-  title: 'komando: the DevOps workspace for you and your AI agent',
+  title: 'Komando · the DevOps workspace for you and your AI agent',
   description: 'One safe gate for every server, database, cache, queue, bucket, cluster and VPN. Your AI agent does the work; a protected change waits for your yes.',
   ogDescription: 'Your AI agent runs the command, you give the yes. Protected targets ask first, passwords stay in a sealed vault, and every command is recorded.',
 };
@@ -53,7 +53,8 @@ export const shell = {
         { label: 'License', page: 'https://github.com/sgnd/komando/blob/main/LICENSE' },
       ] },
     ],
-    rights: '© 2026 Sugeng Agung Suganda. The command line is free software under AGPL-3.0.',
+    // {year} is worked out by build.mjs
+    rights: '© {year} Sugeng Agung Suganda. The command line is free software under AGPL-3.0.',
     // efolusi.com's pages; they show only once the draft pages are on
     legal: [
       { label: 'Platform terms', href: 'https://efolusi.com/en/terms' },

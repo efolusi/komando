@@ -18,7 +18,7 @@
   --sec:128px;--head-gap:48px;--card-pad:32px;--gap:24px;
   --press:.98; /* the press scale of the motion spec (Meridian's --motion-press) */
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cocoa:#2a1a12;--ok:#5fb86e;--ok-bg:#1c2b1f;--stage:#2a1d15;--brand-ink:#f3efe7}}
+@media (prefers-color-scheme:dark){:root:not(:where([data-theme="light"])){--cocoa:#2a1a12;--ok:#5fb86e;--ok-bg:#1c2b1f;--stage:#2a1d15;--brand-ink:#f3efe7}}
 :root[data-theme="dark"]{--cocoa:#2a1a12;--ok:#5fb86e;--ok-bg:#1c2b1f;--stage:#2a1d15;--brand-ink:#f3efe7}
 
 /* ---------------------------------------------------------------- shell: header, footer, buttons, badges */
@@ -59,13 +59,13 @@ svg.i{flex-shrink:0;display:block}
 .logo{display:flex;align-items:center;gap:10px;font:600 22px/1 var(--font-display);letter-spacing:-.02em;color:var(--text-primary);text-decoration:none}
 .logo .mark{width:32px;height:32px;border-radius:8px;background:var(--brand-ink);display:flex;align-items:center;justify-content:center}
 .logo .mark svg{width:22px;height:22px;color:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo .mark svg{color:#2c1709}}
+@media (prefers-color-scheme:dark){:root:not(:where([data-theme="light"])) .logo .mark svg{color:#2c1709}}
 :root[data-theme="dark"] .logo .mark svg{color:#2c1709}
 .nav{display:flex;gap:4px}
 .nav a{height:40px;display:flex;align-items:center;gap:6px;padding:0 12px;border-radius:10px;font:500 var(--text-md)/1 var(--font-sans);color:var(--text-secondary);text-decoration:none;transition:color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
 .nav a[aria-current]{color:var(--text-primary);background:var(--surface-sunken)}
 .head-actions{display:flex;gap:8px;align-items:center}
-.menu-btn{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--border-default);background:none;color:var(--text-primary);align-items:center;justify-content:center;cursor:pointer;padding:0}
+.menu-btn{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--border-default);align-items:center;justify-content:center;cursor:pointer;padding:0}
 .menu-btn .i-close,.menu-btn[aria-expanded="true"] .i-menu{display:none}
 .menu-btn[aria-expanded="true"] .i-close{display:block}
 .mnav{position:absolute;left:0;right:0;top:100%;z-index:20;background:var(--surface-page);border-bottom:1px solid var(--border-default);padding:8px 0 24px;box-shadow:0 16px 32px rgba(30,26,20,.10)}
@@ -202,6 +202,7 @@ h2+.t-lead{margin-top:16px}
   .ph-art{height:216px}
   .pause{height:44px}
   .tap{display:inline-flex;align-items:center;min-height:44px}
+  button.copy,.copy,.term .cpy,.install-line button{min-height:44px;min-width:44px}
 }
 
 /* ---------------------------------------------------------------- motion (round 3 motion spec, Meridian tokens) */
@@ -299,8 +300,8 @@ p.center{text-align:center}
 .stage-key{display:none}
 @media (max-width:760px){
   .stage-key{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-  .stage-key .tchip{position:static;transform:none;display:inline-flex}
-  .stage-key .audit{position:static;display:inline-flex}
+  .pg-home .stage-key .tchip{position:static;transform:none;display:inline-flex}
+  .pg-home .stage-key .audit{position:static;display:inline-flex}
 }
 
 @media (prefers-reduced-motion:no-preference){

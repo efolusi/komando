@@ -3,7 +3,7 @@
 // twin is download.id.mjs.
 
 export const meta = {
-  title: 'Download · komando',
+  title: 'Download · Komando',
   description: 'Install the komando command line in one line on macOS and Linux, or from the release zip on Windows. The apps are coming soon.',
 };
 

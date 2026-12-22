@@ -3,7 +3,7 @@
 // safety.md, README.md). The Indonesian twin is compare.id.mjs.
 
 export const meta = {
-  title: 'Compare · komando',
+  title: 'Compare · Komando',
   description: 'komando next to doing it by hand: the same DevOps jobs, one tool each or one safe gate, with the real commands.',
 };
 

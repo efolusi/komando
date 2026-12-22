@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderHome } from '../build.mjs';
+import { PAGES as PAGES_BUILT } from '../pages.mjs';
 import { CONFIG } from '../content/drafts/render.mjs';
 import * as en from '../content/home.en.mjs';
 import * as id from '../content/home.id.mjs';
@@ -60,17 +61,16 @@ test('read-only is claimed only for queries, as the safety page of the command l
   assert.doesNotMatch(card, /read-only/i, 'the social card says read-only');
 });
 
-test('Windows is told the download the release has, with WSL as the other way', () => {
+test('Windows is told the download the release has, and never that it needs WSL', () => {
   const windows = RELEASE_ASSETS.filter((a) => a.startsWith('komando_windows_'));
   assert.ok(INSTALLER_ON_WINDOWS.includes(windows[0]));
-  for (const [lang, c] of Object.entries(PAGES)) {
-    const install = text(section(renderHome(c), 'install'));
-    assert.ok(install.includes(windows[0]), `${lang}: the install text does not name ${windows[0]}`);
-    for (const named of install.match(/komando_[a-z0-9_]+\.(zip|tar\.gz)/g) || []) {
+  for (const lang of ['en', 'id']) {
+    const page = text(PAGES_BUILT.download(lang));
+    assert.ok(page.includes(windows[0]), `${lang}: the download page does not name ${windows[0]}`);
+    for (const named of page.match(/komando_[a-z0-9_]+\.(zip|tar\.gz)/g) || []) {
       assert.ok(RELEASE_ASSETS.includes(named), `${lang}: ${named} is not in release ${CLI.tag}`);
     }
-    assert.match(install, /WSL/, `${lang}: WSL is no longer named as the other way`);
-    assert.doesNotMatch(install, /runs through WSL|berjalan lewat WSL/, `${lang}: the install text says Windows needs WSL`);
+    assert.doesNotMatch(page, /runs through WSL|berjalan lewat WSL|needs WSL|perlu WSL/, `${lang}: the page says Windows needs WSL`);
   }
 });
 
@@ -81,7 +81,7 @@ test('while the apps are not released, every app and paid part on the home page 
   for (const [lang, c] of Object.entries(PAGES)) {
     const product = section(renderHome(c), 'product');
     // one badge per coming part, and one on the key under the suite drawing (its dashed parts)
-    assert.equal((product.match(/ef-badge--soon/g) ?? []).length, c.suite.items.length + 1, `${lang}: a coming part has no soon badge`);
+    assert.equal((product.match(/class="badge badge-soon/g) ?? []).length, c.suite.items.length + 1, `${lang}: a coming part has no soon badge`);
     assert.doesNotMatch(text(renderHome(c)), /in testing|sedang diuji|no date|belum ada tanggal/i, `${lang}: the page hedges about the product's state`);
   }
 });

@@ -3,7 +3,7 @@
 // the sentence says what holds everywhere and names Touch ID for the Mac only. The Indonesian twin is security.id.mjs.
 
 export const meta = {
-  title: 'Security · komando',
+  title: 'Security · Komando',
   description: 'How komando lets an AI agent help without holding the keys: a sealed vault, post-quantum SSH, signed updates, a chained audit log, and the limits in plain words.',
 };
 

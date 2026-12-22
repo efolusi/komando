@@ -10,7 +10,7 @@ export { release };
 
 export const meta = {
   lang: 'id',
-  title: 'komando: ruang kerja DevOps untuk Anda dan agen AI Anda',
+  title: 'Komando · ruang kerja DevOps untuk Anda dan agen AI Anda',
   description: 'Satu gerbang aman untuk setiap server, database, cache, antrean, bucket, cluster, dan VPN. Agen AI Anda yang bekerja; perubahan yang dilindungi menunggu persetujuan Anda.',
   ogDescription: 'Agen AI Anda menjalankan perintahnya, Anda yang memberi izin. Target yang dilindungi bertanya dulu, kata sandi tersegel di brankas, dan setiap perintah tercatat.',
 };
@@ -54,7 +54,7 @@ export const shell = {
         { label: 'Lisensi', page: 'https://github.com/sgnd/komando/blob/main/LICENSE' },
       ] },
     ],
-    rights: '© 2026 Sugeng Agung Suganda. Baris perintahnya perangkat lunak bebas dengan lisensi AGPL-3.0.',
+    rights: '© {year} Sugeng Agung Suganda. Baris perintahnya perangkat lunak bebas dengan lisensi AGPL-3.0.',
     legal: [
       { label: 'Ketentuan platform', href: 'https://efolusi.com/id/terms' },
       { label: 'Pemberitahuan privasi', href: 'https://efolusi.com/id/privacy' },

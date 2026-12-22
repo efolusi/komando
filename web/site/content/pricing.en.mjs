@@ -2,7 +2,7 @@
 // sample prices, labelled on the page; the paid plans are coming soon. The Indonesian twin is pricing.id.mjs.
 
 export const meta = {
-  title: 'Pricing · komando',
+  title: 'Pricing · Komando',
   description: 'The komando command line is free. Pay for sync, phone approvals, the AI assistant and teams. Sample prices.',
 };
 

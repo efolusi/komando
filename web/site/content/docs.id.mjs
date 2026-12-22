@@ -1,7 +1,7 @@
 // The Indonesian copy of the docs home: the same blocks as docs.en.mjs, in Indonesian. Commands stay as they are.
 
 export const meta = {
-  title: 'Dokumentasi · komando',
+  title: 'Dokumentasi · Komando',
   description: 'Semua yang dikerjakan komando, langkah demi langkah: lima menit pertama, panduan untuk agen AI, dan satu halaman untuk setiap jenis pekerjaan.',
 };
 

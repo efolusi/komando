@@ -3,7 +3,7 @@
 // The Indonesian twin is docs.id.mjs; build.mjs renders both to docs/index.html and id/docs/index.html.
 
 export const meta = {
-  title: 'Docs · komando',
+  title: 'Docs · Komando',
   description: 'Everything komando does, step by step: the first five minutes, the guide for AI agents and one page per kind of work.',
 };
 
