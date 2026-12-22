@@ -156,8 +156,8 @@ body.pg{background:var(--surface-page);color:var(--text-primary);font:400 var(--
 .sec-head.center{margin-inline:auto;text-align:center}
 .sec-head .t-lead{margin-top:16px}
 .sec-body{margin-top:var(--head-gap)}
-.rows24{row-gap:24px}
-.rows32{row-gap:32px}
+.grid.rows24{row-gap:24px}
+.grid.rows32{row-gap:32px}
 .mid{align-items:center}
 .half{grid-column:span 6}
 
@@ -368,6 +368,9 @@ p.center{text-align:center}
 .pg-home .chip-bl{left:24px;bottom:24px}
 .pg-home .rec-code{margin-top:32px;padding:16px 20px;white-space:pre-wrap}
 .pg-home .win .bt .allow .fp{display:grid;height:auto;gap:0;border-radius:0}
+.pg-pricing .plan .price.words{font-size:var(--text-4xl)}
+.pg-download .steps{margin-top:40px}
+.pg-docs .s-ic{display:flex}
 /* ---------------------------------------------------------------- home */
 .pg-home .hero{padding-top:88px;padding-bottom:96px}
 .pg-home .hero-copy{text-align:center;max-width:1000px;margin-inline:auto}
