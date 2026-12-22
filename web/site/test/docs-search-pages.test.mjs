@@ -52,6 +52,10 @@ test('the search finds the pages that hold every word, the title first, a plural
 
 test('the search list keeps the keyboard and the site\'s look', () => {
   for (const k of ["e.key === 'ArrowDown' || e.key === 'ArrowUp'", "e.key === 'Escape'", "input.setAttribute('aria-activedescendant'", "input.setAttribute('aria-expanded'", 'const MAX_ROWS = 8;']) assert.ok(JS.includes(k), k);
+  // typing never scrolls the page: the active row is kept in view inside the list only
+  const search = JS.slice(JS.indexOf('function setupSearch'), JS.indexOf('function setupToc'));
+  assert.doesNotMatch(search, /scrollIntoView/);
+  assert.match(search, /pop\.scrollTop = r\.offsetTop;/);
   assert.match(CSS, /\.search-pop\{position:absolute;[^}]*overscroll-behavior:contain\}/);
   assert.match(CSS, /\.search-pop \[role="option"\]\[aria-selected="true"\]\{background:var\(--surface-sunken\)\}/);
   assert.match(CSS, /::-webkit-search-cancel-button[^{]*\{-webkit-appearance:none;appearance:none\}/);

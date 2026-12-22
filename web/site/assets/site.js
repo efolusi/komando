@@ -322,7 +322,13 @@ function setupSearch(doc, win) {
   const setActive = (n) => {
     shown.forEach((i, k) => rows[i].setAttribute('aria-selected', String(k === n)));
     active = n;
-    if (n >= 0) { input.setAttribute('aria-activedescendant', rows[shown[n]].id); rows[shown[n]].scrollIntoView({ block: 'nearest' }); }
+    if (n >= 0) {
+      const r = rows[shown[n]];
+      input.setAttribute('aria-activedescendant', r.id);
+      // keep the row in view inside the list only: scrolling it into view would move the page under the reader
+      if (r.offsetTop < pop.scrollTop) pop.scrollTop = r.offsetTop;
+      else if (r.offsetTop + r.offsetHeight > pop.scrollTop + pop.clientHeight) pop.scrollTop = r.offsetTop + r.offsetHeight - pop.clientHeight;
+    }
     else input.removeAttribute('aria-activedescendant');
   };
   const open = (on) => {
