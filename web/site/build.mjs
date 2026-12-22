@@ -51,12 +51,12 @@ function sessionTerm(c) {
   "error": { "code": <span class="k">"PROTECTED_TARGET"</span>,
     "message": "this changes protected server: web1",
     "hint": "check with --dry-run, ask the user; once they agree, run it again with --yes (komando then asks them in a window on their screen)" } }</span>`;
-  return `<div class="term"><div class="tb"><div class="dots"><b></b><b></b><b></b></div><div class="tab">${icon('terminal', 14)}${esc(ss.tab)}</div>${copyButton(c, 'cpy', 'session-cmd', 'komando host ssh exec web1 --yes -- systemctl restart nginx', icon('copy', 14), true)}</div>
+  return `<div class="term"><div class="tb"><div class="dots"><b></b><b></b><b></b></div><div class="tab">${icon('terminal', 14)}${esc(ss.tab)}</div>${copyButton(c, 'cpy', 'session-copy', 'komando host ssh exec web1 --yes -- systemctl restart nginx', icon('copy', 14), true, c.common.commandCopied)}</div>
 <pre id="session-cmd" data-type><span class="ln">${p}<span class="cmd">komando host ssh exec web1 -o json -- systemctl restart nginx</span></span>
 <span class="ln out">${json}</span>
 <span class="ln">${p}<span class="cmd">echo $?</span></span>
 <span class="ln out"><span class="p">6</span></span>
-<span class="ln div" data-step="2"><i></i>${icon('message-square', 14)}${esc(ss.asks)}<i></i></span><span class="ln">${p}<span class="cmd">komando host ssh exec web1 --yes -- systemctl restart nginx</span></span>
+<span class="ln div" data-step="2"><i></i>${icon('message-square', 14)}${esc(ss.asks)}<i></i></span><span class="ln">${p}<span class="cmd" id="session-copy">komando host ssh exec web1 --yes -- systemctl restart nginx</span></span>
 <span class="ln div" data-step="3"><i></i>${icon('fingerprint', 14)}${esc(ss.screen)}<i></i></span><span class="ln" data-step="4">${p}<span class="cmd">komando host ssh exec web1 -- systemctl is-active nginx</span></span>
 <span class="ln out"><span class="ok">active</span></span></pre></div>`;
 }

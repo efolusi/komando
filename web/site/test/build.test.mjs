@@ -228,12 +228,14 @@ test('the vendored CSS carries the label and icon gap tokens', () => {
   assert.match(css, /--gap-label-icon-sm:\s*var\(--space-1\)/);
 });
 
-// W48: the footer's year is computed; the line names the holder of the command line, as the approved design does (the
-// open command line is his in person), and efolusi.com's legal links wait for the draft pages.
-test('the footer reads © <year> Sugeng Agung Suganda and the licence, with the year from the build', () => {
+// W48: the footer's year is computed; the site under efolusi names the company as its holder (the holder decision of
+// 2026-12-20, no dot after PT), then the command line's licence, as the approved design's line does; efolusi.com's legal
+// links wait for the draft pages.
+test('the footer reads © <year> PT Efolusi Dunia Teknologi and the licence, with the year from the build', () => {
   const year = new Date().getFullYear();
-  assert.ok(renderShell(en).footer.includes(`© ${year} Sugeng Agung Suganda. The command line is free software under AGPL-3.0.`));
-  assert.ok(renderShell(id).footer.includes(`© ${year} Sugeng Agung Suganda. Baris perintahnya perangkat lunak bebas dengan lisensi AGPL-3.0.`));
+  assert.ok(renderShell(en).footer.includes(`© ${year} PT Efolusi Dunia Teknologi. The command line is free software under AGPL-3.0.`));
+  assert.ok(renderShell(id).footer.includes(`© ${year} PT Efolusi Dunia Teknologi. Baris perintahnya perangkat lunak bebas dengan lisensi AGPL-3.0.`));
+  for (const c of [en, id]) assert.doesNotMatch(c.shell.footer.rights, /PT\./, 'no dot after PT');
   for (const c of [en, id]) assert.doesNotMatch(c.shell.footer.rights, /\b20\d\d\b/, 'the year is not typed in the copy');
 });
 

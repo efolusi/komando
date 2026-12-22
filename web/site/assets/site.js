@@ -55,13 +55,16 @@ function setupCopy(doc, win) {
   }
 }
 
-// Watch elements once: run(el) when the share of the element in view reaches threshold.
-function once(win, els, threshold, run) {
+// Watch elements once: run(el) when the element's top has come up past `line` of the screen's height from its bottom (0:
+// the moment its top enters the view). Never a share of the element's own height: a part taller than the screen (a table
+// at 400% zoom) would never reach it.
+function once(win, els, line, run) {
   if (!els.length) return;
   if (!('IntersectionObserver' in win)) { els.forEach(run); return; }
   const io = new win.IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); run(e.target); }
-  }, { threshold });
+    // in view, or already scrolled past (a jump to an anchor below it)
+    for (const e of entries) if (e.isIntersecting || e.boundingClientRect.bottom < 0) { io.unobserve(e.target); run(e.target); }
+  }, { threshold: 0, rootMargin: `0px 0px -${Math.round(line * 100)}% 0px` });
   els.forEach((el) => io.observe(el));
 }
 
@@ -69,7 +72,7 @@ function once(win, els, threshold, run) {
 // elsewhere); a pointer over the stage starts them again. The stage's Pause button stops every moving part of the page.
 function setupFlow(doc, win) {
   const flows = [...doc.querySelectorAll('.flow')];
-  once(win, flows, 0.3, (el) => el.classList.add('run'));
+  once(win, flows, 0.2, (el) => el.classList.add('run'));
   const stage = doc.querySelector('[data-stage]');
   const pause = doc.querySelector('.pause');
   if (stage) {
@@ -95,7 +98,8 @@ function setupFlow(doc, win) {
   }
 }
 
-// Scroll reveals: a section's heading and its main picture rise once, at 20% in view. What is already on screen is shown
+// Scroll reveals: a section's heading, its main picture and the parts that would hold still rise once, as their top enters
+// the view. What is already on screen is shown
 // at once, so nothing on the first screen blinks.
 function setupReveal(doc, win) {
   const els = [...doc.querySelectorAll('[data-reveal]')];
@@ -103,10 +107,10 @@ function setupReveal(doc, win) {
   const h = win.innerHeight;
   for (const el of els) if (el.getBoundingClientRect().top < h) el.classList.add('in');
   doc.documentElement.classList.add('js');
-  once(win, els.filter((el) => !el.classList.contains('in')), 0.2, (el) => el.classList.add('in'));
+  once(win, els.filter((el) => !el.classList.contains('in')), 0, (el) => el.classList.add('in'));
 }
 
-// The session: at 40% in view, once, each command types at 28 ms a character (at most 1.2 s a line), its output shows
+// The session: once its top has come 40% up the screen, each command types at 28 ms a character (at most 1.2 s a line), its output shows
 // 80 ms after, the dividers fade in; the caret blinks while typing and stays when done. The rail follows: the step of
 // the line lights and the copper line grows to it. Copy works at any moment (its text is in the button).
 function setupTyping(doc, win) {
@@ -178,7 +182,8 @@ function setupFaq(doc, win) {
 }
 
 // The docs search: the field lists every docs page; choosing one, or pressing Enter on words that match one, opens it.
-// The / key puts the cursor in the field.
+// Ctrl-/ (Cmd-/ on a Mac) puts the cursor in the field: a shortcut with a modifier, so dictated or stray text never
+// moves the focus (WCAG 2.1.4); the key hint in the field says which.
 function setupSearch(doc, win) {
   const form = doc.querySelector('[data-search]');
   if (!form) return;
@@ -208,10 +213,11 @@ function setupSearch(doc, win) {
     input.setCustomValidity(form.dataset.noMatch);
     input.reportValidity();
   });
+  const mac = /Mac|iPhone|iPad/.test(win.navigator.platform || win.navigator.userAgent);
+  const kbd = form.querySelector('kbd');
+  if (kbd) kbd.textContent = mac ? '⌘ /' : 'Ctrl /';
   doc.addEventListener('keydown', (e) => {
-    if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
-    const t = e.target;
-    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (e.key !== '/' || !(mac ? e.metaKey : e.ctrlKey) || e.altKey || e.shiftKey) return;
     e.preventDefault();
     input.focus();
   });

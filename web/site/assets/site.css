@@ -392,6 +392,14 @@ p.center{text-align:center}
   .js [data-reveal="stagger"].in>:nth-child(14){transition-delay:780ms}
   .js [data-reveal="stagger"]{opacity:1;transform:none}
 }
+
+/* reduced motion (motion spec 7 and 9): buttons change colour only, no lift on hover and no scale on press; the stage
+   does not move, so its Pause button is not shown */
+@media (prefers-reduced-motion:reduce){
+  .btn:not(:disabled):hover,.btn:not(:disabled):active,.btn:not(:disabled):hover:active{transform:none}
+  .pg .code .copy:active,.pg .term .tb .cpy:active,.pg-home .install-line button:active{transform:none}
+  .pg-home .stage .pause{display:none}
+}
 /* ---------------------------------------------------------------- home */
 .pg-home .hero{padding-top:88px;padding-bottom:96px}
 .pg-home .hero-copy{text-align:center;max-width:1000px;margin-inline:auto}

@@ -54,7 +54,7 @@ export const shell = {
         { label: 'Lisensi', page: 'https://github.com/sgnd/komando/blob/main/LICENSE' },
       ] },
     ],
-    rights: '© {year} Sugeng Agung Suganda. Baris perintahnya perangkat lunak bebas dengan lisensi AGPL-3.0.',
+    rights: '© {year} PT Efolusi Dunia Teknologi. Baris perintahnya perangkat lunak bebas dengan lisensi AGPL-3.0.',
     legal: [
       { label: 'Ketentuan platform', href: 'https://efolusi.com/id/terms' },
       { label: 'Pemberitahuan privasi', href: 'https://efolusi.com/id/privacy' },
@@ -76,6 +76,7 @@ export const common = {
   copy: 'Salin',
   copied: 'Tersalin',
   copiedStatus: 'Perintah instal tersalin.',
+  commandCopied: 'Perintah tersalin: komando host ssh exec web1 --yes -- systemctl restart nginx.',
   blockedStatus: 'Browser memblokir clipboard. Perintahnya sudah terpilih: tekan Cmd-C atau Ctrl-C.',
   copyInstall: 'Salin perintah instal',
   pause: 'Jeda gerakan',

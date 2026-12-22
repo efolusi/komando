@@ -22,12 +22,12 @@ const HOME = { en: homeEn, id: homeId };
  * data-copy-text, or of the element named by data-copy, cross-fades the copy icon to a check, says "Copied" and tells the
  * page's status region; under a blocked clipboard it selects the command instead.
  */
-export function copyButton(c, kind, target, text, glyph, label) {
+export function copyButton(c, kind, target, text, glyph, label, copiedStatus = c.common.copiedStatus) {
   const cls = kind === 'ib' ? '' : ` class="${kind}"`;
   const name = label ? '' : ` aria-label="${esc(c.common.copyInstall)}"`;
   const words = label ? `<span class="cl">${esc(c.common.copy)}</span>` : '';
   const size = /width="(\d+)"/.exec(glyph)[1];
-  return `<button type="button"${cls}${name} data-copy-text="${esc(text)}" data-label-copy="${esc(c.common.copy)}" data-label-copied="${esc(c.common.copied)}" data-status-copied="${esc(c.common.copiedStatus)}" data-status-blocked="${esc(c.common.blockedStatus)}" data-copy="${target}"><span class="ci">${glyph}${icon('check', Number(size), 'ci-ok')}</span>${words}</button>`;
+  return `<button type="button"${cls}${name} data-copy-text="${esc(text)}" data-label-copy="${esc(c.common.copy)}" data-label-copied="${esc(c.common.copied)}" data-status-copied="${esc(copiedStatus)}" data-status-blocked="${esc(c.common.blockedStatus)}" data-copy="${target}"><span class="ci">${glyph}${icon('check', Number(size), 'ci-ok')}</span>${words}</button>`;
 }
 
 /** The first block of an inner page: its name, its title (the page's h1), its lede, an extra part, and its drawing. */

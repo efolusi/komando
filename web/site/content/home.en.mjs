@@ -54,7 +54,7 @@ export const shell = {
       ] },
     ],
     // {year} is worked out by build.mjs
-    rights: '© {year} Sugeng Agung Suganda. The command line is free software under AGPL-3.0.',
+    rights: '© {year} PT Efolusi Dunia Teknologi. The command line is free software under AGPL-3.0.',
     // efolusi.com's pages; they show only once the draft pages are on
     legal: [
       { label: 'Platform terms', href: 'https://efolusi.com/en/terms' },
@@ -78,6 +78,7 @@ export const common = {
   copy: 'Copy',
   copied: 'Copied',
   copiedStatus: 'Install command copied.',
+  commandCopied: 'Command copied: komando host ssh exec web1 --yes -- systemctl restart nginx.',
   blockedStatus: 'The browser blocked the clipboard. The command is selected: press Cmd-C or Ctrl-C.',
   copyInstall: 'Copy the install command',
   pause: 'Pause motion',
