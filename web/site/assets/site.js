@@ -266,38 +266,116 @@ function setupFaq(doc, win) {
   }
 }
 
-// The docs search: the field lists every docs page; choosing one, or pressing Enter on words that match one, opens it.
+// The words of a query: lower case, two letters or more, a plural's s dropped ("databases" finds "database").
+export const queryWords = (q) => q.toLowerCase().split(/[\s,./]+/).filter((w) => w.length > 1).map((w) => (w.length > 3 ? w.replace(/s$/, '') : w));
+
+// The docs pages that hold every word of the query, best first: a word in the title counts 3 (at the title's start 4),
+// in the group or the description 1; ties go to the shorter title. pages: [{ title, text }] (text: group and description).
+export function rankPages(q, pages) {
+  const words = queryWords(q);
+  if (!words.length) return [];
+  const hits = [];
+  pages.forEach((p, i) => {
+    const t = p.title.toLowerCase();
+    const x = p.text.toLowerCase();
+    let score = 0;
+    for (const w of words) {
+      if (t.startsWith(w)) score += 4;
+      else if (t.includes(w)) score += 3;
+      else if (x.includes(w)) score += 1;
+      else return;
+    }
+    hits.push([i, score]);
+  });
+  return hits.sort((a, b) => b[1] - a[1] || pages[a[0]].title.length - pages[b[0]].title.length).map(([i]) => i);
+}
+
+const MAX_ROWS = 8;
+
+// The docs search: a combobox over the list of every docs page. Typing filters it (at most eight rows, the words marked);
+// ArrowDown and ArrowUp move through the rows, Enter opens the row (or the best one), Escape closes the list and then
+// clears the field; a click on a row opens it. Before a word is typed the open list says how to search; when nothing
+// matches it says so and offers the feature guide. The status region tells a screen reader how many pages match.
 // Ctrl-/ (Cmd-/ on a Mac) puts the cursor in the field: a shortcut with a modifier, so dictated or stray text never
 // moves the focus (WCAG 2.1.4); the key hint in the field says which.
 function setupSearch(doc, win) {
   const form = doc.querySelector('[data-search]');
   if (!form) return;
   const input = form.querySelector('input');
-  const options = [...doc.querySelectorAll(`#${input.getAttribute('list')} option`)];
-  // the page whose title holds the most of the words (a plural counts), the shorter title first
-  const find = (q) => {
-    const words = q.toLowerCase().split(/\s+/).filter((w) => w.length > 2).map((w) => w.replace(/s$/, ''));
-    let best = null;
-    let score = 0;
-    for (const o of options) {
-      const t = o.value.toLowerCase();
-      const n = words.filter((w) => t.includes(w)).length;
-      if (n > score || (n === score && n > 0 && t.length < best.value.length)) { best = o; score = n; }
-    }
-    return best;
+  const box = form.parentElement;
+  const pop = box.querySelector('.search-pop');
+  const list = doc.getElementById(input.getAttribute('aria-controls'));
+  const status = box.querySelector('[data-search-status]');
+  const hint = box.querySelector('[data-search-hint]');
+  const none = [...box.querySelectorAll('[data-search-none]')];
+  const noneText = box.querySelector('[data-template]');
+  const rows = [...list.querySelectorAll('[role="option"]')];
+  const pages = rows.map((r) => ({ title: r.querySelector('.o-t').textContent, text: `${r.querySelector('.o-g').textContent} ${r.querySelector('.o-d').textContent}` }));
+  let shown = [];
+  let active = -1;
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const mark = (title, words) => {
+    if (!words.length) return esc(title);
+    const re = new RegExp(`(${words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi');
+    return title.split(re).map((part, i) => (i % 2 ? `<mark>${esc(part)}</mark>` : esc(part))).join('');
   };
-  input.addEventListener('input', () => {
-    input.setCustomValidity('');
-    const hit = options.find((o) => o.value === input.value);
-    if (hit) win.location.href = hit.dataset.href;
+  const setActive = (n) => {
+    shown.forEach((i, k) => rows[i].setAttribute('aria-selected', String(k === n)));
+    active = n;
+    if (n >= 0) { input.setAttribute('aria-activedescendant', rows[shown[n]].id); rows[shown[n]].scrollIntoView({ block: 'nearest' }); }
+    else input.removeAttribute('aria-activedescendant');
+  };
+  const open = (on) => {
+    pop.hidden = !on;
+    input.setAttribute('aria-expanded', String(on));
+    if (!on) setActive(-1);
+  };
+  const render = () => {
+    const q = input.value.trim();
+    const words = queryWords(q);
+    const hits = rankPages(q, pages);
+    shown = hits.slice(0, MAX_ROWS);
+    rows.forEach((r, i) => {
+      const on = shown.includes(i);
+      r.hidden = !on;
+      if (on) r.querySelector('.o-t').innerHTML = mark(pages[i].title, words);
+    });
+    // the rows in rank order
+    for (const i of shown) list.append(rows[i]);
+    hint.hidden = q !== '';
+    for (const n of none) n.hidden = !(q && !hits.length);
+    if (q && !hits.length) noneText.textContent = noneText.dataset.template.replace('{q}', q);
+    status.textContent = !q ? '' : hits.length === 1 ? form.dataset.found1 : hits.length ? form.dataset.found.replace('{n}', hits.length) : noneText.textContent;
+    setActive(shown.length && q ? 0 : -1);
+  };
+  const go = (i) => { win.location.href = rows[i].dataset.href; };
+  input.addEventListener('focus', () => { render(); open(true); });
+  input.addEventListener('input', () => { render(); open(true); });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (pop.hidden) { render(); open(true); return; }
+      if (!shown.length) return;
+      const step = e.key === 'ArrowDown' ? 1 : -1;
+      setActive((active + step + shown.length) % shown.length);
+    } else if (e.key === 'Escape') {
+      if (!pop.hidden) { e.preventDefault(); open(false); } else if (input.value) { e.preventDefault(); input.value = ''; }
+    } else if (e.key === 'Tab') open(false);
   });
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const hit = find(input.value);
-    if (hit) { win.location.href = hit.dataset.href; return; }
-    input.setCustomValidity(form.dataset.noMatch);
-    input.reportValidity();
+    if (active >= 0) { go(shown[active]); return; }
+    if (shown.length) { go(shown[0]); return; }
+    render();
+    open(true);
   });
+  // a row keeps the focus in the field while it is pressed, then opens
+  list.addEventListener('mousedown', (e) => { if (e.target.closest('[role="option"]')) e.preventDefault(); });
+  list.addEventListener('click', (e) => { const r = e.target.closest('[role="option"]'); if (r) go(rows.indexOf(r)); });
+  list.addEventListener('mousemove', (e) => { const r = e.target.closest('[role="option"]'); if (r) { const k = shown.indexOf(rows.indexOf(r)); if (k !== active) setActive(k); } });
+  // a click or a tab away from the field and its list closes the list
+  doc.addEventListener('pointerdown', (e) => { if (!box.contains(e.target)) open(false); });
+  box.addEventListener('focusout', (e) => { if (!box.contains(e.relatedTarget)) open(false); });
   const mac = /Mac|iPhone|iPad/.test(win.navigator.platform || win.navigator.userAgent);
   const kbd = form.querySelector('kbd');
   if (kbd) kbd.textContent = mac ? '⌘ /' : 'Ctrl /';
@@ -306,6 +384,23 @@ function setupSearch(doc, win) {
     e.preventDefault();
     input.focus();
   });
+}
+
+// On this page: the link of the section being read carries aria-current="location" (the last section whose heading has
+// passed the top fifth of the screen; the first before any has).
+function setupToc(doc, win) {
+  const links = [...doc.querySelectorAll('.g-toc a[href^="#"]')];
+  if (!links.length || !('IntersectionObserver' in win)) return;
+  const heads = links.map((a) => doc.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
+  const mark = () => {
+    const line = win.innerHeight * 0.2;
+    let n = 0;
+    heads.forEach((h, i) => { if (h.getBoundingClientRect().top <= line) n = i; });
+    links.forEach((a, i) => { if (i === n) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+  };
+  const io = new win.IntersectionObserver(mark, { rootMargin: '0px 0px -80% 0px' });
+  heads.forEach((h) => io.observe(h));
+  mark();
 }
 
 // On a narrow screen the docs' page list starts folded, so the page's own text comes first.
@@ -322,6 +417,7 @@ export function init(doc = globalThis.document, win = globalThis.window) {
   setupTyping(doc, win);
   setupFaq(doc, win);
   setupSearch(doc, win);
+  setupToc(doc, win);
   setupSideFold(doc, win);
 }
 

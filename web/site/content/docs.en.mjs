@@ -11,9 +11,17 @@ export const hero = {
   label: 'Docs',
   title: 'Everything komando does, step by step',
   lede: 'Start with five minutes, then find any task in the feature guide. Every page names the exact command.',
-  search: 'Search the docs, for example: restore a database',
+  search: 'Search the docs by task, target or command',
   searchLabel: 'Search the docs',
-  noMatch: 'No page matches. Try one word, such as database or VPN.',
+  results: 'Docs pages',
+  // shown in the open list before a word is typed; {n} is the number of pages
+  hint: 'Type a task, a target or a command. {n} pages to search.',
+  // {n} pages match; the list itself shows at most eight
+  found: '{n} pages match.',
+  found1: 'One page matches.',
+  // {q} is what was typed
+  noMatch: 'No page matches “{q}”. Try one word, such as database or VPN, or open the feature guide below.',
+  guide: 'Open the feature guide',
 };
 
 export const start = {

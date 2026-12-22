@@ -1,138 +1,182 @@
-/* The user guide and the docs: the reading layout, on Meridian's tokens (assets/meridian/styles.css) and the site's
-   own layer (assets/site.css). Every colour and space is a Meridian token, so both themes come for free. */
+/* The docs pages (every page under docs/ but the docs home): the reading layout in the look of the approved round 4
+   docs home (owner, after trying the live site: "the docs detail pages are not redesigned yet"). The same width and
+   edges as the header (1200 px), the display font for the title and the section headings, the label style of the docs
+   home for the breadcrumb and the list names, its dark code boxes, its cards for the page list, the contents and the
+   previous and next links. On a wide screen "On this page" is a column at the right that stays in view and marks the
+   section being read; below 1280 px it is a card above the text. Every colour and space is a Meridian token or the
+   site's (assets/site.css), so both themes come for free. */
 
-.g-wrap { width: 100%; max-width: var(--container-max); margin-inline: auto; padding-inline: var(--space-6); }
-.g-main { padding-block: var(--space-10) var(--space-20); }
+.g-wrap { width: min(var(--container-max), 100% - 32px); margin-inline: auto; }
+.g-main { padding-block: var(--space-16) var(--space-32); }
 .g-main:focus { outline: none; }
-.g-grid { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--space-10); align-items: start; }
-.g-label { font-size: var(--text-sm); font-weight: var(--weight-semibold); color: var(--text-primary); }
+.g-grid { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--space-12); align-items: start; }
+.g-label { font-size: var(--text-sm); font-weight: 600; line-height: 1.4; color: var(--text-muted); }
 .g-small { font-size: var(--text-sm); }
 .g-muted { color: var(--text-secondary); }
 
 /* the list of every page, at the left; on a narrow screen it folds above the article */
-.g-side { position: sticky; top: calc(var(--site-header-h) + var(--space-5)); max-height: calc(100vh - var(--site-header-h) - var(--space-6));
-  overflow-y: auto; font-size: var(--text-sm); }
+.g-side { position: sticky; top: var(--space-6); max-height: calc(100vh - var(--space-12)); overflow-y: auto; overscroll-behavior: contain;
+  font-size: var(--text-md); padding-right: var(--space-2); }
 .g-side summary { display: none; }
-.g-side ul { display: grid; gap: 2px; margin: 0 0 var(--space-4); padding: 0; list-style: none; }
-.g-side a { display: block; padding: var(--space-1) var(--space-2); margin-left: calc(-1 * var(--space-2)); border-radius: var(--radius-sm); color: var(--text-secondary); }
-.g-side a:hover { color: var(--text-primary); background: var(--surface-sunken); }
-.g-side a[aria-current="page"] { color: var(--text-primary); background: var(--surface-sunken); font-weight: var(--weight-medium); box-shadow: inset 2px 0 0 var(--text-link); }
+.g-side ul { display: grid; gap: 2px; margin: 0 0 var(--space-6); padding: 0; list-style: none; }
+.g-side a { display: block; padding: 6px var(--space-3); margin-left: calc(-1 * var(--space-3)); border-radius: var(--radius-sm); color: var(--text-secondary); line-height: 1.4;
+  transition: color var(--dur-fast) var(--ease-enter), background-color var(--dur-fast) var(--ease-enter); }
+@media (hover: hover) { .g-side a:hover { color: var(--text-primary); background: var(--surface-sunken); } }
+/* the page you are on: the header's current-link look (sunken, ink, semibold), no stripe */
+.g-side a[aria-current="page"] { color: var(--text-primary); background: var(--surface-sunken); font-weight: 600; }
 .g-side__group { margin: 0 0 var(--space-2); }
-.g-side__home { margin-bottom: var(--space-4); }
+.g-side__home { margin-bottom: var(--space-6); }
 
-.g-article { max-width: 720px; min-width: 0; }
-/* breadcrumb: Docs > Apps > Page, a list that wraps on a narrow screen; the last step is the page and not a link.
-   The crumbs and the contents list underline their links themselves: Meridian underlines links in running text only. */
-.g-crumbs { margin-bottom: var(--space-3); font-size: var(--text-sm); color: var(--text-secondary); }
+/* the article; with its contents column on a wide screen */
+.g-article { min-width: 0; }
+@media (min-width: 1280px) {
+  .g-article:has(> .g-toc) { display: grid; grid-template-columns: minmax(0, 1fr) 208px; column-gap: var(--space-12); align-items: start; }
+  .g-article:has(> .g-toc) > * { grid-column: 1; }
+  .g-article > .g-toc { grid-column: 2; grid-row: 1 / span 30; position: sticky; top: var(--space-6); max-height: calc(100vh - var(--space-12)); overflow-y: auto;
+    margin: 0; padding: 0 0 0 var(--space-4); border: 0; border-left: 1px solid var(--border-default); border-radius: 0; background: none; box-shadow: none; }
+}
+.g-article > :not(.g-toc) { max-width: 720px; }
+
+/* breadcrumb: Docs > Platform > Page in the docs home's label style; the last step is the page and not a link */
+.g-crumbs { margin-bottom: var(--space-4); font: 600 var(--text-sm)/1.4 var(--font-sans); color: var(--text-muted); }
 .g-crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-2); margin: 0; padding: 0; list-style: none; }
-.g-crumbs li { min-width: 0; overflow-wrap: anywhere; }
-.g-crumbs li:not(:last-child)::after { content: "\203A"; content: "\203A" / ""; margin-left: var(--space-2); }
-.g-crumbs a { display: inline-block; padding-block: var(--space-1); color: var(--text-primary); text-decoration: underline; text-underline-offset: 2px; }
-.g-crumbs a:hover { text-decoration-thickness: 2px; }
-.g-crumbs [aria-current="page"] { padding-block: var(--space-1); color: var(--text-primary); font-weight: var(--weight-medium); }
+.g-crumbs li { min-width: 0; overflow-wrap: anywhere; display: flex; align-items: center; gap: var(--space-2); }
+.g-crumbs li:not(:last-child)::after { content: "\203A"; content: "\203A" / ""; color: var(--border-strong); font-weight: 400; font-size: var(--text-lg); line-height: 1; }
+.g-crumbs a { display: inline-flex; align-items: center; min-height: 32px; color: var(--text-muted); text-decoration: none; }
+@media (hover: hover) { .g-crumbs a:hover { color: var(--text-primary); text-decoration: underline; text-underline-offset: 4px; } }
+.g-crumbs [aria-current="page"] { color: var(--text-primary); }
 .g-status a, .g-path a { color: var(--text-primary); }
-.g-article .ef-page-title { margin-bottom: var(--space-4); }
-.g-lead { font-size: var(--text-lg); line-height: var(--leading-relaxed); color: var(--text-secondary); max-width: 60ch; margin-bottom: var(--space-5); }
-.g-status { font-size: var(--text-sm); color: var(--text-secondary); margin-bottom: var(--space-5); }
+
+/* the title and the lead: the docs home's display type and lead, one step smaller */
+.g-article .ef-page-title { margin: 0; font: 700 var(--text-5xl)/1.1 var(--font-display); letter-spacing: -.025em; text-wrap: balance; color: var(--text-primary); }
+.g-lead { margin: var(--space-6) 0 var(--space-8); font-size: var(--text-xl); line-height: 1.55; color: var(--text-secondary); text-wrap: pretty; }
+.g-status { font-size: var(--text-sm); color: var(--text-secondary); margin-bottom: var(--space-6); }
 .g-status .ef-badge { margin-right: var(--space-2); }
 
-.g-toc { border: 1px solid var(--border-default); border-radius: var(--radius-lg); background: var(--surface-card); padding: var(--space-4) var(--space-5); margin-bottom: var(--space-6); }
-.g-toc ul { display: grid; gap: var(--space-1); margin: var(--space-2) 0 0; padding: 0; list-style: none; font-size: var(--text-sm); }
-.g-toc a { color: var(--text-primary); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
-.g-toc a:hover { text-decoration-color: currentColor; }
+/* On this page: a card above the text (the docs home's card), a column at the right on a wide screen */
+.g-toc { border: 1px solid var(--border-default); border-radius: var(--radius-lg); background: var(--surface-card); box-shadow: var(--shadow-sm);
+  padding: var(--space-5) var(--space-6); margin-bottom: var(--space-10); }
+.g-toc ul { display: grid; gap: 2px; margin: var(--space-3) 0 0; padding: 0; list-style: none; font-size: var(--text-md); }
+.g-toc a { display: block; padding: 4px 0; color: var(--text-secondary); text-decoration: none; line-height: 1.4; transition: color var(--dur-fast) var(--ease-enter); }
+@media (hover: hover) { .g-toc a:hover { color: var(--text-primary); } }
+/* the section being read (site.js): ink and semibold; in the column a 2 px ink mark on the rail beside it */
+.g-toc a[aria-current="location"] { color: var(--text-primary); font-weight: 600; }
+@media (min-width: 1280px) {
+  .g-toc ul { font-size: var(--text-sm); }
+  .g-toc a { position: relative; }
+  .g-toc a[aria-current="location"]::before { content: ""; position: absolute; left: calc(-1 * var(--space-4) - 1px); top: 4px; bottom: 4px; width: 2px; border-radius: 2px; background: var(--text-primary); }
+}
 
 /* the page text */
-.g-body { font-size: 17px; line-height: 1.65; }
+.g-body { font-size: var(--text-lg); line-height: 1.65; color: var(--text-primary); }
 .g-body > * + * { margin-top: var(--space-4); }
-.g-body h2 { font-size: clamp(var(--text-2xl), 1vw + 1.1rem, var(--text-3xl)); margin-top: var(--space-10); }
-.g-body h3 { font-size: var(--text-xl); margin-top: var(--space-8); }
+.g-body > :first-child { margin-top: 0; }
+.g-body h2, .g-body h3, .g-body h4 { scroll-margin-top: var(--space-6); color: var(--text-primary); }
+.g-body h2 { font: 700 var(--text-3xl)/1.2 var(--font-display); letter-spacing: -.02em; margin-top: var(--space-16); text-wrap: balance; }
+.g-body h3 { font: 600 var(--text-xl)/1.3 var(--font-display); letter-spacing: -.005em; margin-top: var(--space-10); }
 .g-body h2 + *, .g-body h3 + * { margin-top: var(--space-3); }
-.g-body b { font-weight: var(--weight-semibold); }
-.g-body code, .g-path code, .g-intro code { font-family: var(--font-mono); font-size: 0.88em; padding: 1px 5px; border-radius: var(--radius-xs);
-  background: var(--surface-code); color: var(--text-code); border: 1px solid var(--border-code); overflow-wrap: anywhere; }
+.g-body b { font-weight: 600; }
+.g-body code, .g-path code, .g-intro code { font-family: var(--font-mono); font-size: 0.86em; padding: 1px 6px; border-radius: 6px;
+  background: var(--surface-sunken); color: var(--text-primary); border: 1px solid var(--border-default); overflow-wrap: anywhere; }
 .g-list { padding-left: 1.4em; display: grid; gap: var(--space-2); }
 .g-list--ol { list-style: decimal; }
 .g-list--ul { list-style: disc; }
-.g-list li::marker { color: var(--text-secondary); }
-.g-note { border: 1px solid var(--accent-subtle-border); background: var(--accent-subtle); border-radius: var(--radius-lg); padding: var(--space-3) var(--space-4); }
+.g-list li::marker { color: var(--text-muted); }
+.g-note { border: 1px solid var(--accent-subtle-border); background: var(--accent-subtle); border-radius: var(--radius-md); padding: var(--space-4) var(--space-5); }
 
 /* "Coming": a part that is not built yet is a Meridian warning Badge; it links to its entry on the What is coming page */
-.g-coming { border-top: 1px solid var(--border-default); padding-top: var(--space-5); }
+.g-coming { border-top: 1px solid var(--border-default); padding-top: var(--space-6); }
 .g-coming h2 { margin-top: 0; }
 
 /* a screenshot; until guide/shots/NAME.png exists the page leaves it out */
-.g-shot { margin-block: var(--space-5); }
-.g-shot img { width: 100%; height: auto; border-radius: var(--radius-lg); border: 1px solid var(--border-default); background: var(--surface-card); }
+.g-shot { margin-block: var(--space-6); }
+.g-shot img { width: 100%; height: auto; border-radius: var(--radius-lg); border: 1px solid var(--border-default); background: var(--surface-card); box-shadow: var(--shadow-sm); }
 /* each picture comes in light and dark; the site's theme attribute decides which one shows */
 .g-shot__img--dark { display: none; }
 [data-theme="dark"] .g-shot__img--light { display: none; }
 [data-theme="dark"] .g-shot__img--dark { display: block; }
 .g-shot figcaption { margin-top: var(--space-2); font-size: var(--text-sm); color: var(--text-secondary); }
 
-.g-pager { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-top: var(--space-12); }
-.g-pn { display: grid; gap: var(--space-1); padding: var(--space-4); border: 1px solid var(--border-default); border-radius: var(--radius-lg);
-  background: var(--surface-card); color: var(--text-primary); font-weight: var(--weight-medium); }
-.g-pn:hover { border-color: var(--border-strong); color: var(--text-primary); }
+/* previous and next: two of the docs home's cards, the label above the page's name */
+.g-pager { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); margin-top: var(--space-16); }
+.g-pn { display: grid; gap: var(--space-2); padding: var(--space-5) var(--space-6); border: 1px solid var(--border-default); border-radius: var(--radius-lg);
+  background: var(--surface-card); box-shadow: var(--shadow-sm); color: var(--text-primary); font: 600 var(--text-lg)/1.35 var(--font-display); text-decoration: none;
+  transition: transform var(--dur-base) var(--ease-enter), box-shadow var(--dur-base) var(--ease-enter), border-color var(--dur-base); }
+@media (hover: hover) { .g-pn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--border-strong); color: var(--text-primary); } }
+@media (prefers-reduced-motion: reduce) { .g-pn:hover { transform: none; } }
+.g-pn .g-label { font-family: var(--font-sans); }
 .g-pn--next { text-align: right; grid-column: 2; }
-.g-path { margin-top: var(--space-6); }
+.g-path { margin-top: var(--space-8); }
 
 /* the guide's and the docs' index */
-.g-article--index { max-width: 960px; }
-.g-intro { margin-bottom: var(--space-8); max-width: 64ch; display: grid; gap: var(--space-4); line-height: var(--leading-relaxed); }
+.g-article--index > * { max-width: 960px; }
+.g-intro { margin-bottom: var(--space-10); max-width: 64ch; display: grid; gap: var(--space-4); line-height: var(--leading-relaxed); }
 .g-intro > .g-status { margin-bottom: 0; }
-.g-group + .g-group { margin-top: var(--space-10); }
-.g-group h2 { font-size: var(--text-2xl); margin-bottom: var(--space-4); }
-.g-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-3); }
-.g-card { display: grid; align-content: start; gap: var(--space-2); padding: var(--space-4) var(--space-5); background: var(--surface-card);
-  border: 1px solid var(--border-default); border-radius: var(--radius-lg); color: var(--text-primary); }
-.g-card:hover { border-color: var(--border-strong); color: var(--text-primary); }
-.g-card__title { font-weight: var(--weight-semibold); }
+.g-group + .g-group { margin-top: var(--space-12); }
+.g-group h2 { font: 700 var(--text-3xl)/1.2 var(--font-display); letter-spacing: -.02em; margin-bottom: var(--space-5); }
+.g-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--space-6); }
+.g-card { display: grid; align-content: start; gap: var(--space-2); padding: var(--space-6); background: var(--surface-card); box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-default); border-radius: var(--radius-lg); color: var(--text-primary); text-decoration: none;
+  transition: transform var(--dur-base) var(--ease-enter), box-shadow var(--dur-base) var(--ease-enter), border-color var(--dur-base); }
+@media (hover: hover) { .g-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--border-strong); color: var(--text-primary); } }
+@media (prefers-reduced-motion: reduce) { .g-card:hover { transform: none; } }
+.g-card__title { font: 600 var(--text-xl)/1.3 var(--font-display); }
 .g-card .ef-badge { justify-self: start; }
 
 @media (max-width: 1023px) {
-  .g-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
-  .g-side { position: static; max-height: none; overflow: visible; }
-  .g-side summary { display: list-item; font-weight: var(--weight-medium); padding: var(--space-3) var(--space-4); min-height: var(--tap-min); }
-  .g-side__fold { border: 1px solid var(--border-default); border-radius: var(--radius-lg); background: var(--surface-card); }
+  .g-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+  .g-side { position: static; max-height: none; overflow: visible; padding-right: 0; }
+  .g-side summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); list-style: none; font-weight: 600; color: var(--text-primary);
+    padding: var(--space-3) var(--space-5); min-height: var(--tap-min); cursor: pointer; }
+  .g-side summary::-webkit-details-marker { display: none; }
+  /* the site's chevron, drawn in CSS: down when folded, up when open (no browser triangle) */
+  .g-side summary::after { content: ""; width: 8px; height: 8px; margin-top: -4px; border-right: 2px solid var(--text-secondary); border-bottom: 2px solid var(--text-secondary);
+    transform: rotate(45deg); transition: transform var(--dur-base) var(--ease-enter); }
+  .g-side__fold[open] summary::after { margin-top: 4px; transform: rotate(225deg); }
+  .g-side__fold { border: 1px solid var(--border-default); border-radius: var(--radius-lg); background: var(--surface-card); box-shadow: var(--shadow-sm); }
   .g-side__fold[open] { padding-bottom: var(--space-2); }
-  .g-side__fold > :not(summary) { padding-inline: var(--space-4); }
+  .g-side__fold > :not(summary) { padding-inline: var(--space-5); }
   .g-side a { margin-left: 0; padding-block: var(--space-2); }
 }
 /* a finger needs a 44 px row; a mouse keeps the compact list */
 @media (pointer: coarse) {
   .g-side a { display: flex; align-items: center; min-height: var(--tap-min); }
 }
-@media (max-width: 639px) {
-  .g-wrap { padding-inline: 18px; }
-  .g-main { padding-top: var(--space-6); }
-  .g-body { font-size: 16px; }
-  .g-pager { grid-template-columns: 1fr; }
+@media (max-width: 760px) {
+  .g-main { padding-block: var(--space-8) var(--space-16); }
+  .g-article .ef-page-title { font-size: var(--text-4xl); line-height: 1.12; }
+  .g-lead { font-size: var(--text-lg); margin: var(--space-4) 0 var(--space-6); }
+  .g-body h2 { font-size: var(--text-2xl); margin-top: var(--space-12); }
+  .g-toc { padding: var(--space-4) var(--space-5); margin-bottom: var(--space-8); }
+  .g-pager { grid-template-columns: 1fr; gap: var(--space-4); }
   .g-pn--next { grid-column: 1; }
 }
 
-/* The komando docs: guide.css (the reading layout) plus what the command line docs have and the guide does not:
-   code blocks, tables and #### headings. Every colour and space is a Meridian token. */
+/* The komando docs: what the command line docs have and the guide does not: code blocks, tables and #### headings. */
 
-.d-code { font-family: var(--font-mono); font-size: 14px; line-height: 1.55; padding: var(--space-3) var(--space-4);
-  background: var(--surface-code); color: var(--text-code); border: 1px solid var(--border-code); border-radius: var(--radius-lg); overflow-x: auto; tab-size: 4; }
-.d-code code { white-space: pre; padding: 0; border: 0; background: none; }
+/* code: the docs home's dark command boxes; a long line scrolls inside its own box */
+.d-code { font: 13px/1.6 var(--font-mono); padding: var(--space-3) var(--space-4); background: var(--surface-code); color: var(--text-code); border: 0;
+  border-radius: var(--radius-sm); overflow-x: auto; tab-size: 4; }
+.d-code code { white-space: pre; padding: 0; border: 0; background: none; color: inherit; font: inherit; }
 
-/* a wide table scrolls inside its own box, so the page never scrolls sideways on a phone */
+/* a wide table scrolls inside its own box, so the page never scrolls sideways on a phone; the head row is sunken, as the
+   site's tables have it */
 .d-table { overflow-x: auto; border: 1px solid var(--border-default); border-radius: var(--radius-lg); background: var(--surface-card); }
-.d-table:focus-visible, .d-code:focus-visible { outline: none; box-shadow: var(--focus-ring); }
-.d-table table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
-.d-table th, .d-table td { text-align: left; vertical-align: top; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--border-default); }
-.d-table th { font-weight: var(--weight-semibold); }
+.d-table:focus-visible, .d-code:focus-visible { outline: 2px solid var(--focus-ring-color); outline-offset: 2px; box-shadow: none; }
+.d-table table { width: 100%; border-collapse: collapse; font-size: var(--text-md); line-height: 1.5; }
+.d-table th, .d-table td { text-align: left; vertical-align: top; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--border-default); }
+.d-table th { font-weight: 600; background: var(--surface-sunken); color: var(--text-primary); }
+.d-table td { color: var(--text-secondary); }
 .d-table tbody tr:last-child td { border-bottom: 0; }
 .d-table td code { white-space: nowrap; overflow-wrap: normal; }
 .d-table td:last-child code { white-space: normal; overflow-wrap: anywhere; }
 
-.g-body h4 { font-size: 17px; font-weight: var(--weight-semibold); margin-top: var(--space-5); }
+.g-body h4 { font-size: var(--text-lg); font-weight: 600; margin-top: var(--space-6); }
 .g-body li { min-width: 0; }
 .g-body li > * + * { margin-top: var(--space-2); }
 .g-note > * + * { margin-top: var(--space-2); }
 
 @media (max-width: 639px) {
-  .d-code { font-size: 13px; }
+  .d-code { font-size: 12px; }
   .d-table table { font-size: 14px; }
 }

@@ -9,9 +9,14 @@ export const hero = {
   label: 'Dokumentasi',
   title: 'Semua yang dikerjakan komando, langkah demi langkah',
   lede: 'Mulai dengan lima menit, lalu temukan tugas apa pun di panduan fitur. Setiap halaman menyebut perintahnya dengan tepat.',
-  search: 'Cari di dokumentasi, misalnya: pulihkan database',
+  search: 'Cari tugas, target, atau perintah di dokumentasi',
   searchLabel: 'Cari di dokumentasi',
-  noMatch: 'Tidak ada halaman yang cocok. Coba satu kata, misalnya database atau VPN.',
+  results: 'Halaman dokumentasi',
+  hint: 'Ketik tugas, target, atau perintah. Ada {n} halaman.',
+  found: '{n} halaman cocok.',
+  found1: 'Satu halaman cocok.',
+  noMatch: 'Tidak ada halaman yang cocok dengan “{q}”. Coba satu kata seperti database atau VPN, atau buka panduan fitur di bawah.',
+  guide: 'Buka panduan fitur',
 };
 
 export const start = {

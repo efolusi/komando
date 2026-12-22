@@ -1,0 +1,81 @@
+// The docs search and the docs pages in the site's look (owner, after trying the live site: the browser's own list
+// opened under the search field, and the docs pages were not redesigned yet).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { docsPages } from '../build.mjs';
+import { queryWords, rankPages } from '../assets/site.js';
+
+const SITE = join(dirname(fileURLToPath(import.meta.url)), '..');
+const read = (f) => readFileSync(join(SITE, f), 'utf8');
+const CSS = read('assets/site.css');
+const DOCS_CSS = read('docs/docs.css');
+const JS = read('assets/site.js');
+
+for (const [lang, file] of [['en', 'docs/index.html'], ['id', 'id/docs/index.html']]) {
+  test(`the ${lang} docs search is a combobox over a list of every docs page, no browser datalist`, () => {
+    const page = read(file);
+    assert.doesNotMatch(page, /<datalist|\slist="/);
+    assert.match(page, /<input type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="docs-results"/);
+    assert.match(page, /<ul role="listbox" id="docs-results" aria-label="[^"]+">/);
+    const rows = [...page.matchAll(/<li role="option" id="dp-(\d+)" aria-selected="false" data-href="([^"]+)" hidden>/g)];
+    assert.equal(rows.length, docsPages(lang).length, 'one row per docs page');
+    for (const [, , href] of rows) assert.ok(existsSync(join(resolve(SITE, dirname(file), href), 'index.html')), `${href} is a page`);
+    // every row draws its group's icon from the one sprite
+    for (const g of new Set([...page.matchAll(/<use href="#gi-([a-z]+)"\/>/g)].map((m) => m[1]))) assert.match(page, new RegExp(`<symbol id="gi-${g}" viewBox="0 0 24 24">`));
+    // the open state before a word, the no-match state with what was typed and the way to the feature guide
+    assert.match(page, /<p class="search-msg" data-search-hint>[\s\S]*?\d+ (pages|halaman)/);
+    assert.match(page, /<span data-template="[^"]*\{q\}[^"]*"><\/span>/);
+    assert.match(page, /<a class="search-guide" href="#guides" data-search-none hidden>/);
+    assert.match(page, /<p class="sr-only" role="status" data-search-status><\/p>/);
+    // a description is written once as text, never as an escaped entity
+    assert.doesNotMatch(page, /&amp;#39;|&amp;quot;/);
+  });
+}
+
+test('the search finds the pages that hold every word, the title first, a plural as its singular', () => {
+  const pages = [
+    { title: 'Databases', text: 'CLI Query, back up and restore databases.' },
+    { title: 'Add a database, cache or anything else', text: 'Desktop Add a database and check it.' },
+    { title: 'VPNs', text: 'CLI Reach servers that sit behind a VPN.' },
+    { title: 'Backups', text: 'Shared by all Where komando keeps its data.' },
+  ];
+  assert.deepEqual(queryWords('Restore  a Databases'), ['restore', 'database']);
+  assert.deepEqual(rankPages('database', pages), [0, 1]);
+  assert.deepEqual(rankPages('restore databases', pages), [0]);
+  assert.deepEqual(rankPages('vpn', pages), [2]);
+  assert.deepEqual(rankPages('zzqx', pages), []);
+  assert.deepEqual(rankPages('   ', pages), []);
+});
+
+test('the search list keeps the keyboard and the site\'s look', () => {
+  for (const k of ["e.key === 'ArrowDown' || e.key === 'ArrowUp'", "e.key === 'Escape'", "input.setAttribute('aria-activedescendant'", "input.setAttribute('aria-expanded'", 'const MAX_ROWS = 8;']) assert.ok(JS.includes(k), k);
+  assert.match(CSS, /\.search-pop\{position:absolute;[^}]*overscroll-behavior:contain\}/);
+  assert.match(CSS, /\.search-pop \[role="option"\]\[aria-selected="true"\]\{background:var\(--surface-sunken\)\}/);
+  assert.match(CSS, /::-webkit-search-cancel-button[^{]*\{-webkit-appearance:none;appearance:none\}/);
+});
+
+test('the docs pages take the docs home\'s look: display title, label breadcrumb, dark code, cards, no stripe', () => {
+  assert.match(DOCS_CSS, /\.g-article \.ef-page-title \{ margin: 0; font: 700 var\(--text-5xl\)\/1\.1 var\(--font-display\);/);
+  assert.match(DOCS_CSS, /\.g-body h2 \{ font: 700 var\(--text-3xl\)\/1\.2 var\(--font-display\);/);
+  assert.match(DOCS_CSS, /\.g-crumbs \{[^}]*font: 600 var\(--text-sm\)\/1\.4 var\(--font-sans\); color: var\(--text-muted\); \}/);
+  assert.match(DOCS_CSS, /\.d-code \{ font: 13px\/1\.6 var\(--font-mono\);[^}]*background: var\(--surface-code\);/);
+  assert.match(DOCS_CSS, /\.g-toc \{[^}]*border-radius: var\(--radius-lg\); background: var\(--surface-card\); box-shadow: var\(--shadow-sm\);/);
+  assert.match(DOCS_CSS, /@media \(min-width: 1280px\) \{\n  \.g-article:has\(> \.g-toc\) \{ display: grid;/);
+  assert.match(DOCS_CSS, /\.g-pn \{[^}]*box-shadow: var\(--shadow-sm\)/);
+  assert.doesNotMatch(DOCS_CSS, /inset 2px 0 0/, 'no coloured stripe beside the current page');
+  assert.match(DOCS_CSS, /\.d-table:focus-visible, \.d-code:focus-visible \{ outline: 2px solid var\(--focus-ring-color\)/);
+  assert.match(DOCS_CSS, /\.g-side summary::-webkit-details-marker \{ display: none; \}/);
+  assert.match(JS, /a\.setAttribute\('aria-current', 'location'\)/);
+});
+
+test('every docs page loads the docs stylesheet after the site\'s and the site script', () => {
+  for (const p of docsPages('en').concat(docsPages('id'))) {
+    const page = read(join(p.url, 'index.html'));
+    assert.match(page, /assets\/site\.css">\n<link rel="stylesheet" href="[./]*docs\/docs\.css">/, p.url);
+    assert.match(page, /<script type="module" src="[./]*assets\/site\.js"><\/script>/, p.url);
+    assert.match(page, /<nav class="g-crumbs"/, p.url);
+  }
+});
