@@ -4,7 +4,7 @@
 // The Indonesian twin is home.id.mjs; build.mjs renders both. Every sentence about the command line is held to
 // sgnd/komando at the release below: the file and line of each is in test/cli-claims.test.mjs and the README.
 
-export const release = 'v0.33.0';
+export const release = 'v0.33.1';
 
 export const meta = {
   lang: 'en',
