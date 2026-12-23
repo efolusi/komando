@@ -24,10 +24,9 @@ const C = Math.sqrt(3) / 2;
 
 // The smallest size each drawing is shown at, in screen pixels per drawing unit, at 1440 and 390 px wide (measured in a
 // browser from the boxes site.css gives the drawings), and the dash it then has (site.css --k-dash). Four dashes take
-// three dash periods and one dash. The hero's is its stage on a phone; the docs home repeats the hero smaller (0.57 at
-// 390), where the stretch from the laptop to the gate shows three dashes. At 820 px the pictures beside a page's title
-// are smaller still; the walk looks at them there.
-const SMALLEST = { hero: 0.889, suite: 0.794, reach: 0.617, safe: 0.809, record: 0.93, install: 0.897 };
+// three dash periods and one dash. The hero's is the docs home's copy at 390 (its stage is larger). At 820 px the
+// pictures beside a page's title are smaller still; the walk looks at them there.
+const SMALLEST = { hero: 0.568, suite: 0.794, reach: 0.617, safe: 0.809, record: 0.93, install: 0.897 };
 const DASH = 6;
 const FOUR_DASHES = 7 * DASH;
 
@@ -248,4 +247,54 @@ test('a padlock\'s shackle stands in the middle of its top face, its ends along 
     }
   }
   assert.ok(seen >= 4, `only ${seen} shackles found`);
+});
+
+/** The middle of a part's top: the highest point of its outline (strokes too, as a padlock's shackle) near its centre. */
+function topOf(part) {
+  const cx = centre(part)[0];
+  let top = Infinity;
+  for (const t of part.tags) {
+    const poly = outline(t);
+    for (let i = 0; i < poly.length; i++) {
+      const a = poly[i], b = poly[(i + 1) % poly.length];
+      for (let k = 0; k <= 10; k++) { const x = a[0] + ((b[0] - a[0]) * k) / 10, y = a[1] + ((b[1] - a[1]) * k) / 10; if (Math.abs(x - cx) < 3) top = Math.min(top, y); }
+    }
+  }
+  return [cx, top];
+}
+const viewBox = (name) => readFileSync(join(SITE, 'art', `${name}.svg`), 'utf8').match(/viewBox="([^"]+)"/)[1].split(' ').map(Number);
+const ofArt = (name) => drawings.find((d) => d.name === name) ?? (() => { const items = read(readFileSync(join(SITE, 'art', `${name}.svg`), 'utf8')); return { parts: new Map(items.filter((i) => i.kind === 'part').map((p) => [p.name, p])) }; })();
+
+test('each hero chip stands on the middle of its target\'s top (site.css .tc1 to .tc6, in the stage\'s px)', () => {
+  if (process.env.ART_LINKS_DIR) return; // site.css places the chips for the drawings in art/
+  const [vx, vy, vw, vh] = viewBox('hero');
+  // the drawing fills the 1104 by 660 px world at 48, 6 in the stage, kept in shape and centred
+  const k = Math.min(1104 / vw, 660 / vh), ox = 48 + (1104 - vw * k) / 2, oy = 6 + (660 - vh * k) / 2;
+  const parts = ofArt('hero').parts;
+  const order = ['web1', 'db', 'k8s', 'redis', 'lock', 'backups']; // the order of the chips in content/home.*.mjs
+  for (const [i, name] of order.entries()) {
+    const m = new RegExp(`\\.pg-home \\.tc${i + 1}\\{left:([\\d.]+)px;top:([\\d.]+)px\\}`).exec(CSS);
+    assert.ok(m, `site.css places no chip ${i + 1}`);
+    const [x, y] = topOf(parts.get(name));
+    assert.ok(Math.abs(+m[1] - (ox + (x - vx) * k)) < 0.6 && Math.abs(+m[2] - (oy + (y - vy) * k)) < 0.6,
+      `chip ${i + 1} (${name}) stands at ${m[1]}, ${m[2]}; the top of ${name} is at ${(ox + (x - vx) * k).toFixed(1)}, ${(oy + (y - vy) * k).toFixed(1)}`);
+  }
+  assert.match(CSS, /\.pg-home \.tchip\{position:absolute;transform:translate\(-50%,calc\(-100% - 10px\)\)/);
+  assert.match(CSS, /\.pg-home \.stage \.tchip::after\{[^}]*top:100%;[^}]*height:10px/);
+});
+
+test('the suite\'s soon badge stands above the desktop screen with its leader to the middle of the screen\'s top', () => {
+  if (process.env.ART_LINKS_DIR) return;
+  const [vx, vy, vw, vh] = viewBox('suite');
+  const m = /\.art-soon\{--u:min\(100cqw \/ ([\d.]+),100cqh \/ ([\d.]+)\);position:absolute;left:calc\(50% \+ ([\d.]+) \* var\(--u\)\);top:calc\(50% - ([\d.]+) \* var\(--u\)\);transform:translate\(-50%,calc\(-100% - 12px - ([\d.]+) \* var\(--u\)\)\)\}/.exec(CSS);
+  assert.ok(m, 'site.css places the badge another way');
+  assert.equal(+m[1], vw);
+  assert.equal(+m[2], vh);
+  const screen = ofArt('suite').parts.get('screen');
+  const [x, y] = topOf(screen);
+  assert.ok(Math.abs(+m[3] - (x - (vx + vw / 2))) < 0.2 && Math.abs(-m[4] - (y - (vy + vh / 2))) < 0.2, `the badge stands at ${m[3]}, -${m[4]} from the middle; the screen's top is at ${(x - (vx + vw / 2)).toFixed(1)}, ${(y - (vy + vh / 2)).toFixed(1)}`);
+  // the leader is long enough to clear the screen's highest corner
+  const highest = Math.min(...screen.shapes.flat().map((p) => p[1]));
+  assert.ok(Math.abs(+m[5] - (y - highest)) < 0.2, `the leader adds ${m[5]} units; the screen's back corner stands ${(y - highest).toFixed(1)} above its top's middle`);
+  assert.match(CSS, new RegExp(`\\.art-soon::after\\{[^}]*height:calc\\(13px \\+ ${m[5]} \\* var\\(--u\\)\\)`));
 });
