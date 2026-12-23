@@ -31,6 +31,7 @@
 [data-slot="icon"][data-size="12"]{width:var(--icon-sm);height:var(--icon-sm)}
 [data-slot="icon"][data-size="16"]{width:var(--icon-md);height:var(--icon-md)}
 [data-slot="icon"][data-size="20"]{width:var(--icon-lg);height:var(--icon-lg)}
+[data-slot="icon"][data-size="22"]{width:var(--icon-disc);height:var(--icon-disc)}
 [data-slot="icon"][data-size="24"]{width:var(--icon-xl);height:var(--icon-xl)}
 [data-slot="icon"][data-size="32"]{width:var(--icon-2xl);height:var(--icon-2xl)}
 body{margin:0;font-family:var(--font-sans);font-size:var(--text-md);line-height:var(--leading-normal);color:var(--text-primary);background:var(--surface-page);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -52,7 +53,11 @@ p{margin:0}
    unlayered on purpose: the :where(a) default above is unlayered too and would beat a layered component rule. */
 :where(p, dd, blockquote, figcaption, li, td, caption, label, .ef-alert__description) a:where(:not([class]):not(:is(nav, [role=navigation], [role=menu], [role=menubar], [role=tablist], [role=toolbar]) *)){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
 :where(p, dd, blockquote, figcaption, li, td, caption, label, .ef-alert__description) a:where(:not([class]):not(:is(nav, [role=navigation], [role=menu], [role=menubar], [role=tablist], [role=toolbar]) *)):hover{text-decoration-thickness:2px}
-:where(a:focus-visible){outline:none;box-shadow:var(--focus-ring);border-radius:var(--radius-sm)}
+/* The brand ring on every focusable element, so a page needs no :focus-visible rule of its own. The outline is the band
+   colour over the band of the shadow ring, so it still draws a ring when the element's own box-shadow replaces this one,
+   and forced colours paint it. tabindex="-1" (focus from a script) is no control. Checked by scripts/check_focus_ring.mjs. */
+:where(a,area[href],button,input:not([type="hidden"]),select,textarea,summary,[tabindex]:not([tabindex="-1"]),[contenteditable]:not([contenteditable="false"])):focus-visible{outline:2px solid var(--focus-ring-color,#7A4E2B);outline-offset:2px;box-shadow:var(--focus-ring,0 0 0 2px #FFFFFF,0 0 0 4px #7A4E2B)}
+:where(a:focus-visible){border-radius:var(--radius-sm)}
 code,pre,kbd{font-family:var(--font-mono)}
 ::selection{background:var(--brand-100);color:var(--cocoa-900)}
 *,*::before,*::after{box-sizing:border-box}

@@ -53,7 +53,7 @@ test('no landmark takes focus on a click, and keyboard focus is Meridian\'s base
   for (const s of sources) assert.doesNotMatch(s, /<main[^>]*tabindex/);
   for (const p of pages(SITE)) assert.doesNotMatch(readFileSync(p, 'utf8'), /<main[^>]*tabindex/, p);
   const base = readFileSync(join(SITE, 'assets/meridian/tokens/base.css'), 'utf8');
-  assert.match(base, /:where\(a,[^)]*button,[^)]*summary,[^)]*\):focus-visible\{outline:2px solid var\(--focus-ring-color/);
+  assert.match(base, /\n:where\(a,area\[href\],button,[^\n]*summary,[^\n]*\):focus-visible\{outline:2px solid var\(--focus-ring-color/);
   const docsCss = readFileSync(join(SITE, 'docs/docs.css'), 'utf8');
   // the site keeps no ring of its own; only the session step draws its ring on the box that covers the whole step
   for (const css of [CSS, docsCss]) {

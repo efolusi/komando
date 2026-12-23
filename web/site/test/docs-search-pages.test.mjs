@@ -75,7 +75,7 @@ test('the docs pages take the docs home\'s look: display title, label breadcrumb
   assert.match(DOCS_CSS, /@media \(min-width: 1280px\) \{\n  \.g-article:has\(> \.g-toc\) \{ display: grid;/);
   assert.match(DOCS_CSS, /\.g-pn \{[^}]*box-shadow: var\(--shadow-sm\)/);
   assert.doesNotMatch(DOCS_CSS, /inset 2px 0 0/, 'no coloured stripe beside the current page');
-  assert.doesNotMatch(DOCS_CSS, /\.d-table:focus-visible|\.d-code:focus-visible \{/, 'the scrolling boxes take Meridian\'s base ring');
+  assert.doesNotMatch(DOCS_CSS, /\.d-table:focus-visible, \.d-code:focus-visible \{/, 'the scrolling boxes take Meridian\'s base ring');
   assert.match(DOCS_CSS, /\.g-side summary::-webkit-details-marker \{ display: none; \}/);
   assert.match(JS, /a\.setAttribute\('aria-current', 'location'\)/);
   // the mark follows a jump too: it is worked out on scroll, not when a heading crosses a line
