@@ -89,7 +89,7 @@ export const drawings = {
   hero: 'Agen AI Anda meminta izin memulai ulang nginx di web1; komando menahannya di gerbang sampai Anda mengklik Izinkan sekali di layar Anda sendiri, lalu mencatat siapa yang meminta dan siapa yang mengizinkan.',
   suite: 'Satu mesin komando di tengah, terhubung ke baris perintah di laptop, yang sudah bisa dipakai hari ini, dan dengan garis putus-putus ke aplikasi di layar desktop, ponsel, dan server sinkronisasi, yang segera hadir.',
   reach: 'komando di tengah delapan petak, satu untuk setiap jenis target yang dijangkaunya: server, database, cache, antrean, storage, cluster, registry, dan VPN.',
-  safe: 'Sebuah laptop yang garisnya berhenti sebelum brankas terkunci: agen tidak pernah mencapai nilai yang disimpan dan hanya melihat namanya.',
+  safe: 'Sebuah laptop yang terhubung ke kartu berisi nama di depan brankas terkunci: agen hanya melihat namanya, tidak pernah nilai yang disimpan.',
   record: 'Lima catatan berderet, masing-masing tersemat ke catatan sebelumnya: sebuah rantai yang sambungannya putus bila satu catatan diubah.',
   install: 'Sebuah laptop yang terhubung ke paket berperisai: installer memeriksa tanda tangan rilis sebelum komando masuk ke komputer.',
 };

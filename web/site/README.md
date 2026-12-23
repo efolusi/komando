@@ -35,6 +35,20 @@ python3 -I web/deploy/test_build_dist.py && python3 -I web/deploy/test_redirects
 
 A Meridian upgrade is a version bump in `package.json` and `pnpm-workspace.yaml`, then the same commands.
 
+## Drawings
+
+Each file in `art/` is drawn in this order: the ground (the boards), then the dashed links, then the parts, each in a
+`<g data-part="name">`, back to front. A link names its two parts (`data-link="a b"`) and runs on the ground from the
+centre of one part's footprint to the centre of the other's, along the two ground axes, with one bend at most; because
+it is painted before every part, each part hides its ends. A faint "Coming soon" part has an opaque face of the ground's
+colour under each faint face, so no link shows through it. `test/art-links.test.mjs` checks these rules, that no link
+passes under a third part, that at least four dashes show between two parts at the drawing's smallest size, and that a
+padlock's shackle stands in the middle of its top face. A label (the suite's "Coming soon" badge, the hero's target
+chips) stands clear of the drawing with a short upright leader to the middle of its part's top: the badge is placed in
+the drawing's own units (`.art-soon` in `assets/site.css`), the chips at the stage's scale (`.tc1` to `.tc6`). When a
+part moves, its label's place moves with it. A test passes some pictures that look wrong: look at every changed drawing
+at 2x in both themes before calling it done.
+
 ## Draft pages (switched off)
 
 Issues efolusi/komando#53 and #58. The Mac download, privacy, support and pricing pages are drafts in `content/drafts/`, in both languages. Since design round 4 (2026-12-22) the site has live pricing and download pages of its own (`pages.mjs`): the draft pricing page is superseded by the live one, and the draft Mac download page waits to become the Mac card of the live download page when the Mac app ships. A draft is told apart by its draft banner and its folder, never by its name. They are not in the navigation, not in the sitemap and not deployed: `build_dist.py` copies an allowlist and `content/` is not on it. `node build.mjs` renders them to `content/drafts/out/<lang>/<page>.html`, only so a reviewer can open them (noindex, a visible "Draft" banner, every open point shown as TODO).

@@ -30,8 +30,8 @@ function stage(c) {
   const s = c.hero;
   const w = s.window;
   const chip = ([name, kind], i) => kind === 'protected'
-    ? `<div class="tchip prot right tc${i + 1}">${icon('shield-check', 14)}<b>${name}</b>${kind}</div>`
-    : `<div class="tchip${i === 4 ? ' left' : ''} tc${i + 1}"><b>${name}</b>${kind}</div>`;
+    ? `<div class="tchip prot tc${i + 1}">${icon('shield-check', 14)}<b>${name}</b>${kind}</div>`
+    : `<div class="tchip tc${i + 1}"><b>${name}</b>${kind}</div>`;
   return `<div class="stage" data-stage>
       <div class="world flow" id="world">${art('hero', c.drawings.hero)}</div>
       <div class="bubble"><div class="who"><span>${icon('message-square', 14)}</span>${esc(s.bubble.author)}</div><p>${esc(s.bubble.text)}</p><code>${esc(s.command)}</code></div>
