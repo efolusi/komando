@@ -1,5 +1,5 @@
 // The theme button is Meridian's plain markup (marketing.js wires it), in the footer beside the language link: the design's
-// header has no place for it. Its focus shows the site's 2 px ring, and a phone gets a 44 px target.
+// header has no place for it. Its focus shows Meridian's base ring, and a phone gets a 44 px target.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -16,10 +16,9 @@ test('the theme button sits in the footer, not in the header', () => {
   assert.match(footer, /<button type="button" class="foot-theme" data-slot="theme-toggle"/);
 });
 
-test('the footer controls keep a visible focus ring: no outline is removed', () => {
-  assert.match(SITE_CSS, /\.site-footer button:focus-visible[^{]*\{outline:2px solid var\(--focus-ring-color\);outline-offset:2px/);
+test('the footer controls keep Meridian\'s focus ring: no outline or ring is removed', () => {
   const own = SITE_CSS.split('\n').filter((line) => /foot-theme|foot-lang/.test(line)).join('\n');
-  assert.doesNotMatch(own, /outline\s*:\s*none/);
+  assert.doesNotMatch(own, /outline\s*:\s*none|box-shadow\s*:\s*none/);
 });
 
 test('on a phone the language link and the theme button are 44 px targets', () => {

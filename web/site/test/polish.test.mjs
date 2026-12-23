@@ -48,11 +48,18 @@ test('the steps rail and its copper fill lie behind the step boxes', () => {
   assert.match(CSS, /\.pg-home \.step\{z-index:1;position:relative;/);
 });
 
-test('no landmark takes focus on a click, and keyboard focus is the focus token\'s ring on :focus-visible only', () => {
+test('no landmark takes focus on a click, and keyboard focus is Meridian\'s base ring on :focus-visible only', () => {
   const sources = ['parts.mjs', 'docs/build_apps.py', '../../scripts/docsgen/main.go'].map((f) => readFileSync(join(SITE, f), 'utf8'));
   for (const s of sources) assert.doesNotMatch(s, /<main[^>]*tabindex/);
   for (const p of pages(SITE)) assert.doesNotMatch(readFileSync(p, 'utf8'), /<main[^>]*tabindex/, p);
-  assert.match(CSS, /\n:focus-visible,[^{]*\{outline:2px solid var\(--focus-ring-color\);outline-offset:2px\}/);
+  const base = readFileSync(join(SITE, 'assets/meridian/tokens/base.css'), 'utf8');
+  assert.match(base, /:where\(a,[^)]*button,[^)]*summary,[^)]*\):focus-visible\{outline:2px solid var\(--focus-ring-color/);
+  const docsCss = readFileSync(join(SITE, 'docs/docs.css'), 'utf8');
+  // the site keeps no ring of its own; only the session step draws its ring on the box that covers the whole step
+  for (const css of [CSS, docsCss]) {
+    const own = css.split('\n').filter((line) => /:focus-visible[^{]*\{[^}]*outline:\s*2px/.test(line));
+    assert.deepEqual(own, own.filter((line) => /\.step-go:focus-visible::after/.test(line)));
+  }
   assert.match(CSS, /\n:focus:not\(:focus-visible\)\{outline:none\}/);
   assert.doesNotMatch(CSS, /outline:2px solid var\(--text-primary\)/);
 });

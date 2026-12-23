@@ -42,9 +42,9 @@ svg.i{flex-shrink:0;display:block}
 .btn-primary{background:var(--accent);color:var(--accent-contrast);box-shadow:none}
 .btn-secondary{background:var(--surface-card);color:var(--text-primary);border-color:var(--border-strong)}
 .btn:not(:disabled):active{transform:scale(var(--press))}
-/* keyboard focus: Meridian's focus colour as a 2 px ring, on :focus-visible only, on every element that can take focus
-   (never the browser's own blue); a mouse click draws no ring. No landmark takes focus on a click: main has no tabindex. */
-:focus-visible,.btn:focus-visible,.site-header a:focus-visible,.site-footer a:focus-visible,.site-footer button:focus-visible,.pg a:focus-visible,.pg button:focus-visible,.pg summary:focus-visible{outline:2px solid var(--focus-ring-color);outline-offset:2px}
+/* keyboard focus: Meridian's base ring (tokens/base.css, since 2.17.0) on every element that can take focus, on
+   :focus-visible only; the site draws no ring of its own. A mouse click draws no ring. No landmark takes focus on a
+   click: main has no tabindex. */
 :focus:not(:focus-visible){outline:none}
 /* hover, pointer only (motion spec 7): a step darker and a 1 px lift, 120 ms */
 @media (hover:hover){
@@ -342,7 +342,7 @@ svg.art .k-shackle-in{stroke-width:2}
    that point in the stage (the drawing's top in art/hero.svg, at the stage's scale of 1.7516 px a unit) */
 .pg-home .tc1{left:919.4px;top:216.7px}
 .pg-home .tc2{left:1046.8px;top:310.1px}
-.pg-home .tc3{left:760px;top:342px}
+.pg-home .tc3{left:772.1px;top:335px}
 .pg-home .tc4{left:842px;top:476px}
 .pg-home .tc5{left:660px;top:484.5px}
 .pg-home .tc6{left:537px;top:416.2px}
@@ -539,7 +539,7 @@ svg.art .k-shackle-in{stroke-width:2}
    so a click anywhere on the step, Enter or Space jumps the session to that step and stops the typing */
 .pg-home .step-go{all:unset;cursor:pointer;color:inherit;font:inherit}
 .pg-home .step-go::after{content:"";position:absolute;inset:0;border-radius:18px}
-.pg-home .step-go:focus-visible{outline:none}
+.pg-home .step-go:focus-visible{outline:none;box-shadow:none}
 .pg-home .step-go:focus-visible::after{outline:2px solid var(--focus-ring-color);outline-offset:2px}
 @media (hover:hover){
   .pg-home .step:not(.on):has(.step-go:hover){background:var(--surface-card)}
@@ -564,6 +564,8 @@ svg.art .k-shackle-in{stroke-width:2}
 .pg-home .zstage{grid-column:span 7;position:relative;height:440px;border-radius:var(--radius-xl);background:var(--surface-card);border:1px solid var(--border-default);box-shadow:var(--shadow-md)}
 .pg-home .zstage .illo{position:absolute;inset:32px 40px}
 .pg-home .zstage .illo svg{width:100%;height:100%;display:block}
+/* a drawing under the top-right chip starts below it, so even the longest chip (Indonesian, at 1440) clears the safe */
+@media (min-width:761px){.pg-home .zstage:has(>.chip-tr) .illo{top:48px}}
 .pg-home .zstage .chip{position:absolute;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:12px;background:var(--surface-card);border:1px solid var(--border-default);box-shadow:var(--shadow-md);font:500 var(--text-md)/1 var(--font-sans);white-space:nowrap}
 .pg-home .zstage .chip svg{color:var(--text-link)}
 .pg-home .pts{display:grid;gap:16px;margin-top:32px;list-style:none}
@@ -744,7 +746,7 @@ svg.art .k-shackle-in{stroke-width:2}
 .pg-docs .search-wrap{position:relative;margin-top:32px;max-width:648px}
 .pg-docs .search{display:flex;align-items:center;gap:12px;height:56px;padding:0 8px 0 20px;border-radius:14px;background:var(--surface-card);border:1px solid var(--border-strong);box-shadow:var(--shadow-sm)}
 .pg-docs .search svg{color:var(--text-muted)}
-.pg-docs .search input{flex:1;min-width:0;border:0;background:none;font:var(--text-lg)/1.5 var(--font-sans);color:var(--text-primary);outline:none}
+.pg-docs .search input{flex:1;min-width:0;border:0;background:none;font:var(--text-lg)/1.5 var(--font-sans);color:var(--text-primary);outline:none;box-shadow:none}
 /* no browser clear button (a blue cross): Escape clears the field */
 .pg-docs .search input::-webkit-search-cancel-button,.pg-docs .search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
 .pg-docs .search kbd{font:600 12px/1 var(--font-mono);color:var(--text-muted);border:1px solid var(--border-default);border-radius:6px;padding:6px 8px}
