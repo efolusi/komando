@@ -20,7 +20,7 @@ Indonesian (`id/`, see "Languages"). The HTML is committed, so serving the site 
 | `assets/shots/<platform>/<name>-<theme>.png` | `web/deploy/sync_pictures.py` | the renders of the apps, listed in `pictures/pictures.json`: see "Pictures" |
 | `docs/docs.css` | by hand | the docs pages (every page under `docs/` but the docs home) in the look of the round 4 docs home: the header's 1200 px width, the display title, the label breadcrumb, the dark code boxes, cards for the page list, the contents and the previous and next links; at 1280 px and wider "On this page" is a column at the right |
 | `assets/site.css` | by hand | the CSS of design round 4 on Meridian's tokens, part by part: the tokens the design adds, the shell (header, footer, buttons, badges; the docs pages load it too), the base of the marketing pages (`body.pg`), the motion of design round 3's motion spec (hero entrance, stage build, the approval window, command pulse, typed session, step rail, card and button hover and press, Copy, FAQ, scroll reveals of each section's heading and main picture and of the parts that would hold still: the logo row, the pricing and compare tables and the limits list, each with its reduced-motion form), then each page under its own body class (`pg-home`, `pg-pricing`, `pg-security`, `pg-compare`, `pg-download`, `pg-docs`). Where a Meridian part looks different from the design, the design's look is written here |
-| `assets/site.js` | by hand | the header menu on a phone, the Copy buttons (the check, "Copied" for 2 s, the status region), the hero stage's Pause button (the stage's pulse runs 8.4 s, so it has one; the other drawings stop within 5 s; WCAG 2.2.2), the scroll reveals, the typed session and its step rail (each step is a button: it shows the session up to that step and stops the typing), the FAQ's height (180 ms open, 150 ms close), the docs search (a combobox over the site's own list of every docs page, drawn by `build.mjs`: typing filters it to eight rows with the words marked, the arrows move, Enter opens, Escape closes and then clears; an open state before a word and a no-match state that offers the feature guide; Ctrl-/ or Cmd-/ puts the cursor in it, a shortcut with a modifier for WCAG 2.1.4), the docs pages' "On this page" (it marks the section being read) and the folding page list. The theme button (light and dark only; a first visit follows the device; `localStorage` `efolusi-theme`, cookie `efolusi_theme`) is `marketing.js`, loaded before `site.js`; `build.mjs` copies it, `theme.js` and `theme-init.js` from the package into `assets/meridian/browser/`. Every page reads whole without `site.js` |
+| `assets/site.js` | by hand | the header menu on a phone, the Copy buttons (the check, "Copied" for 2 s, the status region), the hero stage's Pause button (the stage's pulse runs 8.4 s, so it has one; the other drawings stop within 5 s; WCAG 2.2.2), the scroll reveals, the typed session and its step rail (each step is a button: it shows the session up to that step and stops the typing), the FAQ's height (180 ms open, 150 ms close), the docs search (a combobox over the site's own list of every docs page, drawn by `build.mjs`: typing filters it to eight rows with the words marked, the arrows move, Enter opens, Escape closes and then clears; an open state before a word and a no-match state that offers the feature guide; Ctrl-/ or Cmd-/ puts the cursor in it, a shortcut with a modifier for WCAG 2.1.4), the docs pages' "On this page" (it marks the section being read), the folding page list, and, in browsers that do not prerender (Safari, Firefox), fetching pages ahead with `rel=prefetch` on hover, focus or touch and for the header and previous/next links once loaded and in view; Chrome and Edge fetch ahead from the speculation rules file the pages name in a header (see `_headers` below). The theme button (light and dark only; a first visit follows the device; `localStorage` `efolusi-theme`, cookie `efolusi_theme`) is `marketing.js`, loaded before `site.js`; `build.mjs` copies it, `theme.js` and `theme-init.js` from the package into `assets/meridian/browser/`. Every page reads whole without `site.js` |
 
 Build everything, in this order (the docs read the shell, so build it first). Each builder writes
 both languages:
@@ -209,11 +209,24 @@ writes to `web/dist/`:
 - It puts the release marker in the head of every page (see "Where the facts come from"), checks that each page has
   exactly one, and writes `sitemap.xml` (every page but the two not-found pages, with `hreflang` alternates for the pages that exist in both
   languages) and `robots.txt` (everything allowed, the sitemap's address).
+- It makes Meridian's `styles.css` one file: its `@import`s are inlined and `components.css` keeps only the rules whose
+  `ef-` classes a page or a script uses (the pages render pixel for pixel as before; from about 69 KB of stylesheets in
+  ten requests to 27 KB in two, gzip). `docs/docs.css` is published as `assets/docs.css`.
+- It publishes every file under `assets/` with its content in its name (`site.<10 hex of its sha256>.css`) and rewrites
+  every link to it: in the pages, in a stylesheet's `url()` and in a script's `import`. A changed file is a new address.
 - It writes `_headers`: a Content-Security-Policy whose `script-src` is `'self'`, Cloudflare's analytics beacon and
-  the sha256 of every inline script, worked out at each build (the site has none: Meridian's `theme-init.js` is a
-  same-origin file in the head, so `'self'` covers it and no Meridian release can make a hash stale); `frame-ancestors 'none'`, HSTS, `nosniff`, a strict referrer policy and `Cache-Control: no-cache` for
-  `/assets/*` (the browser asks on every use; an unchanged file costs a 304). Nothing loads from a CDN: Meridian's CSS and fonts are served from `assets/meridian/`. `style-src` is
+  the sha256 of every inline script, worked out at each build (the site has none: Meridian's `theme-init.js` is a same-origin file in the
+  head, so `'self'` covers it and no Meridian release can make a hash stale); `frame-ancestors 'none'`, HSTS, `nosniff`,
+  a strict referrer policy, `Speculation-Rules: "/speculation-rules.json"` (the file it writes beside the pages:
+  Chrome and Edge fetch a same-site page ahead when a link is held under the pointer for a moment, and draw it ahead
+  when the link is pressed), and
+  `Cache-Control: public, max-age=31536000, immutable` for `/assets/*` (safe because every name there carries its
+  content: the files that keep their names, the licence and version texts and the icon credits, are published under
+  `/notices/` instead). The pages keep the Workers default (`public, max-age=0, must-revalidate`), so a deploy is
+  seen at once. Nothing loads from a CDN: Meridian's CSS and fonts are served from `assets/meridian/`. `style-src` is
   `'self'` only: no page has a `style="..."` attribute or a `<style>` element, and the build stops when one does.
+- `test/budget.test.mjs` builds the output into a scratch folder and holds every page to its speed budget (gzip bytes
+  of the page, of its stylesheets, its scripts and the fonts it preloads, and the number of those requests).
 - It writes `_redirects` from `redirects.json` (see "Redirects").
 
 Check it locally with `npx wrangler@4.164.0 dev` after `build_dist.py`.

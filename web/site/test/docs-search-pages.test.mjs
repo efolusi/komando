@@ -85,6 +85,15 @@ test('the docs pages take the docs home\'s look: display title, label breadcrumb
   assert.match(CSS, /@media \(min-width:901px\)\{\.mnav\{display:none\}\}/);
 });
 
+test('the docs page list is folded in the HTML and shown whole from 1024 px, so nothing moves after the first paint', () => {
+  assert.match(DOCS_CSS, /@media \(min-width: 1024px\) \{\n  \.g-side__fold::details-content \{ content-visibility: visible; block-size: auto; \}/);
+  assert.doesNotMatch(JS, /fold\.removeAttribute\('open'\)/);
+  for (const p of docsPages('en').concat(docsPages('id'))) {
+    const page = read(join(p.url, 'index.html'));
+    if (page.includes('g-side__fold')) assert.match(page, /<details class="g-side__fold"><summary>/, p.url);
+  }
+});
+
 test('every docs page loads the docs stylesheet after the site\'s and the site script', () => {
   for (const p of docsPages('en').concat(docsPages('id'))) {
     const page = read(join(p.url, 'index.html'));

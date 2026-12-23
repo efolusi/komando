@@ -563,7 +563,7 @@ def sidebar(platform, slug, lang):
         link = rel(path, "docs/shared/" + s["slug"] + "/")
         parts.append(f'<li><a href="{link}">{html.escape(s["title"][lang.code])}</a></li>')
     parts.append("</ul>")
-    return (f'<nav class="g-side" aria-label="{lang.ui("Docs")}"><details class="g-side__fold" open><summary>{lang.ui("All docs pages")}</summary>'
+    return (f'<nav class="g-side" aria-label="{lang.ui("Docs")}"><details class="g-side__fold"><summary>{lang.ui("All docs pages")}</summary>'
             f'<p class="g-side__home"><a href="{rel(path, "docs/")}">{lang.ui("Docs home")}</a></p>{"".join(parts)}</details></nav>')
 
 
