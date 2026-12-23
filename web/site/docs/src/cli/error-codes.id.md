@@ -1,6 +1,6 @@
 # Kode kesalahan
 
-Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, pesan yang ditampilkannya, dan langkah berikutnya yang lazim. `hint` milik kesalahan itu sendiri menyebut apa yang dilakukan dalam kasus itu. Halaman ini dibuat dari kode (`komando schema` mencantumkan hal yang sama di `error_codes`). [Hasil dan kesalahan](output.md) menjelaskan yang paling umum. Pesan itu adalah kata-kata komando sendiri, jadi tetap dalam bahasa Inggris.
+Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, pesan yang ditampilkannya, dan langkah berikutnya yang lazim. `hint` milik kesalahan itu sendiri menyebut apa yang dilakukan dalam kasus Anda. Halaman ini dibuat dari kode (`komando schema` mencantumkan hal yang sama di `error_codes`). [Hasil dan kesalahan](output.md) menjelaskan yang paling umum. Pesan itu adalah kata-kata komando sendiri, jadi tetap dalam bahasa Inggris.
 
 | Kode | Exit | Pesan | Langkah berikutnya yang lazim |
 |------|------|--------------|-------------------------------|
@@ -41,6 +41,7 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, pesan yang d
 | `CONN_UNREACHABLE` | 4 | cannot reach …: … | periksa alamat dan port dengan `komando test …`; bila hanya terjangkau dari sebuah server, set --via SERVER dengan `…` |
 | `CONSUMER_GROUP_NOT_FOUND` | 3 | no consumer group named … | daftar consumer group dengan `komando queue kafka consumer list NAME` |
 | `CONSUMER_NOT_FOUND` | 3 | no consumer named … | daftar consumer dengan `komando queue nats consumer list NAME`; tulis namanya sebagai STREAM/CONSUMER |
+| `CREDENTIAL_EXISTS` | 8 | a … credential already has this name | pilih nama lain: key, kata sandi, dan token berbagi satu daftar nama (`komando credential list`) |
 | `CREDENTIAL_IN_USE` | 8 | …: changing … would change credential …, which these entries use: …; nothing was changed | beri entri ini credential sendiri: `komando credential password add NAME`, lalu beri --credential NAME |
 | `DB_AUTH` | 4 | bigquery: the stored key is not a service account key: … | --credential pada conn bigquery berisi key service account (file JSON dari konsol), atau hilangkan untuk memakai login gcloud |
 | `DB_BYTES_LIMIT` | 6 | the query would read …, more than --max-bytes …, so it did not run | BigQuery menagih menurut byte yang dibaca sebuah query: pilih lebih sedikit kolom, filter pada kolom partisi atau cluster, atau, bila biaya itu memang dimaksudkan (tanyakan kepada pengguna), naikkan --max-bytes |
@@ -303,7 +304,7 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, pesan yang d
 | `VPN_KEY_IN_USE` | 8 | VPN …: its WireGuard key is in use by komando process … (VPN …, komando home …) | satu key WireGuard berjalan dalam satu sesi sekali: hentikan yang lain dengan `…`, atau beri VPN ini key sendiri dengan `komando vpn wireguard add … --config FILE` |
 | `VPN_LOGIN_FAILED` | 1 | VPN …: the sign-in failed: it was for another user than … | masuk sebagai …, atau ubah user VPN dengan `komando vpn … edit … --user NAME` |
 | `VPN_LOGIN_REQUIRED` | 4 | VPN … is not connected and needs a person to log in | minta seseorang menjalankan `komando vpn … start …` (butuh login mereka); lalu jalankan lagi |
-| `VPN_RECONNECT_REQUIRED` | 6 | VPN … has a session that an older komando started, which cannot carry this tunnel safely; the session keeps running, and the tunnel was not started | sambungkan ulang VPN untuk memakainya: `komando vpn … stop …`, lalu `komando vpn … start …`; ini mengakhiri sambungan yang sedang memakainya, jadi seseorang yang memilih kapan |
+| `VPN_RECONNECT_REQUIRED` | 6 | VPN … has a session that an older komando started, which cannot carry this tunnel safely; the session keeps running, and the tunnel was not started | sambungkan ulang VPN untuk memakainya: `komando vpn … stop …`, lalu `komando vpn … start …`; ini mengakhiri sambungan yang sedang memakainya, jadi biarkan seseorang yang menentukan waktunya |
 | `VPN_STOP_FAILED` | 1 | could not disconnect …: … | jalankan `komando vpn … stop …` lagi; bila masih gagal, akhiri proses … sendiri |
 | `WEAK_PASSPHRASE` | 2 | …; nothing was changed | jalankan lagi dengan passphrase lain |
 | `WINRM_ERROR` | 5 | …: … | baca pesannya; `winrm quickconfig` di server menyiapkan WinRM, dan user butuh hak untuk memakainya (administrator, atau grup Remote Management Users) |

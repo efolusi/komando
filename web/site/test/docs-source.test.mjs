@@ -36,3 +36,20 @@ test('the install pages pin the release the site names, in both languages', () =
 test('no docs page calls a message an example', () => {
   for (const p of docsgen) assert.doesNotMatch(readFileSync(p, 'utf8'), /an example message|Example message|contoh pesan/i, relative(SITE, p));
 });
+
+test('the error codes pages of both languages list the same codes, in the same order', () => {
+  const codes = (f) => [...readFileSync(join(SITE, f), 'utf8').matchAll(/<tr><td><code>([A-Z0-9_]+)<\/code><\/td><td>\d+<\/td>/g)].map((m) => m[1]);
+  const en = codes('docs/cli/error-codes/index.html');
+  assert.ok(en.length > 300, `${en.length} codes`);
+  assert.deepEqual(codes('id/docs/cli/error-codes/index.html'), en);
+});
+
+test('the Indonesian lists of what the guard does not stop yet have as many items as the English', () => {
+  const items = (f) => {
+    const page = readFileSync(join(SITE, f), 'utf8');
+    const h = page.indexOf('id="what-the-guard-does-not-stop-yet"');
+    const list = page.slice(page.indexOf('<ul', h), page.indexOf('</ul>', h));
+    return (list.match(/<li>/g) || []).length;
+  };
+  assert.equal(items('id/docs/shared/safety/index.html'), items('docs/shared/safety/index.html'));
+});

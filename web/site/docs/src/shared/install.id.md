@@ -102,7 +102,7 @@ Diinstal dengan `sudo` dan baris instal? Update dengan cara yang sama, dengan ba
 
 ## Update ke v0.33.1
 
-v0.33.1 adalah perbaikan keamanan pada guard agen: guard ini menolak lebih banyak baris yang tanda kutip, komentar, atau here-document-nya diakhiri shell di tempat yang berbeda, hanya mengizinkan kata here-document dan `#` dalam bentuk yang sederhana, dan membaca komentar serta isi here-document untuk kedua kalinya. Versi ini tidak menghapus atau mengganti nama perintah, flag, kode kesalahan, field JSON, atau exit code dan tidak memindahkan store, jadi `komando update v0.33.0` mengembalikannya, sekaligus mengembalikan celah pada guard agen yang ditutup v0.33.1 ([CHANGELOG](../../CHANGELOG.md)).
+v0.33.1 adalah perbaikan keamanan pada guard agen: guard ini menolak lebih banyak baris yang tanda kutip, komentar, atau here-document-nya diakhiri tiap shell di tempat berbeda, hanya mengizinkan kata here-document dan `#` dalam bentuk yang sederhana, dan membaca komentar serta isi here-document untuk kedua kalinya. Versi ini tidak menghapus atau mengganti nama perintah, flag, kode kesalahan, field JSON, atau exit code dan tidak memindahkan store, jadi `komando update v0.33.0` mengembalikannya, sekaligus mengembalikan celah pada guard agen yang ditutup v0.33.1 ([CHANGELOG](../../CHANGELOG.md)).
 
 ## Update ke v0.33.0
 
