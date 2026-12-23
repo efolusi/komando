@@ -101,7 +101,7 @@
     },
     "desktop/coming": {
       "title": "Yang akan datang",
-      "summary": "Bagian Komando di desktop yang dijelaskan halaman-halaman ini tetapi belum dibuat."
+      "summary": "Bagian komando di desktop yang dijelaskan halaman-halaman ini dan segera hadir."
     },
     "mobile/pair": {
       "title": "Pasangkan ponsel",
@@ -125,7 +125,7 @@
     },
     "mobile/coming": {
       "title": "Yang akan datang",
-      "summary": "Bagian Komando di ponsel yang dijelaskan halaman-halaman ini tetapi belum dibuat."
+      "summary": "Bagian komando di ponsel yang dijelaskan halaman-halaman ini dan segera hadir."
     }
   },
   "ui": {
@@ -136,22 +136,13 @@
     "Previous": "Sebelumnya",
     "Next": "Berikutnya",
     "Previous and next page": "Halaman sebelumnya dan berikutnya",
-    "In testing": "Sedang diuji",
     "The command line works today: see": "Command line sudah bisa dipakai sekarang: lihat",
     "Getting started": "Mulai",
-    "Coming": "Segera",
-    "Parts coming": "Sebagian segera",
-    "not built yet": "belum dibuat",
     "What is coming": "Yang akan datang",
-    "Parts of this page are not built yet; they are marked.": "Sebagian isi halaman ini belum dibuat dan sudah ditandai.",
-    "The apps are built and in testing. These parts of Komando are not built yet.": "Aplikasinya sudah dibuat dan sedang diuji. Bagian Komando berikut belum dibuat.",
     "Until then, each page says what to do today.": "Sampai saat itu, setiap halaman menjelaskan apa yang bisa Anda lakukan sekarang.",
-    "Waits on:": "Menunggu:",
-    "no page yet": "belum ada halaman",
     "The app's own button names are in {bold}.": "Nama tombol aplikasi ditulis {bold}.",
     "bold": "tebal",
     "Commands, addresses and file paths are in {mono}.": "Perintah, alamat, dan path file ditulis {mono}.",
-    "A {pill} pill marks a part that is not built yet;": "Label {pill} menandai bagian yang belum dibuat;",
     "lists them all.": "mencantumkan semuanya.",
     "Help link for this page": "Link bantuan untuk halaman ini",
     "All docs pages": "Semua halaman dokumentasi",
@@ -162,69 +153,75 @@
     "Tablet": "Tablet",
     "Mobile": "Ponsel",
     "System": "Sistem",
-    "State today": "Kondisi saat ini",
-    "Which systems this group covers, and where each one stands today": "Sistem yang dicakup grup ini, dan posisi masing-masing saat ini",
-    "Built and in testing. No download yet.": "Sudah dibuat dan sedang diuji. Belum ada unduhan.",
-    "Planned. No date.": "Direncanakan. Belum ada tanggal.",
-    "The Komando apps are built and in testing. They have no download link and no date yet. These pages describe them.": "Aplikasi Komando sudah dibuat dan sedang diuji. Belum ada link unduh dan belum ada tanggal. Halaman-halaman ini menjelaskannya.",
-    "These pages mark each one with a {pill} pill where it would be.": "Halaman-halaman ini menandai masing-masing dengan label {pill} di tempatnya nanti.",
-    "On these pages:": "Di halaman:"
+    "On these pages:": "Di halaman:",
+    "The komando apps put your servers, databases and the rest of your inventory in one window on a computer, and on your phone or tablet, with every change confirmed first. These pages describe them.": "Aplikasi komando menaruh server, database, dan isi inventaris Anda lainnya dalam satu jendela di komputer, dan di ponsel atau tablet Anda, dengan setiap perubahan dikonfirmasi dulu. Halaman-halaman ini menjelaskannya.",
+    "Coming soon": "Segera hadir",
+    "Parts coming soon": "Sebagian segera hadir",
+    "coming soon": "segera hadir",
+    "Parts of this page are coming soon; they are marked.": "Sebagian isi halaman ini segera hadir dan sudah ditandai.",
+    "These parts of komando are coming soon.": "Bagian komando berikut segera hadir.",
+    "Today:": "Saat ini:",
+    "this list only": "hanya di daftar ini",
+    "A {pill} pill marks a part that is coming soon;": "Label {pill} menandai bagian yang segera hadir;",
+    "State": "Kondisi",
+    "The systems this group covers": "Sistem yang dicakup grup ini",
+    "These pages mark each one with a {pill} pill where it will be.": "Halaman-halaman ini menandai masing-masing dengan label {pill} di tempatnya nanti."
   },
   "coming": {
     "app-download": {
       "title": "Link unduh untuk aplikasinya",
       "what": "Situs ini akan menautkan ke Komando untuk Mac dan ke App Store untuk iPhone dan iPad.",
-      "waits": "Tempat aplikasi Mac dipublikasikan, dan halaman App Store-nya."
+      "waits": "Command line: lihat Mulai."
     },
     "ask-each-time": {
       "title": "Tanya setiap kali, untuk server atau koneksi",
       "what": "Pilihan keempat di bawah Log in with pada New Host dan Edit Host, dan pada kata sandi koneksi: tidak ada yang disimpan, dan kata sandi ditanyakan di sebuah tab setiap kali Komando terhubung.",
-      "waits": "Formulir New Host dan Edit Host milik aplikasi. komando sudah punya modenya (`--login ask`). Sampai saat itu formulirnya menawarkan SSH Agent, Saved Key, dan Password, dan kata sandi koneksi disimpan. Formulir VPN sudah punya Ask each time sendiri."
+      "waits": "komando sudah punya modenya (`--login ask`). Formulirnya menawarkan SSH Agent, Saved Key, dan Password, dan kata sandi koneksi disimpan. Formulir VPN sudah punya Ask each time sendiri."
     },
     "edit-login": {
       "title": "Ubah kata sandi koneksi di lembar Edit-nya",
       "what": "Edit… pada database atau cache mendapat kolom kata sandi baru, seperti Edit Host…: kata sandi yang tersimpan tampil sebagai satu baris, dan kolom kosong berarti tetap memakai yang lama.",
-      "waits": "Lembar Edit Connection. Sampai saat itu, ganti nilainya di halaman Vault."
+      "waits": "Ganti nilainya di halaman Vault."
     },
     "group-tools": {
       "title": "Alat grup di Servers",
       "what": "Add Servers to Group… (centang beberapa server), Change Login for Group… (satu login untuk setiap server dalam grup, dengan uji coba dulu), dan Add to group saat Anda mengimpor.",
-      "waits": "Sudah dirancang, belum dibuat. Saat ini Anda mengatur grup server di Groups saat menambah atau mengeditnya."
+      "waits": "Anda mengatur grup server di Groups saat menambah atau mengeditnya."
     },
     "held-screens": {
-      "title": "Layar yang ditahan sampai komando punya perintahnya",
+      "title": "Layar lain di aplikasi",
       "what": "Services, Jobs, tab Keys dan pemeriksaan Info milik cache, pemeriksaan cepat database dan tabel di samping query-nya, pemeriksaan dan halaman pod serta deployment milik cluster, Start, Stop, dan Restart serta pengosongan ruang milik container, Follow milik log, pemasangan update dan reboot server, serta mengubah file server di Files.",
-      "waits": "Aplikasi menahan layar ini di versi ini. Tiap layar masuk setelah komando punya perintah yang dijalankannya."
+      "waits": "Masing-masing bisa dijalankan lewat command line: tiap halaman menunjukkan perintahnya."
     },
     "phone-files": {
       "title": "Files di iPhone dan iPad",
       "what": "Tombol Browse Files pada setiap server dan storage bucket di aplikasi ponsel.",
-      "waits": "komando: unduh ke ponsel dan unggah dari ponsel lewat key terbatas milik ponsel."
+      "waits": "Salin file dengan `komando copy` lewat command line."
     },
     "home-updates": {
       "title": "Update keamanan di Home",
       "what": "Kartu di Home seperti \"3 servers have security updates.\" dengan Review, dan satu kartu untuk server yang perlu reboot.",
-      "waits": "Sudah dirancang, belum dibuat. Saat ini Anda melihat update di tab Updates setiap server."
+      "waits": "Anda melihat update di tab Updates setiap server."
     },
     "db-backups": {
       "title": "Tab Backups milik database",
       "what": "Backup database, Back Up Now, dan Restore, yang selalu bertanya dulu.",
-      "waits": "Belum digambar."
+      "waits": "Backup dan restore lewat command line: lihat Database di dokumentasi CLI."
     },
     "connection-changes": {
       "title": "Mengubah storage, cluster, registry, atau queue",
       "what": "Tombol untuk mengunggah ke bucket, me-restart deployment, atau mengirim pesan ke queue.",
-      "waits": "Belum dirancang. Saat ini: ⌘K, lalu Run a Command…."
+      "waits": "⌘K, lalu Run a Command…."
     },
     "upgrade": {
       "title": "Upgrade",
       "what": "Sinkronisasi antar perangkat, tim, AI bawaan tanpa key milik Anda sendiri, dan persetujuan dari ponsel.",
-      "waits": "Belum dibuat dan tidak dijual. Komando dan komando gratis, dan semua yang ada di perangkat Anda sendiri berfungsi sekarang."
+      "waits": "komando dan aplikasinya gratis, dan semua yang ada di perangkat Anda sendiri berfungsi tanpanya."
     },
     "phone-snippets": {
       "title": "Snippet di iPhone dan iPad",
       "what": "Pilih snippet tersimpan dan jalankan di server dari ponsel. Snippet yang mengubah sesuatu lewat kartu persetujuan agen.",
-      "waits": "Sudah dirancang, belum dibuat."
+      "waits": "Jalankan snippet dengan `komando snippet exec` lewat command line."
     }
   }
 }

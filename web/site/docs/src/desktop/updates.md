@@ -1,4 +1,4 @@
-> The Updates tab only reads today. Installing updates and the Reboot button are not in the app yet. {coming:held-screens}
+> The Updates tab only reads today. Installing updates and the Reboot button are coming soon. {coming:held-screens}
 
 The **Updates** tab shows the updates a server is waiting for, the security ones first. It also tells you when a server needs a reboot to finish an update.
 
@@ -20,11 +20,11 @@ A server only knows about updates in its package list. If the list is old, click
 
 ## Install updates
 
-Installing updates is not in the app yet. Where the buttons would be, the tab shows **Install updates** with "Not in this version of komando." There is no **Allow changes** box on this tab. Install them on the command line (see below).
+Installing updates from the app is coming soon. There is no **Allow changes** box on this tab. Install them on the command line (see below).
 
 ## Reboot when an update needs it
 
-When an update needs a reboot, a card at the top says "web-1 needs a reboot to finish an update." and why, such as "The new Linux kernel starts after a reboot." The **Reboot…** button is not in the app yet: the card says "Not in this version of komando." Reboot the server on the command line.
+When an update needs a reboot, a card at the top says "web-1 needs a reboot to finish an update." and why, such as "The new Linux kernel starts after a reboot." The **Reboot…** button is coming soon. Until then, reboot the server on the command line.
 
 komando never reboots a server on its own.
 
@@ -36,7 +36,7 @@ Security updates will also show on Home. {coming:home-updates}
 
 ## The System row
 
-The **System** row of **About these updates**, and **Right now**, **System** and **Up for** on the server's Overview, are not in the app yet. {coming:held-screens}
+The **System** row of **About these updates**, and **Right now**, **System** and **Up for** on the server's Overview, are coming soon. {coming:held-screens}
 
 ## On the command line
 

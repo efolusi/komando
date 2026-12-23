@@ -37,7 +37,7 @@ Klik kanan sebuah item, atau pilihan, untuk membuka menunya. Menu itu bekerja pa
 - **New Folder…**: di This Mac dan di storage yang punya folder. Bucket tidak punya folder kosong, jadi tidak menawarkannya.
 - **Delete…**: di This Mac item dipindahkan ke Trash, ditanyakan dulu, dan Anda bisa mengembalikannya. Di storage Komando bertanya dulu dengan perintah komando yang persis, menulis "This can't be undone", dan tombolnya **Delete**.
 
-File server tidak bisa di-rename, dipindahkan, dihapus, atau diberi folder baru dari Files: status bar menulis "Changing a server's files: Not in this version of komando." {coming:held-screens}
+Me-rename, memindahkan, dan menghapus file server, serta membuat folder baru di server, dari Files segera hadir. {coming:held-screens}
 
 ## Lainnya
 

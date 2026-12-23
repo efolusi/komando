@@ -31,7 +31,7 @@ Ketik di **Log in with**, pada tab **Password**, di **Set a new password**. Cara
 
 Setiap server dan koneksi punya menu yang sama di empat tempat: ⋯ pada barisnya, klik kanan pada baris, tab-nya, dan ⋯ di halamannya. Menu itu punya lima kelompok, selalu dalam urutan ini:
 
-1. Aksinya sendiri, menurut jenis: **Open Terminal** dan **Files** untuk server, **Query** (dan **Open SQL Shell** untuk database SQL) untuk database, **Files** untuk storage, **Peek Messages** untuk queue, **Images** untuk registry, **Connect** atau **Disconnect** untuk VPN. **Keys** milik cache serta **Workloads** dan **Events** milik cluster dilewati: belum ada di aplikasi. {coming:held-screens}
+1. Aksinya sendiri, menurut jenis: **Open Terminal** dan **Files** untuk server, **Query** (dan **Open SQL Shell** untuk database SQL) untuk database, **Files** untuk storage, **Peek Messages** untuk queue, **Images** untuk registry, **Connect** atau **Disconnect** untuk VPN. **Keys** milik cache serta **Workloads** dan **Events** milik cluster segera hadir. {coming:held-screens}
 2. **Test Connection**.
 3. **Run Snippet** › dan **New Forward…**. Lihat [Snippets](docs:desktop/snippets) dan [Port forwarding](docs:desktop/port-forwarding).
 4. **Copy Name** dan **Copy Address**. Salinan selalu [satu baris bersih](docs:desktop/touch-id-and-safety#copy-gives-one-clean-line).

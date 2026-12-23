@@ -1,4 +1,4 @@
-Komando on a tablet is the phone app on a bigger screen. Today that is Komando for iPad; Android tablets are planned. Everything the phone does works the same: read the pages under Same as on a phone.
+Komando on a tablet is the phone app on a bigger screen. It is for iPad and Android tablets, coming soon. Everything the phone does works the same: read the pages under Same as on a phone.
 
 ## What is different on iPad
 

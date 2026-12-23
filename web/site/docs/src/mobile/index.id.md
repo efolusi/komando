@@ -1,4 +1,4 @@
-Komando di ponsel dipakai saat Anda jauh dari meja: lihat apa yang perlu perhatian, perbaiki dengan Face ID, jalankan pemeriksaan cepat, dan bertanya ke agen. Saat ini itu Komando untuk iPhone, gratis seperti aplikasi Mac. Ponsel Android masih direncanakan.
+Komando di ponsel dipakai saat Anda jauh dari meja: lihat apa yang perlu perhatian, perbaiki dengan Face ID, jalankan pemeriksaan cepat, dan bertanya ke agen. Aplikasinya untuk iPhone dan ponsel Android, gratis seperti aplikasi desktop, segera hadir.
 
 Ponsel punya lima tempat: **Home**, **Targets**, **Activity**, **Agent**, dan **Settings**. Mulai dengan [Pasangkan ponsel](docs:mobile/pair).
 

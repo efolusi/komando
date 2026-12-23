@@ -8,7 +8,7 @@ Setiap server di Komando masuk dengan satu cara: dengan SSH agent Anda, dengan k
 
 **Password.** Ketik kata sandi server. Kata sandi disimpan terenkripsi di brankas komando sebagai `credential:web-1-pass`, dan Anda tidak akan melihatnya lagi. komando memakainya setiap kali terhubung.
 
-**Ask each time** {coming:ask-each-time}: tidak ada yang disimpan, dan Anda mengetik kata sandi setiap kali Komando terhubung. Pilihan ini belum tersedia untuk server.
+**Ask each time** {coming:ask-each-time}: tidak ada yang disimpan, dan Anda mengetik kata sandi setiap kali Komando terhubung. Untuk server, pilihan ini segera hadir.
 
 > Key lebih aman daripada kata sandi: tidak ada yang bisa menebaknya, dan Anda bisa mencabutnya dari server kapan saja. Jika ragu, pakai key.
 

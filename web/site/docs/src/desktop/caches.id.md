@@ -1,10 +1,10 @@
-> Tab Keys dan pemeriksaan Info belum ada di aplikasi. Isi halaman ini belum tampil di layar, kecuali bagian command line di bagian akhir. {coming:held-screens}
+> Tab Keys dan pemeriksaan Info segera hadir. Sampai saat itu, pakai command line di bagian akhir halaman ini. {coming:held-screens}
 
 Cache adalah tempat simpan key dan value yang cepat, seperti Redis atau Valkey. Komando memungkinkan Anda mencari key, membacanya, dan mengubahnya hanya dengan sengaja.
 
 ## Mencari key
 
-1. Buka **Caches** di sidebar, lalu cache-nya, misalnya `sessions`. Cache terbuka di **Overview**-nya, tempat **Quick checks** menulis "Not in this version of komando." dan **About this connection** punya **Test**.
+1. Buka **Caches** di sidebar, lalu cache-nya, misalnya `sessions`. Cache terbuka di **Overview**-nya, tempat **Quick checks** segera hadir dan **About this connection** punya **Test**.
 2. Klik tab **Keys**.
 3. Ketik pola, misalnya `session:*` (`*` cocok dengan apa saja), lalu tekan Return.
 

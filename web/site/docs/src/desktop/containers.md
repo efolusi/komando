@@ -1,4 +1,4 @@
-> The Containers tab only reads today. Restarting, stopping and starting a container are not in the app yet. {coming:held-screens}
+> The Containers tab only reads today. Restarting, stopping and starting a container are coming soon. {coming:held-screens}
 
 A server that runs Docker has a **Containers** tab. It lists the containers, shows each one's state and logs. A server without Docker has no Containers tab.
 
@@ -13,13 +13,13 @@ Chips filter the list: **All**, **Running**, **Stopped**, and **Restarting** wit
 
 ## Restart, stop or start a container
 
-Restart, Stop and Start are not in the app yet: the container's page says "Start, Stop and Restart: Not in this version of komando." Run them on the command line (see below). {coming:held-screens}
+Restart, Stop and Start are coming soon. Until then, run them on the command line (see below). {coming:held-screens}
 
 ## Images and free space
 
 Choose **Images** above the list to see the images stored on the server, their size, and which container uses each one.
 
-The ⋯ above the list holds **Free Up Space…**. It shows what would go (stopped containers, images without a name, build cache) and how much it frees. Nothing is deleted: the sheet says "Freeing it: Not in this version of komando." Volumes and the data in them always stay.
+The ⋯ above the list holds **Free Up Space…**. It shows what would go (stopped containers, images without a name, build cache) and how much it frees. Freeing the space from the sheet is coming soon; nothing is deleted from it today. Volumes and the data in them always stay.
 
 ## If something goes wrong
 
