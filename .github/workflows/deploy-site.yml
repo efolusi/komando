@@ -31,6 +31,21 @@ jobs:
         run: |
           [[ "$GITHUB_REF" == refs/tags/v* ]]
           git merge-base --is-ancestor "$GITHUB_SHA" refs/remotes/origin/main
+      # No tag goes backwards (the kit's release.sh): a tag whose commit is the live release's commit, or an older one in
+      # history, does not deploy. When the live release cannot be read (the site is down, has no release meta, or names
+      # a commit this checkout does not have) this only warns: a broken site must stay fixable by a new tag.
+      - name: Refuse a tag older than the live release
+        run: |
+          live=$(curl -fsS --proto '=https' --max-time 20 https://komando.efolusi.com/ | grep -o 'name="release" content="[0-9a-f]\{40\}"' | grep -o '[0-9a-f]\{40\}' || true)
+          if [ -z "$live" ] || ! git cat-file -e "$live^{commit}" 2>/dev/null; then
+            echo "::warning::the live release could not be read; the tag's age is not checked"
+            exit 0
+          fi
+          # --is-ancestor holds for the live commit itself too
+          if git merge-base --is-ancestor "$GITHUB_SHA" "$live"; then
+            echo "::error::$GITHUB_SHA is the commit of the live release $live or an older one: no tag goes backwards. No deploy"
+            exit 1
+          fi
       # No package cache in the deploy job: a cache written by another job must
       # not feed the production build (zizmor cache-poisoning).
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0

@@ -26,10 +26,13 @@ python3 -I web/deploy/build_dist.py
 The deploy job, in order:
 
 1. Refuses anything but a `v*` tag whose commit is on `main`.
-2. Refuses a commit whose home page names an older komando release than the newest one
+2. Refuses a tag whose commit is the live release's commit or an older one: no tag goes backwards. The live commit is
+   the home page's `<meta name="release">`; when it cannot be read, this only warns, so a broken site stays fixable by
+   a new tag.
+3. Refuses a commit whose home page names an older komando release than the newest one
    (`check_release.py`; a failed GitHub lookup only warns).
-3. Builds `web/dist` and deploys it.
-4. Reads the live site (`check_release.py --live --sha <tag commit>`): it waits up to two minutes until both home pages
+4. Builds `web/dist` and deploys it.
+5. Reads the live site (`check_release.py --live --sha <tag commit>`): it waits up to two minutes until both home pages
    (`/` and `/id/`) carry the tag's commit in `<meta name="release">`, then checks that they name the same release as
    the commit and that it is the newest one. A red last step means the deploy did not reach visitors, or the page lags.
 
