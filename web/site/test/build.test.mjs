@@ -149,7 +149,7 @@ test('no em dash in the Indonesian copy', () => {
   assert.ok(!idHome.includes('—') && !idShell.header.includes('—') && !idShell.footer.includes('—'));
 });
 
-// W18: the product mark is the one on efolusi.com (three chevrons, brand/komando.svg), never the K-caret.
+// The product mark is the one on efolusi.com (three chevrons, brand/komando.svg), never the K-caret.
 const MARK = readFileSync(join(HERE, '..', 'brand', 'komando.svg'), 'utf8');
 const MARK_PATH = MARK.match(/ d="([^"]+)"/)[1];
 
@@ -199,7 +199,7 @@ test('the theme switch has two choices in both languages, and the vendored copy 
   assert.equal(readFileSync(join(HERE, '..', 'assets', 'meridian', 'VERSION.txt'), 'utf8').trim(), '@efolusi/meridian 2.16.0');
 });
 
-// W20: the social card (share.jpg) is drawn from brand/share-card.html, shows the product mark and no version number.
+// The social card (share.jpg) is drawn from brand/share-card.html, shows the product mark and no version number.
 function jpegSize(file) {
   const b = readFileSync(file);
   for (let i = 2; i < b.length;) {
@@ -219,7 +219,7 @@ test('the social card is 1200 by 630 and its source shows the Komando mark and n
   assert.doesNotMatch(card, /1659ff/i, 'the K-caret blue is on the card');
 });
 
-// W26: Meridian 2.1.0 sets one gap between a label and its icon.
+// Meridian 2.1.0 sets one gap between a label and its icon.
 test('the vendored CSS carries the label and icon gap tokens', () => {
   const css = ['tokens/base.css', 'components.css', 'styles.css'].map((f) => {
     try { return readFileSync(join(HERE, '..', 'assets', 'meridian', f), 'utf8'); } catch { return ''; }
@@ -228,7 +228,7 @@ test('the vendored CSS carries the label and icon gap tokens', () => {
   assert.match(css, /--gap-label-icon-sm:\s*var\(--space-1\)/);
 });
 
-// W48: the footer's year is computed; the site under efolusi names the company as its holder (the holder decision of
+// The footer's year is computed; the site under efolusi names the company as its holder (the holder decision of
 // 2026-12-20, no dot after PT), then the command line's licence, as the approved design's line does; efolusi.com's legal
 // links wait for the draft pages.
 test('the footer reads © <year> PT Efolusi Dunia Teknologi and the licence, with the year from the build', () => {

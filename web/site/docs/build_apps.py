@@ -475,9 +475,9 @@ def render(md, page):
     return "\n".join(out), headings
 
 
-# where the site is served (owner, 2026-11-18: a Cloudflare Worker on a subdomain of efolusi.com)
+# where the site is served: a Cloudflare Worker on a subdomain of efolusi.com
 SITE_URL = "https://komando.efolusi.com/"
-# Every page title ends in the product name: "<Page> · <Platform> · Docs · Komando" (rows W45, and the platform split).
+# Every page title ends in the product name: "<Page> · <Platform> · Docs · Komando".
 PRODUCT = "Komando"
 
 

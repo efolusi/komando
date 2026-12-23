@@ -66,7 +66,7 @@ export const shell = {
   },
 };
 
-// The not-found page (rows W43, W68): a title, one sentence, one link home (Meridian 404.html).
+// The not-found page: a title, one sentence, one link home (Meridian 404.html).
 export const notFound = {
   title: 'Page not found',
   sub: 'The link may be old, or the page was renamed. Go back to the home page and look from there.',

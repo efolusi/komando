@@ -152,14 +152,16 @@ var (
 	tagRe2    = regexp.MustCompile(`^v\d+\.\d+\.\d+$`)
 )
 
-// rewords are the command line's English words the site does not show: a product page names no "example". They are
-// rewritten here, also across a line break, until the command line's docs say it themselves.
+// rewords are the command line's English words the site does not show: a product page names no "example", and no
+// row of a private work list (a row ID in brackets). They are rewritten here, also across a line break, until the command
+// line's docs say it themselves.
 var rewords = []struct {
 	re  *regexp.Regexp
 	new string
 }{
 	{regexp.MustCompile(`an\s+example\s+message(\s+)and`), "the message it shows${1}and"},
 	{regexp.MustCompile(`\|\s*Example message\s*\|`), "| Message |"},
+	{regexp.MustCompile(`\s*\(rows?\s+[A-Z]{1,3}\d+(?:(?:,\s*|\s+and\s+)[A-Z]{1,3}\d+)*\)`), ""},
 }
 
 func reword(text string) string {
@@ -171,7 +173,7 @@ func reword(text string) string {
 
 var rangeRe = regexp.MustCompile(`(\d)–(\d)`)
 
-// noDashes keeps the rendered text free of en and em dashes (row W60). A number range such as 4–43 reads "4 to 43"
+// noDashes keeps the rendered text free of en and em dashes. A number range such as 4–43 reads "4 to 43"
 // (to is "sampai" in Indonesian); any other dash is an error that names its line, so the source gets rewritten.
 func noDashes(text, to string) (string, error) {
 	text = rangeRe.ReplaceAllString(text, "$1 "+to+" $2")
@@ -933,10 +935,10 @@ func (r *renderer) href(target string) string {
 
 // ---------------------------------------------------------------- the page frame (as guide/build.py draws it)
 
-// siteURL is where the site is served (owner, 2026-11-18: a Cloudflare Worker on a subdomain of efolusi.com)
+// siteURL is where the site is served: a Cloudflare Worker on a subdomain of efolusi.com
 const siteURL = "https://komando.efolusi.com/"
 
-// productName ends every page title: "<Page> · Docs · Komando" (row W45).
+// productName ends every page title: "<Page> · Docs · Komando".
 const productName = "Komando"
 
 // shellDir holds the page shell partials web/site/build.mjs renders with Meridian, relative to -out; one folder per language

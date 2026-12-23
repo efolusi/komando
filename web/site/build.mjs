@@ -7,7 +7,7 @@
 // _shell/{en,id}/{head,header,footer}.html that docs/build_apps.py and scripts/docsgen read, and copies Meridian's CSS,
 // fonts and plain browser scripts (browser/theme-init.js, theme.js and marketing.js) from the pinned package into
 // assets/meridian/. Every output is committed, so serving the site needs no build step.
-// The look is design round 4, approved by the owner on 2026-12-22, built 1:1: the markup is the design's, class for class,
+// The look is design round 4 as approved, built 1:1: the markup is the design's, class for class,
 // and assets/site.css its CSS on Meridian's tokens.
 
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -252,7 +252,7 @@ export function docsPages(lang) {
 }
 
 /**
- * The docs search (owner, after trying the live site: the browser's own list was "ugly"): a combobox and its list of
+ * The docs search, in the site's look rather than the browser's own list: a combobox and its list of
  * every docs page, drawn in the site's look; site.js filters it as you type, at most eight rows, with the keyboard
  * (arrows, Enter, Escape) and the mouse, an open state before a word is typed and a state for no match. Without the
  * script the list stays hidden and the feature guide below is the way in.
@@ -281,7 +281,7 @@ export function renderDocsHome(c = en, d = docsEn) {
 }
 
 /**
- * The not-found page (rows W43 and W68). It is Meridian's shared 404.html (MD110, guidelines/frameworks.md "A 404
+ * The not-found page. It is Meridian's shared 404.html (guidelines/frameworks.md "A 404
  * page on a static site"), both languages in it as the shared file has them: the mark, the product name in the title and
  * the home links are the things changed. The page's own language comes first (h1), the other second (h2). Cloudflare
  * serves it for any unknown address, at any depth, and takes the nearest 404.html up the path, so /id/... gets
@@ -311,7 +311,7 @@ export function renderNotFound(c = en) {
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/meridian/styles.css">
 <link rel="stylesheet" href="/assets/meridian/not-found.css">
-<!-- built by web/site/build.mjs from content/; edit the source, not this file. Shape: Meridian 404.html (MD110) -->
+<!-- built by web/site/build.mjs from content/; edit the source, not this file. Shape: Meridian 404.html -->
 </head>
 <body>
 <main class="ef-notfound">

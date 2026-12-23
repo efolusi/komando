@@ -1,5 +1,5 @@
 /* The komando site's own layer on Meridian's tokens (assets/meridian/styles.css, copied by build.mjs): the look of design
-   round 4, approved by the owner on 2026-12-22, built 1:1. The parts in order: the tokens the design adds to Meridian's,
+   round 4 as approved, built 1:1. The parts in order: the tokens the design adds to Meridian's,
    the shell every page shares (header, footer, buttons, badges; the docs pages load it too), the base of the marketing
    pages (body class pg), the motion layer, then each page under its own body class (pg-home, pg-pricing, pg-security,
    pg-compare, pg-download, pg-docs).
@@ -38,7 +38,7 @@ svg.i{flex-shrink:0;display:block}
 .btn svg{width:18px;height:18px}
 .btn-m{height:40px;padding:0 16px;border-radius:10px;font-size:var(--text-md)}
 .btn-m svg{width:16px;height:16px}
-/* the primary button is flat: no glow and no shadow in any size or state (owner, after trying the live site) */
+/* the primary button is flat: no glow and no shadow in any size or state */
 .btn-primary{background:var(--accent);color:var(--accent-contrast);box-shadow:none}
 .btn-secondary{background:var(--surface-card);color:var(--text-primary);border-color:var(--border-strong)}
 .btn:not(:disabled):active{transform:scale(var(--press))}
@@ -271,7 +271,7 @@ p.center{text-align:center}
 .ul{text-decoration:underline;text-underline-offset:3px}
 .half{grid-column:span 6}
 
-/* the drawings' lines (owner, after trying the live site: "the lines are not precise"): every line has a kind and each
+/* the drawings' lines, drawn precisely: every line has a kind and each
    kind one width in screen pixels, whatever the drawing's size (non-scaling stroke). Before, every width scaled with its
    drawing, so one page showed edges from 1.4 to 2.45 px and the docs picture 0.8 px. Two sizes of drawing: the hero
    stage on a wide screen (1104 px) keeps the approved weight, every other picture (at most 608 px) the finer set.
@@ -326,7 +326,7 @@ svg.art .k-shackle-in{stroke-width:2}
 
 /* ---------------------------------------------------------------- FAQ (motion spec 10) */
 
-/* light and quick (owner, after trying the live site): the answer's height opens in 180 ms and closes in 150 ms, ease-out,
+/* light and quick: the answer's height opens in 180 ms and closes in 150 ms, ease-out,
    from site.js; its bottom space is inside the answer's text, so the answer goes down to 0 px and nothing jumps
    when the height starts or ends; an open item
    takes a stronger edge, no shadow; the chevron turns in the same 180 ms */
@@ -430,7 +430,7 @@ svg.art .k-shackle-in{stroke-width:2}
    dark theme; the terminal is dark in both themes, so the lines keep the light theme's colour (11:1) */
 .pg-home .term pre .div{color:#d5cfc0}
 
-/* scroll entrances of the parts that held still (owner, after the first build): the pricing and compare tables rise like a
+/* scroll entrances of the parts that held still in the first build: the pricing and compare tables rise like a
    section's main picture (spec 11: 12 px, opacity, 300 ms, once at 20% in view); the logo row and the limits list rise as
    one block while their items follow 60 ms apart (the stage-build step of spec 2), never longer than 300 ms each */
 @media (prefers-reduced-motion:no-preference){
@@ -535,7 +535,7 @@ svg.art .k-shackle-in{stroke-width:2}
 .pg-home .step .sd{width:48px;height:48px;border-radius:14px;border:1px solid var(--border-strong);background:var(--surface-card);color:var(--text-link);display:flex;align-items:center;justify-content:center}
 .pg-home .step.on .sd{background:var(--text-primary);border-color:var(--text-primary);color:var(--ink-tile-icon)}
 .pg-home .step .t-h4{margin:4px 0}
-/* each step is a button (owner, after trying the live site): the title is the button and its box covers the whole step,
+/* each step is a button: the title is the button and its box covers the whole step,
    so a click anywhere on the step, Enter or Space jumps the session to that step and stops the typing */
 .pg-home .step-go{all:unset;cursor:pointer;color:inherit;font:inherit}
 .pg-home .step-go::after{content:"";position:absolute;inset:0;border-radius:18px}
@@ -685,7 +685,7 @@ svg.art .k-shackle-in{stroke-width:2}
 .pg-security .limits li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;font-size:var(--text-lg);line-height:1.5;color:var(--text-secondary);padding-block:12px;border-bottom:1px solid var(--border-default)}
 .pg-security .limits li svg{color:var(--accent-subtle-fg);margin-top:3px}
 /* the first row has a rule on top, as the layers list above has, so the list visibly starts on the line where the
-   "Found a flaw?" card starts (owner, after trying the live site: the card looked lower than the list) */
+   "Found a flaw?" card starts (without it the card looked lower than the list) */
 .pg-security .limits li:first-child{border-top:1px solid var(--border-default)}
 .pg-security .report{grid-column:span 4;display:flex;flex-direction:column;gap:16px;align-self:start}
 /* the disc beside the title, as the compare and download cards have it: the card's first line sits level with the
@@ -760,7 +760,7 @@ svg.art .k-shackle-in{stroke-width:2}
 @media (max-width:760px){
   .pg-docs .topic{min-height:0}
 }
-/* the docs search list (owner, after trying the live site): the site's own list under the field, not the browser's.
+/* the docs search list: the site's own list under the field, not the browser's.
    A card on the surface, rows of icon, page and group; the row the arrows are on is sunken; the words typed are marked.
    It drops 4 px into place in 150 ms (ease-out, from the field's side) and closes at once; reduced motion: no move. */
 .sprite{position:absolute;width:0;height:0;overflow:hidden}

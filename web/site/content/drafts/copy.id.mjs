@@ -1,4 +1,4 @@
-// Indonesian twin of copy.en.mjs (row W28), block for block. Product names, commands, file names and the app's own
+// Indonesian twin of copy.en.mjs, block for block. Product names, commands, file names and the app's own
 // button and menu names stay English (i18n/page-map.md). Terms follow the bahasa-indonesia skill.
 
 export const banner = {
@@ -39,7 +39,7 @@ export const download = {
   },
   open: [
     { todo: ' Apakah build hanya untuk Apple silicon atau juga Intel (kebutuhan sistem).' },
-    { todo: ' Alamat catatan rilis (`releaseNotesUrl`), serta format dan jalur feed di komando.efolusi.com, yang dibuat dan dipastikan baris M38.' },
+    { todo: ' Alamat catatan rilis (`releaseNotesUrl`), serta format dan jalur feed di komando.efolusi.com, yang masih harus dibuat dan dipastikan.' },
   ],
 };
 
@@ -48,7 +48,7 @@ export const privacy = {
   description: 'Draf kebijakan privasi Komando untuk Mac, iPhone, dan iPad.',
   h1: 'Kebijakan privasi',
   blocks: [
-    { todo: ' Tanggal berlaku. Terbitkan halaman ini di URL publik (App Store membutuhkannya) dan periksakan sebelum rilis (baris O19 dan A22).' },
+    { todo: ' Tanggal berlaku. Terbitkan halaman ini di URL publik (App Store membutuhkannya) dan periksakan sebelum rilis.' },
     'Berlaku untuk Komando untuk Mac, iPhone, dan iPad.',
     { h: 'Ringkasnya' },
     'Komando menyimpan data Anda di perangkat Anda. Kami tidak mengumpulkan apa pun: tanpa akun, tanpa analitik, tanpa laporan crash, tanpa pelacakan. Komando gratis dan tanpa masa percobaan, jadi tidak ada pembayaran juga.',
@@ -106,13 +106,13 @@ export const support = {
   description: 'Draf halaman dukungan Komando.',
   h1: 'Dukungan',
   blocks: [
-    { todo: ' Ini kerangka untuk App Review (baris O19 dan A22). Alamat dukungan dan pelacak masalah untuk aplikasi menunggu pemilik.' },
+    { todo: ' Ini kerangka untuk App Review. Alamat dukungan dan pelacak masalah untuk aplikasi belum dipilih.' },
     { h: 'Dapatkan bantuan' },
     { ul: [
       'Baca [dokumentasi](../../../../id/docs/index.html): CLI, Desktop, Tablet, dan Ponsel.',
       'Masalah dan usul untuk baris perintah: [GitHub issues](https://github.com/sgnd/komando/issues).',
     ] },
-    { todo: ' Tempat melaporkan masalah aplikasi: alamat dukungan atau pelacak (O19).' },
+    { todo: ' Tempat melaporkan masalah aplikasi: alamat dukungan atau pelacak.' },
     { h: 'Pertanyaan privasi' },
     'Kirim email ke privacy@efolusi.com. [Kebijakan privasi](privacy.html) menjelaskan apa yang disimpan dan dikirim Komando.',
     { h: 'Laporan keamanan' },
@@ -126,8 +126,8 @@ export const pricing = {
   description: 'Draf teks paket Komando. Tanpa harga.',
   h1: 'Paket',
   blocks: [
-    { todo: ' Teks draf untuk baris U34 dan W27. Tidak ditautkan. Harga dan nama paket belum diputuskan (baris O03), jadi halaman ini tidak menyebut satu pun.' },
-    'Aplikasi Komando untuk Mac, iPhone, dan iPad gratis saat ini. Peningkatan berbayar direncanakan dan belum dibuat. Peningkatan itu akan menambah layanan yang membutuhkan server kami, seperti sinkronisasi antarperangkat. Halaman ini akan memuat harganya setelah pemilik memutuskannya.',
+    { todo: ' Teks draf. Tidak ditautkan. Harga dan nama paket belum diputuskan, jadi halaman ini tidak menyebut satu pun.' },
+    'Aplikasi Komando untuk Mac, iPhone, dan iPad gratis saat ini. Peningkatan berbayar direncanakan dan belum dibuat. Peningkatan itu akan menambah layanan yang membutuhkan server kami, seperti sinkronisasi antarperangkat. Halaman ini akan memuat harganya setelah harga diputuskan.',
     { h: 'Sebelum membeli: baris perintah tidak bisa sinkron' },
     'Sinkronisasi bekerja antaraplikasi Komando. Baris perintah di Linux dan Windows bukan perangkat sinkronisasi, jadi jika Anda hanya memakai baris perintah di sana, paket berbayar tidak memberi Anda apa pun untuk disinkronkan.',
     'Jalur gratis tetap ada. Di satu komputer jalankan `komando export --sealed --to move.kmdseal`, salin berkasnya ke komputer lain, lalu jalankan `komando import komando move.kmdseal` di sana. komando meminta passphrase sepanjang lima belas karakter atau lebih, dan berkas hanya terbuka dengan passphrase itu.',
@@ -145,6 +145,6 @@ export const pricing = {
       'Dukungan lewat GitHub issues dan dokumentasi, serta laporan keamanan lewat SECURITY.md.',
       'Tanpa masa percobaan di aplikasi gratis mana pun, dan tanpa telemetri.',
     ] },
-    { todo: ' Daftar ini diterjemahkan dari plans.md, bagian "What always stays free". Dua catatan dibuang: "(if the owner confirms decision 9)" setelah pertukaran LAN (pastikan sebelum halaman ini tayang) dan penanda "(added by completeness check)"; "(owner decision 2026-11-12)" dibuang dari baris masa percobaan.' },
+    { todo: ' Daftar ini diterjemahkan dari plans.md, bagian "What always stays free". Catatan internalnya dibuang: sebuah syarat setelah pertukaran LAN (pastikan sebelum halaman ini tayang), penanda pemeriksaan kelengkapan, dan tanggal keputusan di baris masa percobaan.' },
   ],
 };

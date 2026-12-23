@@ -65,7 +65,7 @@ export const shell = {
   },
 };
 
-// Halaman tidak ditemukan (baris W43, W68): judul, satu kalimat, satu link ke beranda (404.html Meridian).
+// Halaman tidak ditemukan: judul, satu kalimat, satu link ke beranda (404.html Meridian).
 export const notFound = {
   title: 'Halaman tidak ditemukan',
   sub: 'Tautannya mungkin sudah usang, atau halamannya berganti nama. Kembali ke beranda.',

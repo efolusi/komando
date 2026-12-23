@@ -1,4 +1,4 @@
-// The komando website as a Cloudflare Worker with static assets only (owner, 2026-11-18: web frontends
+// The komando website as a Cloudflare Worker with static assets only (decided 2026-11-18: web frontends
 // deploy as Workers). There is no Worker script: Cloudflare serves web/dist as it is, and reads the
 // _headers file that web/deploy/build_dist.py writes into it (CSP, HSTS and the other safety headers).
 // Deployed by .github/workflows/deploy-site.yml from a v* tag on main.
@@ -11,7 +11,7 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
-  // The custom domain only (owner's yes for the cut-over, 2026-11-19); no workers.dev URL.
+  // The custom domain only (cut over on 2026-11-19); no workers.dev URL.
   "routes": [{ "pattern": "komando.efolusi.com", "custom_domain": true }],
   "workers_dev": false,
   "preview_urls": false
