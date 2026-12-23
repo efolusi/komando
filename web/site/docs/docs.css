@@ -24,7 +24,7 @@
   @supports not selector(::details-content) { .g-side summary { display: list-item; } }
 }
 /* a row's fill reaches 12 px out each side; the scrolling list's padding holds that and the 4 px focus ring */
-.g-side { position: sticky; top: var(--space-6); max-height: calc(100vh - var(--space-12)); overflow-y: auto; overscroll-behavior: contain;
+.g-side { position: sticky; top: var(--space-6); max-height: calc(100vh - var(--space-12)); overflow-y: auto; overscroll-behavior: contain; scroll-padding-block: var(--space-3);
   font-size: var(--text-md); padding: var(--space-1) var(--space-4); margin: calc(-1 * var(--space-1)) calc(-1 * var(--space-4)); }
 .g-side summary { display: none; }
 .g-side ul { display: grid; gap: 2px; margin: 0 0 var(--space-6); padding: 0; list-style: none; }
@@ -32,7 +32,7 @@
   transition: color var(--dur-fast) var(--ease-enter), background-color var(--dur-fast) var(--ease-enter); }
 /* the page you are on: the accent's fill, ink and hairline */
 @media (hover: hover) { .g-side a:hover { color: var(--text-primary); background: var(--surface-sunken); } }
-.g-side a:focus-visible { color: var(--text-primary); }
+.g-side a:focus-visible { position: relative; z-index: 1; color: var(--text-primary); }
 .g-side a:active { color: var(--text-primary); background: var(--state-pressed); }
 .g-side a[aria-current="page"] { color: var(--accent-subtle-fg); background: var(--accent-subtle); box-shadow: inset 0 0 0 1px var(--accent-subtle-border); font-weight: 600; }
 @media (hover: hover) { .g-side a[aria-current="page"]:hover { color: var(--accent-subtle-fg); background: var(--surface-brand-hover); } }
@@ -45,7 +45,7 @@
 @media (min-width: 1280px) {
   .g-article:has(> .g-toc) { display: grid; grid-template-columns: minmax(0, 1fr) 192px; column-gap: var(--space-10); align-items: start; }
   .g-article:has(> .g-toc) > * { grid-column: 1; }
-  .g-article > .g-toc { grid-column: 2; grid-row: 1 / span 30; position: sticky; top: var(--space-6); max-height: calc(100vh - var(--space-12)); overflow-y: auto;
+  .g-article > .g-toc { grid-column: 2; grid-row: 1 / span 30; position: sticky; top: var(--space-6); max-height: calc(100vh - var(--space-12)); overflow-y: auto; scroll-padding-block: var(--space-3);
     margin: 0; padding: var(--space-1) var(--space-3) var(--space-1) var(--space-4); border: 0; border-left: 1px solid var(--border-default); border-radius: 0; background: none; box-shadow: none; }
 }
 .g-article > :not(.g-toc) { max-width: 720px; }
@@ -77,6 +77,7 @@
 @media (min-width: 1280px) {
   .g-toc ul { font-size: var(--text-sm); }
   /* a row reaches 8 px out; the column's padding holds that and the focus ring, as .g-side */
+  .g-toc a:focus-visible { z-index: 1; }
   .g-toc a { position: relative; margin-inline: calc(-1 * var(--space-2)); padding-inline: var(--space-2); border-radius: var(--radius-sm); }
   .g-toc a[aria-current="location"]::before { content: ""; position: absolute; left: calc(var(--space-2) - var(--space-4) - 1px); top: 4px; bottom: 4px; width: 2px; border-radius: 2px; background: var(--text-primary); }
 }

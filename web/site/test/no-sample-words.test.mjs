@@ -47,26 +47,58 @@ const ROADMAP = /\b(planned|in testing|being tested|no date|not yet|early access
 // "Komando apps" in the middle of a sentence: the brand is written komando
 const BRAND = /(?<=[a-z0-9,;:)] )(Komando apps?\b|aplikasi Komando\b)/g;
 // what keeps its words, by page (English path; the Indonesian twin has the same) and the text around the word
+// What keeps its words: the page (English path; its Indonesian twin is the same path under id/), the exact phrase the
+// word stands in, and why. A phrase is matched literally, so a new sentence with the same word on the same page fails.
+const FACT = 'a fact of a command, not the state of the product';
+const UPSTREAM = 'from sgnd/komando docs/features; sgnd/komando#981 rewrites it, then this line goes';
 const KEEP = [
-  // a protocol or safety fact of a command, not the state of the product
-  ['docs/shared/settings/', /still being tested/, 'KOMANDO_EXPERIMENTAL turns on code paths by name; the variable is the switch'],
-  ['docs/cli/vpn/', /experimental|eksperimental/, 'VPN kinds written to a vendor protocol and not tried against that vendor: a safety fact'],
-  ['docs/cli/databases/', /only planned|hanya direncanakan|experimental transactions|transaksi eksperimental/, 'SQL Server plans and ClickHouse transactions: database terms'],
-  ['docs/cli/answers/', /not yet (acknowledged|deleted)|belum (di-ack|dihapus)/, 'a queue field: messages not yet acknowledged or deleted'],
-  ['docs/cli/error-codes/', /has no download for/, 'VERSION_NOT_FOUND: that release has no file for this system'],
-  ['docs/shared/safety/', /link belum dibuat|link does not exist yet/, 'a link whose target does not exist yet'],
-  ['docs/cli/queues/', /not yet deleted|has not passed yet|belum dihapus|belum lewat/, 'a queue field'],
-  // the source of these words is komando's own docs (docs/features in sgnd/komando); they change there
-  ['docs/cli/windows/', /Not yet|Belum/, 'the Windows support table, from sgnd/komando docs/features/windows.md'],
-  ['docs/cli/servers/', /not built yet|belum dibuat/, 'outside password managers, from sgnd/komando docs/features/servers.md'],
-  ['docs/shared/secrets/', /not built yet|belum dibuat/, 'outside password managers, from sgnd/komando docs/features/secrets.md'],
-  ['docs/cli/cloud/', /not available yet|belum tersedia/, 'Google Cloud and Azure sign-in, from sgnd/komando docs/features/cloud.md'],
-  ['docs/shared/security-standards/', /Not yet|Belum|experimental|eksperimental|planned|direncanakan/, 'the standards table, from sgnd/komando docs/features/security-standards.md'],
-  ['docs/shared/install/', /built so far|sudah dibuat|Komando apps?|aplikasi Komando/, 'contract 3 and the apps, from sgnd/komando docs/features/install.md'],
-  ['docs/shared/safety/', /Komando app|aplikasi Komando|when it is released|not released yet|belum dirilis|sudah dirilis/, 'the apps, from sgnd/komando docs/features/safety.md'],
-  ['docs/shared/secrets/', /Komando app|aplikasi Komando|not released yet|belum dirilis/, 'the Mac app, from sgnd/komando docs/features/secrets.md'],
-  ['docs/cli/windows/', /belum tersedia/, 'the Windows support table, from sgnd/komando docs/features/windows.md'],
+  ['docs/shared/settings/', 'turn on features still being tested', FACT],
+  ['docs/shared/settings/', 'turn on VPN kinds still being tested', FACT],
+  ['docs/cli/vpn/', 'else inside komando (experimental', FACT],
+  ['docs/cli/vpn/', 'jika tidak di dalam komando (eksperimental', FACT],
+  ['docs/cli/vpn/', 'fortinet , f5 and pulse are experimental', FACT],
+  ['docs/cli/vpn/', 'fortinet , f5 , dan pulse eksperimental', FACT],
+  ['docs/cli/databases/', 'unrun or only planned', FACT],
+  ['docs/cli/databases/', 'tidak akan dijalankan atau hanya direncanakan', FACT],
+  ['docs/cli/databases/', 'ClickHouse sessions and its experimental transactions', FACT],
+  ['docs/cli/answers/', 'received by a consumer, not yet deleted', FACT],
+  ['docs/cli/answers/', 'given to a consumer, not yet acknowledged', FACT],
+  ['docs/cli/answers/', 'received and not yet deleted', FACT],
+  ['docs/cli/queues/', 'were received and not yet deleted', FACT],
+  ['docs/cli/error-codes/', 'has no download for', FACT],
+  ['docs/shared/safety/', 'tujuan link belum dibuat', FACT],
+  ['docs/cli/windows/', 'Perintah yang belum tersedia berhenti dengan NOT_SUPPORTED', FACT],
+  ['docs/cli/windows/', 'What works on Windows Works Not yet', UPSTREAM],
+  ['docs/cli/servers/', 'That is not built yet', UPSTREAM],
+  ['docs/cli/servers/', 'Itu belum dibuat', UPSTREAM],
+  ['docs/shared/secrets/', 'that is not built yet', UPSTREAM],
+  ['docs/shared/secrets/', 'itu belum dibuat', UPSTREAM],
+  ['docs/shared/secrets/', 'such as the Komando Mac app (not released yet)', UPSTREAM],
+  ['docs/shared/secrets/', 'seperti aplikasi Komando untuk Mac', UPSTREAM],
+  ['docs/cli/cloud/', 'sign-in are not available yet', UPSTREAM],
+  ['docs/cli/cloud/', 'Google Cloud dan Azure belum tersedia', UPSTREAM],
+  ['docs/shared/security-standards/', 'Not yet: OpenSSH 10.4 s hybrid signature is experimental', UPSTREAM],
+  ['docs/shared/security-standards/', 'Not yet: an ML-DSA signature next to Ed25519 is planned', UPSTREAM],
+  ['docs/shared/security-standards/', 'OpenSSH 10.4 masih eksperimental', UPSTREAM],
+  ['docs/shared/security-standards/', 'di samping Ed25519 sudah direncanakan', UPSTREAM],
+  ['docs/shared/install/', 'The Komando apps: the Mac and iPhone apps built so far', UPSTREAM],
+  ['docs/shared/install/', 'On a computer that a Komando app uses', UPSTREAM],
+  ['docs/shared/install/', 'The Komando app does the same', UPSTREAM],
+  ['docs/shared/install/', 'Di komputer yang dipakai aplikasi Komando', UPSTREAM],
+  ['docs/shared/safety/', 'from the Komando Mac app (not released yet)', UPSTREAM],
+  ['docs/shared/safety/', 'or the Komando app on your phone when it is released', UPSTREAM],
+  ['docs/shared/safety/', 'dari aplikasi Komando untuk Mac (belum dirilis)', UPSTREAM],
+  ['docs/shared/safety/', 'atau aplikasi Komando di ponsel Anda bila sudah dirilis', UPSTREAM],
 ];
+// a hit is kept when its page has a phrase that holds the word and stands in the text around it
+const kept = (rel, word, around) => KEEP.some(([page, phrase]) => rel.startsWith(page) && phrase.includes(word) && around.includes(phrase));
+
+test('a kept phrase lets only itself through: a new roadmap sentence on the same page still fails', () => {
+  assert.equal(kept('docs/cli/windows/', 'Not yet', 'What works on Windows Works Not yet test , exec'), true);
+  assert.equal(kept('docs/cli/windows/', 'Belum', 'Belum: logs over WinRM'), false);
+  assert.equal(kept('docs/shared/safety/', 'Komando app', 'The Komando app is in testing.'), false);
+  assert.equal(kept('docs/cli/vpn/', 'planned', 'else inside komando (experimental) and planned'), false);
+});
 
 test('no page, the docs included, calls a part of komando planned, in testing, undated or unfinished', () => {
   const pages = walk(SITE, [], new Set(['node_modules', 'assets', 'content', '_shell', 'test', 'i18n', 'glyphs', 'brand', 'src']));
@@ -77,8 +109,8 @@ test('no page, the docs included, calls a part of komando planned, in testing, u
     const words = `${text(readFileSync(path, 'utf8'))}`.replace(/\s+/g, ' ');
     for (const re of [ROADMAP, BRAND]) {
       for (const m of words.matchAll(re)) {
-        const around = words.slice(Math.max(0, m.index - 60), m.index + m[0].length + 60);
-        if (KEEP.some(([page, ctx]) => rel.startsWith(page) && ctx.test(around))) continue;
+        const around = words.slice(Math.max(0, m.index - 80), m.index + m[0].length + 80);
+        if (kept(rel, m[0], around)) continue;
         found.push(`${relative(SITE, path)}: "${m[0]}" in "…${around}…"`);
       }
     }

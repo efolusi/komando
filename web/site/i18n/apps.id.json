@@ -154,7 +154,7 @@
     "Mobile": "Ponsel",
     "System": "Sistem",
     "On these pages:": "Di halaman:",
-    "The komando apps put your servers, databases and the rest of your inventory in one window on a computer, and in your pocket on a phone or tablet, with every change confirmed first. These pages describe them.": "Aplikasi komando menaruh server, database, dan isi inventaris Anda lainnya dalam satu jendela di komputer, dan di saku Anda di ponsel atau tablet, dengan setiap perubahan dikonfirmasi dulu. Halaman-halaman ini menjelaskannya.",
+    "The komando apps put your servers, databases and the rest of your inventory in one window on a computer, and on your phone or tablet, with every change confirmed first. These pages describe them.": "Aplikasi komando menaruh server, database, dan isi inventaris Anda lainnya dalam satu jendela di komputer, dan di ponsel atau tablet Anda, dengan setiap perubahan dikonfirmasi dulu. Halaman-halaman ini menjelaskannya.",
     "Coming soon": "Segera hadir",
     "Parts coming soon": "Sebagian segera hadir",
     "coming soon": "segera hadir",
@@ -171,7 +171,7 @@
     "app-download": {
       "title": "Link unduh untuk aplikasinya",
       "what": "Situs ini akan menautkan ke Komando untuk Mac dan ke App Store untuk iPhone dan iPad.",
-      "waits": "Command line sudah bisa dipakai sekarang: lihat Mulai."
+      "waits": "Command line: lihat Mulai."
     },
     "ask-each-time": {
       "title": "Tanya setiap kali, untuk server atau koneksi",

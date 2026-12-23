@@ -130,7 +130,7 @@ COMING = {
     "app-download": (
         "A download link for the apps",
         "This site will link to Komando for Mac and to the App Store for iPhone and iPad.",
-        "The command line works today: see Getting started.",
+        "The command line: see Getting started.",
         ("desktop", "mobile")),
     "ask-each-time": (
         "Ask each time, for a server or connection",
@@ -594,7 +594,7 @@ def pill(lang):
 
 def app_status(path, lang):
     return (f'<p class="g-status">{pill(lang)} '
-            f'{lang.ui("The komando apps put your servers, databases and the rest of your inventory in one window on a computer, and in your pocket on a phone or tablet, with every change confirmed first. These pages describe them.")} '
+            f'{lang.ui("The komando apps put your servers, databases and the rest of your inventory in one window on a computer, and on your phone or tablet, with every change confirmed first. These pages describe them.")} '
             f'{lang.ui("The command line works today: see")} '
             f'<a href="{rel(path, "docs/cli/getting-started/")}">{lang.ui("Getting started")}</a>.</p>')
 
