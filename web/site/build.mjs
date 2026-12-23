@@ -200,8 +200,7 @@ function docsBody(c, d, root) {
     <p class="t-label">${esc(d.hero.label)}</p>
     <h1 class="t-display">${esc(d.hero.title)}</h1>
     <p class="t-lead">${esc(d.hero.lede)}</p>
-    <form class="search" role="search" data-search data-no-match="${esc(d.hero.noMatch)}"><span class="nowrap s-ic">${icon('search', 20)}</span><input type="search" list="docs-pages" autocomplete="off" placeholder="${esc(d.hero.search)}" aria-label="${esc(d.hero.searchLabel)}"><kbd>/</kbd></form>
-    <datalist id="docs-pages">${docsPages(c.meta.lang).map(([t, u]) => `<option value="${esc(t)}" data-href="${root}${u}"></option>`).join('')}</datalist>
+    ${docsSearch(c, d, root)}
   </div><div class="ph-art illo flow">${art('hero')}</div></div>
   </div>
 </section>
@@ -224,8 +223,14 @@ function docsBody(c, d, root) {
 </section>`;
 }
 
-/** Every docs page of a language, as [its title without the trailing names, its address from the site's root]. */
-function docsPages(lang) {
+// the icon of each docs group in the search list
+const GROUP_ICON = { cli: 'terminal', shared: 'layers', desktop: 'monitor', tablet: 'tablet', mobile: 'smartphone' };
+
+/**
+ * Every docs page of a language, as { title, group (its platform's name), groupKey, description, url from the site's
+ * root }. The title of a docs page is "<Page> · <Platform> · Docs · Komando".
+ */
+export function docsPages(lang) {
   const base = join(HERE, BASE[lang], 'docs');
   const out = [];
   for (const group of ['cli', 'shared', 'desktop', 'tablet', 'mobile']) {
@@ -233,11 +238,42 @@ function docsPages(lang) {
     if (!existsSync(dir)) continue;
     const pages = [['', join(dir, 'index.html')], ...readdirSync(dir).sort().filter((n) => existsSync(join(dir, n, 'index.html'))).map((n) => [`${n}/`, join(dir, n, 'index.html')])];
     for (const [slug, file] of pages.filter(([, f]) => existsSync(f))) {
-      const t = /<title>([^<]+)<\/title>/.exec(readFileSync(file, 'utf8'))[1].split(' · ');
-      out.push([t.slice(0, -2).join(' · '), `${BASE[lang]}docs/${group}/${slug}`]);
+      const html = readFileSync(file, 'utf8');
+      const t = /<title>([^<]+)<\/title>/.exec(html)[1].split(' · ');
+      // the description as text: its entities read back, so esc() writes them once
+      const description = (/<meta name="description" content="([^"]*)">/.exec(html)?.[1] ?? '')
+        .replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+      // a platform's landing is titled "<Platform> · Docs · Komando"
+      const [title, platform] = t.length > 3 ? [t.slice(0, -3).join(' · '), t.at(-3)] : [t[0], t[0]];
+      out.push({ title, group: platform, groupKey: group, description, url: `${BASE[lang]}docs/${group}/${slug}` });
     }
   }
   return out;
+}
+
+/**
+ * The docs search (owner, after trying the live site: the browser's own list was "ugly"): a combobox and its list of
+ * every docs page, drawn in the site's look; site.js filters it as you type, at most eight rows, with the keyboard
+ * (arrows, Enter, Escape) and the mouse, an open state before a word is typed and a state for no match. Without the
+ * script the list stays hidden and the feature guide below is the way in.
+ */
+function docsSearch(c, d, root) {
+  const pages = docsPages(c.meta.lang);
+  const h = d.hero;
+  // one drawing per group, used by every row (65 inline icons would weigh 20 KB)
+  const sprite = `<svg class="sprite" aria-hidden="true" focusable="false">${Object.entries(GROUP_ICON).map(([g, name]) => icon(name, 18).replace(/^<svg[^>]*>/, `<symbol id="gi-${g}" viewBox="0 0 24 24">`).replace(/<\/svg>$/, '</symbol>')).join('')}</svg>`;
+  const use = (g) => `<svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#gi-${g}"/></svg>`;
+  const options = pages.map((p, n) => `<li role="option" id="dp-${n}" aria-selected="false" data-href="${root}${p.url}" hidden><span class="o-ic">${use(p.groupKey)}</span><span class="o-tx"><span class="o-t">${esc(p.title)}</span><span class="o-d">${esc(p.description)}</span></span><span class="o-g">${esc(p.group)}</span></li>`).join('');
+  return `<div class="search-wrap">
+    <form class="search" role="search" data-search data-found="${esc(h.found)}" data-found1="${esc(h.found1)}"><span class="nowrap s-ic">${icon('search', 20)}</span><input type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="docs-results" autocomplete="off" spellcheck="false" placeholder="${esc(h.search)}" aria-label="${esc(h.searchLabel)}"><kbd>/</kbd></form>
+    <div class="search-pop" hidden>${sprite}
+      <ul role="listbox" id="docs-results" aria-label="${esc(h.results)}">${options}</ul>
+      <p class="search-msg" data-search-hint>${icon('book-open', 18)}<span>${esc(h.hint.replace('{n}', pages.length))}</span></p>
+      <p class="search-msg" data-search-none hidden>${icon('search', 18)}<span data-template="${esc(h.noMatch)}"></span></p>
+      <a class="search-guide" href="#guides" data-search-none hidden>${esc(h.guide)} ${icon('arrow-right', 16)}</a>
+    </div>
+    <p class="sr-only" role="status" data-search-status></p>
+  </div>`;
 }
 
 export function renderDocsHome(c = en, d = docsEn) {

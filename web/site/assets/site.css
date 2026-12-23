@@ -80,7 +80,7 @@ svg.i{flex-shrink:0;display:block}
 .mnav-actions{display:flex;flex-direction:column;gap:12px;margin-top:24px}
 .mnav-actions .btn{width:100%}
 .site-header .mnav .wrap{height:auto;display:block}
-@media (min-width:761px){.mnav{display:none}}
+@media (min-width:901px){.mnav{display:none}}
 /* the menu panel opens with a short drop, 250 ms ease-enter; it closes at once (better-motion: a menu opened often) */
 @media (prefers-reduced-motion:no-preference){.mnav:not([hidden]){animation:mnav-in 250ms var(--ease-enter)}@keyframes mnav-in{from{opacity:0;transform:translateY(-8px)}}}
 
@@ -106,10 +106,14 @@ svg.i{flex-shrink:0;display:block}
   .foot-col a:hover,.foot-lang:hover{color:var(--text-primary);text-decoration:underline;text-underline-offset:4px}
   .foot-theme:hover{border-color:var(--text-muted)}
 }
-@media (max-width:760px){
-  .site-header .wrap{height:64px}
+/* the page links fold into the menu at 900 px and below: the Indonesian links and buttons need about 835 px, so at
+   820 the bar ran 47 px past the screen */
+@media (max-width:900px){
   .nav,.head-actions .hide-s{display:none}
   .menu-btn{display:flex}
+}
+@media (max-width:760px){
+  .site-header .wrap{height:64px}
   .btn-m{height:44px}
   .logo{min-height:44px}
   .foot-brand{grid-column:1/-1}
@@ -717,9 +721,14 @@ svg.art .k-shackle-in{stroke-width:2}
 }
 
 /* ---------------------------------------------------------------- docs */
-.pg-docs .search{display:flex;align-items:center;gap:12px;margin-top:32px;max-width:648px;height:56px;padding:0 8px 0 20px;border-radius:14px;background:var(--surface-card);border:1px solid var(--border-strong);box-shadow:var(--shadow-sm)}
+/* the copy column, with the search list, is a layer above the drawing: on a phone the list opens over the drawing below */
+.pg-docs .ph-copy{position:relative;z-index:2}
+.pg-docs .search-wrap{position:relative;margin-top:32px;max-width:648px}
+.pg-docs .search{display:flex;align-items:center;gap:12px;height:56px;padding:0 8px 0 20px;border-radius:14px;background:var(--surface-card);border:1px solid var(--border-strong);box-shadow:var(--shadow-sm)}
 .pg-docs .search svg{color:var(--text-muted)}
 .pg-docs .search input{flex:1;min-width:0;border:0;background:none;font:var(--text-lg)/1.5 var(--font-sans);color:var(--text-primary);outline:none}
+/* no browser clear button (a blue cross): Escape clears the field */
+.pg-docs .search input::-webkit-search-cancel-button,.pg-docs .search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
 .pg-docs .search kbd{font:600 12px/1 var(--font-mono);color:var(--text-muted);border:1px solid var(--border-default);border-radius:6px;padding:6px 8px}
 .pg-docs .start{grid-column:span 7}
 .pg-docs .start ol{list-style:none;display:grid;gap:16px;margin-top:24px}
@@ -732,4 +741,30 @@ svg.art .k-shackle-in{stroke-width:2}
 .pg-docs .topic .go{margin-top:auto;display:flex;align-items:center;gap:6px;font:600 var(--text-md)/1 var(--font-sans);color:var(--text-link)}
 @media (max-width:760px){
   .pg-docs .topic{min-height:0}
+}
+/* the docs search list (owner, after trying the live site): the site's own list under the field, not the browser's.
+   A card on the surface, rows of icon, page and group; the row the arrows are on is sunken; the words typed are marked.
+   It drops 4 px into place in 150 ms (ease-out, from the field's side) and closes at once; reduced motion: no move. */
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.search-pop{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:10;padding:8px;border-radius:var(--radius-md);background:var(--surface-card);border:1px solid var(--border-default);box-shadow:var(--shadow-lg);max-height:min(456px,60vh);overflow-y:auto;overscroll-behavior:contain}
+@media (prefers-reduced-motion:no-preference){.search-pop:not([hidden]){animation:pop-in 150ms var(--ease-enter);transform-origin:top center}@keyframes pop-in{from{opacity:0;transform:translateY(-4px)}}}
+.search-pop [role="listbox"]{list-style:none;display:grid;gap:2px}
+.search-pop [role="option"]{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:56px;padding:8px 12px 8px 8px;border-radius:var(--radius-sm);cursor:pointer}
+.search-pop [role="option"][hidden]{display:none}
+.search-pop [role="option"][aria-selected="true"]{background:var(--surface-sunken)}
+.search-pop .o-ic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--accent-subtle);color:var(--accent-subtle-fg)}
+.search-pop .o-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.search-pop .o-t{font:600 var(--text-md)/1.35 var(--font-sans);color:var(--text-primary)}
+.search-pop .o-d{font-size:var(--text-sm);line-height:1.4;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.search-pop .o-g{font:600 12px/1 var(--font-sans);color:var(--text-muted);white-space:nowrap}
+.search-pop mark{background:var(--accent-subtle);color:inherit;border-radius:4px;padding:0 1px}
+.search-msg{display:flex;align-items:flex-start;gap:12px;padding:12px;font-size:var(--text-md);line-height:1.5;color:var(--text-secondary)}
+.search-msg svg{flex-shrink:0;margin-top:2px;color:var(--text-muted)}
+.search-msg[hidden],.search-guide[hidden]{display:none}
+.search-guide{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:0 12px 4px;font:600 var(--text-md)/1 var(--font-sans);color:var(--text-link)}
+@media (hover:hover){.search-guide:hover{text-decoration:underline;text-underline-offset:4px}}
+@media (max-width:760px){
+  .search-pop{max-height:50vh}
+  .search-pop [role="option"]{grid-template-columns:36px minmax(0,1fr)}
+  .search-pop .o-g{grid-column:2}
 }

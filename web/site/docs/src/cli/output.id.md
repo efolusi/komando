@@ -113,7 +113,7 @@ Perintah add tiap provider (`database postgres add`, `cache redis add`, `queue k
 
 ## Pemecahan masalah
 
-Tabel di bawah berisi kesalahan yang paling sering ditemui. Setiap kode yang diberikan komando, dengan exit code-nya, contoh pesan, dan langkah berikutnya yang lazim, ada di [Kode kesalahan](error-codes.md), dan di `komando schema` pada `error_codes`:
+Tabel di bawah berisi kesalahan yang paling sering ditemui. Setiap kode yang diberikan komando, dengan exit code-nya, pesan yang ditampilkannya, dan langkah berikutnya yang lazim, ada di [Kode kesalahan](error-codes.md), dan di `komando schema` pada `error_codes`:
 
 ```bash
 komando schema -o json | python3 -c 'import json,sys; [print(c["code"], c["exit"], c.get("example","")) for c in json.load(sys.stdin)["data"]["error_codes"]]'
