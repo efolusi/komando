@@ -46,13 +46,13 @@ From the repository root. `KOMANDO` is your checkout of sgnd/komando at the rele
 
 ```bash
 python3 -I web/site/docs/build_apps.py
-go run scripts/docsgen/main.go -src KOMANDO/docs/features -out web/site/docs
+go run scripts/docsgen/main.go -src KOMANDO/docs/features -tag vX.Y.Z -out web/site/docs
 ```
 
 `docsgen` builds the CLI and shared pages and checks every internal link and anchor of the whole docs tree (a link that
 starts with `/` counts as broken, because the domain is not decided). `-check` only checks. `build_apps.py --check` checks
 the three app groups. Edit `src/**/*.md` or the feature pages in sgnd/komando, never the built `index.html` files. Build
-again after each komando release, so the docs match it.
+again after each komando release, so the docs match it. `-tag` names that release: every built page carries it (`<meta name="docs-source" content="sgnd/komando vX.Y.Z">`), and `test/docs-source.test.mjs` fails while it differs from the release the home page names (`content/home.en.mjs`), so the docs cannot fall behind unseen. Words of the command line's docs the site does not show (an "example" message) are reworded by `rewords` in docsgen until the command line's docs change them.
 
 A source with an en or em dash stops the build with its line number, except a number range (`4–43`), which `docsgen`
 writes `4 to 43` (`4 sampai 43` in Indonesian).

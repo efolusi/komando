@@ -7,10 +7,10 @@ komando adalah satu file program. Halaman ini menunjukkan cara menginstalnya di 
 Buka terminal (di macOS, aplikasi **Terminal**) dan tempel:
 
 ```bash
-curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/sgnd/komando/v0.32.0/install.sh | KOMANDO_VERSION=v0.32.0 sh
+curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/sgnd/komando/v0.33.1/install.sh | KOMANDO_VERSION=v0.33.1 sh
 ```
 
-Baris itu menjalankan installer rilis v0.32.0 dan menginstal persis rilis itu.
+Baris itu menjalankan installer rilis v0.33.1 dan menginstal persis rilis itu.
 
 Lalu periksa bahwa komando berjalan:
 
@@ -23,9 +23,9 @@ Muncul `command not found`? Installer menaruh komando di folder yang belum dicar
 Ingin membaca script-nya dulu? Unduh, baca, lalu jalankan:
 
 ```bash
-curl --proto '=https' --tlsv1.2 -fsSLO https://raw.githubusercontent.com/sgnd/komando/v0.32.0/install.sh
+curl --proto '=https' --tlsv1.2 -fsSLO https://raw.githubusercontent.com/sgnd/komando/v0.33.1/install.sh
 less install.sh
-KOMANDO_VERSION=v0.32.0 sh install.sh
+KOMANDO_VERSION=v0.33.1 sh install.sh
 ```
 
 Baris `install.sh` di `checksums.txt` sebuah rilis adalah hash salinan script milik rilis itu sendiri, yang ada di tag-nya (`.../komando/vX.Y.Z/install.sh`). Salinan di `main` terus berubah, jadi pin dengan hash itu mengambil salinan tag, tidak pernah salinan `main`.
@@ -73,7 +73,7 @@ komando update             # instal rilis terbaru
 `komando` yang diketik sendiri di terminal menyebutkannya di bawah baris pertamanya, beserta perintah yang perlu dijalankan; saat komando sudah terbaru, tidak ada yang disebutkan:
 
 ```text
-A newer version is out: v0.32.0 (this is v0.26.0). Update with: komando update
+A newer version is out: v0.33.1 (this is v0.26.0). Update with: komando update
 ```
 
 - Untuk mengetahuinya, komando bertanya ke GitHub paling banyak sekali sehari tentang tag rilis terbaru: permintaan yang juga dibuat `komando update`, ke `https://github.com/sgnd/komando/releases/latest`. Yang dikirim hanya permintaan itu dan versi komando (`User-Agent: komando/VERSION`). Permintaan itu lewat `HTTPS_PROXY` Anda bila ada, seperti `komando update`.
@@ -86,23 +86,31 @@ Setelah update, jalankan `komando agent skill install` lagi (tanpa `sudo`), agar
 
 - komando ada di folder yang hanya bisa diubah root, seperti `/usr/local/bin`? Jalankan `sudo komando update`. Sebagai root, komando tidak menulis apa pun di `~/.komando`.
 - Di Windows, `komando.exe` yang sedang berjalan diganti namanya (Windows tidak mengizinkan program yang berjalan ditimpa) dan yang baru mengambil namanya.
-- `komando update v0.32.0` menginstal versi itu (hanya rilis setelah 0.13.0 yang bertanda tangan; lihat di bawah untuk yang lebih lama). Kembali ke versi yang lebih lama bertanya dulu kepada Anda, karena komando yang lebih lama mungkin tidak punya pemeriksaan keamanan yang dimiliki yang lebih baru. Agen AI butuh `--yes` dan "Allow once" dari Anda.
+- `komando update v0.33.1` menginstal versi itu (hanya rilis setelah 0.13.0 yang bertanda tangan; lihat di bawah untuk yang lebih lama). Kembali ke versi yang lebih lama bertanya dulu kepada Anda, karena komando yang lebih lama mungkin tidak punya pemeriksaan keamanan yang dimiliki yang lebih baru. Agen AI butuh `--yes` dan "Allow once" dari Anda.
 - `update` hanya menerima versi komando. `komando update web1` adalah kesalahan yang menunjuk ke `komando host ssh exec web1 --sudo -- COMMAND`, yang menjalankan package manager di server itu.
 - Tanpa versi, `update` tidak pernah mundur, bahkan saat rilis terbaru lebih lama daripada komando yang dijalankan.
-- komando hasil build sendiri dari commit di antara rilis tidak diganti (`SOURCE_BUILD`): build ulang saja. Yang dibuild pada tag rilis (`go install ...@v0.32.0`) dihitung sebagai rilis itu.
+- komando hasil build sendiri dari commit di antara rilis tidak diganti (`SOURCE_BUILD`): build ulang saja. Yang dibuild pada tag rilis (`go install ...@v0.33.1`) dihitung sebagai rilis itu.
 - Dijalankan sebagai Anda, update ditulis ke audit log seperti perubahan lainnya.
 - `update` hanya menginstal rilis yang ditandatangani dengan key proyek komando, yang tertanam di komando. Workflow rilis menandatangani `checksums.txt` (sebagai `checksums.txt.sig`), jadi orang yang mengganti file sebuah rilis tidak bisa membuat `update` menginstalnya. Rilis tanpa tanda tangan berhenti dengan `RELEASE_SIGNATURE_NOT_FOUND`, tanda tangan yang salah dengan `RELEASE_SIGNATURE_INVALID`; tidak ada yang diubah. Jangan mengakali keduanya untuk rilis baru: laporkan ([SECURITY.md](../../SECURITY.md)). Rilis sampai 0.13.0 tidak bertanda tangan, jadi `komando update v0.13.0` juga berhenti; untuk kembali ke salah satunya, pakai baris instal dengan `KOMANDO_VERSION=v0.13.0`.
-- Tanda tangan mencakup versinya juga. Mulai 0.15.0, baris pertama `checksums.txt` menyebut rilis dan hari pembuatannya (`komando-release v0.32.0 2026-12-09`). `update` dan baris instal hanya menginstal rilis sebagai versi yang disebut baris itu, sehingga file bertanda tangan milik rilis lama tidak bisa lolos sebagai rilis yang lebih baru (`RELEASE_SIGNATURE_INVALID`). 0.14.0 dan 0.14.1 ditandatangani sebelum adanya baris itu: keduanya hanya terinstal bila diminta dengan versi. Pemeriksaan manual dengan `sha256sum -c checksums.txt` (atau `shasum -a 256 -c checksums.txt`) memberi peringatan tentang satu baris ini, lalu menyebut `install.sh` hilang dan gagal: barisnya adalah hash salinan script milik rilis itu sendiri (lihat di atas), yang bukan salah satu file rilis. Unduh salinan itu dulu ke samping arsipnya, maka ikut lolos; atau periksa hanya file yang Anda punya dengan `sha256sum -c --ignore-missing checksums.txt`. Arsipnya tetap lolos dengan cara mana pun.
+- Tanda tangan mencakup versinya juga. Mulai 0.15.0, baris pertama `checksums.txt` menyebut rilis dan hari pembuatannya (`komando-release v0.33.1 2026-12-22`). `update` dan baris instal hanya menginstal rilis sebagai versi yang disebut baris itu, sehingga file bertanda tangan milik rilis lama tidak bisa lolos sebagai rilis yang lebih baru (`RELEASE_SIGNATURE_INVALID`). 0.14.0 dan 0.14.1 ditandatangani sebelum adanya baris itu: keduanya hanya terinstal bila diminta dengan versi. Pemeriksaan manual dengan `sha256sum -c checksums.txt` (atau `shasum -a 256 -c checksums.txt`) memberi peringatan tentang satu baris ini, lalu menyebut `install.sh` hilang dan gagal: barisnya adalah hash salinan script milik rilis itu sendiri (lihat di atas), yang bukan salah satu file rilis. Unduh salinan itu dulu ke samping arsipnya, maka ikut lolos; atau periksa hanya file yang Anda punya dengan `sha256sum -c --ignore-missing checksums.txt`. Arsipnya tetap lolos dengan cara mana pun.
 - Batasan yang diketahui: orang yang mengendalikan unduhan bisa menyajikan rilis asli yang lebih lama sebagai yang terbaru. `update` lalu menyatakan komando sudah terbaru (komando tidak pernah mundur sendiri), dan baris instal menginstal rilis itu dan mencetak versi serta tanggalnya. Cocokkan keduanya dengan [halaman rilis](https://github.com/sgnd/komando/releases).
 - Untuk memeriksa juga provenance build bertanda tangan dari sebuah unduhan, pakai `gh attestation verify` (lihat [Cara instal lainnya](#other-ways-to-install)).
 - `update` memakai `HTTPS_PROXY`. `sudo` membuang variabel itu; pertahankan dengan `sudo --preserve-env=HTTPS_PROXY komando update`.
 - `--timeout` (default 10 menit) membatasi seluruh update. Saat GitHub menjawab dengan kesalahan, komando mencoba dua kali lagi.
 
-Diinstal dengan `sudo` dan baris instal? Update dengan cara yang sama, dengan baris instal rilis yang Anda inginkan: `curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/sgnd/komando/v0.32.0/install.sh | sudo KOMANDO_VERSION=v0.32.0 sh`. Tanpa `sudo`, installer tidak bisa menulis di sana, menaruh versi baru di `~/.local/bin`, dan terminal mungkin tetap menjalankan yang lama. `komando version` menunjukkan mana yang berjalan.
+Diinstal dengan `sudo` dan baris instal? Update dengan cara yang sama, dengan baris instal rilis yang Anda inginkan: `curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/sgnd/komando/v0.33.1/install.sh | sudo KOMANDO_VERSION=v0.33.1 sh`. Tanpa `sudo`, installer tidak bisa menulis di sana, menaruh versi baru di `~/.local/bin`, dan terminal mungkin tetap menjalankan yang lama. `komando version` menunjukkan mana yang berjalan.
+
+## Update ke v0.33.1
+
+v0.33.1 adalah perbaikan keamanan pada guard agen: guard ini menolak lebih banyak baris yang tanda kutip, komentar, atau here-document-nya diakhiri shell di tempat yang berbeda, hanya mengizinkan kata here-document dan `#` dalam bentuk yang sederhana, dan membaca komentar serta isi here-document untuk kedua kalinya. Versi ini tidak menghapus atau mengganti nama perintah, flag, kode kesalahan, field JSON, atau exit code dan tidak memindahkan store, jadi `komando update v0.33.0` mengembalikannya, sekaligus mengembalikan celah pada guard agen yang ditutup v0.33.1 ([CHANGELOG](../../CHANGELOG.md)).
+
+## Update ke v0.33.0
+
+v0.33.0 mempertahankan sesi VPN yang dimulai komando versi lama: `host ssh tunnel start NAME -D` lewat sesi itu ditolak dengan `VPN_RECONNECT_REQUIRED` (baru) alih-alih menghentikan sesinya, dan berfungsi setelah Anda menyambungkan ulang VPN (`komando vpn KIND stop NAME`, lalu `komando vpn KIND start NAME`). Versi ini memeriksa path file lokal agen AI di tempat sistem membukanya (`..` setelah sebuah link dihitung dari tujuan link itu), menjauhkan file SQLite agen AI dari folder login akun itu sendiri, dan `host ssh exec` menyimpan output perintah yang singkat. Versi ini tidak menghapus atau mengganti nama perintah, flag, kode kesalahan, field JSON, atau exit code dan tidak memindahkan store, jadi `komando update v0.32.0` mengembalikannya, sekaligus mengembalikan celah pada pemeriksaan path dan guard agen yang ditutup v0.33.0 ([CHANGELOG](../../CHANGELOG.md)).
 
 ## Update ke v0.32.0
 
-v0.32.0 membuat aplikasi macOS bisa menjawab pertanyaan server VPN saat login lewat aplikasi (`--sign-in-to-app`, fitur `sign_in_to_app_questions`), mengirim login yang membawa jawaban seseorang hanya sekali, dan membuat proxy sebuah rute (`host ssh tunnel start NAME -D`, sesi VPN sendiri) menolak alamat milik far end sendiri (`FAR_OWN_ADDRESS_DENIED`, baru). Versi ini tidak menghapus atau mengganti nama perintah, flag, kode kesalahan, field JSON, atau exit code dan tidak memindahkan store, jadi `komando update v0.31.0` mengembalikannya. Sesi VPN yang dimulai v0.31.0 atau lebih lama tetap berfungsi untuk forward (`-L`); tunnel `-D` pertama yang memakainya menghentikannya dan memulai yang baru, jadi VPN yang butuh login seseorang memintanya sekali. Setelah kembali ke v0.31.0, sesi yang dimulai v0.32.0 dimulai ulang sebelum forward lewat sesi itu menjangkau alamat milik far end lagi.
+v0.32.0 membuat aplikasi macOS bisa menjawab pertanyaan server VPN saat login lewat aplikasi (`--sign-in-to-app`, fitur `sign_in_to_app_questions`), mengirim login yang membawa jawaban seseorang hanya sekali, dan membuat proxy sebuah rute (`host ssh tunnel start NAME -D`, sesi VPN sendiri) menolak alamat milik far end sendiri (`FAR_OWN_ADDRESS_DENIED`, baru). Versi ini tidak menghapus atau mengganti nama perintah, flag, kode kesalahan, field JSON, atau exit code dan tidak memindahkan store, jadi `komando update v0.31.0` mengembalikannya. Sesi VPN yang dimulai v0.31.0 atau lebih lama tetap berfungsi untuk forward (`-L`); tunnel `-D` pertama yang memakainya menghentikannya dan memulai yang baru, jadi VPN yang butuh login seseorang memintanya sekali. Setelah kembali ke v0.31.0, sesi yang dimulai v0.32.0 dimulai ulang sebelum forward lewat sesi itu menjangkau alamat milik far end lagi. Mulai v0.33.0, tunnel tidak lagi menghentikan sesi seperti itu: tunnel `-D` ditolak dengan `VPN_RECONNECT_REQUIRED`, sesinya tetap berjalan, dan `-D` berfungsi setelah Anda sendiri menyambungkan ulang VPN (`komando vpn KIND stop NAME`, lalu `komando vpn KIND start NAME`).
 
 ## Update ke v0.31.0
 

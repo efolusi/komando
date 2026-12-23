@@ -28,7 +28,7 @@ both languages:
 ```bash
 cd web/site && pnpm install && node build.mjs && node --test test/ && cd ../..
 python3 -I web/site/docs/build_apps.py
-go run scripts/docsgen/main.go -src KOMANDO/docs/features -out web/site/docs
+go run scripts/docsgen/main.go -src KOMANDO/docs/features -tag vX.Y.Z -out web/site/docs
 python3 -I web/deploy/test_build_dist.py && python3 -I web/deploy/test_redirects.py && python3 -I web/deploy/test_pictures.py && python3 -I web/deploy/check_pictures.py && python3 -I web/deploy/build_dist.py
 (cd scripts/docsgen && gofmt -l . && go vet main.go main_test.go && go test main.go main_test.go)
 ```

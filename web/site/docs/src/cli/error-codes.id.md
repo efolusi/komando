@@ -303,6 +303,7 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, pesan yang d
 | `VPN_KEY_IN_USE` | 8 | VPN …: its WireGuard key is in use by komando process … (VPN …, komando home …) | satu key WireGuard berjalan dalam satu sesi sekali: hentikan yang lain dengan `…`, atau beri VPN ini key sendiri dengan `komando vpn wireguard add … --config FILE` |
 | `VPN_LOGIN_FAILED` | 1 | VPN …: the sign-in failed: it was for another user than … | masuk sebagai …, atau ubah user VPN dengan `komando vpn … edit … --user NAME` |
 | `VPN_LOGIN_REQUIRED` | 4 | VPN … is not connected and needs a person to log in | minta seseorang menjalankan `komando vpn … start …` (butuh login mereka); lalu jalankan lagi |
+| `VPN_RECONNECT_REQUIRED` | 6 | VPN … has a session that an older komando started, which cannot carry this tunnel safely; the session keeps running, and the tunnel was not started | sambungkan ulang VPN untuk memakainya: `komando vpn … stop …`, lalu `komando vpn … start …`; ini mengakhiri sambungan yang sedang memakainya, jadi seseorang yang memilih kapan |
 | `VPN_STOP_FAILED` | 1 | could not disconnect …: … | jalankan `komando vpn … stop …` lagi; bila masih gagal, akhiri proses … sendiri |
 | `WEAK_PASSPHRASE` | 2 | …; nothing was changed | jalankan lagi dengan passphrase lain |
 | `WINRM_ERROR` | 5 | …: … | baca pesannya; `winrm quickconfig` di server menyiapkan WinRM, dan user butuh hak untuk memakainya (administrator, atau grup Remote Management Users) |

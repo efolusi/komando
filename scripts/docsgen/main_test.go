@@ -342,3 +342,11 @@ func TestTocFoldsTheOlderReleasesOfARun(t *testing.T) {
 		t.Fatalf("got %s", got)
 	}
 }
+
+func TestRewordTakesTheExampleWordingOut(t *testing.T) {
+	got := reword("with its exit code, an example message and\nthe usual next step\n| Code | Exit | Example message | Usual next step |")
+	want := "with its exit code, the message it shows and\nthe usual next step\n| Code | Exit | Message | Usual next step |"
+	if got != want {
+		t.Fatalf("got %q", got)
+	}
+}
