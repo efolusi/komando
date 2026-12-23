@@ -13,7 +13,7 @@
 :root{
   --code-muted:#b8b0a2;--copper-fill:#e7b496;--copper-edge:#443d32;--cocoa:#3a2418;--cocoa-on:#f4e9d2;--cocoa-soft:#dba582;
   --ok:#2f7a40;--ok-bg:#ebf5ec;--ok-dark:#5fb86e;--ok-bg-dark:#1c2b1f;
-  --brand-ink:#2c1709; /* the official mark's square */
+  --mark-plain:#a8623a; /* the mark without its box: brand/komando-light.svg, and komando-dark.svg in the dark theme */
   --illo-shade:#7a4e2b;--stage:#f4e9d2;
   --sec:128px;--head-gap:48px;--card-pad:32px;--gap:24px;
   --press:.98; /* the press scale of the motion spec (Meridian's --motion-press) */
@@ -21,8 +21,8 @@
      tile of the light theme, the ink on the cream tile of the dark theme (it was copper on cream there, 1.61:1) */
   --ink-tile-icon:var(--copper-fill);
 }
-@media (prefers-color-scheme:dark){:root:not(:where([data-theme="light"])){--cocoa:#2a1a12;--ok:#5fb86e;--ok-bg:#1c2b1f;--stage:#2a1d15;--brand-ink:#f3efe7;--ink-tile-icon:var(--accent-contrast)}}
-:root[data-theme="dark"]{--cocoa:#2a1a12;--ok:#5fb86e;--ok-bg:#1c2b1f;--stage:#2a1d15;--brand-ink:#f3efe7;--ink-tile-icon:var(--accent-contrast)}
+@media (prefers-color-scheme:dark){:root:not(:where([data-theme="light"])){--cocoa:#2a1a12;--ok:#5fb86e;--ok-bg:#1c2b1f;--stage:#2a1d15;--mark-plain:#e7b496;--ink-tile-icon:var(--accent-contrast)}}
+:root[data-theme="dark"]{--cocoa:#2a1a12;--ok:#5fb86e;--ok-bg:#1c2b1f;--stage:#2a1d15;--mark-plain:#e7b496;--ink-tile-icon:var(--accent-contrast)}
 
 /* ---------------------------------------------------------------- shell: header, footer, buttons, badges */
 
@@ -64,10 +64,10 @@ svg.i{flex-shrink:0;display:block}
    the right */
 .site-header .wrap{height:72px;display:flex;align-items:center;gap:32px}
 .logo{display:flex;align-items:center;gap:10px;font:600 22px/1 var(--font-display);letter-spacing:-.02em;color:var(--text-primary);text-decoration:none}
-.logo .mark{width:32px;height:32px;border-radius:8px;background:var(--brand-ink);display:flex;align-items:center;justify-content:center}
-.logo .mark svg{width:22px;height:22px;color:#fff}
-@media (prefers-color-scheme:dark){:root:not(:where([data-theme="light"])) .logo .mark svg{color:#2c1709}}
-:root[data-theme="dark"] .logo .mark svg{color:#2c1709}
+/* the header carries the mark with its box (its own colours), the footer the copper mark without it */
+.logo .mark{width:32px;height:32px;display:flex;align-items:center;justify-content:center}
+.logo .mark svg{display:block}
+.logo .mark-plain{color:var(--mark-plain)}
 .nav{display:flex;gap:4px}
 .nav a{height:40px;display:flex;align-items:center;gap:6px;padding:0 12px;border-radius:10px;font:500 var(--text-md)/1 var(--font-sans);color:var(--text-secondary);text-decoration:none;transition:color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
 .nav a[aria-current]{color:var(--text-primary);background:var(--surface-sunken)}

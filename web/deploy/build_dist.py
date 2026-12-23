@@ -12,7 +12,9 @@ into LIVE_DIST first). A folder that is not there only warns.
 
 Only these parts of web/site are copied (an allowlist):
 
-    index.html, 404.html, favicon.svg, share.jpg, assets/,
+    index.html, 404.html, share.jpg, assets/,
+    the tab icons (favicon.ico, icon.svg, apple-touch-icon.png, icon-192.png, icon-512.png, icon-maskable-512.png and
+    manifest.webmanifest: efolusi/efolusi brand/logos/favicons/komando/),
     pricing/index.html, security/index.html, compare/index.html, download/index.html (the pages of design round 4),
     docs/index.html, docs/<platform>/index.html, docs/<platform>/<page>/index.html, docs/docs.css,
     id/index.html, id/404.html, id/<page>/index.html for the four pages above, id/docs/index.html, id/docs/<platform>/index.html, id/docs/<platform>/<page>/index.html
@@ -65,7 +67,9 @@ DEFAULT_OUT = REPO / "web" / "dist"
 SITE_URL = "https://komando.efolusi.com/"
 
 # 404.html and id/404.html are the not-found pages (wrangler.jsonc: "404-page"): Cloudflare serves the nearest one up the path
-TOP_FILES = ["index.html", "404.html", "favicon.svg", "share.jpg"]
+# the tab icons are the favicon set of the logo files (efolusi/efolusi brand/logos/favicons/komando/), copied as they are
+ICON_FILES = ["favicon.ico", "icon.svg", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "manifest.webmanifest"]
+TOP_FILES = ["index.html", "404.html", "share.jpg", *ICON_FILES]
 # the product pages beside the home page (web/site/pages.mjs), in both languages
 PAGES = ["pricing", "security", "compare", "download"]
 PAGE_FILES = [f"{prefix}{page}/index.html" for prefix in ("", "id/") for page in PAGES]

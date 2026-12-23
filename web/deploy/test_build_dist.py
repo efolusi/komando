@@ -49,7 +49,7 @@ class SymlinkTests(unittest.TestCase):
         for rel, text in {
             "index.html": page("t").replace("</head>", "<script>1</script>\n</head>"),
             "404.html": page("n"),
-            "favicon.svg": "<svg/>",
+            **{name: "icon" for name in build_dist.ICON_FILES},
             "share.jpg": "jpg",
             "glyphs/a.svg": "<svg/>",  # a build input, never published
             "art/a.svg": "<svg/>",  # a build input too, inlined into the pages
@@ -482,9 +482,9 @@ class SymlinkTests(unittest.TestCase):
         self.assert_refused("assets/key.css")
 
     def test_linked_top_file_is_refused(self):
-        (self.site / "favicon.svg").unlink()
-        os.symlink(self.secret, self.site / "favicon.svg")
-        self.assert_refused("favicon.svg")
+        (self.site / "icon.svg").unlink()
+        os.symlink(self.secret, self.site / "icon.svg")
+        self.assert_refused("icon.svg")
 
     def test_linked_indonesian_page_is_refused(self):
         (self.site / "id" / "docs" / "desktop" / "start" / "index.html").unlink()
@@ -519,11 +519,13 @@ class InlineStyleScan(HTMLParser):
     def handle_starttag(self, tag, attrs):
         if tag == "style":
             self.styles.append("<style>")
+        # a <link> is named with its rel: rel=icon loads the file as an image, as <img> does
+        where = f"link rel={dict(attrs).get('rel')}" if tag == "link" else tag
         for name, value in attrs:
             if name == "style":
                 self.styles.append(f"<{tag} style=...>")
             if value and re.search(r"\.svg(?:[?#]|$)", value):
-                self.svg_uses.append((tag, name, value))
+                self.svg_uses.append((where, name, value))
 
 
 class RealSiteTests(unittest.TestCase):
@@ -585,6 +587,7 @@ class RealSiteTests(unittest.TestCase):
         # assets/icons/gemini.svg carries style attributes (the vendor's own drawing). Loaded with <img src> the
         # SVG is an image: the page's CSP does not apply inside it and it runs no script. Inlined, or put in
         # <object>, <embed> or <iframe>, it would be a document under the CSP and its styles would be dropped.
+        # The tab icon icon.svg (its <style> picks the dark box on a dark browser) is an image as well: <link rel=icon>.
         styled = set()
         for svg in self.out.rglob("*.svg"):
             text = svg.read_text(encoding="utf-8")
@@ -594,7 +597,7 @@ class RealSiteTests(unittest.TestCase):
         for name, text in self.html.items():
             for tag, attr, value in self.scan(text).svg_uses:
                 if Path(value.split("?")[0].split("#")[0]).name in styled:
-                    self.assertEqual((tag, attr), ("img", "src"), f"{name} uses {value} as <{tag} {attr}>, not as an image")
+                    self.assertIn((tag, attr), {("img", "src"), ("link rel=icon", "href")}, f"{name} uses {value} as <{tag} {attr}>, not as an image")
 
     # Every way a script can put markup or a style attribute into the page as a string. The CSSOM writes
     # (el.style.setProperty, el.style.x = ...) are allowed under style-src 'self'; these are not.

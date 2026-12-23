@@ -48,9 +48,22 @@ export function icon(name, size = 20, cls = '') {
   return `<svg class="i${cls ? ` ${cls}` : ''}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
 }
 
-// the official mark: three chevrons, drawn on the 64 by 64 artboard of brand/komando.svg, in the colour of its square
-export const MARK_PATH = readFileSync(join(HERE, 'brand', 'komando.svg'), 'utf8').match(/ d="([^"]+)"/)[1];
+// The official mark, three chevrons on a 64 by 64 artboard, in the forms of efolusi/efolusi brand/logos/, copied into
+// brand/ as they are: komando.svg (one colour), komando-light.svg and komando-dark.svg (copper, without a box: the
+// footer), komando-box-light.svg and komando-box-dark.svg (with the box: the header). The tab icons are that folder's
+// favicons/komando/, at the root of the site.
+const brand = (name) => readFileSync(join(HERE, 'brand', name), 'utf8');
+export const MARK_PATH = brand('komando.svg').match(/ d="([^"]+)"/)[1];
+/** The mark without a box, in the text colour; site.css gives the footer's the copper of komando-light/-dark.svg. */
 export const mark = (size) => `<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true"><path fill="currentColor" d="${MARK_PATH}"/></svg>`;
+const boxPaths = (name) => [...brand(name).matchAll(/<path fill="(#[0-9A-Fa-f]{6})" d="([^"]+)"\/>/g)].map((m) => `<path fill="${m[1]}" d="${m[2]}"/>`).join('');
+const BOX = boxPaths('komando-box-light.svg');
+// komando's box is one picture on a light and a dark page; if the two files ever differ, the header must draw both
+if (!BOX || BOX !== boxPaths('komando-box-dark.svg')) throw new Error('brand/komando-box-light.svg and -dark.svg differ: draw both forms in header()');
+/** The mark with its box, in the box form's own colours. */
+export const markBox = (size) => `<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true">${BOX}</svg>`;
+// the version of the tab icons in their addresses, so that a browser fetches new ones: the day the logo files were taken
+export const ICONS_V = '2026-12-24';
 
 /** A product logo of glyphs/ (Simple Icons), in the text colour, named for screen readers. */
 export function logo(name, size = 28) {
@@ -82,7 +95,7 @@ export function header(c, root, switchHref, current = null) {
   const dl = href('download/', root, lang);
   return `<a class="skip" href="#top">${esc(c.shell.skip)}</a>
 <header class="site-header"><div class="wrap">
-<a class="logo" href="${href('', root, lang) || './'}" aria-label="${esc(c.shell.brandLabel)}"><span class="mark">${mark(22)}</span>komando</a>
+<a class="logo" href="${href('', root, lang) || './'}" aria-label="${esc(c.shell.brandLabel)}"><span class="mark">${markBox(32)}</span>komando</a>
 <nav class="nav" aria-label="${esc(c.shell.navLabel)}">${nav()}</nav>
 <div class="head-actions"><a class="head-lang" href="${switchHref}" hreflang="${s.hrefLang}" lang="${s.hrefLang}" aria-label="${esc(s.ariaLabel)}">${icon('globe', 16)}<span>${esc(s.label)}</span></a>${themeButton(lang)}<a class="btn btn-m btn-secondary hide-s" href="${GITHUB}">${icon('github', 16)}GitHub</a><a class="btn btn-m btn-primary hide-s" href="${dl}">${icon('download', 16)}${esc(c.shell.download)}</a><button class="menu-btn" type="button" aria-label="${esc(c.shell.menu)}" aria-expanded="false" aria-controls="mnav">${icon('menu', 20, 'i-menu')}${icon('x', 20, 'i-close')}</button></div>
 </div>
@@ -105,7 +118,7 @@ export function footer(c, root, legalOn = DRAFTS_ON) {
   const legal = legalOn ? f.legal.map((l) => `<a class="foot-lang" href="${l.href}">${esc(l.label)}</a>`).join('') : '';
   return `<footer class="site-footer"><div class="wrap">
 <div class="foot-top">
-<div class="foot-brand"><a class="logo" href="${href('', root, lang) || './'}" aria-label="${esc(c.shell.brandLabel)}"><span class="mark">${mark(22)}</span>komando</a><p>${esc(f.tagline)}</p></div>
+<div class="foot-brand"><a class="logo" href="${href('', root, lang) || './'}" aria-label="${esc(c.shell.brandLabel)}"><span class="mark mark-plain">${mark(28)}</span>komando</a><p>${esc(f.tagline)}</p></div>
 ${cols}
 </div>
 <div class="foot-bottom"><span>${esc(f.rights.replace('{year}', YEAR))}</span><div class="foot-end">${legal}<a class="btn btn-m btn-secondary" href="${GITHUB}" aria-label="${esc(f.starLabel)}">${icon('github', 16)}${esc(f.star)}</a></div></div>
@@ -114,11 +127,25 @@ ${cols}
 <script type="module" src="${root}assets/site.js"></script>`;
 }
 
+/**
+ * The tab icons: the ICO (16, 32, 48 px) for browsers that read no SVG, the SVG (light or dark box, after the browser's
+ * theme), the Apple touch icon, and the manifest with the 192, 512 and maskable icons. sizes="32x32" on the ICO keeps a
+ * browser that reads SVG on the SVG.
+ */
+export function iconLinks(root) {
+  return [
+    `<link rel="icon" href="${root}favicon.ico?v=${ICONS_V}" sizes="32x32">`,
+    `<link rel="icon" href="${root}icon.svg?v=${ICONS_V}" type="image/svg+xml">`,
+    `<link rel="apple-touch-icon" href="${root}apple-touch-icon.png?v=${ICONS_V}">`,
+    `<link rel="manifest" href="${root}manifest.webmanifest">`,
+  ];
+}
+
 /** The part of <head> every page shares, after its own title, description and canonical link. */
 export function headShared(root) {
   return [
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
-    `<link rel="icon" href="${root}favicon.svg" type="image/svg+xml">`,
+    ...iconLinks(root),
     `<meta property="og:image" content="${SITE_URL}share.jpg">`,
     '<meta name="color-scheme" content="light dark">',
     // Meridian's file, before any stylesheet, so the first frame already has the reader's theme; same origin, so

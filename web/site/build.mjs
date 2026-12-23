@@ -19,7 +19,7 @@ import * as id from './content/home.id.mjs';
 import * as docsEn from './content/docs.en.mjs';
 import * as docsId from './content/docs.id.mjs';
 import { renderDrafts } from './content/drafts/render.mjs';
-import { BASE, GITHUB, HERE, INSTALL, art, esc, footer, header, headShared, href, icon, inline, logo, renderPage } from './parts.mjs';
+import { BASE, GITHUB, HERE, ICONS_V, INSTALL, art, esc, footer, header, headShared, href, icon, iconLinks, inline, logo, renderPage } from './parts.mjs';
 import { PAGES, copyButton } from './pages.mjs';
 
 export { header, footer };
@@ -307,14 +307,14 @@ export function renderNotFound(c = en) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${titles} · Komando</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+${iconLinks('/').join('\n')}
 <link rel="stylesheet" href="/assets/meridian/styles.css">
 <link rel="stylesheet" href="/assets/meridian/not-found.css">
 <!-- built by web/site/build.mjs from content/; edit the source, not this file. Shape: Meridian 404.html -->
 </head>
 <body>
 <main class="ef-notfound">
-  <img class="ef-notfound__mark" src="/favicon.svg" alt="" width="40" height="40">
+  <img class="ef-notfound__mark" src="/icon.svg?v=${ICONS_V}" alt="" width="40" height="40">
   <p class="ef-notfound__code">404</p>
   <div class="ef-notfound__langs">
 ${sections}

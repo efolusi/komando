@@ -799,6 +799,7 @@ def check():
                 continue
             count += 1
             target, _, anchor = ref.partition("#")
+            target = target.partition("?")[0]  # a version query (the tab icons) names the same file
             if target.startswith("/"):
                 bad.append((path, ref, "starts with /: the site's domain is not decided, use a relative link"))
                 continue

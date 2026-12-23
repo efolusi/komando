@@ -11,7 +11,7 @@ Indonesian (`id/`, see "Languages"). The HTML is committed, so serving the site 
 |---|---|---|
 | `index.html`, `id/index.html`, `404.html`, `id/404.html`, `docs/index.html`, `id/docs/index.html` | `build.mjs` (Node 26.13.1, pnpm 11.24.0) | `content/home.en.mjs` and `content/home.id.mjs` (the copy, `notFound` for the 404 pages, `common` for the words every page shares) and `content/docs.en.mjs`, `content/docs.id.mjs` (the docs home). The markup is design round 4's (approved on 2026-12-22), class for class, so the pages match it 1:1; the 404 pages are Meridian's shared page |
 | `pricing/`, `security/`, `compare/`, `download/` and the same under `id/` | `pages.mjs`, called by `build.mjs` | `content/<page>.en.mjs` and `content/<page>.id.mjs`, in the design's markup |
-| the shared parts: head, header, footer, page frame, icons, drawings, logos, the mark | `parts.mjs` | Meridian's glyphs (`@efolusi/meridian/icons`) drawn at the design's 2 px stroke, `art/*.svg` (the round 4 drawings in the design's colours, inlined), `glyphs/*.svg` (product logos in the text colour, inlined), `brand/komando.svg` (the mark) |
+| the shared parts: head, header, footer, page frame, icons, drawings, logos, the mark | `parts.mjs` | Meridian's glyphs (`@efolusi/meridian/icons`) drawn at the design's 2 px stroke, `art/*.svg` (the round 4 drawings in the design's colours, inlined), `glyphs/*.svg` (product logos in the text colour, inlined), `brand/komando*.svg` (the mark: see "Logo") |
 | `_shell/en/` and `_shell/id/`: `head.html`, `header.html`, `footer.html` | `build.mjs` | the same header and footer; `{{root}}` is the way up to `web/site/`, `{{switch}}` the address of the page in the other language, `data-nav="ID"` marks a link the builder sets `aria-current` on |
 | `assets/meridian/` | `build.mjs` | copied from the pinned `@efolusi/meridian` package: `styles.css` (the tokens, the fonts and the element defaults), `components.css` (the docs pages), `not-found.css`, `tokens/`, the fonts and the licence |
 | `docs/desktop|tablet|mobile/…`, `id/docs/…` | `docs/build_apps.py` | `docs/src/<platform>/*.md` and `*.id.md`, framed by the shell partials; the Indonesian words are in `i18n/apps.id.json` |
@@ -68,9 +68,25 @@ To switch on, after review: fill `config.json` (released, version, sha256, relea
 
 From then on the footer also shows efolusi.com's Platform terms, Privacy notice and Status (`content/home.*.mjs`, `shell.footer.legal`).
 
+## Logo
+
+The mark and the tab icons are efolusi/efolusi's `brand/logos/` (commit 2c55a3e), copied as they are; the site draws
+none of its own. The shape is the three chevrons; the colours are komando's copper.
+
+| Form | File | Where |
+|---|---|---|
+| With its box, `#CD8F69` with the mark in `#1E1A14`, the same in both themes | `brand/komando-box-light.svg`, `brand/komando-box-dark.svg` | the header (`markBox` in `parts.mjs`), the tab icons, the share picture |
+| Without a box, copper: `#A8623A` on a light page, `#E7B496` on a dark one | `brand/komando-light.svg`, `brand/komando-dark.svg` | the footer of every page, the docs included (`--mark-plain` in `assets/site.css`) |
+| One colour, in the text colour | `brand/komando.svg` | the compare page's disc |
+| Tab icons: `favicon.ico` (16, 32, 48), `icon.svg` (light or dark box after the browser), `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | the site's root, from `brand/logos/favicons/komando/`, with `manifest.webmanifest` | every page's head (`iconLinks` in `parts.mjs`); the not-found pages show `icon.svg` |
+
+The icon addresses carry `?v=` and the day the files were taken (`ICONS_V` in `parts.mjs`, and the manifest), so a
+browser fetches new icons. A new logo release: copy the files again, change that day in both places, rebuild. `test/build.test.mjs`
+holds the files to their sha256 and the colours to the approved ones.
+
 ## Social card
 
-`share.jpg` (1200 by 630, the og and Twitter image) is drawn from `brand/share-card.html`: the Komando mark, the home headline, no version number. To change it, edit that file and render it with headless Chrome, then convert to JPEG:
+`share.jpg` (1200 by 630, the og and Twitter image) is drawn from `brand/share-card.html`: the Komando mark with its box, the home headline, no version number. To change it, edit that file and render it with headless Chrome, then convert to JPEG:
 
 ```bash
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu --hide-scrollbars \
@@ -216,7 +232,7 @@ The site lives in `efolusi/komando`, under `web/site/`. It deploys as a Cloudfla
 `main` (`.github/workflows/deploy-site.yml`). Never serve `web/site` itself; serve what `web/deploy/build_dist.py`
 writes to `web/dist/`:
 
-- It copies only what a visitor needs (an allowlist: `index.html`, `404.html`, `favicon.svg`, `share.jpg`, `assets/`,
+- It copies only what a visitor needs (an allowlist: `index.html`, `404.html`, `share.jpg`, the tab icons and `manifest.webmanifest`, `assets/`,
   the docs pages (every platform folder) and `docs/docs.css`, and the same pages under `id/`, `id/404.html` among them). `build.mjs`, `content/`, `_shell/`, `glyphs/` (inlined into the pages at build time), `test/`, `node_modules/` and the
   notes stay behind. Hidden files and symbolic links are refused.
 - It puts the release marker in the head of every page (see "Where the facts come from"), checks that each page has
