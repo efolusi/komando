@@ -6,7 +6,7 @@ folder. The site still needs no build step to serve: the built pages are committ
 ## The tree
 
 Four groups, in this order, and one place for what all of them rely on. The group names and the addresses are the
-platform class, never a device or a vendor (owner, 2026-12-05: "Android salah satunya ya, bukan ecosystem apple aja").
+platform class, never a device or a vendor (decided 2026-12-05: Android is one of the platforms, not only Apple's).
 
 | Group | Address | What it covers today | Built by |
 |---|---|---|---|
