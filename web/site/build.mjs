@@ -25,7 +25,7 @@ import { PAGES, copyButton } from './pages.mjs';
 export { header, footer };
 const LANGS = { en, id };
 
-/** The hero's stage: the drawing, the agent's message, komando's window, the targets, the Pause button and the record. */
+/** The hero's stage: the drawing, the agent's message, komando's window, the targets and the record. */
 function stage(c) {
   const s = c.hero;
   const w = s.window;
@@ -33,11 +33,10 @@ function stage(c) {
     ? `<div class="tchip prot tc${i + 1}">${icon('shield-check', 14)}<b>${name}</b>${kind}</div>`
     : `<div class="tchip tc${i + 1}"><b>${name}</b>${kind}</div>`;
   return `<div class="stage" data-stage>
-      <div class="world flow" id="world">${art('hero', c.drawings.hero)}</div>
+      <div class="world flow">${art('hero', c.drawings.hero)}</div>
       <div class="bubble"><div class="who"><span>${icon('message-square', 14)}</span>${esc(s.bubble.author)}</div><p>${esc(s.bubble.text)}</p><code>${esc(s.command)}</code></div>
       <div class="win" role="img" aria-label="${esc(w.label)}"><div class="bar"><i><b></b><b></b><b></b></i><span>${esc(w.panel)}</span></div><div class="in"><p class="wt"><span>${icon('shield-check', 18)}</span>${esc(w.title)}</p><div class="f">${esc(w.askedBy)}<br>${esc(w.status)}</div><code>${esc(s.command)}</code><div class="bt"><span class="deny">${esc(w.deny)}</span><span class="allow"><span class="fp">${icon('fingerprint', 16)}${icon('circle-check', 16, 'fp-ok')}</span>${esc(w.allow)}<span class="ptr">${icon('pointer', 20)}</span></span></div></div></div>
       ${s.chips.map(chip).join('\n      ')}
-      <button class="pause" type="button" aria-pressed="false" aria-controls="world" data-label-pause="${esc(c.common.pause)}" data-label-play="${esc(c.common.play)}">${icon('pause', 16, 'i-pause')}${icon('play', 16, 'i-play')}<span>${esc(c.common.pause)}</span></button>
       <div class="audit"><span>${icon('file-text', 14)}</span>${esc(s.audit)}</div>
     </div>
     <ul class="stage-key" aria-label="${esc(s.chipsLabel)}">${s.chips.map(([name, kind]) => `<li class="tchip${kind === 'protected' ? ' prot' : ''}">${kind === 'protected' ? icon('shield-check', 14) : ''}<b>${name}</b>${kind}</li>`).join('')}<li class="audit">${'<span>' + icon('file-text', 14) + '</span>'}${esc(s.audit)}</li></ul>`;
@@ -327,7 +326,7 @@ ${sections}
 }
 
 export function renderShell(c = en, legalOn) {
-  return { head: headShared('{{root}}'), header: header(c, '{{root}}'), footer: footer(c, '{{root}}', '{{switch}}', legalOn) };
+  return { head: headShared('{{root}}'), header: header(c, '{{root}}', '{{switch}}'), footer: footer(c, '{{root}}', legalOn) };
 }
 
 function copyMeridian() {

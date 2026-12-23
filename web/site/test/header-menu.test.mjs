@@ -1,5 +1,5 @@
-// The header of design round 4 (approved 2026-12-22): the mark and the name, the five page links, GitHub and Download; on a
-// phone a menu button that opens a panel with the same links and both actions. site.js opens and closes the panel and
+// The header of design round 4 (approved 2026-12-22): the mark and the name, the five page links at the left, then at the
+// right the language link, the theme button, GitHub and Download; on a phone a menu button that opens a panel with the same links and both actions. site.js opens and closes the panel and
 // Escape closes it; every page and both docs builders take the same header from the shell.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -16,13 +16,18 @@ const headers = { en: renderShell().header, id: renderShell(id).header };
 const barOf = (header) => header.slice(header.indexOf('<header'), header.indexOf('<div class="mnav"'));
 const panelOf = (header) => header.slice(header.indexOf('<div class="mnav"'), header.indexOf('</header>'));
 
-test('the bar has the mark and the name in lower case, five page links, GitHub and Download', () => {
+test('the bar has the mark and the name in lower case, five page links, then language, theme, GitHub and Download', () => {
   for (const [lang, header] of Object.entries(headers)) {
     const bar = barOf(header);
     assert.match(bar, /<a class="logo" href="[^"]+" aria-label="[^"]+"><span class="mark"><svg[^>]*aria-hidden="true">.*?<\/svg><\/span>komando<\/a>/s, lang);
     assert.equal((bar.match(/data-nav="/g) || []).length, 5, `${lang}: five page links`);
     assert.match(bar, /class="btn btn-m btn-secondary hide-s" href="https:\/\/github\.com\/sgnd\/komando"/, lang);
     assert.match(bar, /class="btn btn-m btn-primary hide-s" href="\{\{root\}\}(id\/)?download\/"/, lang);
+    const tools = bar.slice(bar.indexOf('<div class="head-actions">'));
+    const order = ['class="head-lang" href="{{switch}}"', 'class="head-theme" data-slot="theme-toggle"', 'class="btn btn-m btn-secondary hide-s"', 'class="btn btn-m btn-primary hide-s"', 'class="menu-btn"']
+      .map((s) => tools.indexOf(s));
+    assert.ok(order.every((at, i) => at > 0 && (i === 0 || at > order[i - 1])), `${lang}: language, theme, GitHub, Download, menu: ${order}`);
+    assert.ok(bar.indexOf('<nav class="nav"') < bar.indexOf('<div class="head-actions">'), `${lang}: the menu stands before the tools`);
   }
 });
 

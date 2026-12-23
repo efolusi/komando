@@ -75,15 +75,16 @@ export function href(link, root, lang) {
 }
 
 /** The header bar of the design: the mark and name, the page links, GitHub and Download; on a phone the menu panel. */
-export function header(c, root, current = null) {
+export function header(c, root, switchHref, current = null) {
   const lang = c.meta.lang;
+  const s = c.shell.switch;
   const nav = (id) => c.shell.nav.map((l) => `<a href="${href(l.page, root, lang)}" data-nav="${l.id}"${l.id === current ? ' aria-current="page"' : ''}>${esc(l.label)}</a>`).join('');
   const dl = href('download/', root, lang);
   return `<a class="skip" href="#top">${esc(c.shell.skip)}</a>
 <header class="site-header"><div class="wrap">
 <a class="logo" href="${href('', root, lang) || './'}" aria-label="${esc(c.shell.brandLabel)}"><span class="mark">${mark(22)}</span>komando</a>
 <nav class="nav" aria-label="${esc(c.shell.navLabel)}">${nav()}</nav>
-<div class="head-actions"><a class="btn btn-m btn-secondary hide-s" href="${GITHUB}">${icon('github', 16)}GitHub</a><a class="btn btn-m btn-primary hide-s" href="${dl}">${icon('download', 16)}${esc(c.shell.download)}</a><button class="menu-btn" type="button" aria-label="${esc(c.shell.menu)}" aria-expanded="false" aria-controls="mnav">${icon('menu', 20, 'i-menu')}${icon('x', 20, 'i-close')}</button></div>
+<div class="head-actions"><a class="head-lang" href="${switchHref}" hreflang="${s.hrefLang}" lang="${s.hrefLang}" aria-label="${esc(s.ariaLabel)}">${icon('globe', 16)}<span>${esc(s.label)}</span></a>${themeButton(lang)}<a class="btn btn-m btn-secondary hide-s" href="${GITHUB}">${icon('github', 16)}GitHub</a><a class="btn btn-m btn-primary hide-s" href="${dl}">${icon('download', 16)}${esc(c.shell.download)}</a><button class="menu-btn" type="button" aria-label="${esc(c.shell.menu)}" aria-expanded="false" aria-controls="mnav">${icon('menu', 20, 'i-menu')}${icon('x', 20, 'i-close')}</button></div>
 </div>
 <div class="mnav" id="mnav" hidden><div class="wrap"><nav aria-label="${esc(c.shell.navLabel)}">${nav()}</nav><div class="mnav-actions"><a class="btn btn-primary" href="${dl}">${icon('download', 16)}${esc(c.shell.download)}</a><a class="btn btn-secondary" href="${GITHUB}">${icon('github', 16)}GitHub</a></div></div></div>
 </header>`;
@@ -93,14 +94,13 @@ export function header(c, root, current = null) {
 // it and the CSS shows the icon of data-theme-shown.
 function themeButton(lang) {
   const t = THEME_LABELS[lang];
-  return `<button type="button" class="foot-theme" data-slot="theme-toggle" data-theme-shown="light" aria-label="${esc(`${t.next} ${t.dark.toLowerCase()}`)}" title="${esc(t.light)}"><span data-theme-icon="light">${icon('sun', 18)}</span><span data-theme-icon="dark">${icon('moon', 18)}</span></button>`;
+  return `<button type="button" class="head-theme" data-slot="theme-toggle" data-theme-shown="light" aria-label="${esc(`${t.next} ${t.dark.toLowerCase()}`)}" title="${esc(t.light)}"><span data-theme-icon="light">${icon('sun', 18)}</span><span data-theme-icon="dark">${icon('moon', 18)}</span></button>`;
 }
 
-/** The footer of the design, with the language link and the theme button beside its GitHub button. */
-export function footer(c, root, switchHref, legalOn = DRAFTS_ON) {
+/** The footer of the design: the brand, the link columns, the rights line and the GitHub button. */
+export function footer(c, root, legalOn = DRAFTS_ON) {
   const lang = c.meta.lang;
   const f = c.shell.footer;
-  const s = c.shell.switch;
   const cols = f.columns.map((col) => `<div class="foot-col"><b>${esc(col.heading)}</b>${col.links.map((l) => `<a href="${href(l.page, root, lang)}">${esc(l.label)}</a>`).join('')}</div>`).join('\n');
   const legal = legalOn ? f.legal.map((l) => `<a class="foot-lang" href="${l.href}">${esc(l.label)}</a>`).join('') : '';
   return `<footer class="site-footer"><div class="wrap">
@@ -108,7 +108,7 @@ export function footer(c, root, switchHref, legalOn = DRAFTS_ON) {
 <div class="foot-brand"><a class="logo" href="${href('', root, lang) || './'}" aria-label="${esc(c.shell.brandLabel)}"><span class="mark">${mark(22)}</span>komando</a><p>${esc(f.tagline)}</p></div>
 ${cols}
 </div>
-<div class="foot-bottom"><span>${esc(f.rights.replace('{year}', YEAR))}</span><div class="foot-end">${legal}<a class="foot-lang" href="${switchHref}" hreflang="${s.hrefLang}" lang="${s.hrefLang}" aria-label="${esc(s.ariaLabel)}">${icon('globe', 16)}${esc(s.label)}</a>${themeButton(lang)}<a class="btn btn-m btn-secondary" href="${GITHUB}" aria-label="${esc(f.starLabel)}">${icon('github', 16)}${esc(f.star)}</a></div></div>
+<div class="foot-bottom"><span>${esc(f.rights.replace('{year}', YEAR))}</span><div class="foot-end">${legal}<a class="btn btn-m btn-secondary" href="${GITHUB}" aria-label="${esc(f.starLabel)}">${icon('github', 16)}${esc(f.star)}</a></div></div>
 </div></footer>
 <script type="module" src="${root}assets/meridian/browser/marketing.js"></script>
 <script type="module" src="${root}assets/site.js"></script>`;
@@ -164,12 +164,12 @@ ${headShared(root)}
 <!-- built by web/site/build.mjs from content/; edit the source, not this file -->
 </head>
 <body class="pg pg-${page}">
-${header(c, root, current)}
+${header(c, root, twin, current)}
 <main id="top">
 ${body(root)}
 </main>
 <p class="sr-only" role="status" data-copy-status></p>
-${footer(c, root, twin)}
+${footer(c, root)}
 </body>
 </html>
 `;

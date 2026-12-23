@@ -42,9 +42,9 @@ svg.i{flex-shrink:0;display:block}
 .btn-primary{background:var(--accent);color:var(--accent-contrast);box-shadow:none}
 .btn-secondary{background:var(--surface-card);color:var(--text-primary);border-color:var(--border-strong)}
 .btn:not(:disabled):active{transform:scale(var(--press))}
-/* keyboard focus: Meridian's focus colour as a 2 px ring, on :focus-visible only, on every element that can take focus
-   (never the browser's own blue); a mouse click draws no ring. No landmark takes focus on a click: main has no tabindex. */
-:focus-visible,.btn:focus-visible,.site-header a:focus-visible,.site-footer a:focus-visible,.site-footer button:focus-visible,.pg a:focus-visible,.pg button:focus-visible,.pg summary:focus-visible{outline:2px solid var(--focus-ring-color);outline-offset:2px}
+/* keyboard focus: Meridian's base ring (tokens/base.css, since 2.17.0) on every element that can take focus, on
+   :focus-visible only; the site draws no ring of its own. A mouse click draws no ring. No landmark takes focus on a
+   click: main has no tabindex. */
 :focus:not(:focus-visible){outline:none}
 /* hover, pointer only (motion spec 7): a step darker and a 1 px lift, 120 ms */
 @media (hover:hover){
@@ -60,7 +60,9 @@ svg.i{flex-shrink:0;display:block}
 .badge-ready{color:var(--ok);background:var(--ok-bg)}
 
 .site-header{position:relative;border-bottom:1px solid var(--border-default);background:var(--surface-page)}
-.site-header .wrap{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+/* the bar: the menu stands at the left, 32 px after the wordmark; the tools (language, theme, GitHub, Download) stand at
+   the right */
+.site-header .wrap{height:72px;display:flex;align-items:center;gap:32px}
 .logo{display:flex;align-items:center;gap:10px;font:600 22px/1 var(--font-display);letter-spacing:-.02em;color:var(--text-primary);text-decoration:none}
 .logo .mark{width:32px;height:32px;border-radius:8px;background:var(--brand-ink);display:flex;align-items:center;justify-content:center}
 .logo .mark svg{width:22px;height:22px;color:#fff}
@@ -69,7 +71,14 @@ svg.i{flex-shrink:0;display:block}
 .nav{display:flex;gap:4px}
 .nav a{height:40px;display:flex;align-items:center;gap:6px;padding:0 12px;border-radius:10px;font:500 var(--text-md)/1 var(--font-sans);color:var(--text-secondary);text-decoration:none;transition:color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
 .nav a[aria-current]{color:var(--text-primary);background:var(--surface-sunken)}
-.head-actions{display:flex;gap:8px;align-items:center}
+.head-actions{display:flex;gap:8px;align-items:center;margin-inline-start:auto}
+/* the language link: the globe and the language's own name; below 1200 px the globe alone, named by its label */
+.head-lang,.foot-lang{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:10px;font:500 var(--text-md)/1 var(--font-sans);color:var(--text-secondary);text-decoration:none}
+.head-lang{white-space:nowrap}
+@media (max-width:1199px){.head-lang{width:40px;padding:0;justify-content:center}.head-lang span{display:none}}
+.head-theme{width:40px;height:40px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface-card);color:var(--text-primary);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.head-theme [data-theme-icon]{display:none}
+.head-theme[data-theme-shown="light"] [data-theme-icon="light"],.head-theme[data-theme-shown="dark"] [data-theme-icon="dark"]{display:block}
 .menu-btn{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--border-default);align-items:center;justify-content:center;cursor:pointer;padding:0}
 .menu-btn .i-close,.menu-btn[aria-expanded="true"] .i-menu{display:none}
 .menu-btn[aria-expanded="true"] .i-close{display:block}
@@ -80,7 +89,7 @@ svg.i{flex-shrink:0;display:block}
 .mnav-actions{display:flex;flex-direction:column;gap:12px;margin-top:24px}
 .mnav-actions .btn{width:100%}
 .site-header .mnav .wrap{height:auto;display:block}
-@media (min-width:901px){.mnav{display:none}}
+@media (min-width:1000px){.mnav{display:none}}
 /* the menu panel opens with a short drop, 250 ms ease-enter; it closes at once (better-motion: a menu opened often) */
 @media (prefers-reduced-motion:no-preference){.mnav:not([hidden]){animation:mnav-in 250ms var(--ease-enter)}@keyframes mnav-in{from{opacity:0;transform:translateY(-8px)}}}
 
@@ -94,21 +103,16 @@ svg.i{flex-shrink:0;display:block}
 .foot-col a{font-size:var(--text-md);color:var(--text-secondary);line-height:1.4;text-decoration:none}
 .foot-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:48px;padding-top:24px;border-top:1px solid var(--border-default)}
 .foot-bottom>span{font-size:var(--text-md);line-height:1.5;color:var(--text-secondary)}
-/* the language link and the theme button: not in the design's footer; kept beside the GitHub button so the Indonesian
-   pages and the saved theme stay reachable (the design's header has no place for them) */
 .foot-end{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.foot-lang{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:10px;font:500 var(--text-md)/1 var(--font-sans);color:var(--text-secondary);text-decoration:none}
-.foot-theme{width:40px;height:40px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface-card);color:var(--text-primary);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
-.foot-theme [data-theme-icon]{display:none}
-.foot-theme[data-theme-shown="light"] [data-theme-icon="light"],.foot-theme[data-theme-shown="dark"] [data-theme-icon="dark"]{display:block}
 @media (hover:hover){
   .nav a:hover{color:var(--text-primary);background:var(--surface-sunken)}
   .foot-col a:hover,.foot-lang:hover{color:var(--text-primary);text-decoration:underline;text-underline-offset:4px}
-  .foot-theme:hover{border-color:var(--text-muted)}
+  .head-lang:hover{color:var(--text-primary);background:var(--surface-sunken)}
+  .head-theme:hover{border-color:var(--text-muted)}
 }
-/* the page links fold into the menu at 900 px and below: the Indonesian links and buttons need about 835 px, so at
-   820 the bar ran 47 px past the screen */
-@media (max-width:900px){
+/* the page links fold into the menu below 1000 px: with the language link and the theme button the Indonesian bar
+   needs about 980 px (test/header-gaps.test.mjs checks 1000 px and 999 px) */
+@media (max-width:999px){
   .nav,.head-actions .hide-s{display:none}
   .menu-btn{display:flex}
 }
@@ -121,7 +125,7 @@ svg.i{flex-shrink:0;display:block}
   .foot-col a{min-height:44px;display:flex;align-items:center}
   .foot-bottom{flex-direction:column;align-items:flex-start}
   .foot-lang{height:44px}
-  .foot-theme{width:44px;height:44px}
+  .head-lang,.head-theme{width:44px;height:44px}
 }
 
 /* ---------------------------------------------------------------- marketing pages: base (body.pg) */
@@ -186,10 +190,6 @@ body.pg{background:var(--surface-page);color:var(--text-primary);font:400 var(--
 .table .yes{color:var(--ok);font-weight:600}
 .table .grp td,.table .grp th{background:var(--surface-page);font:600 var(--text-sm)/1.4 var(--font-sans);color:var(--text-muted);padding-block:12px}
 
-.pause{position:absolute;right:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface-card);color:var(--text-primary);font:600 var(--text-md)/1 var(--font-sans);cursor:pointer;transition:border-color var(--dur-fast)}
-.pause .i-play,.pause[aria-pressed="true"] .i-pause{display:none}
-.pause[aria-pressed="true"] .i-play{display:block}
-@media (hover:hover){.pause:hover{border-color:var(--text-muted)}}
 h2+.t-lead{margin-top:16px}
 .status{min-height:0}
 
@@ -209,7 +209,6 @@ h2+.t-lead{margin-top:16px}
   .ph-grid{grid-template-columns:minmax(0,1fr);row-gap:32px}
   .ph-copy,.ph-art{grid-column:1}
   .ph-art{height:216px}
-  .pause{height:44px}
   .tap{display:inline-flex;align-items:center;min-height:44px}
   button.copy,.copy,.term .cpy,.install-line button{min-height:44px;min-width:44px}
 }
@@ -238,9 +237,11 @@ h2+.t-lead{margin-top:16px}
   /* 11 scroll reveals: a section's heading and its main picture rise 12 px once, at 20% in view (site.js adds .in) */
   .js [data-reveal]{opacity:0;transform:translateY(12px);transition:opacity 300ms var(--ease-enter),transform 300ms var(--ease-enter)}
   .js [data-reveal].in{opacity:1;transform:none}
-  /* 3 command pulse: the dashed paths run 2.8 s a cycle, linear, three cycles, when the picture comes into view */
-  .flow.run path[stroke-dasharray="5 6"]{animation:flow 2.8s linear 3}
-  .flow.paused path{animation-play-state:paused}
+  /* 3 command pulse: the dashed paths run 2.8 s a cycle, linear, 1.75 cycles (seven dash periods, so the last frame is
+     the first), when the picture comes into view: every motion rests within 5 s, and no page has a pause button */
+  .flow.run path[stroke-dasharray="5 6"]{animation:flow 2.8s linear 1.75 forwards}
+  /* the wide stage draws 16 px dash periods (--k-dash 8px): five of them, 1⅔ cycles, so it too rests on its first frame */
+  @media (min-width:761px){.stage .flow.run path[stroke-dasharray="5 6"]{animation-iteration-count:1.66667}}
   @keyframes flow{to{stroke-dashoffset:-48}} /* four 12 px dash periods a cycle */
 }
 @media (prefers-reduced-motion:reduce){
@@ -368,32 +369,27 @@ svg.art .k-shackle-in{stroke-width:2}
   .pg-home .stage .audit{animation:rise16 400ms var(--ease-enter) 780ms both}
   /* 4 when the pulse reaches the gate (1.6 s): the window enters from scale .97 and 8 px, from the gate's side (250 ms); the
      pointer glides to Allow once (400 ms); the button presses (.98, 120 ms); the fingerprint turns into a check (300 ms)
-     and the gate's curtain fades out (250 ms) while the pulse goes on to web1; when the pulse rests (8.4 s) the window
-     returns to its first look */
+     and the gate's curtain fades out (250 ms) while the pulse goes on to web1; when the pulse rests (4.9 s) the window
+     returns to its first look, with the pointer on Allow once: the finished frame, which reduced motion shows */
   .pg-home .stage .win{transform-origin:0 50%;animation:win 250ms var(--ease-enter) 1600ms both}
   .pg-home .stage .ptr{animation:ptr 400ms var(--ease-enter) 1900ms both}
   .pg-home .stage .allow{animation:press 120ms var(--ease-enter) 2300ms}
-  .pg-home .stage .allow .fp svg:first-child{animation:fp-out 6500ms linear 2420ms both}
-  .pg-home .stage .allow .fp .fp-ok{animation:fp-in 6500ms linear 2420ms both}
-  .pg-home .stage .curtain{animation:curtain 6500ms linear 2420ms both}
+  .pg-home .stage .allow .fp svg:first-child{animation:fp-out 2480ms linear 2420ms both}
+  .pg-home .stage .allow .fp .fp-ok{animation:fp-in 2480ms linear 2420ms both}
+  .pg-home .stage .curtain{animation:curtain 2480ms linear 2420ms both}
   @keyframes rise16{from{opacity:0;transform:translateY(16px)}}
   @keyframes chip{from{opacity:0;scale:.97}}
   @keyframes win{from{opacity:0;transform:translateY(8px) scale(.97)}}
   @keyframes ptr{from{opacity:0;transform:translate(36px,28px)}}
   @keyframes press{50%{transform:scale(var(--press))}}
-  @keyframes fp-in{0%{opacity:0;transform:scale(.25);filter:blur(4px)}4.6%,95.4%{opacity:1;transform:none;filter:none}100%{opacity:0}}
-  @keyframes fp-out{0%{opacity:1}4.6%,95.4%{opacity:0}100%{opacity:1}}
-  @keyframes curtain{0%{fill-opacity:.18}3.8%,96.2%{fill-opacity:0}100%{fill-opacity:.18}}
-  /* 3 the command pulse: the dashed paths run 2.8 s a cycle, three cycles (the stage has a Pause button); the other
-     drawings have none, so they stop inside 5 s (1.75 cycles, illustration check) */
-  .flow.run path[stroke-dasharray="5 6"]{animation:flow 2.8s linear 1.75 forwards}
-  .stage .flow.run path[stroke-dasharray="5 6"]{animation-iteration-count:3}
-  .flow.paused path,.stage.paused *{animation-play-state:paused!important}
+  @keyframes fp-in{0%{opacity:0;transform:scale(.25);filter:blur(4px)}12%,88%{opacity:1;transform:none;filter:none}100%{opacity:0}}
+  @keyframes fp-out{0%{opacity:1}12%,88%{opacity:0}100%{opacity:1}}
+  @keyframes curtain{0%{fill-opacity:.18}10%,90%{fill-opacity:0}100%{fill-opacity:.18}}
 }
 @media (prefers-reduced-motion:reduce){
-  /* the stage is shown whole and fades in (120 ms); the window and its states are stills, no pointer */
+  /* the stage is shown whole and fades in (120 ms), on its finished frame: the window at its first look, the pointer on
+     Allow once */
   .pg-home .stage{animation:fade 120ms linear both}
-  .pg-home .stage .ptr{display:none}
 }
 
 /* ---------------------------------------------------------------- the session terminal and the rail (motion spec 5, 6) */
@@ -446,12 +442,10 @@ svg.art .k-shackle-in{stroke-width:2}
   .js [data-reveal="stagger"]{opacity:1;transform:none}
 }
 
-/* reduced motion (motion spec 7 and 9): buttons change colour only, no lift on hover and no scale on press; the stage
-   does not move, so its Pause button is not shown */
+/* reduced motion (motion spec 7 and 9): buttons change colour only, no lift on hover and no scale on press */
 @media (prefers-reduced-motion:reduce){
   .btn:not(:disabled):hover,.btn:not(:disabled):active,.btn:not(:disabled):hover:active{transform:none}
   .pg .code .copy:active,.pg .term .tb .cpy:active,.pg-home .install-line button:active{transform:none}
-  .pg-home .stage .pause{display:none}
 }
 /* ---------------------------------------------------------------- home */
 .pg-home .hero{padding-top:88px;padding-bottom:96px}
@@ -539,7 +533,7 @@ svg.art .k-shackle-in{stroke-width:2}
    so a click anywhere on the step, Enter or Space jumps the session to that step and stops the typing */
 .pg-home .step-go{all:unset;cursor:pointer;color:inherit;font:inherit}
 .pg-home .step-go::after{content:"";position:absolute;inset:0;border-radius:18px}
-.pg-home .step-go:focus-visible{outline:none}
+.pg-home .step-go:focus-visible{outline:none;box-shadow:none}
 .pg-home .step-go:focus-visible::after{outline:2px solid var(--focus-ring-color);outline-offset:2px}
 @media (hover:hover){
   .pg-home .step:not(.on):has(.step-go:hover){background:var(--surface-card)}
@@ -564,6 +558,8 @@ svg.art .k-shackle-in{stroke-width:2}
 .pg-home .zstage{grid-column:span 7;position:relative;height:440px;border-radius:var(--radius-xl);background:var(--surface-card);border:1px solid var(--border-default);box-shadow:var(--shadow-md)}
 .pg-home .zstage .illo{position:absolute;inset:32px 40px}
 .pg-home .zstage .illo svg{width:100%;height:100%;display:block}
+/* a drawing under the top-right chip starts below it, so even the longest chip (Indonesian, at 1440) clears the safe */
+@media (min-width:761px){.pg-home .zstage:has(>.chip-tr) .illo{top:48px}}
 .pg-home .zstage .chip{position:absolute;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:12px;background:var(--surface-card);border:1px solid var(--border-default);box-shadow:var(--shadow-md);font:500 var(--text-md)/1 var(--font-sans);white-space:nowrap}
 .pg-home .zstage .chip svg{color:var(--text-link)}
 .pg-home .pts{display:grid;gap:16px;margin-top:32px;list-style:none}
@@ -605,7 +601,6 @@ svg.art .k-shackle-in{stroke-width:2}
   .pg-home .stage{height:auto;margin-top:32px;padding:256px 12px 12px;border-radius:var(--radius-lg)}
   .pg-home .stage .world{left:-104px;top:0;width:560px;height:335px}
   .pg-home .bubble,.pg-home .tchip,.pg-home .audit{display:none}
-  .pg-home .pause{top:12px;right:12px;bottom:auto}
   .pg-home .suite-art{height:216px}
   .pg-home .win{position:relative;left:auto;top:auto;width:auto}
   .pg-home .win .bar{display:none}
@@ -744,7 +739,7 @@ svg.art .k-shackle-in{stroke-width:2}
 .pg-docs .search-wrap{position:relative;margin-top:32px;max-width:648px}
 .pg-docs .search{display:flex;align-items:center;gap:12px;height:56px;padding:0 8px 0 20px;border-radius:14px;background:var(--surface-card);border:1px solid var(--border-strong);box-shadow:var(--shadow-sm)}
 .pg-docs .search svg{color:var(--text-muted)}
-.pg-docs .search input{flex:1;min-width:0;border:0;background:none;font:var(--text-lg)/1.5 var(--font-sans);color:var(--text-primary);outline:none}
+.pg-docs .search input{flex:1;min-width:0;border:0;background:none;font:var(--text-lg)/1.5 var(--font-sans);color:var(--text-primary);outline:none;box-shadow:none}
 /* no browser clear button (a blue cross): Escape clears the field */
 .pg-docs .search input::-webkit-search-cancel-button,.pg-docs .search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
 .pg-docs .search kbd{font:600 12px/1 var(--font-mono);color:var(--text-muted);border:1px solid var(--border-default);border-radius:6px;padding:6px 8px}

@@ -75,14 +75,14 @@ test('the docs pages take the docs home\'s look: display title, label breadcrumb
   assert.match(DOCS_CSS, /@media \(min-width: 1280px\) \{\n  \.g-article:has\(> \.g-toc\) \{ display: grid;/);
   assert.match(DOCS_CSS, /\.g-pn \{[^}]*box-shadow: var\(--shadow-sm\)/);
   assert.doesNotMatch(DOCS_CSS, /inset 2px 0 0/, 'no coloured stripe beside the current page');
-  assert.match(DOCS_CSS, /\.d-table:focus-visible, \.d-code:focus-visible \{ outline: 2px solid var\(--focus-ring-color\)/);
+  assert.doesNotMatch(DOCS_CSS, /\.d-table:focus-visible, \.d-code:focus-visible \{/, 'the scrolling boxes take Meridian\'s base ring');
   assert.match(DOCS_CSS, /\.g-side summary::-webkit-details-marker \{ display: none; \}/);
   assert.match(JS, /a\.setAttribute\('aria-current', 'location'\)/);
   // the mark follows a jump too: it is worked out on scroll, not when a heading crosses a line
   assert.match(JS, /win\.addEventListener\('scroll', \(\) => \{ if \(queued\) return;/);
   // the header folds before its links run past the screen
-  assert.match(CSS, /@media \(max-width:900px\)\{\n  \.nav,\.head-actions \.hide-s\{display:none\}\n  \.menu-btn\{display:flex\}\n\}/);
-  assert.match(CSS, /@media \(min-width:901px\)\{\.mnav\{display:none\}\}/);
+  assert.match(CSS, /@media \(max-width:999px\)\{\n  \.nav,\.head-actions \.hide-s\{display:none\}\n  \.menu-btn\{display:flex\}\n\}/);
+  assert.match(CSS, /@media \(min-width:1000px\)\{\.mnav\{display:none\}\}/);
 });
 
 test('the docs page list is folded in the HTML and shown whole from 1024 px, so nothing moves after the first paint', () => {

@@ -1,5 +1,5 @@
 // The docs side menu, "On this page" and the docs tables, read from docs/docs.css with Meridian's space tokens and the
-// site's focus ring resolved to pixels. A scrolling box cuts whatever reaches past its padding, so a row's background
+// Meridian's focus ring resolved to pixels. A scrolling box cuts whatever reaches past its padding, so a row's background
 // and its focus ring must fit inside the padding of every box that scrolls; and the text of a row stays in line with
 // the group names, so the background reaches out, never the text in.
 import { test } from 'node:test';
@@ -51,12 +51,16 @@ function sides(value, vars) {
   const [t, r = t, b = t, l = r] = parts;
   return { t, r, b, l };
 }
-// the focus ring reaches its outline width plus its offset outside the element (assets/site.css)
+// the focus ring is Meridian's base ring (assets/meridian/tokens/base.css): an outline its width plus its offset outside
+// the element, over a shadow ring (--focus-ring in tokens/colors.css) that reaches as far; the ring reaches the larger
 const RING = (() => {
-  const site = read('assets/site.css');
-  const m = /:focus-visible[^{]*\{outline:(\d+)px solid[^;]*;outline-offset:(\d+)px\}/.exec(site);
-  assert.ok(m, 'no site focus ring in assets/site.css');
-  return Number(m[1]) + Number(m[2]);
+  const base = read('assets/meridian/tokens/base.css');
+  const m = /\):focus-visible\{outline:(\d+)px solid[^;]*;outline-offset:(\d+)px;box-shadow:var\(--focus-ring\b/.exec(base);
+  assert.ok(m, 'no base focus ring in assets/meridian/tokens/base.css');
+  const shadow = /--focus-ring:\s*([^;]+);/.exec(read('assets/meridian/tokens/colors.css'));
+  assert.ok(shadow, 'no --focus-ring in assets/meridian/tokens/colors.css');
+  const spread = Math.max(...[...shadow[1].matchAll(/0 0 0 (\d+)px/g)].map((s) => Number(s[1])));
+  return Math.max(Number(m[1]) + Number(m[2]), spread);
 })();
 const custom = (decls) => Object.fromEntries(Object.entries(decls).filter(([k]) => k.startsWith('--')));
 
@@ -109,7 +113,7 @@ test('rest, hover, pressed, focus, the page you are on, and that page hovered an
   assert.match(current.background, /--accent/, 'the page you are on is more than a grey: the accent\'s fill');
   assert.match(current.color, /--accent/, 'and the accent\'s ink');
   assert.equal(current['font-weight'], '600');
-  assert.ok(!('outline' in focus), 'keyboard focus keeps the site\'s ring');
+  assert.ok(!('outline' in focus) && !('box-shadow' in focus), 'keyboard focus keeps Meridian\'s ring');
 });
 
 test('"On this page" in its column leaves room for a row and the focus ring at every edge', () => {

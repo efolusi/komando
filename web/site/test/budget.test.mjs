@@ -18,7 +18,9 @@ const KB = 1024;
 // safety and install references) about 44 KB of text
 // js: 13.8 KB at first; the docs Copy buttons, the search states and the contents behaviour of the docs branch brought
 // it to 16.5 KB, with no main-thread cost the lab could measure (TBT 0 to 11 ms), so the budget is 18 KB
-const BUDGET = { homeHtml: 46 * KB, docsHtml: 48 * KB, html: 26 * KB, css: 32 * KB, stylesheets: 2, js: 18 * KB, fonts: 240 * KB, requests: 9 };
+// css: Meridian 2.18.0 (the base focus ring on every focusable element, the page sizes of Badge, five tokens) took a
+// docs page's three stylesheets from about 32 745 to 33 093 gzip bytes (32 KB was full), so the budget is 33 KB
+const BUDGET = { homeHtml: 46 * KB, docsHtml: 48 * KB, html: 26 * KB, css: 33 * KB, stylesheets: 2, js: 18 * KB, fonts: 240 * KB, requests: 9 };
 
 let out;
 before(() => {

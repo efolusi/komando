@@ -31,6 +31,23 @@ jobs:
         run: |
           [[ "$GITHUB_REF" == refs/tags/v* ]]
           git merge-base --is-ancestor "$GITHUB_SHA" refs/remotes/origin/main
+      # No tag goes backwards (the kit's release.sh): a tag deploys only when its commit holds the live release's commit and
+      # is newer. The live commit itself is refused, and so is any commit that does not hold it: an older one, or an old
+      # side branch merged into main after the live release, which would drop what is live. When the live release cannot
+      # be read (the site is down, has no release meta, or names a commit this checkout does not have) this only warns: a
+      # broken site must stay fixable by a new tag. The live commit is passed on to the step that keeps its asset files.
+      - name: Refuse a tag older than the live release
+        run: |
+          live=$(curl -fsS --proto '=https' --max-time 20 https://komando.efolusi.com/ | grep -o 'name="release" content="[0-9a-f]\{40\}"' | grep -o '[0-9a-f]\{40\}' | head -n 1 || true)
+          echo "LIVE_RELEASE=$live" >> "$GITHUB_ENV"
+          if [ -z "$live" ] || ! git cat-file -e "$live^{commit}" 2>/dev/null; then
+            echo "::warning::the live release could not be read; the tag's age is not checked"
+            exit 0
+          fi
+          if [ "$GITHUB_SHA" = "$live" ] || ! git merge-base --is-ancestor "$live" "$GITHUB_SHA"; then
+            echo "::error::$GITHUB_SHA is the live release $live or does not hold it: no tag goes backwards. No deploy"
+            exit 1
+          fi
       # No package cache in the deploy job: a cache written by another job must
       # not feed the production build (zizmor cache-poisoning).
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
@@ -44,10 +61,11 @@ jobs:
       - run: python3 -I web/deploy/test_build_dist.py
       # A tab left open on the live release asks for that release's file names (a picture after a theme change, a
       # font): build the live release first, and publish its asset files this build does not have, for one more
-      # release. When the live release cannot be read, is not on main or does not build, this only warns.
+      # release. The live commit is the one the tag-age step read (LIVE_RELEASE). When it could not be read, is not on
+      # main or does not build, this only warns.
       - name: Build the live release, for its asset files
         run: |
-          live=$(curl -fsS --proto '=https' --max-time 20 https://komando.efolusi.com/ | grep -o 'name="release" content="[0-9a-f]\{40\}"' | grep -o '[0-9a-f]\{40\}' || true)
+          live=${LIVE_RELEASE:-}
           if [ -z "$live" ] || ! git cat-file -e "$live^{commit}" 2>/dev/null; then
             echo "::warning::the live release could not be read; its asset files are not kept"
             exit 0

@@ -81,8 +81,6 @@ export const common = {
   commandCopied: 'Command copied: komando host ssh exec web1 --yes -- systemctl restart nginx.',
   blockedStatus: 'The browser blocked the clipboard. The command is selected: press Cmd-C or Ctrl-C.',
   copyInstall: 'Copy the install command',
-  pause: 'Pause motion',
-  play: 'Play motion',
   ready: 'Available now',
   soon: 'Coming soon',
 };

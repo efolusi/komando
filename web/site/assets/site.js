@@ -74,33 +74,32 @@ function once(win, els, line, run) {
   els.forEach((el) => io.observe(el));
 }
 
-// The moving drawings: the dashed paths run when the drawing comes into view (three cycles on the stage, under 5 s
-// elsewhere); a pointer over the stage starts them again. The stage's Pause button stops every moving part of the page.
+// The moving drawings: the dashed paths run once when a drawing comes into view, and with the stage's window they come to
+// rest within 5 s on their finished frame, so no page needs a pause button (WCAG 2.2.2). A drawing plays again when the
+// visitor points at it, focuses something in its section, or scrolls back to it. Reduced motion shows the finished frame.
+const STORY = new Set(['flow', 'ptr', 'press', 'fp-in', 'fp-out', 'curtain']);
 function setupFlow(doc, win) {
   const flows = [...doc.querySelectorAll('.flow')];
   once(win, flows, 0.2, (el) => el.classList.add('run'));
-  const stage = doc.querySelector('[data-stage]');
-  const pause = doc.querySelector('.pause');
-  if (stage) {
-    const world = stage.querySelector('.flow');
-    stage.addEventListener('pointerenter', () => {
-      if (!world || stage.classList.contains('paused') || reduced(win)) return;
-      const running = world.getAnimations ? world.getAnimations({ subtree: true }).some((a) => a.playState === 'running') : false;
-      if (running) return;
-      world.classList.remove('run');
-      void world.getBoundingClientRect();
-      world.classList.add('run');
-    });
-  }
-  if (pause) {
-    const words = pause.querySelector('span');
-    pause.addEventListener('click', () => {
-      const paused = pause.getAttribute('aria-pressed') !== 'true';
-      if (stage) stage.classList.toggle('paused', paused);
-      for (const f of flows) f.classList.toggle('paused', paused);
-      pause.setAttribute('aria-pressed', String(paused));
-      if (words) words.textContent = paused ? pause.dataset.labelPlay : pause.dataset.labelPause;
-    });
+  if (reduced(win)) return;
+  const boxes = [...new Set(flows.map((f) => f.closest('[data-stage]') || f))];
+  const replay = (box) => {
+    if (!box.getAnimations) return;
+    const anims = box.getAnimations({ subtree: true }).filter((a) => STORY.has(a.animationName));
+    if (!anims.length || anims.some((a) => a.playState === 'running')) return;
+    for (const a of anims) { a.currentTime = 0; a.play(); }
+  };
+  const left = new WeakSet();
+  const io = 'IntersectionObserver' in win ? new win.IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) left.add(e.target);
+      else if (left.has(e.target)) { left.delete(e.target); replay(e.target); }
+    }
+  }) : null;
+  for (const box of boxes) {
+    box.addEventListener('pointerenter', () => replay(box));
+    (box.closest('section') || box).addEventListener('focusin', () => replay(box));
+    if (io) io.observe(box);
   }
 }
 
@@ -212,7 +211,7 @@ function setupTyping(doc, win) {
       if (!cmd) { if (!rush) await wait(80); continue; }
       const text = cmd.textContent;
       cmd.dataset.text = text;
-      const step = Math.min(28, 1200 / text.length);
+      const step = Math.min(28, 1000 / text.length); // the whole session types in about 4.5 s: every motion rests within 5 s
       cmd.textContent = '';
       cmd.after(caret);
       for (let i = 1; i <= text.length && !rush && !stopped; i++) {

@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@efolusi/meridian':
-        specifier: 2.16.0
-        version: 2.16.0(react-dom@18.3.1(react@18.3.1))(react-is@19.3.1)(react@18.3.1)(redux@5.0.1)
+        specifier: 2.18.0
+        version: 2.18.0(react-dom@18.3.1(react@18.3.1))(react-is@19.3.1)(react@18.3.1)(redux@5.0.1)
       react:
         specifier: 18.3.1
         version: 18.3.1
@@ -20,8 +20,8 @@ importers:
 
 packages:
 
-  '@efolusi/meridian@2.16.0':
-    resolution: {integrity: sha512-Zy7FgF63TFkr0KETkJYwjx4MkV0ixA8z+NXra4Qi40oqqBuqp+0h7RdnfzNFM0aZnTzpOqXM/kTIeMQF+yxeVA==}
+  '@efolusi/meridian@2.18.0':
+    resolution: {integrity: sha512-jS3ouZK5oMxAtTw7h/jBONYWL2DzLBvXnM6eynOTJ5lIZOzg4bJ06+ela4iBdUUpgXEQOLqddm+qccPfgxv+YA==}
     peerDependencies:
       react: '>=18'
       react-dom: '>=18'
@@ -210,8 +210,9 @@ packages:
 
 snapshots:
 
-  '@efolusi/meridian@2.16.0(react-dom@18.3.1(react@18.3.1))(react-is@19.3.1)(react@18.3.1)(redux@5.0.1)':
+  '@efolusi/meridian@2.18.0(react-dom@18.3.1(react@18.3.1))(react-is@19.3.1)(react@18.3.1)(redux@5.0.1)':
     dependencies:
+      es-toolkit: 1.53.2
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
       recharts: 3.11.0(react-dom@18.3.1(react@18.3.1))(react-is@19.3.1)(react@18.3.1)(redux@5.0.1)

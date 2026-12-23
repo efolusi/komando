@@ -215,7 +215,6 @@
 /* a wide table scrolls inside its own box, so the page never scrolls sideways on a phone; the head row is sunken, as the
    site's tables have it */
 .d-table { overflow-x: auto; border: 1px solid var(--border-default); border-radius: var(--radius-lg); background: var(--surface-card); }
-.d-table:focus-visible, .d-code:focus-visible { outline: 2px solid var(--focus-ring-color); outline-offset: 2px; box-shadow: none; }
 .d-table table { width: 100%; border-collapse: collapse; font-size: var(--text-md); line-height: 1.5; }
 .d-table th, .d-table td { text-align: left; vertical-align: top; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--border-default); }
 /* only the head row is sunken; no line under the last row */
