@@ -43,10 +43,9 @@ Only `web/deploy/set_release.py` writes it, and it writes the same tag into the 
 and into both first Desktop pages (with the sha256 of that tag's `install.sh`).
 The page never asks GitHub at build or visit time.
 
-Checklist for each komando release (CLI tag `vX.Y.Z` in sgnd/komando), the same day, by the site coordinator:
+Checklist for each komando release (CLI tag `vX.Y.Z` in sgnd/komando), the same day:
 
-1. The komando release `vX.Y.Z` is published (it is "Latest" on <https://github.com/sgnd/komando/releases>). The CLI
-   coordinator tells the site coordinator that day.
+1. The komando release `vX.Y.Z` is published (it is "Latest" on <https://github.com/sgnd/komando/releases>).
 2. In a site branch from `main`: `python3 -I web/deploy/set_release.py vX.Y.Z`. It reads that tag's `install.sh`, writes
    the tag and its sha256, and rebuilds the Desktop docs. Commit every file it changed, run the site checks
    (`web/site/README.md`) and open a pull request.

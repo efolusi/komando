@@ -1,6 +1,8 @@
-// This repository is public: no file of the site names a row of a private work list ("row W28", "baris O19", a bare
-// W43, U34 or C1234). A comment or a draft says what the work is, never which row tracks it. Drawing path data
-// (M12 L22 C…, A22 …) is left out before the check, and Meridian's copy under assets/meridian/ is not ours.
+// This repository is public: no tracked file names a row of a private work list, either as a row ("row" or "baris" and
+// an ID) or as a bare ID: a list prefix and two to five digits, in either case, also inside a branch-like name such
+// as fix/x12-name. This test reads every tracked text file of the repository except Meridian's copy under
+// web/site/assets/meridian/ and the package lock. Drawing path data is left out first, and only that: the d="…"
+// attribute of an SVG element and the d: '…' property of a drawing built in a script.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -11,40 +13,43 @@ import { fileURLToPath } from 'node:url';
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = resolve(SITE, '..', '..');
 const SELF = basename(fileURLToPath(import.meta.url));
-const TEXT = /\.(css|js|mjs|py|go|html|json|md|yml|yaml)$/;
-const SKIP = /^web\/site\/assets\/meridian\/|^web\/site\/assets\/icons\/|pnpm-lock\.yaml$/;
+const BINARY = /\.(png|jpe?g|webp|gif|ico|woff2?|ttf|otf|pdf|zip)$/i;
+const SKIP = /^web\/site\/assets\/meridian\/|(^|\/)pnpm-lock\.yaml$/;
 
+const PREFIX = '(?:W|M|O|U|A|C|K|KK|SO|PY|TL|MD)';
 // a row named as a row: "row W28", "rows O19 and A22", "baris C483"
-export const NAMED = /\b(?:rows?|baris)\s+[A-Z]{1,3}\d+/;
-// a bare row ID: the prefixes the private lists use, then two to four digits
-export const BARE = /(?<![\w#.-])(?:W|M|O|U|A|C|K|KK|SO|PY|TL)\d{2,4}(?![\w])/;
+const NAMED = new RegExp(`\\b(?:rows?|baris)\\s+${PREFIX}\\d+`, 'i');
+// a bare ID: not glued to a letter, a digit or a backslash before it (so \u3164 is a character, not an ID), and not
+// followed by a letter or a digit (so #C1234A is a colour)
+const BARE = new RegExp(`(?<![A-Za-z0-9_\\\\])${PREFIX}\\d{2,5}(?![A-Za-z0-9_])`, 'i');
+const PATH_DATA = /\bd(?:=|:\s*)(["'])[^"']*\1/g;
+const strip = (text) => text.replace(PATH_DATA, ' ');
+const found = (line) => NAMED.exec(strip(line)) || BARE.exec(strip(line));
 
-// drawing path data: d="…", and quoted strings made only of path commands and numbers
-const PATH = /\bd=(["'])[^"']*\1|(["'`])[MmLlHhVvCcSsQqTtAaZz][MmLlHhVvCcSsQqTtAaZz\d\s.,-]*\2/g;
-export const strip = (text) => text.replace(PATH, ' ');
-
-export function files() {
-  const out = execFileSync('git', ['ls-files', '--', 'web', 'scripts/docsgen'], { cwd: REPO, encoding: 'utf8' });
-  return out.split('\n').filter((f) => TEXT.test(f) && !SKIP.test(f) && basename(f) !== SELF);
+function files() {
+  const all = execFileSync('git', ['ls-files'], { cwd: REPO, encoding: 'utf8' }).split('\n');
+  return all.filter((f) => f && !BINARY.test(f) && !SKIP.test(f) && basename(f) !== SELF);
 }
 
-test('no file of the site names a row of a private work list', () => {
+test('no tracked file names a row of a private work list', () => {
   const list = files();
-  assert.ok(list.length >= 200, `only ${list.length} files found: the list is broken`);
+  for (const must of ['.github/workflows/site.yml', 'wrangler.jsonc', 'scripts/docsgen/main.go', 'web/site/README.md', 'web/site/pictures/pictures.json'])
+    assert.ok(list.includes(must), `${must} is not read: the file list is broken`);
   const hits = [];
   for (const f of list) {
-    strip(readFileSync(join(REPO, f), 'utf8')).split('\n').forEach((line, i) => {
-      const m = NAMED.exec(line) || BARE.exec(line);
+    readFileSync(join(REPO, f), 'utf8').split('\n').forEach((line, i) => {
+      const m = found(line);
       if (m) hits.push(`${f}:${i + 1}: ${m[0]}`);
     });
   }
   assert.deepEqual(hits, []);
 });
 
-test('the check catches a row in each form, and leaves drawings and standard names alone', () => {
-  for (const line of ['// the draft pages of row W28', '(baris O19 dan A22)', 'rows U34 and W27', '// W43 and W68: the page', 'fixed in C1234.'])
-    assert.ok(NAMED.test(strip(line)) || BARE.test(strip(line)), line);
-  for (const line of ['<path d="M12 2.18a2 2 0 0 0-1.66 0L2.6 6.08"/>', "layers: '<path d=\"M22 17.65-9.17 4.16\"/>'",
-    'OWASP LLM01 and LLM10', 'SHA256 and X25519', 'NAT64 and INT64', '#C1234A', 'icon-W28.svg', 'U+2026'])
-    assert.ok(!NAMED.test(strip(line)) && !BARE.test(strip(line)), line);
+test('the check catches a row in each form, and leaves drawings, characters and colours alone', () => {
+  for (const line of ['// the draft pages of row W28', '(baris o19 dan A22)', 'rows U34 and W27', '// W43 and W68: the page',
+    'fixed in C12345.', 'the ID in backticks: `M38`', 'branch fix/o19-site', 'the shape (MD110)', '"A22"'])
+    assert.ok(found(line), line);
+  for (const line of ['<path d="M12 2.18a2 2 0 0 0-1.66 0L2.6 6.08"/>', "['path', { d: 'M20 6 9 17l-5-5' }]",
+    'OWASP LLM01 and LLM10', 'SHA256 and X25519', 'NAT64 and INT64', '#C1234A', 'a filler \\u3164 here', 'U+2026', 'a11y'])
+    assert.ok(!found(line), line);
 });

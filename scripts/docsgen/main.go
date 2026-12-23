@@ -935,7 +935,7 @@ func (r *renderer) href(target string) string {
 
 // ---------------------------------------------------------------- the page frame (as guide/build.py draws it)
 
-// siteURL is where the site is served (owner, 2026-11-18: a Cloudflare Worker on a subdomain of efolusi.com)
+// siteURL is where the site is served: a Cloudflare Worker on a subdomain of efolusi.com
 const siteURL = "https://komando.efolusi.com/"
 
 // productName ends every page title: "<Page> · Docs · Komando".
