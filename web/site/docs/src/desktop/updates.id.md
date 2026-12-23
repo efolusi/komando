@@ -1,4 +1,4 @@
-> Tab Updates saat ini hanya membaca. Memasang update dan tombol Reboot belum ada di aplikasi. {coming:held-screens}
+> Tab Updates saat ini hanya membaca. Memasang update dan tombol Reboot segera hadir. {coming:held-screens}
 
 Tab **Updates** menampilkan update yang sedang ditunggu server, yang security lebih dulu. Tab ini juga memberi tahu saat server perlu reboot untuk menyelesaikan update.
 
@@ -20,11 +20,11 @@ Server hanya tahu update yang ada di daftar paketnya. Bila daftarnya lama, klik 
 
 ## Pasang update
 
-Memasang update belum ada di aplikasi. Di tempat tombolnya akan berada, tab menampilkan **Install updates** dengan "Belum ada di komando versi ini." Tab ini tidak punya kotak **Allow changes**. Pasang lewat command line (lihat di bawah).
+Memasang update dari aplikasi segera hadir. Tab ini tidak punya kotak **Allow changes**. Pasang lewat command line (lihat di bawah).
 
 ## Reboot saat update membutuhkannya
 
-Saat update butuh reboot, kartu di atas menulis "web-1 needs a reboot to finish an update." dan alasannya, misalnya "The new Linux kernel starts after a reboot." Tombol **Reboot…** belum ada di aplikasi: kartu itu menulis "Belum ada di komando versi ini." Reboot server lewat command line.
+Saat update butuh reboot, kartu di atas menulis "web-1 needs a reboot to finish an update." dan alasannya, misalnya "The new Linux kernel starts after a reboot." Tombol **Reboot…** segera hadir. Sampai saat itu, reboot server lewat command line.
 
 komando tidak pernah me-reboot server dengan sendirinya.
 
@@ -36,7 +36,7 @@ Update security juga akan tampil di Home. {coming:home-updates}
 
 ## Baris System
 
-Baris **System** di **About these updates**, serta **Right now**, **System**, dan **Up for** di Overview server, belum ada di aplikasi. {coming:held-screens}
+Baris **System** di **About these updates**, serta **Right now**, **System**, dan **Up for** di Overview server, segera hadir. {coming:held-screens}
 
 ## Di command line
 

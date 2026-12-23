@@ -12,7 +12,7 @@ With komando 0.15.0 and newer, the read key also stays off the network. It can r
 - Home, Targets and Activity.
 - **Test Connection**.
 
-**Right now** on a server (CPU, memory and disk), the **Health** and **Disk** quick checks read this way, and the **Services** check are not in the app yet. {coming:held-screens}
+**Right now** on a server (CPU, memory and disk), the **Health** and **Disk** quick checks read this way, and the **Services** check are coming soon. {coming:held-screens}
 
 ### What needs Network checks
 

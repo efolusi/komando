@@ -6,7 +6,7 @@ Settings berisi alamat dan versi mesin komando, **Forget This Computer** (**Forg
 
 ### Notifikasi
 
-Nyalakan **Notify Me** di Settings untuk diberi tahu saat forward berhenti, selama aplikasi terbuka. Notifikasi menyebut di mana kejadiannya dan apa yang terjadi. Notifikasi tidak pernah menampilkan perintah. Pemberitahuan background job yang selesai hadir bersama layar Jobs. {coming:held-screens} Saat lock screen menyembunyikan pratinjau (**Show Previews** di Settings › Notifications pada iPhone), notifikasi hanya menulis "Open Komando to see what changed."
+Nyalakan **Notify Me** di Settings untuk diberi tahu saat forward berhenti, selama aplikasi terbuka. Notifikasi menyebut di mana kejadiannya dan apa yang terjadi. Notifikasi tidak pernah menampilkan perintah. Pemberitahuan background job yang selesai segera hadir, bersama layar Jobs. {coming:held-screens} Saat lock screen menyembunyikan pratinjau (**Show Previews** di Settings › Notifications pada iPhone), notifikasi hanya menulis "Open Komando to see what changed."
 
 ### Bawa inventaris Anda
 

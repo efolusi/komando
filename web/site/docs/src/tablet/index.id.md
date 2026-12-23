@@ -1,4 +1,4 @@
-Komando di tablet adalah aplikasi ponsel di layar yang lebih besar. Saat ini itu Komando untuk iPad; tablet Android masih direncanakan. Semua yang bisa dilakukan ponsel berjalan sama: baca halaman di bawah Sama seperti di ponsel.
+Komando di tablet adalah aplikasi ponsel di layar yang lebih besar. Aplikasinya untuk iPad dan tablet Android, segera hadir. Semua yang bisa dilakukan ponsel berjalan sama: baca halaman di bawah Sama seperti di ponsel.
 
 ## Yang berbeda di iPad
 

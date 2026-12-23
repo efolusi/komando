@@ -1,4 +1,4 @@
-The **Logs** tab reads what a server writes down as it runs: its system journal, one service's log, or a log file. You can read the last lines. Following new ones as they arrive is not in the app yet. {coming:held-screens}
+The **Logs** tab reads what a server writes down as it runs: its system journal, one service's log, or a log file. You can read the last lines. Following new ones as they arrive is coming soon. {coming:held-screens}
 
 ## Read the logs
 
@@ -15,7 +15,7 @@ Each line shows the time, the program that wrote it, and its text. Warnings show
 
 ## Follow new lines
 
-Following is not in the app yet: the status bar says "Follow: Not in this version of komando." Click **Refresh** (⌘R) to read again, or follow the log on the command line (see below).
+Following is coming soon. Until then, click **Refresh** (⌘R) to read again, or follow the log on the command line (see below).
 
 ## "Cut short"
 

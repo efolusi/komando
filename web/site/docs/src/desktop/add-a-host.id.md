@@ -65,7 +65,7 @@ Grup adalah nama yang Anda berikan untuk beberapa server, misalnya `web` atau `p
 
 - Untuk memasukkan server ke grup, ketik nama grup di **Groups** saat Anda menambahkannya.
 - Untuk mengganti nama grup, klik ⋯ grup itu di **Servers** lalu pilih **Rename Group…**. Server-nya tetap; hanya namanya yang berubah. **Remove Group…** di menu yang sama menghapus grup dan membiarkan server-nya.
-- Memasukkan beberapa server ke grup sekaligus, memasukkan setiap server yang diimpor ke grup, dan mengubah cara seluruh grup masuk belum ada di aplikasi. {coming:group-tools}
+- Memasukkan beberapa server ke grup sekaligus, memasukkan setiap server yang diimpor ke grup, dan mengubah cara seluruh grup masuk segera hadir. {coming:group-tools}
 
 ## Di command line
 

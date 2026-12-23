@@ -41,7 +41,7 @@ komando menampilkan dulu apa yang akan ditambahkannya dan tidak menambahkan apa 
 Buka **Storage**, **Clusters**, **Registries**, atau **Queues** di sidebar, lalu barisnya. Koneksi terbuka sebagai tab dengan jenis dan alamatnya di header, serta **Quick checks** yang hanya membaca dan tidak mengubah apa pun. Klik salah satu, dan jawabannya muncul di tempat.
 
 - **Storage**: **Files** membuka bucket di tempat [Files](docs:desktop/files).
-- **Cluster** (Kubernetes atau Docker Swarm): pemeriksaan **Status**, **Pods**, **Deployments**, dan **Events**, serta tab pod atau deployment dengan status, event, dan **Logs**-nya, belum ada di aplikasi. {coming:held-screens}
+- **Cluster** (Kubernetes atau Docker Swarm): pemeriksaan **Status**, **Pods**, **Deployments**, dan **Events**, serta tab pod atau deployment dengan status, event, dan **Logs**-nya, segera hadir. {coming:held-screens}
 - **Registry**: **Repositories**.
 - **Queue** (Kafka, RabbitMQ, NATS JetStream, Amazon SQS, Google Pub/Sub): tampilkan topic atau queue, pilih satu, lalu klik **Peek** untuk membaca pesan terbaru tanpa menghapusnya. Di RabbitMQ, SQS, dan Pub/Sub, melihat bisa terhitung sebagai pengiriman; kalimat di samping Peek menjelaskan caranya.
 

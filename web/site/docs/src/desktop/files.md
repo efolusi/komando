@@ -37,7 +37,7 @@ Right-click an item, or a selection, for its menu. The menu acts on the item you
 - **New Folder…**: on This Mac and on a storage that has folders. A bucket has no empty folders, so it does not offer it.
 - **Delete…**: on This Mac it moves the item to the Trash, asks first, and you can put it back. On a storage it asks first with komando's exact command, says "This can't be undone", and the button is **Delete**.
 
-A server's files cannot be renamed, moved, deleted or given a new folder from Files: the status bar says "Changing a server's files: Not in this version of komando." {coming:held-screens}
+Renaming, moving and deleting a server's files, and making a new folder on it, from Files are coming soon. {coming:held-screens}
 
 ## More
 

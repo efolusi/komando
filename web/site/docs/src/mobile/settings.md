@@ -6,7 +6,7 @@ Settings has the komando machine's address and version, **Forget This Computer**
 
 ### Notifications
 
-Turn on **Notify Me** in Settings to hear when a forward stops, while the app is open. A notification names where it happened and what happened. It never shows a command. The notice for a finished background job comes with the Jobs screen. {coming:held-screens} When the lock screen hides previews (**Show Previews** in the iPhone's Settings › Notifications), it says only "Open Komando to see what changed."
+Turn on **Notify Me** in Settings to hear when a forward stops, while the app is open. A notification names where it happened and what happened. It never shows a command. The notice for a finished background job is coming soon, with the Jobs screen. {coming:held-screens} When the lock screen hides previews (**Show Previews** in the iPhone's Settings › Notifications), it says only "Open Komando to see what changed."
 
 ### Bring your inventory over
 

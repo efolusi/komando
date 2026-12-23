@@ -12,7 +12,7 @@ Dengan komando 0.15.0 dan yang lebih baru, read key juga dijauhkan dari jaringan
 - Home, Targets, dan Activity.
 - **Test Connection**.
 
-**Right now** di server (CPU, memori, dan disk), pemeriksaan cepat **Health** dan **Disk** yang dibaca dengan cara ini, dan pemeriksaan **Services** belum ada di aplikasi. {coming:held-screens}
+**Right now** di server (CPU, memori, dan disk), pemeriksaan cepat **Health** dan **Disk** yang dibaca dengan cara ini, dan pemeriksaan **Services** segera hadir. {coming:held-screens}
 
 ### Yang butuh Network checks
 

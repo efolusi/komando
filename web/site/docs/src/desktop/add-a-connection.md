@@ -41,7 +41,7 @@ komando lists what it would add first and adds nothing until you click **Import*
 Open **Storage**, **Clusters**, **Registries** or **Queues** in the sidebar, then the row. It opens as a tab with its kind and address in the header and **Quick checks** that read and change nothing. Click one and its answer appears in place.
 
 - **Storage**: **Files** opens the bucket in the [Files](docs:desktop/files) place.
-- **Cluster** (Kubernetes or Docker Swarm): the checks **Status**, **Pods**, **Deployments** and **Events**, and the tab of a pod or deployment with its status, events and **Logs**, are not in the app yet. {coming:held-screens}
+- **Cluster** (Kubernetes or Docker Swarm): the checks **Status**, **Pods**, **Deployments** and **Events**, and the tab of a pod or deployment with its status, events and **Logs**, are coming soon. {coming:held-screens}
 - **Registry**: **Repositories**.
 - **Queue** (Kafka, RabbitMQ, NATS JetStream, Amazon SQS, Google Pub/Sub): list the topics or queues, pick one, and click **Peek** to read the newest messages without removing them. On RabbitMQ, SQS and Pub/Sub a look can count as a delivery; the sentence beside Peek says how.
 
