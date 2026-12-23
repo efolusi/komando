@@ -8,7 +8,7 @@ Every server in Komando logs in one way: with your SSH agent, with a key komando
 
 **Password.** Type the server's password. It is stored encrypted in komando's vault as `credential:web-1-pass`, and you never see it again. komando uses it each time it connects.
 
-**Ask each time** {coming:ask-each-time}: nothing is saved, and you type the password each time Komando connects. It is not offered for servers yet.
+**Ask each time** {coming:ask-each-time}: nothing is saved, and you type the password each time Komando connects. For servers it is coming soon.
 
 > A key is safer than a password: nobody can guess it, and you can take it off a server at any time. If you are not sure, use a key.
 

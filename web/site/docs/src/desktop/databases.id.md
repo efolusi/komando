@@ -3,14 +3,14 @@ Komando memungkinkan Anda membaca database tanpa risiko mengubahnya tanpa sengaj
 ## Membuka database
 
 1. Buka **Databases** di sidebar, lalu database-nya, misalnya `prod-db`. Database terbuka sebagai tab di **Overview**-nya.
-2. **About this connection** di Overview punya **Test** (⇧⌘T). Pemeriksaan cepat **Info**, **Sizes**, **Activity**, dan **Locks** belum ada di aplikasi. {coming:held-screens}
+2. **About this connection** di Overview punya **Test** (⇧⌘T). Pemeriksaan cepat **Info**, **Sizes**, **Activity**, dan **Locks** segera hadir. {coming:held-screens}
 3. Klik tab **Query**.
 
 {shot:database-query|Tab Query pada prod-db: editor query, dan tempat hasilnya muncul.}
 
 ## Menjalankan query
 
-Tab Query menampilkan editor query, dan hasil di bawahnya. Tabel di samping belum ada di aplikasi.
+Tab Query menampilkan editor query, dan hasil di bawahnya. Tabel di samping segera hadir.
 
 1. Tulis query, misalnya `select * from orders limit 20`.
 2. Klik **Run** (⌘↩). Selama berjalan, **Run** berubah menjadi **Stop**.

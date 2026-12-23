@@ -1,10 +1,10 @@
-> The Keys tab and the Info check are not in the app yet. Nothing on this page is on screen today, except the command line at the end. {coming:held-screens}
+> The Keys tab and the Info check are coming soon. Until then, use the command line at the end of this page. {coming:held-screens}
 
 A cache is a fast store of keys and values, such as Redis or Valkey. Komando lets you find a key, read it, and change it only on purpose.
 
 ## Find a key
 
-1. Open **Caches** in the sidebar, then the cache, such as `sessions`. It opens on its **Overview**, where the **Quick checks** say "Not in this version of komando." and **About this connection** has **Test**.
+1. Open **Caches** in the sidebar, then the cache, such as `sessions`. It opens on its **Overview**, where the **Quick checks** are coming soon and **About this connection** has **Test**.
 2. Click the **Keys** tab.
 3. Type a pattern, such as `session:*` (`*` matches anything), and press Return.
 

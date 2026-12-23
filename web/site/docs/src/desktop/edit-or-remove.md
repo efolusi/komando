@@ -31,7 +31,7 @@ Type it under **Log in with**, on the **Password** tab, in **Set a new password*
 
 Every server and connection has the same menu in four places: its row's ⋯, a right-click on the row, its tab, and the ⋯ on its page. The menu has five groups, always in this order:
 
-1. Its own actions, by kind: **Open Terminal** and **Files** for a server, **Query** (and **Open SQL Shell** for an SQL database) for a database, **Files** for storage, **Peek Messages** for a queue, **Images** for a registry, **Connect** or **Disconnect** for a VPN. A cache's **Keys** and a cluster's **Workloads** and **Events** are left out: they are not in the app yet. {coming:held-screens}
+1. Its own actions, by kind: **Open Terminal** and **Files** for a server, **Query** (and **Open SQL Shell** for an SQL database) for a database, **Files** for storage, **Peek Messages** for a queue, **Images** for a registry, **Connect** or **Disconnect** for a VPN. A cache's **Keys** and a cluster's **Workloads** and **Events** are coming soon. {coming:held-screens}
 2. **Test Connection**.
 3. **Run Snippet** › and **New Forward…**. See [Snippets](docs:desktop/snippets) and [Port forwarding](docs:desktop/port-forwarding).
 4. **Copy Name** and **Copy Address**. A copy is always [one clean line](docs:desktop/touch-id-and-safety#copy-gives-one-clean-line).

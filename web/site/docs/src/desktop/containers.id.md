@@ -1,4 +1,4 @@
-> Tab Containers saat ini hanya membaca. Me-restart, menghentikan, dan menjalankan container belum ada di aplikasi. {coming:held-screens}
+> Tab Containers saat ini hanya membaca. Me-restart, menghentikan, dan menjalankan container segera hadir. {coming:held-screens}
 
 Server yang menjalankan Docker punya tab **Containers**. Tab ini menampilkan container, status dan log tiap container. Server tanpa Docker tidak punya tab Containers.
 
@@ -13,13 +13,13 @@ Chip menyaring daftar: **All**, **Running**, **Stopped**, dan **Restarting** den
 
 ## Restart, stop, atau start container
 
-Restart, Stop, dan Start belum ada di aplikasi: halaman container menulis "Start, Stop and Restart: Belum ada di komando versi ini." Jalankan lewat command line (lihat di bawah). {coming:held-screens}
+Restart, Stop, dan Start segera hadir. Sampai saat itu, jalankan lewat command line (lihat di bawah). {coming:held-screens}
 
 ## Image dan ruang kosong
 
 Pilih **Images** di atas daftar untuk melihat image yang tersimpan di server, ukurannya, dan container mana yang memakai tiap image.
 
-Tombol ⋯ di atas daftar berisi **Free Up Space…**. Sheet ini menampilkan apa yang akan dihapus (container yang berhenti, image tanpa nama, build cache) dan berapa ruang yang kosong. Tidak ada yang dihapus: sheet menulis "Freeing it: Belum ada di komando versi ini." Volume dan data di dalamnya selalu tetap.
+Tombol ⋯ di atas daftar berisi **Free Up Space…**. Sheet ini menampilkan apa yang akan dihapus (container yang berhenti, image tanpa nama, build cache) dan berapa ruang yang kosong. Mengosongkan ruang dari sheet ini segera hadir; saat ini tidak ada yang dihapus dari sana. Volume dan data di dalamnya selalu tetap.
 
 ## Bila ada yang salah
 

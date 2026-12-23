@@ -65,7 +65,7 @@ A group is a name you give several servers, such as `web` or `production`. Choos
 
 - To put a server in a group, type the group's name under **Groups** when you add it.
 - To rename a group, click the group's ⋯ on **Servers** and choose **Rename Group…**. The servers stay; only the name changes. **Remove Group…** in the same menu takes the group away and leaves the servers.
-- Putting several servers in a group at once, putting every imported server in a group, and changing how a whole group logs in are not in the app yet. {coming:group-tools}
+- Putting several servers in a group at once, putting every imported server in a group, and changing how a whole group logs in are coming soon. {coming:group-tools}
 
 ## On the command line
 

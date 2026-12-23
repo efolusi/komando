@@ -1,4 +1,4 @@
-Tab **Logs** membaca apa yang dicatat server selama berjalan: system journal-nya, log satu service, atau sebuah file log. Anda bisa membaca baris terakhir. Mengikuti baris baru saat masuk belum ada di aplikasi. {coming:held-screens}
+Tab **Logs** membaca apa yang dicatat server selama berjalan: system journal-nya, log satu service, atau sebuah file log. Anda bisa membaca baris terakhir. Mengikuti baris baru saat masuk segera hadir. {coming:held-screens}
 
 ## Baca log
 
@@ -15,7 +15,7 @@ Setiap baris menampilkan waktu, program yang menulisnya, dan teksnya. Peringatan
 
 ## Ikuti baris baru
 
-Mengikuti belum ada di aplikasi: status bar menulis "Follow: Belum ada di komando versi ini." Klik **Refresh** (⌘R) untuk membaca ulang, atau ikuti log lewat command line (lihat di bawah).
+Mengikuti segera hadir. Sampai saat itu, klik **Refresh** (⌘R) untuk membaca ulang, atau ikuti log lewat command line (lihat di bawah).
 
 ## "Cut short"
 

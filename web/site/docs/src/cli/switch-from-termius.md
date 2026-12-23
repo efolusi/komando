@@ -52,7 +52,7 @@ Typed alone at your terminal, most of these ask for what is missing, one line at
 
 ## What works differently
 
-- **It is a command line.** Every task is a command you can type, put in a script, or hand to an AI agent. Free Komando apps for Mac, iPhone and iPad that run these same commands are built and in testing; the [Desktop](site:docs/desktop/), [Tablet](site:docs/tablet/) and [Mobile](site:docs/mobile/) docs describe them.
+- **It is a command line.** Every task is a command you can type, put in a script, or hand to an AI agent. Free komando apps for Mac, iPhone and iPad that run these same commands are coming soon; the [Desktop](site:docs/desktop/), [Tablet](site:docs/tablet/) and [Mobile](site:docs/mobile/) docs describe them.
 - **AI agents use it safely.** Passwords stay in komando's vault, and no komando command shows them to an agent. Connect yours with `komando agent skill install` ([Getting started](getting-started.md#5-connect-your-ai-agent)).
 - **Production asks first.** Mark a server with `komando host ssh edit web1 --protected`, and every change on it needs a yes ([Safety](safety.md)).
 - **More than servers.** The same list holds databases, caches, queues, storage, clusters and VPNs.

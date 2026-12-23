@@ -3,14 +3,14 @@ Komando lets you read a database with no chance of changing it by accident, and 
 ## Open a database
 
 1. Open **Databases** in the sidebar, then the database, such as `prod-db`. It opens as a tab on its **Overview**.
-2. **About this connection** on Overview has **Test** (⇧⌘T). The quick checks **Info**, **Sizes**, **Activity** and **Locks** are not in the app yet. {coming:held-screens}
+2. **About this connection** on Overview has **Test** (⇧⌘T). The quick checks **Info**, **Sizes**, **Activity** and **Locks** are coming soon. {coming:held-screens}
 3. Click the **Query** tab.
 
 {shot:database-query|The Query tab on prod-db: the query editor, and where the results appear.}
 
 ## Run a query
 
-The Query tab has the query editor, and the results below. The tables at the side are not in the app yet.
+The Query tab has the query editor, and the results below. The tables at the side are coming soon.
 
 1. Write a query, such as `select * from orders limit 20`.
 2. Click **Run** (⌘↩). While it runs, **Run** becomes **Stop**.

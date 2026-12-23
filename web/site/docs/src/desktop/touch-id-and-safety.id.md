@@ -48,7 +48,7 @@ Saat penyalinan berhasil, Komando menulis "Copied" sebentar di atas halaman.
 
 Kunci Komando supaya orang berikutnya di Mac Anda tidak bisa membuka server Anda di aplikasi.
 
-> Kunci ini hanya berlaku untuk aplikasi Komando. Kunci ini tidak menghentikan orang di Mac Anda menjalankan `komando` di aplikasi Terminal, yang menjangkau server yang sama. Kunci Mac Anda sendiri (Control-Command-Q) saat Anda meninggalkannya.
+> Kunci ini hanya berlaku untuk aplikasi komando. Kunci ini tidak menghentikan orang di Mac Anda menjalankan `komando` di aplikasi Terminal, yang menjangkau server yang sama. Kunci Mac Anda sendiri (Control-Command-Q) saat Anda meninggalkannya.
 
 1. Buka **Settings** (⌘,), tab **General**.
 2. Nyalakan **Lock Komando with Touch ID**. macOS meminta Touch ID, atau kata sandi Mac Anda, untuk menyalakannya.

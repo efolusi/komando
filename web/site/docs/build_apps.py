@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the docs of the Komando apps: web/site/docs/<platform>/<slug>/index.html from web/site/docs/src/<platform>/<slug>.md.
+"""Build the docs of the komando apps: web/site/docs/<platform>/<slug>/index.html from web/site/docs/src/<platform>/<slug>.md.
 
     python3 web/site/docs/build_apps.py           build every page, then check every link
     python3 web/site/docs/build_apps.py --check   only check the links (the home pages and the docs, English and Indonesian)
@@ -97,7 +97,7 @@ PAGES = {
         ("Safety", "edit-or-remove", "Edit, protect or remove",
          "Change a server or connection, protect it, or take it out of the inventory."),
         ("About these pages", "coming", "What is coming",
-         "The parts of Komando on a desktop that these pages describe and that are not built yet."),
+         "The parts of komando on a desktop that these pages describe and that are coming soon."),
     ],
     "tablet": [],
     "mobile": [
@@ -112,87 +112,82 @@ PAGES = {
         ("Use it", "settings", "Settings, notifications and importing",
          "The komando machine, notifications, and bringing your inventory over."),
         ("About these pages", "coming", "What is coming",
-         "The parts of Komando on a phone that these pages describe and that are not built yet."),
+         "The parts of komando on a phone that these pages describe and that are coming soon."),
     ],
 }
 
-# Each system of each platform and its state today. The state word is a key of STATE; the table's words are translated in
-# i18n/apps.id.json. Read from the platform note and the apps repo: the Mac, iPhone and iPad apps are built and in testing;
-# every other system is planned, with no date.
-STATE = {
-    "testing": "Built and in testing. No download yet.",
-    "planned": "Planned. No date.",
-}
+# The systems of each platform. The site shows the product as it will ship (no dates, no test stages): each system
+# carries the Coming soon badge until its app can be downloaded.
 STATUS = {
-    "desktop": [("Mac", "testing"), ("Windows", "planned"), ("Linux", "planned")],
-    "tablet": [("iPad", "testing"), ("Android tablet", "planned")],
-    "mobile": [("iPhone", "testing"), ("Android phone", "planned")],
+    "desktop": ["Mac", "Windows", "Linux"],
+    "tablet": ["iPad", "Android tablet"],
+    "mobile": ["iPhone", "Android phone"],
 }
 
-# id: (title, what it will do, what it waits on, the platforms whose What is coming page lists it).
+# id: (title, what it will do, what works today instead, the platforms whose What is coming page lists it).
 # One place: the pages only point here.
 COMING = {
     "app-download": (
         "A download link for the apps",
         "This site will link to Komando for Mac and to the App Store for iPhone and iPad.",
-        "Where the Mac app is published, and the App Store listing.",
+        "The command line: see Getting started.",
         ("desktop", "mobile")),
     "ask-each-time": (
         "Ask each time, for a server or connection",
         "A fourth choice under Log in with on New Host and Edit Host, and on a connection's password: nothing "
         "is saved, and the password is asked for in a tab each time Komando connects.",
-        "The apps' New Host and Edit Host forms. komando has the mode (`--login ask`). Until then the forms offer "
-        "SSH Agent, Saved Key and Password, and a connection's password is saved. VPN forms already have their own Ask each time.",
+        "komando has the mode (`--login ask`). The forms offer SSH Agent, Saved Key and Password, and a connection's "
+        "password is saved. VPN forms already have their own Ask each time.",
         ("desktop",)),
     "edit-login": (
         "Change a connection's password in its Edit sheet",
         "Edit… on a database or cache gets a new-password field, as Edit Host… has: the saved one shows as a line, "
         "and an empty field keeps it.",
-        "The Edit Connection sheet. Until then, replace the value on the Vault page.",
+        "Replace the value on the Vault page.",
         ("desktop",)),
     "group-tools": (
         "Group tools on Servers",
         "Add Servers to Group… (tick several servers), Change Login for Group… (one login for every server in a "
         "group, with a practice run first), and Add to group when you import.",
-        "Designed, not built yet. Today you set a server's groups under Groups when you add or edit it.",
+        "You set a server's groups under Groups when you add or edit it.",
         ("desktop",)),
     "held-screens": (
-        "Screens held until komando has their commands",
+        "More screens in the apps",
         "Services, Jobs, a cache's Keys tab and Info check, a database's quick checks and the tables beside its "
         "query, a cluster's checks and its pod and deployment pages, a container's Start, Stop and Restart and freeing its space, a log's Follow, installing updates and rebooting a server, and changing a server's files in Files.",
-        "The apps hold these screens back in this build. Each one comes in when komando has the commands it runs.",
+        "Each of these runs on the command line: each page shows the command.",
         ("desktop", "mobile")),
     "phone-files": (
         "Files on iPhone and iPad",
         "A Browse Files button on each server and storage bucket in the phone app.",
-        "komando: download to the phone and upload from it through the phone's limited key.",
+        "Copy files with `komando copy` on the command line.",
         ("mobile",)),
     "phone-snippets": (
         "Snippets on iPhone and iPad",
         "Pick a saved snippet and run it on a server from the phone. One that changes something goes "
         "through the agent's approval card.",
-        "Designed, not built yet.",
+        "Run snippets with `komando snippet exec` on the command line.",
         ("mobile",)),
     "home-updates": (
         "Security updates on Home",
         "A card on Home such as \"3 servers have security updates.\" with Review, and one for a server "
         "that needs a reboot.",
-        "Designed, not built yet. Today you see updates on each server's Updates tab.",
+        "You see updates on each server's Updates tab.",
         ("desktop",)),
     "db-backups": (
         "A database's Backups tab",
         "The database's backups, Back Up Now, and Restore, which always asks first.",
-        "Not drawn yet.",
+        "Back up and restore on the command line: see Databases in the CLI docs.",
         ("desktop",)),
     "connection-changes": (
         "Changing storage, a cluster, a registry or a queue",
         "Buttons to upload to a bucket, restart a deployment or send a message to a queue.",
-        "Not designed yet. Today: ⌘K, then Run a Command….",
+        "⌘K, then Run a Command….",
         ("desktop",)),
     "upgrade": (
         "The upgrade",
         "Sync between devices, teams, built-in AI without your own key, and approving from your phone.",
-        "Not built and not for sale. Komando and komando are free, and everything on your own devices works now.",
+        "komando and its apps are free, and everything on your own devices works without it.",
         ("desktop", "mobile")),
 }
 
@@ -350,8 +345,8 @@ def inline(text, page):
         if cid not in page.coming:
             page.coming.append(cid)
         href = rel(page.path, page_path(page.platform, "coming")) + f"#{cid}"
-        title = html.escape(f"{lang.coming(cid)[0]}: {lang.ui('not built yet')}")
-        return f'<a data-slot="badge" class="ef-badge ef-badge--warning" href="{href}" title="{title}">{lang.ui("Coming")}</a>'
+        title = html.escape(f"{lang.coming(cid)[0]}: {lang.ui('coming soon')}")
+        return f'<a data-slot="badge" class="ef-badge ef-badge--warning" href="{href}" title="{title}">{lang.ui("Coming soon")}</a>'
 
     text = re.sub(r"\{coming:([a-z0-9-]+)\}", coming, text)
     text = re.sub(r"\x00(\d+)\x00", lambda m: f"<code>{html.escape(codes[int(m.group(1))])}</code>", text)
@@ -594,29 +589,31 @@ def prev_next(platform, slug, lang):
 
 
 def pill(lang):
-    return f'<span data-slot="badge" class="ef-badge ef-badge--warning">{lang.ui("Coming")}</span>'
+    return f'<span data-slot="badge" class="ef-badge ef-badge--warning">{lang.ui("Coming soon")}</span>'
 
 
 def app_status(path, lang):
-    return (f'<p class="g-status"><span data-slot="badge" class="ef-badge ef-badge--warning">{lang.ui("In testing")}</span> '
-            f'{lang.ui("The Komando apps are built and in testing. They have no download link and no date yet. These pages describe them.")} '
+    return (f'<p class="g-status">{pill(lang)} '
+            f'{lang.ui("The komando apps put your servers, databases and the rest of your inventory in one window on a computer, and on your phone or tablet, with every change confirmed first. These pages describe them.")} '
             f'{lang.ui("The command line works today: see")} '
             f'<a href="{rel(path, "docs/cli/getting-started/")}">{lang.ui("Getting started")}</a>.</p>')
 
 
 def status_table(platform, lang):
-    """The systems of a platform and the state of each, from STATUS."""
-    rows = "".join(f"<tr><th scope=\"row\">{html.escape(system)}</th><td>{html.escape(lang.ui(STATE[state]))}</td></tr>"
-                   for system, state in STATUS[platform])
-    caption = lang.ui("Which systems this group covers, and where each one stands today")
-    return (f'<div class="d-table" role="region" aria-label="{html.escape(caption, quote=True)}" tabindex="0"><table><caption>{html.escape(caption)}</caption>'
-            f'<thead><tr><th scope="col">{lang.ui("System")}</th><th scope="col">{lang.ui("State today")}</th></tr></thead><tbody>{rows}</tbody></table></div>')
+    """The systems of a platform, each with the Coming soon badge. The caption is a small line above the box (docs.css,
+    .d-fig, .d-cap), and names the box and the table for a screen reader."""
+    rows = "".join(f'<tr><th scope="row">{html.escape(system)}</th><td>{pill(lang)}</td></tr>' for system in STATUS[platform])
+    caption = lang.ui("The systems this group covers")
+    cid = f"systems-{platform}"
+    return (f'<figure class="d-fig"><figcaption class="d-cap" id="{cid}">{html.escape(caption)}</figcaption>'
+            f'<div class="d-table" role="region" aria-labelledby="{cid}" tabindex="0"><table aria-labelledby="{cid}">'
+            f'<thead><tr><th scope="col">{lang.ui("System")}</th><th scope="col">{lang.ui("State")}</th></tr></thead><tbody>{rows}</tbody></table></div></figure>')
 
 
 def coming_body(platform, pages_by_id, page):
     lang = page.lang
-    out = [f"<p>{lang.ui('The apps are built and in testing. These parts of Komando are not built yet.')} "
-           f"{lang.ui('These pages mark each one with a {pill} pill where it would be.').replace('{pill}', pill(lang))} "
+    out = [f"<p>{lang.ui('These parts of komando are coming soon.')} "
+           f"{lang.ui('These pages mark each one with a {pill} pill where it will be.').replace('{pill}', pill(lang))} "
            f"{lang.ui('Until then, each page says what to do today.')}</p>"]
     for cid, entry in COMING.items():
         if platform not in entry[3]:
@@ -625,10 +622,10 @@ def coming_body(platform, pages_by_id, page):
         used = pages_by_id.get(cid, [])
         where = ", ".join(
             f'<a href="../">{html.escape(lang.platform(platform))}</a>' if s is None
-            else f'<a href="../{s}/">{html.escape(lang.title(platform, s))}</a>' for s in used) or lang.ui("no page yet")
+            else f'<a href="../{s}/">{html.escape(lang.title(platform, s))}</a>' for s in used) or lang.ui("this list only")
         out.append(f'<section class="g-coming" id="{cid}"><h2>{html.escape(title)}</h2>'
                    f'<p>{inline(what, page)}</p>'
-                   f'<p class="g-muted"><b>{lang.ui("Waits on:")}</b> {inline(waits, page)}</p>'
+                   f'<p class="g-muted"><b>{lang.ui("Today:")}</b> {inline(waits, page)}</p>'
                    f'<p class="g-small g-muted">{lang.ui("On these pages:")} {where}</p></section>')
     return "\n".join(out)
 
@@ -696,7 +693,7 @@ def build_platform(platform, lang, english_ids):
         title, summary = lang.title(platform, slug), lang.summary(platform, slug)
         badge = ""
         if page.coming and slug != "coming":
-            badge = (f'<p class="g-status">{pill(lang)} {lang.ui("Parts of this page are not built yet; they are marked.")} '
+            badge = (f'<p class="g-status">{pill(lang)} {lang.ui("Parts of this page are coming soon; they are marked.")} '
                      f'<a href="../coming/">{lang.ui("What is coming")}</a></p>')
         doc = (head(f"{title} · {lang.platform(platform)} · {docs_title} · {PRODUCT}", summary, page.path, lang)
                + f'<main id="top" class="g-main"><div class="g-wrap g-grid">{sidebar(platform, slug, lang)}'
@@ -717,7 +714,7 @@ def build_platform(platform, lang, english_ids):
                 cards.append("</div></section>")
             cards.append(f'<section class="g-group" id="{slugify(sec)}"><h2>{html.escape(lang.group(sec))}</h2><div class="g-cards">')
             section = sec
-        parts = f' <span data-slot="badge" class="ef-badge ef-badge--warning">{lang.ui("Parts coming")}</span>' if pages[slug].coming and slug != "coming" else ""
+        parts = f' <span data-slot="badge" class="ef-badge ef-badge--warning">{lang.ui("Parts coming soon")}</span>' if pages[slug].coming and slug != "coming" else ""
         cards.append(f'<a class="g-card" href="{slug}/"><span class="g-card__title">{html.escape(lang.title(platform, slug))}</span>{parts}'
                      f'<span class="g-small g-muted">{html.escape(lang.summary(platform, slug))}</span></a>')
     if section is not None:

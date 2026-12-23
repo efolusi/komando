@@ -48,7 +48,7 @@ When a copy worked, Komando says "Copied" for a moment above the page.
 
 Lock Komando so that the next person at your Mac cannot open your servers in the app.
 
-> The lock covers the Komando app only. It does not stop someone at your Mac from running `komando` in the Terminal app, which reaches the same servers. Lock your Mac itself (Control-Command-Q) when you walk away.
+> The lock covers the komando app only. It does not stop someone at your Mac from running `komando` in the Terminal app, which reaches the same servers. Lock your Mac itself (Control-Command-Q) when you walk away.
 
 1. Open **Settings** (⌘,), **General** tab.
 2. Turn on **Lock Komando with Touch ID**. macOS asks for Touch ID, or your Mac's password, to turn it on.
