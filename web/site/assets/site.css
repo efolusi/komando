@@ -221,11 +221,15 @@ h2+.t-lead{margin-top:16px}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 
 /* 1 hero entrance: each part rises 12 px from opacity 0 and blur 4 px, 300 ms, 100 ms apart; reduced motion: opacity, 120 ms.
-   The headline and its lead (a page hero's whole text column) are drawn from the first frame: a text that fades in
-   from 0 counts as painted only once seen, so the page's largest paint waited for the entrance and the web font. The
-   buttons, the install line, the stage and the page drawings still rise in. */
+   The headline and its lead (a page hero's whole text column) are drawn from the first frame and only move: a text
+   that fades in from 0 counts as painted only once seen, so the page's largest paint waited for the entrance and the
+   web font. The buttons, the install line, the stage and the page drawings rise in as before. */
 @media (prefers-reduced-motion:no-preference){
   [data-enter]>:not(h1,.t-lead,.ph-copy){animation:enter 300ms var(--ease-enter) both}
+  /* the headline and its lead rise too, by movement only: they are never at opacity 0, so the page's largest paint
+     is its first frame */
+  [data-enter]>:is(h1,.t-lead,.ph-copy){animation:rise12 300ms var(--ease-enter) both}
+  @keyframes rise12{from{transform:translateY(12px)}}
   [data-enter]>:nth-child(2){animation-delay:100ms}
   [data-enter]>:nth-child(3){animation-delay:200ms}
   [data-enter]>:nth-child(4){animation-delay:300ms}

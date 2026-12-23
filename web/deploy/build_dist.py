@@ -4,6 +4,11 @@ Run it from the repository root:
 
     python3 -I web/deploy/build_dist.py            # writes web/dist/
     python3 -I web/deploy/build_dist.py OUT_DIR    # writes OUT_DIR/
+    python3 -I web/deploy/build_dist.py --keep-assets-from LIVE_DIST   # also keeps the live release's asset files
+
+With --keep-assets-from, every file under LIVE_DIST/assets/ that this build does not have is copied in, so a tab left
+open on the live release keeps its pictures and fonts for one more release (deploy-site.yml builds the live release
+into LIVE_DIST first). A folder that is not there only warns.
 
 Only these parts of web/site are copied (an allowlist):
 
@@ -80,9 +85,7 @@ CSP = [
     ("default-src", ["'self'"]),
     # Cloudflare injects its Web Analytics beacon on the zone; it loads from static.cloudflareinsights.com
     # and reports to cloudflareinsights.com. The inline script hashes are added here as well.
-    # 'inline-speculation-rules': site.js adds the page's speculation rules (prefetch and prerender of the site's own
-    # links); the keyword allows that JSON only, never inline code
-    ("script-src", ["'self'", "https://static.cloudflareinsights.com", "'inline-speculation-rules'"]),
+    ("script-src", ["'self'", "https://static.cloudflareinsights.com"]),
     # no 'unsafe-inline': the drawn app screens take colour from classes (W34) and Meridian 2.4.0 writes no style
     # attribute; refuse_inline_style() stops the build when a page brings one back
     ("style-src", ["'self'"]),
@@ -114,6 +117,14 @@ OTHER_HEADERS = [
 # reset the theme to dark), and a page change costs no revalidation round trip per file. The pages keep the
 # Workers default (public, max-age=0, must-revalidate): a deploy is seen at once.
 ASSET_CACHE = "public, max-age=31536000, immutable"
+# The speculation rules (Chrome and Edge fetch a page of the site before the click): a same-origin file every page names
+# in a Speculation-Rules header, so no inline script and no CSP keyword are needed (Safari rejects that keyword). A
+# link held under the pointer for a moment, or pressed, is fetched ahead; never a file, another site or the page itself.
+SPECULATION_FILE = "speculation-rules.json"
+SPECULATION_RULES = {
+    "prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/*.*"}}]}, "eagerness": "moderate"}],
+}
+
 # the files hash_assets() renames; anything else under assets/ (a licence text) keeps its name
 HASHED = (".css", ".js", ".woff2", ".png", ".svg", ".jpg", ".webp")
 # docs/docs.css is published under assets/ so it is cached like the other stylesheets
@@ -454,6 +465,20 @@ def bundle_meridian(out):
             p.unlink()
 
 
+HASHED_NAME = re.compile(r"\.[0-9a-f]{10}\.[a-z0-9]+$")
+NOTICES = "notices"
+
+
+def move_notices(out):
+    """The files under assets/ that keep their names (licence and version texts, the icon credits) go to notices/: the
+    year-long immutable cache of /assets/* is only safe for a name that carries its content."""
+    for p in sorted((out / "assets").rglob("*")):
+        if p.is_file() and not HASHED_NAME.search(p.name):
+            dst = out / NOTICES / p.relative_to(out / "assets")
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            p.rename(dst)
+
+
 def move_files(out):
     for src, dst in MOVED.items():
         if not (out / src).is_file():
@@ -603,6 +628,10 @@ def write_redirects(out):
     (out / "_redirects").write_text("".join(f"{a} {b} {status}\n" for a, b in rules), encoding="utf-8")
 
 
+def write_speculation_rules(out):
+    (out / SPECULATION_FILE).write_text(json.dumps(SPECULATION_RULES, indent=1) + "\n", encoding="utf-8")
+
+
 def write_robots(out):
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n", encoding="utf-8")
 
@@ -639,14 +668,39 @@ def write_headers(out, hashes):
         policy.append(" ".join([directive] + sources))
     lines = ["/*", f"  Content-Security-Policy: {'; '.join(policy)}"]
     lines += [f"  {name}: {value}" for name, value in OTHER_HEADERS]
+    lines += [f'  Speculation-Rules: "/{SPECULATION_FILE}"']
+    lines += ["", f"/{SPECULATION_FILE}", "  Content-Type: application/speculationrules+json"]
     lines += ["", "/assets/*", f"  Cache-Control: {ASSET_CACHE}", ""]
     (out / "_headers").write_text("\n".join(lines), encoding="utf-8")
 
 
+def keep_assets(out, live):
+    """Copy the live release's asset files that this build does not have, so an open tab keeps them a release longer."""
+    if not (live / "assets").is_dir():
+        print(f"build_dist: warning: {live}/assets is not there; the live release's assets are not kept")
+        return 0
+    kept = 0
+    for src in sorted((live / "assets").rglob("*")):
+        rel = src.relative_to(live)
+        if src.is_file() and not src.is_symlink() and not hidden(rel) and not (out / rel).exists():
+            (out / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, out / rel, follow_symlinks=False)
+            kept += 1
+    return kept
+
+
 def main():
-    if len(sys.argv) > 2:
-        fail("usage: python3 -I web/deploy/build_dist.py [OUT_DIR]")
-    out = Path(sys.argv[1]).resolve() if len(sys.argv) == 2 else DEFAULT_OUT
+    args = sys.argv[1:]
+    live = None
+    if "--keep-assets-from" in args:
+        i = args.index("--keep-assets-from")
+        if i + 1 >= len(args):
+            fail("--keep-assets-from needs the folder of the live release's build")
+        live = Path(args[i + 1]).resolve()
+        del args[i:i + 2]
+    if len(args) > 1:
+        fail("usage: python3 -I web/deploy/build_dist.py [OUT_DIR] [--keep-assets-from LIVE_DIST]")
+    out = Path(args[0]).resolve() if args else DEFAULT_OUT
     sha = release_sha()  # first: a bad release must not leave a half-written output behind
     # the output is deleted and made again: never let it be the site, the repository or a folder above them
     if out == SITE or SITE in out.parents or out in SITE.parents or out == REPO or out in REPO.parents:
@@ -667,12 +721,16 @@ def main():
     hash_assets(out)
     refuse_inline_style(out)
     hashes = script_hashes(out)
+    move_notices(out)
     write_headers(out, hashes)
     write_sitemap(out)
     write_robots(out)
     write_redirects(out)
+    write_speculation_rules(out)
+    kept = keep_assets(out, live) if live else 0
     files = [p for p in out.rglob("*") if p.is_file()]
-    print(f"build_dist: {len(files)} files in {out}, {len(hashes)} inline script hashes in _headers")
+    print(f"build_dist: {len(files)} files in {out}, {len(hashes)} inline script hashes in _headers"
+          + (f", {kept} asset files kept from the live release" if live else ""))
 
 
 if __name__ == "__main__":

@@ -111,18 +111,23 @@ test('the headline and its lead are drawn from the first frame; only the parts a
   assert.match(css, /\n  \[data-enter\]>:not\(h1,\.t-lead,\.ph-copy\)\{animation:enter 300ms/);
   assert.match(css, /\n  \[data-enter\]>:not\(h1,\.t-lead,\.ph-copy\)\{animation:fade 120ms/);
   assert.doesNotMatch(css, /\[data-enter\]>\*\{animation/);
+  // they still rise, by movement only, never through opacity 0
+  assert.match(css, /\[data-enter\]>:is\(h1,\.t-lead,\.ph-copy\)\{animation:rise12 300ms var\(--ease-enter\) both\}/);
+  assert.match(css, /@keyframes rise12\{from\{transform:translateY\(12px\)\}\}/);
 });
 
 test('pages are fetched ahead and the page change does not move under reduced motion', () => {
   const js = readFileSync(join(SITE, 'assets', 'site.js'), 'utf8');
   const css = readFileSync(join(SITE, 'assets', 'site.css'), 'utf8');
-  assert.match(js, /s\.type = 'speculationrules';/);
-  // nothing is fetched ahead while the page loads, and a prerender starts only on a press, never for every link a
-  // phone shows
-  assert.match(js, /afterLoad\(win, \(\) => \{\n      const s = doc\.createElement\('script'\);/);
-  assert.match(js, /prerender: \[\{ where: \{ and: SAME_SITE_PAGE \}, eagerness: 'conservative' \}\]/);
-  assert.doesNotMatch(js, /prerender:[^\]]*'(moderate|eager|immediate)'/);
+  const headers = readFileSync(join(out, '_headers'), 'utf8');
+  // Chrome and Edge: the rules file of the header, no inline script, no CSP keyword (Safari rejects it)
+  assert.match(headers, /  Speculation-Rules: "\/speculation-rules\.json"/);
+  assert.doesNotMatch(headers, /inline-speculation-rules/);
+  assert.doesNotMatch(js, /speculationrules/);
+  const rules = JSON.parse(readFileSync(join(out, 'speculation-rules.json'), 'utf8'));
+  assert.deepEqual(Object.keys(rules), ['prefetch'], 'no prerender of every link a phone shows');
+  // every other browser: rel=prefetch from site.js
+  assert.match(js, /if \('prerendering' in doc\) return;/);
   assert.match(js, /l\.rel = 'prefetch';/);
   assert.match(css, /@media \(prefers-reduced-motion:reduce\)\{@view-transition\{navigation:none\}\}/);
-  assert.match(readFileSync(join(out, '_headers'), 'utf8'), /script-src [^;]*'inline-speculation-rules'/);
 });

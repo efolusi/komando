@@ -541,22 +541,12 @@ export function setupToc(doc, win) {
 }
 
 // Page changes that feel instant (owner, after trying the live site: "it feels heavy"; no skeletons, the pages are
-// static): the browser fetches a page of the site before the click, never while the page itself still loads. Chrome
-// and Edge get speculation rules, added once the page has loaded and the browser is idle: a link under the pointer
-// (or, on a phone, one the browser judges likely) is fetched; a press on it starts the prerender, so the page is drawn
-// while the finger lifts; the header links and previous/next are fetched as soon as the page is idle. A prerender waits
-// for that press: started for every link a phone shows (Chrome's "moderate" on a phone), its work would compete with
-// the page's own first seconds. Other browsers get a
-// <link rel="prefetch"> on hover, focus or touch, and for those same links when they come into view. Only same-site
+// static): the browser fetches a page of the site before the click. Chrome and Edge read the site's speculation rules
+// from a same-origin file the pages name in a header (Speculation-Rules, written by web/deploy/build_dist.py): a link
+// held under the pointer for a moment, or pressed, is fetched ahead ("moderate"). No script and no CSP keyword are
+// needed for that. Other browsers (Safari, Firefox) get a <link rel="prefetch"> from this script on hover, focus or
+// touch, and for the header links and previous/next once the page has loaded and they are in view. Only same-site
 // pages: never a file, never another site, never the page itself.
-const SAME_SITE_PAGE = [{ href_matches: '/*' }, { not: { href_matches: '/*.*' } }];
-export const SPECULATION_RULES = {
-  prefetch: [
-    { where: { and: SAME_SITE_PAGE }, eagerness: 'moderate' },
-    { where: { and: [...SAME_SITE_PAGE, { selector_matches: '.nav a, .g-pn' }] }, eagerness: 'eager' },
-  ],
-  prerender: [{ where: { and: SAME_SITE_PAGE }, eagerness: 'conservative' }],
-};
 
 // run a task once the page has loaded and the browser has a moment, so it never competes with the page's own loading
 export function afterLoad(win, task) {
@@ -575,16 +565,8 @@ export function isPageLink(a, loc) {
 }
 
 function setupPrefetch(doc, win) {
-  const S = win.HTMLScriptElement;
-  if (S && typeof S.supports === 'function' && S.supports('speculationrules')) {
-    afterLoad(win, () => {
-      const s = doc.createElement('script');
-      s.type = 'speculationrules';
-      s.textContent = JSON.stringify(SPECULATION_RULES);
-      doc.head.append(s);
-    });
-    return;
-  }
+  // a browser that prerenders (Chrome, Edge) has read the rules of the header; the others need the links
+  if ('prerendering' in doc) return;
   const done = new Set();
   const fetchAhead = (a) => {
     if (!isPageLink(a, win.location)) return;

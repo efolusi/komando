@@ -42,7 +42,19 @@ jobs:
       - name: Refuse a page that names an older komando release
         run: python3 -I web/deploy/check_release.py
       - run: python3 -I web/deploy/test_build_dist.py
-      - run: python3 -I web/deploy/build_dist.py
+      # A tab left open on the live release asks for that release's file names (a picture after a theme change, a
+      # font): build the live release first, and publish its asset files this build does not have, for one more
+      # release. When the live release cannot be read, this only warns.
+      - name: Build the live release, for its asset files
+        run: |
+          live=$(curl -fsS --proto '=https' --max-time 20 https://komando.efolusi.com/ | grep -o 'name="release" content="[0-9a-f]\{40\}"' | grep -o '[0-9a-f]\{40\}' || true)
+          if [ -z "$live" ] || ! git cat-file -e "$live^{commit}" 2>/dev/null; then
+            echo "::warning::the live release could not be read; its asset files are not kept"
+            exit 0
+          fi
+          git worktree add --detach "$RUNNER_TEMP/live" "$live"
+          (cd "$RUNNER_TEMP/live" && GITHUB_SHA="$live" python3 -I web/deploy/build_dist.py "$RUNNER_TEMP/live-dist")
+      - run: python3 -I web/deploy/build_dist.py --keep-assets-from "$RUNNER_TEMP/live-dist"
       - run: npx --yes wrangler@4.164.0 deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

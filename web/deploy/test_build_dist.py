@@ -9,6 +9,7 @@ Each test builds a small stand-in site in a temporary folder, so the real web/si
 """
 
 import importlib.util
+import json
 import os
 import re
 import shutil
@@ -164,7 +165,7 @@ class SymlinkTests(unittest.TestCase):
         # Cloudflare Web Analytics runs on the zone; a CSP without these blocks its script and its reports.
         build_dist.main()
         headers = (self.out / "_headers").read_text()
-        self.assertRegex(headers, r"script-src 'self' https://static\.cloudflareinsights\.com 'inline-speculation-rules'( 'sha256-[^']+')*;")
+        self.assertRegex(headers, r"script-src 'self' https://static\.cloudflareinsights\.com( 'sha256-[^']+')*;")
         self.assertIn("connect-src 'self' https://cloudflareinsights.com;", headers)
 
     def test_csp_is_exactly_the_policy_with_style_src_self_only(self):
@@ -174,7 +175,7 @@ class SymlinkTests(unittest.TestCase):
         csp = re.search(r"^  Content-Security-Policy: (.*)$", headers, re.M).group(1)
         csp = re.sub(r"'sha256-[A-Za-z0-9+/=]+'", "'sha256-HASH'", csp)  # the one <script>1</script> of index.html
         self.assertEqual(csp, "default-src 'self'; "
-                              "script-src 'self' https://static.cloudflareinsights.com 'inline-speculation-rules' 'sha256-HASH'; "
+                              "script-src 'self' https://static.cloudflareinsights.com 'sha256-HASH'; "
                               "style-src 'self'; font-src 'self'; img-src 'self' data:; "
                               "connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; "
                               "form-action 'self'; object-src 'none'")
@@ -298,6 +299,53 @@ class SymlinkTests(unittest.TestCase):
         self.assertNotIn("no-cache", headers)
         # the pages themselves get no long cache: the Workers default revalidates them, so a deploy is seen at once
         self.assertEqual(headers.count("Cache-Control"), 1)
+
+    def test_files_that_keep_their_names_leave_the_immutable_assets_folder(self):
+        (self.site / "assets" / "meridian").mkdir(parents=True)
+        (self.site / "assets" / "meridian" / "LICENSE.txt").write_text("licence")
+        (self.site / "assets" / "icons").mkdir(parents=True)
+        (self.site / "assets" / "icons" / "icons-credits.json").write_text("{}")
+        build_dist.main()
+        self.assertTrue((self.out / "notices" / "meridian" / "LICENSE.txt").is_file())
+        self.assertTrue((self.out / "notices" / "icons" / "icons-credits.json").is_file())
+        for p in (self.out / "assets").rglob("*"):
+            if p.is_file():
+                self.assertRegex(p.name, r"\.[0-9a-f]{10}\.[a-z0-9]+$", "only names that carry their content stay under assets/")
+
+    def test_the_live_releases_asset_files_are_kept_for_one_more_release(self):
+        # a tab left open on the live release asks for its own file names after this deploy
+        live = Path(self.tmp.name) / "live-dist"
+        (live / "assets" / "shots").mkdir(parents=True)
+        (live / "assets" / "shots" / "old-dark.png").write_text("old picture")
+        (live / "assets" / "site.0123456789.css").write_text("old css")
+        (live / "index.html").write_text("an old page is never kept")
+        sys.argv = ["build_dist.py", "--keep-assets-from", str(live)]
+        build_dist.main()
+        self.assertEqual((self.out / "assets" / "shots" / "old-dark.png").read_text(), "old picture")
+        self.assertTrue((self.out / "assets" / "site.0123456789.css").is_file())
+        self.assertNotEqual((self.out / "index.html").read_text(), "an old page is never kept")
+        # a missing folder only warns
+        sys.argv = ["build_dist.py", "--keep-assets-from", str(Path(self.tmp.name) / "nowhere")]
+        build_dist.main()
+
+    def test_the_deploy_keeps_the_live_releases_asset_files(self):
+        flow = (Path(__file__).resolve().parents[2] / ".github" / "workflows" / "deploy-site.yml").read_text()
+        live = flow.index("Build the live release, for its asset files")
+        keep = flow.index('build_dist.py --keep-assets-from "$RUNNER_TEMP/live-dist"')
+        self.assertLess(live, keep)
+        self.assertLess(keep, flow.index("wrangler@"))
+        self.assertIn('GITHUB_SHA="$live" python3 -I web/deploy/build_dist.py "$RUNNER_TEMP/live-dist"', flow)
+
+    def test_speculation_rules_are_a_same_origin_file_named_in_a_header(self):
+        # no inline script and no CSP keyword: Safari rejects 'inline-speculation-rules' and then runs no fallback
+        build_dist.main()
+        headers = (self.out / "_headers").read_text()
+        self.assertIn('  Speculation-Rules: "/speculation-rules.json"', headers.split("\n\n", 1)[0])
+        self.assertIn("/speculation-rules.json\n  Content-Type: application/speculationrules+json", headers)
+        self.assertNotIn("inline-speculation-rules", headers)
+        rules = json.loads((self.out / "speculation-rules.json").read_text())
+        self.assertEqual([r["eagerness"] for r in rules["prefetch"]], ["moderate"])
+        self.assertNotIn("prerender", rules)
 
     def test_assets_take_hashed_names_and_every_link_follows(self):
         (self.site / "assets" / "site.js").write_text("import { x } from './lib.js';\n")
