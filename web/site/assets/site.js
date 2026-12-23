@@ -507,34 +507,37 @@ function setupCodeBlocks(doc, win) {
 
 // On this page: the link of the section being read carries aria-current="location" (the last section whose heading has
 // passed the top fifth of the screen; the first before any has).
-function setupToc(doc, win) {
+export function setupToc(doc, win) {
   const links = [...doc.querySelectorAll('.g-toc a[href^="#"]')];
   if (!links.length) return;
   const heads = links.map((a) => doc.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
-  // a contents link the reader chose stays marked until the reader scrolls on (a short section's heading would
-  // otherwise be passed by the next one's)
+  // A contents link the reader chose stays marked (a short section's heading would otherwise be passed by the next
+  // one's). The click only sets the choice: the page has not moved yet. On scroll the choice waits until its heading
+  // has arrived near the top, then is let go when that heading leaves the screen, or when the reader scrolls on.
   let chosen = -1;
-  const mark = () => {
+  let arrived = false;
+  const mark = (scrolled) => {
     const line = win.innerHeight * 0.2;
     let n = 0;
     heads.forEach((h, i) => { if (h.getBoundingClientRect().top <= line) n = i; });
-    if (chosen >= 0) {
-      // the chosen link stays marked while its heading is on the screen, whatever moved the page
+    if (chosen >= 0 && scrolled) {
       const t = heads[chosen].getBoundingClientRect().top;
-      if (t < -2 || t > win.innerHeight) chosen = -1; else n = chosen;
+      if (!arrived && t <= win.innerHeight * 0.25) arrived = true;
+      if (arrived && (t < -2 || t > win.innerHeight)) chosen = -1;
     }
+    if (chosen >= 0) n = chosen;
     links.forEach((a, i) => { if (i === n) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
     // a marked link inside the folded "Older versions" marks that entry while it is folded
     for (const d of doc.querySelectorAll('.g-toc__older details')) d.classList.toggle('has-current', !!d.querySelector('a[aria-current]'));
   };
   // on every scroll, once a frame: a jump (End, a link) passes headings without ever crossing a watched line
   let queued = false;
-  win.addEventListener('scroll', () => { if (queued) return; queued = true; win.requestAnimationFrame(() => { queued = false; mark(); }); }, { passive: true });
-  links.forEach((a, i) => a.addEventListener('click', () => { chosen = i; mark(); }));
+  win.addEventListener('scroll', () => { if (queued) return; queued = true; win.requestAnimationFrame(() => { queued = false; mark(true); }); }, { passive: true });
+  links.forEach((a, i) => a.addEventListener('click', () => { chosen = i; arrived = false; mark(false); }));
   const release = () => { chosen = -1; };
   for (const type of ['wheel', 'touchmove']) win.addEventListener(type, release, { passive: true });
   win.addEventListener('keydown', (e) => { if (/^(Arrow(Up|Down)|Page(Up|Down)|Home|End| )$/.test(e.key)) release(); });
-  mark();
+  mark(false);
 }
 
 // On a narrow screen the docs' page list starts folded, so the page's own text comes first.

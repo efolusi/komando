@@ -95,10 +95,7 @@ test('every docs page loads the docs stylesheet after the site\'s and the site s
 });
 
 test('a chosen contents link stays marked until the reader scrolls on, and the Docs header link marks every docs page', () => {
-  assert.match(JS, /links\.forEach\(\(a, i\) => a\.addEventListener\('click', \(\) => \{ chosen = i; mark\(\); \}\)\);/);
   assert.match(JS, /for \(const type of \['wheel', 'touchmove'\]\) win\.addEventListener\(type, release, \{ passive: true \}\);/);
-  // and is let go when its heading leaves the screen, whatever moved the page
-  assert.match(JS, /if \(t < -2 \|\| t > win\.innerHeight\) chosen = -1; else n = chosen;/);
   for (const p of docsPages('en').concat(docsPages('id'))) {
     assert.match(read(join(p.url, 'index.html')), /<a href="[^"]*" data-nav="docs" aria-current="page">/, p.url);
   }

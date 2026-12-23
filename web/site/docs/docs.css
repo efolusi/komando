@@ -172,6 +172,8 @@
 .d-codebox.has-copy .d-code { padding-top: 44px; }
 .d-codebox.has-copy.one-line .d-code { padding-top: var(--space-3); padding-right: 104px; }
 .d-codebox.one-line .d-copy { top: 50%; transform: translateY(-50%); }
+/* a wide one-line block fades just before the button, so the line visibly runs on under it */
+.d-codebox.one-line.is-wide:not(.at-end)::after { right: 96px; border-radius: 0; }
 .d-codebox.one-line .d-copy:not(:disabled):active { transform: translateY(-50%) scale(var(--press)); }
 .d-copy { position: absolute; top: 6px; right: 6px; z-index: 1; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border: 0;
   border-radius: 8px; background: var(--copper-edge); color: var(--text-code); font: 500 13px/1 var(--font-sans); cursor: pointer;
