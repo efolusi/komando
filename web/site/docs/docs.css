@@ -15,7 +15,14 @@
 .g-small { font-size: var(--text-sm); }
 .g-muted { color: var(--text-secondary); }
 
-/* the list of every page, at the left; on a narrow screen it folds above the article */
+/* the list of every page, at the left; on a narrow screen it folds above the article. It is folded in the HTML, so a
+   phone shows it folded from the first frame (opening it after the first paint moved the article 168 px: CLS 0.78);
+   from 1024 px its folded content is shown whole. A browser without ::details-content shows the summary instead, and
+   site.js opens the list there. */
+@media (min-width: 1024px) {
+  .g-side__fold::details-content { content-visibility: visible; block-size: auto; }
+  @supports not selector(::details-content) { .g-side summary { display: list-item; } }
+}
 .g-side { position: sticky; top: var(--space-6); max-height: calc(100vh - var(--space-12)); overflow-y: auto; overscroll-behavior: contain;
   font-size: var(--text-md); padding-right: var(--space-2); }
 .g-side summary { display: none; }
