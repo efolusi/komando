@@ -26,9 +26,9 @@ python3 -I web/deploy/build_dist.py
 The deploy job, in order:
 
 1. Refuses anything but a `v*` tag whose commit is on `main`.
-2. Refuses a tag whose commit is the live release's commit or an older one: no tag goes backwards. The live commit is
-   the home page's `<meta name="release">`; when it cannot be read, this only warns, so a broken site stays fixable by
-   a new tag.
+2. Refuses a tag whose commit is the live release's commit or does not hold it (an older commit, or an old side
+   branch merged into `main` after the live release): no tag goes backwards. The live commit is the home page's
+   `<meta name="release">`; when it cannot be read, this only warns, so a broken site stays fixable by a new tag.
 3. Refuses a commit whose home page names an older komando release than the newest one
    (`check_release.py`; a failed GitHub lookup only warns).
 4. Builds `web/dist` and deploys it.

@@ -644,7 +644,7 @@ class LiveReleaseStepTests(unittest.TestCase):
     """The deploy step that builds the live release only ever warns: it never stops a deploy.
 
     It runs the step's own text from deploy-site.yml with GitHub's shell (bash -eo pipefail) in a scratch repository,
-    with a curl that answers the home page of a chosen commit and a build_dist.py that passes or fails."""
+    with the live commit the step before it read (LIVE_RELEASE) and a build_dist.py that passes or fails."""
 
     STEP = "Build the live release, for its asset files"
 
@@ -691,10 +691,7 @@ class LiveReleaseStepTests(unittest.TestCase):
         self.git("commit", "-q", "-m", message)
 
     def run_step(self, live):
-        curl = self.bin / "curl"
-        curl.write_text(f"#!/bin/sh\necho '<meta name=\"release\" content=\"{live}\">'\n" if live else "#!/bin/sh\nexit 22\n")
-        curl.chmod(0o755)
-        env = self.env(PATH=f"{self.bin}:{os.environ.get('PATH', '/usr/bin:/bin')}", RUNNER_TEMP=str(self.temp))
+        env = self.env(LIVE_RELEASE=live, RUNNER_TEMP=str(self.temp))
         return subprocess.run(["bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", self.script], cwd=self.repo,
                               env=env, capture_output=True, text=True)
 
@@ -728,7 +725,7 @@ class OlderTagStepTests(unittest.TestCase):
 
     It runs the step's own text from deploy-site.yml with GitHub's shell (bash -eo pipefail) in a scratch repository of
     three commits in a row, with a curl that answers the home page of a chosen commit. A live release that cannot be
-    read only warns, so a broken site stays fixable by a new tag."""
+    read only warns, so a broken site stays fixable by a new tag. The step hands the live commit to the next one."""
 
     STEP = "Refuse a tag older than the live release"
 
@@ -774,9 +771,14 @@ class OlderTagStepTests(unittest.TestCase):
         curl = self.bin / "curl"
         curl.write_text(f"#!/bin/sh\necho '<meta name=\"release\" content=\"{live}\">'\n" if live else "#!/bin/sh\nexit 22\n")
         curl.chmod(0o755)
-        env = self.env(PATH=f"{self.bin}:{os.environ.get('PATH', '/usr/bin:/bin')}", GITHUB_SHA=tag)
+        env = self.env(PATH=f"{self.bin}:{os.environ.get('PATH', '/usr/bin:/bin')}", GITHUB_SHA=tag,
+                       GITHUB_ENV=str(self.home / "github-env"))
         return subprocess.run(["bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", self.script], cwd=self.repo,
                               env=env, capture_output=True, text=True)
+
+    def test_the_live_commit_goes_to_the_next_step(self):
+        self.run_step(self.commits[2], self.commits[1])
+        self.assertEqual((self.home / "github-env").read_text(), f"LIVE_RELEASE={self.commits[1]}\n")
 
     def test_a_tag_newer_than_the_live_release_deploys(self):
         run = self.run_step(self.commits[2], self.commits[1])
@@ -787,6 +789,18 @@ class OlderTagStepTests(unittest.TestCase):
         run = self.run_step(self.commits[0], self.commits[2])
         self.assertEqual(run.returncode, 1, run.stdout + run.stderr)
         self.assertIn("::error::", run.stdout)
+        self.assertIn("no tag goes backwards", run.stdout)
+
+    def test_an_old_side_branch_commit_merged_after_the_live_release_is_refused(self):
+        # a side branch from before the live release, merged into main after it: its commit is no ancestor of the live
+        # one, yet deploying it would drop what the live release has
+        self.git("checkout", "-q", "-b", "side", self.commits[0])
+        (self.repo / "g").write_text("side")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "side")
+        side = self.git("rev-parse", "HEAD")
+        run = self.run_step(side, self.commits[1])
+        self.assertEqual(run.returncode, 1, run.stdout + run.stderr)
         self.assertIn("no tag goes backwards", run.stdout)
 
     def test_the_live_releases_own_commit_is_refused(self):
