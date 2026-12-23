@@ -592,7 +592,6 @@ func (r *renderer) run(md string) (string, []heading, error) {
 
 func indent(s string) int { return len(s) - len(strings.TrimLeft(s, " ")) }
 
-// dedent takes n spaces (or fewer, on a short line) off the front of each line.
 // trailingComment is a command followed by two spaces or more and a # comment
 var trailingComment = regexp.MustCompile(`^(\s*)(\S.*?\S)\s{2,}(#\s.*)$`)
 
@@ -610,6 +609,7 @@ func liftComments(lines []string) []string {
 	return out
 }
 
+// dedent takes n spaces (or fewer, on a short line) off the front of each line.
 func dedent(lines []string, n int) []string {
 	out := make([]string, len(lines))
 	for i, l := range lines {
@@ -635,6 +635,8 @@ func (r *renderer) blocks(lines []string) string {
 			i++
 		case fenceRe.MatchString(line):
 			n := indent(line)
+			// the block's language (bash, powershell, text ...) goes on the block: its Copy button follows it
+			kind := strings.ToLower(strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(line), "```")))
 			var code []string
 			i++
 			for i < len(lines) && !strings.HasPrefix(strings.TrimSpace(lines[i]), "```") {
@@ -642,7 +644,11 @@ func (r *renderer) blocks(lines []string) string {
 				i++
 			}
 			i++
-			out = append(out, `<pre class="d-code" tabindex="0" role="region" aria-label="`+esc(r.lang.ui("Code"))+`"><code>`+esc(strings.Join(liftComments(dedent(code, n)), "\n"))+`</code></pre>`)
+			lang := ""
+			if kind != "" {
+				lang = ` data-lang="` + esc(kind) + `"`
+			}
+			out = append(out, `<pre class="d-code"`+lang+` tabindex="0" role="region" aria-label="`+esc(r.lang.ui("Code"))+`"><code>`+esc(strings.Join(liftComments(dedent(code, n)), "\n"))+`</code></pre>`)
 		case headRe.MatchString(line):
 			m := headRe.FindStringSubmatch(line)
 			level := len(m[1])

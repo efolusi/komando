@@ -37,7 +37,7 @@ function setupCopy(doc, win) {
       const text = button.dataset.copyText;
       try {
         await win.navigator.clipboard.writeText(text);
-        if (status) status.textContent = button.dataset.statusCopied;
+        if (status) { status.textContent = ''; setTimeout(() => { status.textContent = button.dataset.statusCopied; }, 60); }
         button.classList.add('copied');
         if (label) label.textContent = button.dataset.labelCopied;
         clearTimeout(timer);
@@ -408,22 +408,18 @@ export function setupSearch(doc, win) {
   });
 }
 
-// The commands of a docs code block, for its Copy button: the lines that start with a command (a "$ " prompt is
-// dropped), with a line that ends in a backslash carried on; comment lines, blank lines and output lines are left out,
-// and so is a comment after a command. An empty string: the block shows no command, so it gets no button.
-const COMMAND = /^(komando|curl|sh|bash|zsh|brew|go|export|sudo|ssh|scp|cd|mkdir|cat|echo|chmod|mv|cp|rm|git|docker|kubectl|helm|irm|iwr|winget|scoop|pwsh|powershell|tar|unzip|openssl|ls|launchctl|systemctl|setx|\$env:)(\s|$)/;
-export function commandsOf(text) {
-  const out = [];
-  let carry = false;
-  for (const raw of text.split('\n')) {
-    const line = raw.trim().replace(/^\$\s+/, '');
-    if (carry) { out.push(line); carry = /\\$/.test(line); continue; }
-    if (!line || line.startsWith('#') || !COMMAND.test(line)) continue;
-    const command = line.replace(/\s{2,}#\s.*$/, '');
-    out.push(command);
-    carry = /\\$/.test(command);
-  }
-  return out.join('\n');
+// What a docs code block's Copy button copies, decided per block from its language (docsgen writes it on the block):
+// in a block with "$ " (or PowerShell "PS> ") prompts, the prompt lines without their prompt; in any other block of a
+// shell or a query language, every line but blank lines and comment lines, with a comment after a command left out;
+// an output block (text, json, csv and the rest) gets no button, an empty string.
+const COPYABLE = new Set(['bash', 'sh', 'zsh', 'shell', 'console', 'powershell', 'pwsh', 'ps1', 'sql']);
+const PROMPT = /^\s*(\$|PS>)\s+/;
+export function commandsOf(text, lang = '') {
+  const lines = text.split('\n');
+  const uncomment = (l) => l.replace(/\s{2,}#\s.*$/, '').trimEnd();
+  if (lines.some((l) => PROMPT.test(l))) return lines.filter((l) => PROMPT.test(l)).map((l) => uncomment(l.replace(PROMPT, ''))).join('\n');
+  if (!COPYABLE.has(lang)) return '';
+  return lines.filter((l) => l.trim() && !l.trim().startsWith('#')).map(uncomment).join('\n');
 }
 
 const SVG = 'http://www.w3.org/2000/svg';
@@ -459,7 +455,7 @@ function setupCodeBlocks(doc, win) {
     box.className = 'd-codebox';
     pre.before(box);
     box.append(pre);
-    const commands = commandsOf(pre.textContent);
+    const commands = commandsOf(pre.textContent, pre.dataset.lang || '');
     if (commands) {
       const button = doc.createElement('button');
       button.type = 'button';
@@ -475,7 +471,9 @@ function setupCodeBlocks(doc, win) {
       button.addEventListener('click', async () => {
         try {
           await win.navigator.clipboard.writeText(commands);
-          status.textContent = words.status;
+          // the same words again are not read out unless the region was emptied first
+          status.textContent = '';
+          setTimeout(() => { status.textContent = words.status; }, 60);
           button.classList.add('copied');
           label.textContent = words.copied;
           clearTimeout(timer);
@@ -490,6 +488,8 @@ function setupCodeBlocks(doc, win) {
         }
       });
       box.classList.add('has-copy');
+      // a one-line block keeps its height: the button sits at the right of the line instead of above it
+      if (!pre.textContent.trim().includes('\n')) box.classList.add('one-line');
       box.prepend(button);
     }
     const edge = () => {
@@ -518,7 +518,11 @@ function setupToc(doc, win) {
     const line = win.innerHeight * 0.2;
     let n = 0;
     heads.forEach((h, i) => { if (h.getBoundingClientRect().top <= line) n = i; });
-    if (chosen >= 0) n = chosen;
+    if (chosen >= 0) {
+      // the chosen link stays marked while its heading is on the screen, whatever moved the page
+      const t = heads[chosen].getBoundingClientRect().top;
+      if (t < -2 || t > win.innerHeight) chosen = -1; else n = chosen;
+    }
     links.forEach((a, i) => { if (i === n) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
     // a marked link inside the folded "Older versions" marks that entry while it is folded
     for (const d of doc.querySelectorAll('.g-toc__older details')) d.classList.toggle('has-current', !!d.querySelector('a[aria-current]'));

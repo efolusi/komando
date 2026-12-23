@@ -167,8 +167,12 @@
 .d-code:hover, .d-code:focus-visible { scrollbar-width: thin; scrollbar-color: var(--code-ink-faint) transparent; }
 .d-code:hover::-webkit-scrollbar, .d-code:focus-visible::-webkit-scrollbar { height: 8px; }
 .d-code::-webkit-scrollbar-thumb { background: var(--code-ink-faint); border-radius: 4px; }
-.d-codebox.is-wide:not(.at-end) .d-code { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); }
+.d-codebox.is-wide:not(.at-end)::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 48px; pointer-events: none;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: linear-gradient(to right, transparent, var(--surface-code)); }
 .d-codebox.has-copy .d-code { padding-top: 44px; }
+.d-codebox.has-copy.one-line .d-code { padding-top: var(--space-3); padding-right: 104px; }
+.d-codebox.one-line .d-copy { top: 50%; transform: translateY(-50%); }
+.d-codebox.one-line .d-copy:not(:disabled):active { transform: translateY(-50%) scale(var(--press)); }
 .d-copy { position: absolute; top: 6px; right: 6px; z-index: 1; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border: 0;
   border-radius: 8px; background: var(--copper-edge); color: var(--text-code); font: 500 13px/1 var(--font-sans); cursor: pointer;
   transition: background-color var(--dur-fast) var(--ease-enter), color var(--dur-fast) var(--ease-enter), transform var(--dur-fast) var(--ease-enter); }
@@ -180,8 +184,8 @@
 .d-copy.copied .ci-ok { opacity: 1; transform: none; }
 .d-copy:not(:disabled):active { transform: scale(var(--press)); }
 @media (hover: hover) { .d-copy:not(.copied):hover { background: var(--illo-shade); } }
-@media (prefers-reduced-motion: reduce) { .d-copy, .d-copy .ci > svg { transition: none; } .d-copy:active { transform: none; } }
-@media (pointer: coarse) { .d-copy { min-height: var(--tap-min); min-width: var(--tap-min); top: 2px; right: 2px; } .d-codebox.has-copy .d-code { padding-top: 52px; } }
+@media (prefers-reduced-motion: reduce) { .d-copy, .d-copy .ci > svg { transition: none; } .d-codebox:not(.one-line) .d-copy:active { transform: none; } .d-codebox.one-line .d-copy:active { transform: translateY(-50%); } }
+@media (pointer: coarse) { .d-copy { min-height: var(--tap-min); min-width: var(--tap-min); top: 2px; right: 2px; } .d-codebox.has-copy .d-code { padding-top: 52px; } .d-codebox.has-copy.one-line .d-code { padding-top: var(--space-3); padding-right: 112px; } }
 
 /* On this page: the older releases of a run (the install page's "Update to v0.31.0" and down) fold under one entry */
 .g-toc__older summary { padding: 4px 0; color: var(--text-secondary); cursor: pointer; list-style: none; display: flex; align-items: center; gap: var(--space-2); }

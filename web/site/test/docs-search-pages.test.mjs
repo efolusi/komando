@@ -97,7 +97,8 @@ test('every docs page loads the docs stylesheet after the site\'s and the site s
 test('a chosen contents link stays marked until the reader scrolls on, and the Docs header link marks every docs page', () => {
   assert.match(JS, /links\.forEach\(\(a, i\) => a\.addEventListener\('click', \(\) => \{ chosen = i; mark\(\); \}\)\);/);
   assert.match(JS, /for \(const type of \['wheel', 'touchmove'\]\) win\.addEventListener\(type, release, \{ passive: true \}\);/);
-  assert.match(JS, /if \(chosen >= 0\) n = chosen;/);
+  // and is let go when its heading leaves the screen, whatever moved the page
+  assert.match(JS, /if \(t < -2 \|\| t > win\.innerHeight\) chosen = -1; else n = chosen;/);
   for (const p of docsPages('en').concat(docsPages('id'))) {
     assert.match(read(join(p.url, 'index.html')), /<a href="[^"]*" data-nav="docs" aria-current="page">/, p.url);
   }
@@ -111,12 +112,34 @@ test('the docs say what the error codes page lists without "example" or "contoh"
   }
 });
 
-test('Copy takes the commands of a block: no comments, no output, a continued line carried on', () => {
-  assert.equal(commandsOf('# every setting\nkomando config show\n# check the setup\nkomando doctor'), 'komando config show\nkomando doctor');
-  assert.equal(commandsOf('komando test web1\nNAME  KIND  RESULT\nweb1  host  ok'), 'komando test web1');
-  assert.equal(commandsOf('$ curl -fsSL https://x/install.sh \\\n  | sh'), 'curl -fsSL https://x/install.sh \\\n| sh');
-  assert.equal(commandsOf('komando config set vpn_idle 0   # never close a VPN'), 'komando config set vpn_idle 0');
-  assert.equal(commandsOf('added web1\n  address: 203.0.113.10\n  user: ubuntu'), '', 'an output block has no Copy');
+test('Copy follows the block: prompt lines in a block with prompts, every command line of a shell block, nothing for output', () => {
+  // the reader's cases: each is a whole shell block, so all of it is copied but its comments
+  const bash = (t) => commandsOf(t, 'bash');
+  assert.equal(bash("curl -fsSLO https://raw.githubusercontent.com/sgnd/komando/v0.33.1/install.sh\nless install.sh\nKOMANDO_VERSION=v0.33.1 sh install.sh"),
+    "curl -fsSLO https://raw.githubusercontent.com/sgnd/komando/v0.33.1/install.sh\nless install.sh\nKOMANDO_VERSION=v0.33.1 sh install.sh");
+  assert.equal(bash('pbpaste | komando host ssh import -'), 'pbpaste | komando host ssh import -');
+  assert.equal(bash('pg_dump -Fc app | komando copy - prod-db:/backups/app.dump'), 'pg_dump -Fc app | komando copy - prod-db:/backups/app.dump');
+  assert.equal(bash('# add your key to the agent\nssh-add ~/.ssh/id_ed25519'), 'ssh-add ~/.ssh/id_ed25519');
+  assert.equal(bash('make lint security'), 'make lint security');
+  assert.equal(bash('gh attestation verify komando_darwin_arm64.tar.gz --repo sgnd/komando'), 'gh attestation verify komando_darwin_arm64.tar.gz --repo sgnd/komando');
+  assert.equal(bash('./komando doctor --dry-run'), './komando doctor --dry-run');
+  assert.equal(bash('komando config set vpn_idle 0   # never close a VPN'), 'komando config set vpn_idle 0');
+  assert.equal(commandsOf('Expand-Archive komando_windows_amd64.zip\n# then\n.\\komando.exe version', 'powershell'), 'Expand-Archive komando_windows_amd64.zip\n.\\komando.exe version');
+  // prompts: only the prompt lines, without the prompt; the answer lines are output
+  assert.equal(bash('$ komando test web1\nNAME  KIND  RESULT\nweb1  host  ok'), 'komando test web1');
+  assert.equal(commandsOf('PS> komando version\nkomando v0.33.1', 'powershell'), 'komando version');
+  // output blocks, and a block with no language, get no button
+  assert.equal(commandsOf('added web1\n  address: 203.0.113.10', 'text'), '');
+  assert.equal(commandsOf('{ "ok": true }', 'json'), '');
+  assert.equal(commandsOf('komando version', ''), '');
+});
+
+test('every docs code block carries its language from its source', () => {
+  for (const p of docsPages('en').concat(docsPages('id'))) {
+    for (const m of read(join(p.url, 'index.html')).matchAll(/<pre class="d-code"([^>]*)>/g)) assert.match(m[1], /^( data-lang="[a-z0-9]+")? tabindex="0"/, p.url);
+  }
+  const install = read('docs/shared/install/index.html');
+  assert.match(install, /<pre class="d-code" data-lang="bash" tabindex="0" role="region" aria-label="Code"><code>curl --proto [^<]*-fsSLO [^<]*\nless install\.sh\n/);
 });
 
 test('a comment that trailed a command is on its own line above it, in every docs code block', () => {
@@ -127,7 +150,7 @@ test('a comment that trailed a command is on its own line above it, in every doc
     }
   }
   assert.match(JS, /function setupCodeBlocks\(doc, win\)/);
-  assert.match(DOCS_CSS, /\.d-codebox\.is-wide:not\(\.at-end\) \.d-code \{ -webkit-mask-image: linear-gradient/);
+  assert.match(DOCS_CSS, /\.d-codebox\.is-wide:not\(\.at-end\)::after \{ content: ""; position: absolute;/);
 });
 
 test('the install page lists the newest release in On this page and folds the older ones under one entry', () => {
