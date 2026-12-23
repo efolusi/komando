@@ -1,5 +1,5 @@
-// The docs search and the docs pages in the site's look (owner, after trying the live site: the browser's own list
-// opened under the search field, and the docs pages were not redesigned yet).
+// The docs search and the docs pages in the site's look: the site's own list under the search field, not the
+// browser's, and the docs pages in the reading layout of the docs home.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';

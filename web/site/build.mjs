@@ -7,7 +7,7 @@
 // _shell/{en,id}/{head,header,footer}.html that docs/build_apps.py and scripts/docsgen read, and copies Meridian's CSS,
 // fonts and plain browser scripts (browser/theme-init.js, theme.js and marketing.js) from the pinned package into
 // assets/meridian/. Every output is committed, so serving the site needs no build step.
-// The look is design round 4, approved by the owner on 2026-12-22, built 1:1: the markup is the design's, class for class,
+// The look is design round 4 as approved, built 1:1: the markup is the design's, class for class,
 // and assets/site.css its CSS on Meridian's tokens.
 
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -252,7 +252,7 @@ export function docsPages(lang) {
 }
 
 /**
- * The docs search (owner, after trying the live site: the browser's own list was "ugly"): a combobox and its list of
+ * The docs search, in the site's look rather than the browser's own list: a combobox and its list of
  * every docs page, drawn in the site's look; site.js filters it as you type, at most eight rows, with the keyboard
  * (arrows, Enter, Escape) and the mouse, an open state before a word is typed and a state for no match. Without the
  * script the list stays hidden and the feature guide below is the way in.

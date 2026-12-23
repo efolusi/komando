@@ -1,4 +1,4 @@
-// The owner's points after trying the live site (round 4, 2026-12-22): what each fix must keep true.
+// The polish of the live site (round 4, 2026-12-22): what each fix must keep true.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
