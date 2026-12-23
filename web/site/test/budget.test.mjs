@@ -16,7 +16,9 @@ const SITE = join(dirname(fileURLToPath(import.meta.url)), '..');
 const KB = 1024;
 // gzip bytes; the home pages carry the inline drawings of the stage and the sections, the longest docs pages (the
 // safety and install references) about 44 KB of text
-const BUDGET = { homeHtml: 46 * KB, docsHtml: 48 * KB, html: 26 * KB, css: 32 * KB, stylesheets: 2, js: 16 * KB, fonts: 240 * KB, requests: 9 };
+// js: 13.8 KB at first; the docs Copy buttons, the search states and the contents behaviour of the docs branch brought
+// it to 16.5 KB, with no main-thread cost the lab could measure (TBT 0 to 11 ms), so the budget is 18 KB
+const BUDGET = { homeHtml: 46 * KB, docsHtml: 48 * KB, html: 26 * KB, css: 32 * KB, stylesheets: 2, js: 18 * KB, fonts: 240 * KB, requests: 9 };
 
 let out;
 before(() => {
