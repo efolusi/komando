@@ -540,10 +540,62 @@ export function setupToc(doc, win) {
   mark(false);
 }
 
-// On a narrow screen the docs' page list starts folded, so the page's own text comes first.
+// Page changes that feel instant (no skeletons: the pages are static): the browser fetches a page of the site before
+// the click. Chrome and Edge read the site's speculation rules from a same-origin file the pages name in a header
+// (Speculation-Rules, written by web/deploy/build_dist.py): a link held under the pointer for a moment is fetched
+// ahead ("moderate"), and a pressed link is drawn ahead ("conservative" prerender). No script and no CSP keyword are
+// needed for that. Other browsers (Safari, Firefox) get a <link rel="prefetch"> from this script on hover, focus or
+// touch, and for the header links and previous/next once the page has loaded and they are in view. Only same-site
+// pages: never a file, never another site, never the page itself.
+
+// run a task once the page has loaded and the browser has a moment, so it never competes with the page's own loading
+export function afterLoad(win, task) {
+  const idle = () => (win.requestIdleCallback ? win.requestIdleCallback(task, { timeout: 2000 }) : win.setTimeout(task, 200));
+  if (win.document.readyState === 'complete') idle(); else win.addEventListener('load', idle, { once: true });
+}
+
+// a link worth fetching ahead: same site, a page (no file extension), not this page, not a download
+export function isPageLink(a, loc) {
+  if (!a || !a.href || a.hasAttribute('download') || (a.target && a.target !== '_self')) return false;
+  let u;
+  try { u = new URL(a.href, loc.href); } catch { return false; }
+  if (u.origin !== loc.origin) return false;
+  if (/\.[a-z0-9]+$/i.test(u.pathname)) return false;
+  return u.pathname !== loc.pathname;
+}
+
+function setupPrefetch(doc, win) {
+  // a browser that prerenders (Chrome, Edge) has read the rules of the header; the others need the links
+  if ('prerendering' in doc) return;
+  const done = new Set();
+  const fetchAhead = (a) => {
+    if (!isPageLink(a, win.location)) return;
+    const url = new URL(a.href, win.location.href).href.split('#')[0];
+    if (done.has(url)) return;
+    done.add(url);
+    const l = doc.createElement('link');
+    l.rel = 'prefetch';
+    l.href = url;
+    doc.head.append(l);
+  };
+  const near = (e) => fetchAhead(e.target.closest && e.target.closest('a[href]'));
+  doc.addEventListener('pointerover', near, { passive: true });
+  doc.addEventListener('focusin', near);
+  doc.addEventListener('touchstart', near, { passive: true });
+  if ('IntersectionObserver' in win) {
+    afterLoad(win, () => {
+      const io = new win.IntersectionObserver((entries) => { for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); fetchAhead(e.target); } });
+      doc.querySelectorAll('.nav a, .g-pn').forEach((a) => io.observe(a));
+    });
+  }
+}
+
+// The docs' page list is folded in the HTML (a phone shows it folded from the first frame); from 1024 px the CSS shows it
+// whole, and where the browser has no ::details-content this opens it.
 function setupSideFold(doc, win) {
   const fold = doc.querySelector('.g-side__fold');
-  if (fold && win.matchMedia('(max-width: 1023px)').matches) fold.removeAttribute('open');
+  const css = win.CSS;
+  if (fold && win.matchMedia('(min-width: 1024px)').matches && !(css && css.supports && css.supports('selector(::details-content)'))) fold.open = true;
 }
 
 export function init(doc = globalThis.document, win = globalThis.window) {
@@ -557,6 +609,7 @@ export function init(doc = globalThis.document, win = globalThis.window) {
   setupToc(doc, win);
   setupCodeBlocks(doc, win);
   setupSideFold(doc, win);
+  setupPrefetch(doc, win);
 }
 
 if (typeof document !== 'undefined') init();

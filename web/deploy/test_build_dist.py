@@ -9,6 +9,7 @@ Each test builds a small stand-in site in a temporary folder, so the real web/si
 """
 
 import importlib.util
+import json
 import os
 import re
 import shutil
@@ -96,7 +97,7 @@ class SymlinkTests(unittest.TestCase):
 
     def test_plain_site_builds(self):
         build_dist.main()
-        self.assertTrue((self.out / "assets" / "site.css").is_file())
+        self.assertEqual(len(list((self.out / "assets").glob("site.*.css"))), 1)
         self.assertTrue((self.out / "_headers").is_file())
         self.assertTrue((self.out / "docs" / "shared" / "install" / "index.html").is_file())
         self.assertFalse(any(p.is_symlink() for p in self.out.rglob("*")))
@@ -149,8 +150,9 @@ class SymlinkTests(unittest.TestCase):
         p = self.site / "assets" / "meridian" / "styles.css"
         p.parent.mkdir(parents=True)
         p.write_text("@import './components.css';")
+        (p.parent / "components.css").write_text(".ef-x{color:red}")
         build_dist.main()
-        self.assertTrue((self.out / "assets" / "meridian" / "styles.css").is_file())
+        self.assertEqual(len(list((self.out / "assets" / "meridian").glob("styles.*.css"))), 1)
 
     def test_headers_hold_the_safety_headers(self):
         build_dist.main()
@@ -288,33 +290,128 @@ class SymlinkTests(unittest.TestCase):
         headers = (self.out / "_headers").read_text()
         self.assertEqual(len(re.findall(r"'sha256-", headers)), 1)  # still only the <script>1</script> of index.html
 
-    def test_assets_are_revalidated_on_every_use(self):
-        # a cached old script or stylesheet must never sit beside a new page, so /assets/* is never served from cache blind
+    def test_assets_are_cached_for_a_year_under_names_that_carry_their_content(self):
+        # a changed file is a new address, so a long immutable cache never keeps an old script beside a new page
         build_dist.main()
         headers = (self.out / "_headers").read_text()
         block = headers.split("/assets/*", 1)[1].split("\n\n", 1)[0]
-        self.assertIn("Cache-Control: no-cache", block)
-        self.assertNotIn("max-age", block)
-        self.assertNotIn("immutable", block)
+        self.assertIn("Cache-Control: public, max-age=31536000, immutable", block)
+        self.assertNotIn("no-cache", headers)
+        # the pages themselves get no long cache: the Workers default revalidates them, so a deploy is seen at once
+        self.assertEqual(headers.count("Cache-Control"), 1)
 
-    def test_local_scripts_and_styles_carry_a_version_from_their_content(self):
-        # assets keep one name and are sent no-cache; the link in the page changes when the file does
-        (self.site / "assets" / "site.js").write_text("one")
-        (self.site / "assets" / "site.css").write_text("css")
+    def test_files_that_keep_their_names_leave_the_immutable_assets_folder(self):
+        (self.site / "assets" / "meridian").mkdir(parents=True)
+        (self.site / "assets" / "meridian" / "LICENSE.txt").write_text("licence")
+        (self.site / "assets" / "icons").mkdir(parents=True)
+        (self.site / "assets" / "icons" / "icons-credits.json").write_text("{}")
+        build_dist.main()
+        self.assertTrue((self.out / "notices" / "meridian" / "LICENSE.txt").is_file())
+        self.assertTrue((self.out / "notices" / "icons" / "icons-credits.json").is_file())
+        for p in (self.out / "assets").rglob("*"):
+            if p.is_file():
+                self.assertRegex(p.name, r"\.[0-9a-f]{10}\.[a-z0-9]+$", "only names that carry their content stay under assets/")
+
+    def test_the_live_releases_asset_files_are_kept_for_one_more_release(self):
+        # a tab left open on the live release asks for its own file names after this deploy
+        live = Path(self.tmp.name) / "live-dist"
+        (live / "assets" / "shots").mkdir(parents=True)
+        (live / "assets" / "shots" / "old-dark.png").write_text("old picture")
+        (live / "assets" / "site.0123456789.css").write_text("old css")
+        (live / "index.html").write_text("an old page is never kept")
+        sys.argv = ["build_dist.py", "--keep-assets-from", str(live)]
+        build_dist.main()
+        self.assertEqual((self.out / "assets" / "shots" / "old-dark.png").read_text(), "old picture")
+        self.assertTrue((self.out / "assets" / "site.0123456789.css").is_file())
+        self.assertNotEqual((self.out / "index.html").read_text(), "an old page is never kept")
+        # a missing folder only warns
+        sys.argv = ["build_dist.py", "--keep-assets-from", str(Path(self.tmp.name) / "nowhere")]
+        build_dist.main()
+
+    def test_a_kept_file_never_replaces_a_file_of_the_new_build(self):
+        build_dist.main()
+        css = next((self.out / "assets").glob("site.*.css"))
+        mine = css.read_bytes()
+        live = Path(self.tmp.name) / "live-dist"
+        (live / css.parent.relative_to(self.out)).mkdir(parents=True)
+        (live / css.relative_to(self.out)).write_text("the live release's file of the same name")
+        sys.argv = ["build_dist.py", "--keep-assets-from", str(live)]
+        build_dist.main()
+        self.assertEqual(css.read_bytes(), mine)
+
+    def test_the_deploy_keeps_the_live_releases_asset_files(self):
+        flow = (Path(__file__).resolve().parents[2] / ".github" / "workflows" / "deploy-site.yml").read_text()
+        live = flow.index("Build the live release, for its asset files")
+        keep = flow.index('build_dist.py --keep-assets-from "$RUNNER_TEMP/live-dist"')
+        self.assertLess(live, keep)
+        self.assertLess(keep, flow.index("wrangler@"))
+        self.assertIn('GITHUB_SHA="$live" python3 -I web/deploy/build_dist.py "$RUNNER_TEMP/live-dist"', flow)
+
+    def test_speculation_rules_are_a_same_origin_file_named_in_a_header(self):
+        # no inline script and no CSP keyword
+        build_dist.main()
+        headers = (self.out / "_headers").read_text()
+        self.assertIn('  Speculation-Rules: "/speculation-rules.json"', headers.split("\n\n", 1)[0])
+        self.assertIn("/speculation-rules.json\n  Content-Type: application/speculationrules+json", headers)
+        self.assertNotIn("inline-speculation-rules", headers)
+        rules = json.loads((self.out / "speculation-rules.json").read_text())
+        self.assertEqual([r["eagerness"] for r in rules["prefetch"]], ["moderate"])
+        # drawn ahead only on a press: never a prerender of every link a phone shows
+        self.assertEqual([r["eagerness"] for r in rules["prerender"]], ["conservative"])
+        for kind in ("prefetch", "prerender"):
+            self.assertEqual(rules[kind][0]["where"], {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/*.*"}}]})
+
+    def test_assets_take_hashed_names_and_every_link_follows(self):
+        (self.site / "assets" / "site.js").write_text("import { x } from './lib.js';\n")
+        (self.site / "assets" / "lib.js").write_text("export const x = 1;\n")
+        (self.site / "assets" / "font.woff2").write_text("font")
+        (self.site / "assets" / "site.css").write_text("@font-face{src:url('font.woff2')}")
         page_text = page("x").replace("</head>", '<link rel="stylesheet" href="../../../assets/site.css">\n'
                                       '<script type="module" src="../../../assets/site.js"></script>\n'
                                       '<script src="https://static.cloudflareinsights.com/beacon.min.js"></script>\n</head>')
         (self.site / "docs" / "shared" / "install" / "index.html").write_text(page_text)
         build_dist.main()
+        h = lambda b: __import__("hashlib").sha256(b).hexdigest()[:10]
+        lib = f"lib.{h(b'export const x = 1;' + bytes([10]))}.js"
+        self.assertTrue((self.out / "assets" / lib).is_file())
+        site_js = next((self.out / "assets").glob("site.*.js"))
+        self.assertIn(f"from './{lib}'", site_js.read_text())  # a module link keeps its ./
+        font = next((self.out / "assets").glob("font.*.woff2")).name
+        css = next((self.out / "assets").glob("site.*.css"))
+        self.assertIn(f"url('{font}')", css.read_text())
         first = (self.out / "docs" / "shared" / "install" / "index.html").read_text()
-        want = __import__("hashlib").sha256(b"one").hexdigest()[:10]
-        self.assertIn(f'src="../../../assets/site.js?v={want}"', first)
-        self.assertRegex(first, r'href="\.\./\.\./\.\./assets/site\.css\?v=[0-9a-f]{10}"')
+        self.assertIn(f'src="../../../assets/{site_js.name}"', first)
+        self.assertIn(f'href="../../../assets/{css.name}"', first)
         self.assertIn('src="https://static.cloudflareinsights.com/beacon.min.js"', first)  # outside links stay as they are
-        (self.site / "assets" / "site.js").write_text("two")
+        self.assertFalse((self.out / "assets" / "site.js").exists())  # no copy under the old name
+        # a change in the imported file renames it and the file that imports it
+        (self.site / "assets" / "lib.js").write_text("export const x = 2;\n")
         build_dist.main()
         second = (self.out / "docs" / "shared" / "install" / "index.html").read_text()
-        self.assertNotIn(f"site.js?v={want}", second)
+        self.assertNotIn(site_js.name, second)
+
+    def test_meridian_styles_become_one_file_with_only_the_used_component_rules(self):
+        m = self.site / "assets" / "meridian"
+        (m / "tokens").mkdir(parents=True)
+        (m / "styles.css").write_text('@import "./tokens/colors.css";\n@import "./components.css";\n')
+        (m / "tokens" / "colors.css").write_text(":root{--a:#000}@font-face{src:url('../f.woff2')}")
+        (m / "f.woff2").write_text("f")
+        (m / "components.css").write_text("@layer meridian{.ef-badge{color:red}.ef-unused{color:blue}"
+                                          "@media (min-width:1px){.ef-unused .ef-badge{margin:0}.ef-badge--warning{margin:1px}}"
+                                          ":where(.ef-spin):not(.ef-x) p{a:b}@keyframes ef-unused-spin{to{opacity:1}}}")
+        (self.site / "index.html").write_text(page("t").replace("</head>", '<link rel="stylesheet" href="assets/meridian/styles.css">\n</head>')
+                                             .replace("<body></body>", '<body><span class="ef-badge ef-badge--warning"></span></body>'))
+        build_dist.main()
+        bundle = next((self.out / "assets" / "meridian").glob("styles.*.css")).read_text()
+        self.assertNotIn("@import", bundle)
+        self.assertIn(":root{--a:#000}", bundle)
+        self.assertRegex(bundle, r"url\('f\.[0-9a-f]{10}\.woff2'\)")  # the font's link, from the new place
+        self.assertIn(".ef-badge{color:red}", bundle)
+        self.assertIn(".ef-badge--warning{margin:1px}", bundle)
+        self.assertNotIn("ef-unused", bundle)
+        self.assertIn(":where(.ef-spin):not(.ef-x) p{a:b}", bundle)  # classes in parentheses never decide
+        self.assertFalse((self.out / "assets" / "meridian" / "components.css").exists())
+        self.assertFalse(any((self.out / "assets" / "meridian" / "tokens").glob("*.css")))
 
     def test_a_link_to_a_missing_script_stops_the_build(self):
         (self.site / "docs" / "shared" / "install" / "index.html").write_text(
@@ -324,13 +421,13 @@ class SymlinkTests(unittest.TestCase):
         self.assertIn("gone.js", str(stop.exception))
 
     def test_the_not_found_page_links_its_assets_from_the_site_root(self):
-        # Cloudflare serves 404.html at any depth, so its links start at "/"; they get a version like any other
+        # Cloudflare serves 404.html at any depth, so its links start at "/"; they take the hashed names like any other
         (self.site / "assets" / "site.css").write_text("css")
         (self.site / "id" / "404.html").write_text(
             page("n", "id").replace("</head>", '<link rel="stylesheet" href="/assets/site.css">\n</head>'))
         build_dist.main()
         text = (self.out / "id" / "404.html").read_text()
-        self.assertRegex(text, r'href="/assets/site\.css\?v=[0-9a-f]{10}"')
+        self.assertRegex(text, r'href="/assets/site\.[0-9a-f]{10}\.css"')
 
     def test_a_root_link_in_any_other_page_stops_the_build(self):
         # only the not-found pages may link from "/"; every other page stays relative, even to a file that exists
@@ -493,7 +590,7 @@ class RealSiteTests(unittest.TestCase):
             text = svg.read_text(encoding="utf-8")
             if re.search(r"<style|\sstyle=", text):
                 styled.add(svg.name)
-        self.assertIn("gemini.svg", styled)  # the known one; the check below covers any other
+        self.assertTrue(any(re.fullmatch(r"gemini\.[0-9a-f]{10}\.svg", n) for n in styled), styled)  # the known one; the check below covers any other
         for name, text in self.html.items():
             for tag, attr, value in self.scan(text).svg_uses:
                 if Path(value.split("?")[0].split("#")[0]).name in styled:
@@ -541,6 +638,89 @@ class RealSiteTests(unittest.TestCase):
         for name, text in self.html.items():
             for src in re.findall(r'<script[^>]*\ssrc="([^"]+)"', text):
                 self.assertNotIn("//", src, f"{name} loads {src}")
+
+
+class LiveReleaseStepTests(unittest.TestCase):
+    """The deploy step that builds the live release only ever warns: it never stops a deploy.
+
+    It runs the step's own text from deploy-site.yml with GitHub's shell (bash -eo pipefail) in a scratch repository,
+    with a curl that answers the home page of a chosen commit and a build_dist.py that passes or fails."""
+
+    STEP = "Build the live release, for its asset files"
+
+    def setUp(self):
+        if not shutil.which("bash") or not shutil.which("git"):
+            self.skipTest("needs bash and git")
+        flow = (HERE.parents[1] / ".github" / "workflows" / "deploy-site.yml").read_text(encoding="utf-8")
+        lines = flow[flow.index(self.STEP):].split("\n")
+        start = next(i for i, l in enumerate(lines) if l.strip() == "run: |") + 1
+        indent = len(lines[start]) - len(lines[start].lstrip())
+        body = []
+        for l in lines[start:]:
+            if l.strip() and len(l) - len(l.lstrip()) < indent:
+                break
+            body.append(l[indent:])
+        self.script = "\n".join(body)
+        self.tmp = tempfile.TemporaryDirectory()
+        base = Path(self.tmp.name)
+        self.repo, self.temp, self.bin = base / "repo", base / "runner-temp", base / "bin"
+        for d in (self.repo / "web" / "deploy", self.temp, self.bin):
+            d.mkdir(parents=True)
+        self.git("init", "-q")
+        self.commit("main one", "import sys, pathlib; pathlib.Path(sys.argv[-1]).mkdir(parents=True)\n")
+        self.on_main = self.git("rev-parse", "HEAD")
+        self.commit("main two (fails)", "import sys, pathlib; pathlib.Path(sys.argv[-1]).mkdir(parents=True); raise SystemExit(1)\n")
+        self.failing = self.git("rev-parse", "HEAD")
+        self.git("update-ref", "refs/remotes/origin/main", "HEAD")
+        self.git("checkout", "-q", "-b", "side", self.on_main)
+        self.commit("not on main", "# a side branch\nimport sys, pathlib; pathlib.Path(sys.argv[-1]).mkdir(parents=True)\n")
+        self.off_main = self.git("rev-parse", "HEAD")
+
+    def env(self, **extra):
+        return {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": str(self.temp), "GIT_CONFIG_GLOBAL": os.devnull,
+                "GIT_CONFIG_NOSYSTEM": "1", "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t",
+                "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t", **extra}
+
+    def git(self, *args):
+        return subprocess.run(["git", *args], cwd=self.repo, env=self.env(), check=True, capture_output=True,
+                              text=True).stdout.strip()
+
+    def commit(self, message, build):
+        (self.repo / "web" / "deploy" / "build_dist.py").write_text(build)
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", message)
+
+    def run_step(self, live):
+        curl = self.bin / "curl"
+        curl.write_text(f"#!/bin/sh\necho '<meta name=\"release\" content=\"{live}\">'\n" if live else "#!/bin/sh\nexit 22\n")
+        curl.chmod(0o755)
+        env = self.env(PATH=f"{self.bin}:{os.environ.get('PATH', '/usr/bin:/bin')}", RUNNER_TEMP=str(self.temp))
+        return subprocess.run(["bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", self.script], cwd=self.repo,
+                              env=env, capture_output=True, text=True)
+
+    def test_a_live_release_on_main_is_built(self):
+        run = self.run_step(self.on_main)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertTrue((self.temp / "live-dist").is_dir())
+
+    def test_a_live_release_that_does_not_build_only_warns(self):
+        run = self.run_step(self.failing)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertIn("::warning::the live release did not build", run.stdout)
+        self.assertFalse((self.temp / "live-dist").exists())
+
+    def test_a_live_release_not_on_main_is_not_built(self):
+        run = self.run_step(self.off_main)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertIn("is not on main", run.stdout)
+        self.assertFalse((self.temp / "live").exists())
+        self.assertFalse((self.temp / "live-dist").exists())
+
+    def test_an_unreadable_live_release_only_warns(self):
+        for live in ("", "f" * 40):
+            run = self.run_step(live)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            self.assertIn("::warning::the live release could not be read", run.stdout)
 
 
 class WorkerConfigTests(unittest.TestCase):

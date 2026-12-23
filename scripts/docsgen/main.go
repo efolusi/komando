@@ -1056,7 +1056,7 @@ func sidebar(l *lang, pages []*page, path, platform string) string {
 		list(pagesOf(pages, "cli"))
 	}
 	list(pagesOf(pages, "shared"))
-	return fmt.Sprintf(`<nav class="g-side" aria-label="%s"><details class="g-side__fold" open><summary>%s</summary>`+
+	return fmt.Sprintf(`<nav class="g-side" aria-label="%s"><details class="g-side__fold"><summary>%s</summary>`+
 		`<p class="g-side__home"><a href="%s"%s>%s</a></p>%s</details></nav>`, esc(l.ui("Docs")), esc(l.ui("All docs pages")), rel(path, "docs/"), cur(path == "docs/"), esc(l.ui("Docs home")), b.String())
 }
 

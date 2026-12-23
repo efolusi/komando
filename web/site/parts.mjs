@@ -124,8 +124,9 @@ export function headShared(root) {
     // Meridian's file, before any stylesheet, so the first frame already has the reader's theme; same origin, so
     // script-src 'self' covers it and the CSP holds no hash that a Meridian release could make stale
     `<script src="${root}assets/meridian/browser/theme-init.js"></script>`,
+    // the display font first and at high priority: the hero headline, the largest paint of most pages, waits for it
+    `<link rel="preload" href="${root}assets/meridian/assets/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">`,
     `<link rel="preload" href="${root}assets/meridian/assets/fonts/Figtree-Variable.woff2" as="font" type="font/woff2" crossorigin>`,
-    `<link rel="preload" href="${root}assets/meridian/assets/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>`,
     `<link rel="stylesheet" href="${root}assets/meridian/styles.css">`,
     `<link rel="stylesheet" href="${root}assets/site.css">`,
   ].join('\n');
