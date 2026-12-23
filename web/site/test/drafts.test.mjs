@@ -1,4 +1,4 @@
-// The draft pages of row W28 (content/drafts/): switched off, honest about the unreleased Mac app, same shape in both languages.
+// The draft pages (content/drafts/): switched off, honest about the unreleased Mac app, same shape in both languages.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -65,7 +65,7 @@ test('English and Indonesian have the same blocks in the same order, page by pag
   for (const page of PAGES) assert.deepEqual(kinds(blocksOf(id, page)), kinds(blocksOf(en, page)), page);
 });
 
-// "What always stays free" of the plan note (plans.md), word for word, minus its three internal notes (U34).
+// "What always stays free" of the plan note (plans.md), word for word, minus its three internal notes.
 const FREE_FOREVER = [
   'Everything the CLI does today and adds later. The CLI has no paid features and never will.',
   'Every Mac, iPhone and iPad screen that works on your own data, on one device or paired to your own komando host.',
@@ -80,7 +80,7 @@ const FREE_FOREVER = [
   'No trial anywhere in the free apps, and no telemetry.',
 ];
 
-test('pricing: no price, and the free list word for word in both languages (U34)', () => {
+test('pricing: no price, and the free list word for word in both languages', () => {
   const text = JSON.stringify(en.pricing);
   assert.doesNotMatch(text, /\$\s?\d|Rp\s?\d|USD|per month|per year/);
   const list = (c) => c.pricing.blocks.find((b) => b.ul && b.ul.length > 5).ul;
@@ -88,7 +88,7 @@ test('pricing: no price, and the free list word for word in both languages (U34)
   assert.equal(list(id).length, FREE_FOREVER.length);
 });
 
-test('pricing: before purchase, Linux and Windows CLI users cannot sync and the free path stays, in both languages (W27)', () => {
+test('pricing: before purchase, Linux and Windows CLI users cannot sync and the free path stays, in both languages', () => {
   const sync = { en: /command line on Linux and Windows is not a sync device/, id: /Baris perintah di Linux dan Windows bukan perangkat sinkronisasi/ };
   for (const [lang, c] of Object.entries(COPY)) {
     const blocks = c.pricing.blocks;
@@ -147,12 +147,12 @@ test('no committed page, shell part or content file names a draft page, and buil
     assert.doesNotMatch(readFileSync(f, 'utf8'), /content\/drafts|drafts\/out/, relative(SITE, f));
   }
   const build = ['build.mjs', 'parts.mjs', 'pages.mjs'].map((f) => readFileSync(join(SITE, f), 'utf8')).join('\n');
-  assert.doesNotMatch(build, /sitemap|fetch\(|api\.github\.com/, 'build.mjs: no sitemap entry, no build-time lookup (W23)');
+  assert.doesNotMatch(build, /sitemap|fetch\(|api\.github\.com/, 'build.mjs: no sitemap entry, no build-time lookup');
   const deploy = readFileSync(join(SITE, '..', 'deploy', 'build_dist.py'), 'utf8');
   assert.doesNotMatch(deploy, /drafts/);
 });
 
-// Same rule as the site pages (W34): a style attribute needs 'unsafe-inline' in the CSP, so the drafts use classes.
+// Same rule as the site pages: a style attribute needs 'unsafe-inline' in the CSP, so the drafts use classes.
 test('no built draft page and no draft renderer carries a style attribute', () => {
   const STYLE_ATTR = /<[a-z][^>]*\sstyle\s*=/i;
   for (const lang of ['en', 'id']) {

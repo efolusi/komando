@@ -281,7 +281,7 @@ export function renderDocsHome(c = en, d = docsEn) {
 }
 
 /**
- * The not-found page (rows W43 and W68). It is Meridian's shared 404.html (MD110, guidelines/frameworks.md "A 404
+ * The not-found page. It is Meridian's shared 404.html (guidelines/frameworks.md "A 404
  * page on a static site"), both languages in it as the shared file has them: the mark, the product name in the title and
  * the home links are the things changed. The page's own language comes first (h1), the other second (h2). Cloudflare
  * serves it for any unknown address, at any depth, and takes the nearest 404.html up the path, so /id/... gets
@@ -311,7 +311,7 @@ export function renderNotFound(c = en) {
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/meridian/styles.css">
 <link rel="stylesheet" href="/assets/meridian/not-found.css">
-<!-- built by web/site/build.mjs from content/; edit the source, not this file. Shape: Meridian 404.html (MD110) -->
+<!-- built by web/site/build.mjs from content/; edit the source, not this file. Shape: Meridian 404.html -->
 </head>
 <body>
 <main class="ef-notfound">

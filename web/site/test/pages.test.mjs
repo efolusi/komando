@@ -143,7 +143,7 @@ test('an Indonesian page says nothing English about itself in its head', () => {
   }
 });
 
-// W45: one title pattern. Home is "Komando · <tagline>"; every other page is "<Page> · Komando", with the section
+// One title pattern. Home is "Komando · <tagline>"; every other page is "<Page> · Komando", with the section
 // ("Docs") before the product, and the platform before that, when the page is a docs page.
 test('every page title follows the Page · Komando pattern', () => {
   for (const p of pages) {
@@ -268,7 +268,7 @@ test('the home pages and the docs home have no breadcrumb', () => {
   }
 });
 
-// W46 and W68: the header switch is Meridian's LanguageSwitch: the other language is a link, the page's own is marked.
+// The header switch is Meridian's LanguageSwitch: the other language is a link, the page's own is marked.
 // The approved design's header has no language switch: the footer link is the switch, named in the language it goes to
 // (its full name, its own lang), on every page.
 test('the footer switch of every page is the other language, named in its own language', () => {
@@ -284,7 +284,7 @@ test('the footer switch of every page is the other language, named in its own la
   }
 });
 
-// W58: the page list at the left is a touch target of at least 44 px on a coarse pointer.
+// The page list at the left is a touch target of at least 44 px on a coarse pointer.
 test('the side list links are at least the touch size under a coarse pointer', () => {
   const css = readFileSync(join(SITE, 'docs', 'docs.css'), 'utf8');
   const block = /@media \(pointer: coarse\) \{([^}]*\{[^}]*\}[^}]*)\}/.exec(css);

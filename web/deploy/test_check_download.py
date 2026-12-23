@@ -1,4 +1,4 @@
-"""Tests for check_download.py: the W28 draft pages stay off, and a switched-on page names a real download.
+"""Tests for check_download.py: the draft pages stay off, and a switched-on page names a real download.
 
 Run from the repository root:
 

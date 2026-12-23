@@ -56,7 +56,7 @@ komando host ssh add swarm1 admin@10.0.0.10 --tag swarm
 komando host ssh edit swarm1 --add-tag swarm     # manager yang sudah ada di daftar Anda
 ```
 
-`komando cluster swarm raw swarm1 -- ...` menjalankan perintah docker di manager itu (lihat [Apa pun lainnya](#anything-else-kubectl-or-docker-can-do)). Perintah `cluster swarm` lainnya (add, edit, list, remove, rename, show, test) menunggu entri Swarm yang diberikan pemindahan data tersimpan (baris C483).
+`komando cluster swarm raw swarm1 -- ...` menjalankan perintah docker di manager itu (lihat [Apa pun lainnya](#anything-else-kubectl-or-docker-can-do)). Perintah `cluster swarm` lainnya (add, edit, list, remove, rename, show, test) menunggu entri Swarm yang diberikan pemindahan data tersimpan.
 
 ### Menghapus cluster dari komando
 

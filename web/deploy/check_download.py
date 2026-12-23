@@ -1,4 +1,4 @@
-"""Fail when a draft page of row W28 promises a download that does not exist, or leaks while it is switched off.
+"""Fail when a draft page promises a download that does not exist, or leaks while it is switched off.
 
 Run from the repository root:
 

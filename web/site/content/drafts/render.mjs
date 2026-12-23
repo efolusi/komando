@@ -1,4 +1,4 @@
-// Renders the draft pages of row W28 (download, privacy, support, pricing) to content/drafts/out/<lang>/<page>.html.
+// Renders the draft pages (download, privacy, support, pricing) to content/drafts/out/<lang>/<page>.html.
 // The pages are switched OFF: nothing under content/ is served (web/deploy/build_dist.py copies an allowlist), no
 // navigation or sitemap names them, and every one carries noindex and a visible draft banner. check_download.py
 // (web/deploy) proves that, and refuses a switched-on page with an open TODO.
@@ -69,7 +69,7 @@ export function renderDraft(lang, page, config = CONFIG, shell = null) {
 <meta name="robots" content="noindex, nofollow">
 ${fill(parts.head)}
 <style>.draft-wrap{max-width:46rem;margin:0 auto;padding:2rem 1rem}.draft-banner,.draft-todo{border:1px solid currentColor;border-radius:.5rem;padding:.75rem 1rem}.draft-todo strong::after{content:':'}.draft-todo strong{margin-inline-end:.25rem}</style>
-<!-- DRAFT of row W28, switched off. Built by web/site/build.mjs from content/drafts/; edit the source, not this file -->
+<!-- DRAFT, switched off. Built by web/site/build.mjs from content/drafts/; edit the source, not this file -->
 </head>
 <body>
 ${fill(parts.header)}

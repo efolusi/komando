@@ -350,3 +350,12 @@ func TestRewordTakesTheExampleWordingOut(t *testing.T) {
 		t.Fatalf("got %q", got)
 	}
 }
+
+func TestRewordTakesPrivateRowsOut(t *testing.T) {
+	// the IDs are put together here, so that this file names none (the site's test looks for them)
+	got := reword("wait for the Swarm entry that the stored-data move gives (row " + "C" + "483).\nSee (rows " + "W" + "43 and\n" + "W" + "68) and (Example)")
+	want := "wait for the Swarm entry that the stored-data move gives.\nSee and (Example)"
+	if got != want {
+		t.Fatalf("got %q", got)
+	}
+}

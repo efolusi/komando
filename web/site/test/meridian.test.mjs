@@ -1,4 +1,4 @@
-// W44, W42 and W52: Meridian 2.6.0 does the pill shape, the page title, the link underline (also in li and td), the 16 px phone
+// Meridian 2.6.0 does the pill shape, the page title, the link underline (also in li and td), the 16 px phone
 // fields and the forced-colors focus, so the site draws none of them. The drawn Komando screens (.kmd) keep the
 // apps' own pill.
 import { test } from 'node:test';
