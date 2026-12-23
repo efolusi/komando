@@ -74,7 +74,7 @@ test('Windows is told the download the release has, and never that it needs WSL'
   }
 });
 
-// The owner, 2026-12-22: the product is shown as it will ship, and a part not built yet keeps its place with Meridian's
+// The product is shown as it will ship, and a part not built yet keeps its place with Meridian's
 // "Coming soon" mark. The apps, sync, phone approval, teams and the assistant are not released.
 test('while the apps are not released, every app and paid part on the home page carries the soon badge', () => {
   assert.equal(CONFIG.macApp.released, false, 'the Mac app is released: drop its soon badge and test the sentence against the release');
