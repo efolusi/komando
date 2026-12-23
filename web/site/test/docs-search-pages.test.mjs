@@ -81,8 +81,8 @@ test('the docs pages take the docs home\'s look: display title, label breadcrumb
   // the mark follows a jump too: it is worked out on scroll, not when a heading crosses a line
   assert.match(JS, /win\.addEventListener\('scroll', \(\) => \{ if \(queued\) return;/);
   // the header folds before its links run past the screen
-  assert.match(CSS, /@media \(max-width:900px\)\{\n  \.nav,\.head-actions \.hide-s\{display:none\}\n  \.menu-btn\{display:flex\}\n\}/);
-  assert.match(CSS, /@media \(min-width:901px\)\{\.mnav\{display:none\}\}/);
+  assert.match(CSS, /@media \(max-width:999px\)\{\n  \.nav,\.head-actions \.hide-s\{display:none\}\n  \.menu-btn\{display:flex\}\n\}/);
+  assert.match(CSS, /@media \(min-width:1000px\)\{\.mnav\{display:none\}\}/);
 });
 
 test('the docs page list is folded in the HTML and shown whole from 1024 px, so nothing moves after the first paint', () => {

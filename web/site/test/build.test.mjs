@@ -39,8 +39,8 @@ test('Meridian\'s marketing.js runs before site.js, as modules', () => {
 });
 
 test('the theme button is the plain markup marketing.js wires: two icons, no data-ef-react', () => {
-  const button = /<button[^>]*data-slot="theme-toggle"[^>]*>.*?<\/button>/s.exec(shell.footer)[0];
-  assert.doesNotMatch(shell.footer, /data-ef-react/);
+  const button = /<button[^>]*data-slot="theme-toggle"[^>]*>.*?<\/button>/s.exec(shell.header)[0];
+  assert.doesNotMatch(shell.header, /data-ef-react/);
   assert.deepEqual([...button.matchAll(/data-theme-icon="([a-z]+)"/g)].map((m) => m[1]).sort(), ['dark', 'light']);
   assert.match(button, /data-theme-shown="light"/);
   assert.match(button, /aria-label="Switch to dark theme"/);
@@ -121,18 +121,21 @@ test('the Indonesian page keeps its root: assets and links resolve from /id/', (
   assert.doesNotMatch(idHome, /\/guide\//);
 });
 
-test('the footer carries the language link, named in the language it goes to; the header names no language', () => {
-  assert.match(home, /<a class="foot-lang" href="id\/" hreflang="id" lang="id" aria-label="Baca halaman ini dalam bahasa Indonesia"><svg[^>]*>.*?<\/svg>Bahasa Indonesia<\/a>/s);
-  assert.match(idHome, /<a class="foot-lang" href="\.\.\/" hreflang="en" lang="en" aria-label="Read this page in English"><svg[^>]*>.*?<\/svg>English<\/a>/s);
+test('the header carries the language link, named in the language it goes to; the footer names no language', () => {
+  assert.match(home, /<a class="head-lang" href="id\/" hreflang="id" lang="id" aria-label="Baca halaman ini dalam bahasa Indonesia"><svg[^>]*>.*?<\/svg><span>Bahasa Indonesia<\/span><\/a>/s);
+  assert.match(idHome, /<a class="head-lang" href="\.\.\/" hreflang="en" lang="en" aria-label="Read this page in English"><svg[^>]*>.*?<\/svg><span>English<\/span><\/a>/s);
   for (const page of [home, idHome]) {
-    const header = page.slice(page.indexOf('<header'), page.indexOf('</header>'));
-    assert.doesNotMatch(header, /hreflang|>(?:Bahasa Indonesia|English)</, 'the header has no language switch');
+    const footer = page.slice(page.indexOf('<footer'), page.indexOf('</footer>'));
+    assert.doesNotMatch(footer, /hreflang|>(?:Bahasa Indonesia|English)<|data-slot="theme-toggle"/, 'the footer has no language switch and no theme button');
   }
   assert.doesNotMatch(home + idHome, / hrefLang=/);
 });
 
 test('the shell leaves the switch and the root for the docs builders', () => {
-  for (const s of [shell, idShell]) assert.match(s.footer, /href="\{\{switch\}\}"/);
+  for (const s of [shell, idShell]) {
+    assert.match(s.header, /class="head-lang" href="\{\{switch\}\}"/);
+    assert.doesNotMatch(s.footer, /\{\{switch\}\}/);
+  }
   assert.match(idShell.header, /href="\{\{root\}\}id\/docs\/" data-nav="docs"/);
   assert.match(idShell.header, /href="\{\{root\}\}id\/" data-nav="product"/);
   assert.match(idShell.header, /href="\{\{root\}\}id\/download\/"><svg[^>]*>.*?<\/svg>Unduh<\/a>/s);
@@ -192,7 +195,7 @@ test('the drawings use tokens only, and each says what it shows in one sentence'
 
 // Light and dark only; the vendored copy is Meridian v2.18.0.
 test('the theme switch has two choices in both languages, and the vendored copy is 2.18.0', () => {
-  for (const page of [home, renderHome(id), shell.footer]) {
+  for (const page of [home, renderHome(id), shell.header]) {
     assert.doesNotMatch(page, /data-preference|data-theme-icon="system"|system theme|tema sistem/i, 'a system theme option is still on the page');
     assert.match(page, /data-theme-shown="(light|dark)"/);
   }

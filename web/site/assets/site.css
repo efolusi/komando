@@ -60,7 +60,9 @@ svg.i{flex-shrink:0;display:block}
 .badge-ready{color:var(--ok);background:var(--ok-bg)}
 
 .site-header{position:relative;border-bottom:1px solid var(--border-default);background:var(--surface-page)}
-.site-header .wrap{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+/* the bar: the menu stands at the left, 32 px after the wordmark; the tools (language, theme, GitHub, Download) stand at
+   the right */
+.site-header .wrap{height:72px;display:flex;align-items:center;gap:32px}
 .logo{display:flex;align-items:center;gap:10px;font:600 22px/1 var(--font-display);letter-spacing:-.02em;color:var(--text-primary);text-decoration:none}
 .logo .mark{width:32px;height:32px;border-radius:8px;background:var(--brand-ink);display:flex;align-items:center;justify-content:center}
 .logo .mark svg{width:22px;height:22px;color:#fff}
@@ -69,7 +71,14 @@ svg.i{flex-shrink:0;display:block}
 .nav{display:flex;gap:4px}
 .nav a{height:40px;display:flex;align-items:center;gap:6px;padding:0 12px;border-radius:10px;font:500 var(--text-md)/1 var(--font-sans);color:var(--text-secondary);text-decoration:none;transition:color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
 .nav a[aria-current]{color:var(--text-primary);background:var(--surface-sunken)}
-.head-actions{display:flex;gap:8px;align-items:center}
+.head-actions{display:flex;gap:8px;align-items:center;margin-inline-start:auto}
+/* the language link: the globe and the language's own name; below 1200 px the globe alone, named by its label */
+.head-lang,.foot-lang{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:10px;font:500 var(--text-md)/1 var(--font-sans);color:var(--text-secondary);text-decoration:none}
+.head-lang{white-space:nowrap}
+@media (max-width:1199px){.head-lang{width:40px;padding:0;justify-content:center}.head-lang span{display:none}}
+.head-theme{width:40px;height:40px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface-card);color:var(--text-primary);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.head-theme [data-theme-icon]{display:none}
+.head-theme[data-theme-shown="light"] [data-theme-icon="light"],.head-theme[data-theme-shown="dark"] [data-theme-icon="dark"]{display:block}
 .menu-btn{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--border-default);align-items:center;justify-content:center;cursor:pointer;padding:0}
 .menu-btn .i-close,.menu-btn[aria-expanded="true"] .i-menu{display:none}
 .menu-btn[aria-expanded="true"] .i-close{display:block}
@@ -80,7 +89,7 @@ svg.i{flex-shrink:0;display:block}
 .mnav-actions{display:flex;flex-direction:column;gap:12px;margin-top:24px}
 .mnav-actions .btn{width:100%}
 .site-header .mnav .wrap{height:auto;display:block}
-@media (min-width:901px){.mnav{display:none}}
+@media (min-width:1000px){.mnav{display:none}}
 /* the menu panel opens with a short drop, 250 ms ease-enter; it closes at once (better-motion: a menu opened often) */
 @media (prefers-reduced-motion:no-preference){.mnav:not([hidden]){animation:mnav-in 250ms var(--ease-enter)}@keyframes mnav-in{from{opacity:0;transform:translateY(-8px)}}}
 
@@ -94,21 +103,16 @@ svg.i{flex-shrink:0;display:block}
 .foot-col a{font-size:var(--text-md);color:var(--text-secondary);line-height:1.4;text-decoration:none}
 .foot-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:48px;padding-top:24px;border-top:1px solid var(--border-default)}
 .foot-bottom>span{font-size:var(--text-md);line-height:1.5;color:var(--text-secondary)}
-/* the language link and the theme button: not in the design's footer; kept beside the GitHub button so the Indonesian
-   pages and the saved theme stay reachable (the design's header has no place for them) */
 .foot-end{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.foot-lang{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:10px;font:500 var(--text-md)/1 var(--font-sans);color:var(--text-secondary);text-decoration:none}
-.foot-theme{width:40px;height:40px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface-card);color:var(--text-primary);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
-.foot-theme [data-theme-icon]{display:none}
-.foot-theme[data-theme-shown="light"] [data-theme-icon="light"],.foot-theme[data-theme-shown="dark"] [data-theme-icon="dark"]{display:block}
 @media (hover:hover){
   .nav a:hover{color:var(--text-primary);background:var(--surface-sunken)}
   .foot-col a:hover,.foot-lang:hover{color:var(--text-primary);text-decoration:underline;text-underline-offset:4px}
-  .foot-theme:hover{border-color:var(--text-muted)}
+  .head-lang:hover{color:var(--text-primary);background:var(--surface-sunken)}
+  .head-theme:hover{border-color:var(--text-muted)}
 }
-/* the page links fold into the menu at 900 px and below: the Indonesian links and buttons need about 835 px, so at
-   820 the bar ran 47 px past the screen */
-@media (max-width:900px){
+/* the page links fold into the menu below 1000 px: with the language link and the theme button the Indonesian bar
+   needs about 980 px (test/header-gaps.test.mjs checks 1000 px and 999 px) */
+@media (max-width:999px){
   .nav,.head-actions .hide-s{display:none}
   .menu-btn{display:flex}
 }
@@ -121,7 +125,7 @@ svg.i{flex-shrink:0;display:block}
   .foot-col a{min-height:44px;display:flex;align-items:center}
   .foot-bottom{flex-direction:column;align-items:flex-start}
   .foot-lang{height:44px}
-  .foot-theme{width:44px;height:44px}
+  .head-lang,.head-theme{width:44px;height:44px}
 }
 
 /* ---------------------------------------------------------------- marketing pages: base (body.pg) */

@@ -326,7 +326,7 @@ ${sections}
 }
 
 export function renderShell(c = en, legalOn) {
-  return { head: headShared('{{root}}'), header: header(c, '{{root}}'), footer: footer(c, '{{root}}', '{{switch}}', legalOn) };
+  return { head: headShared('{{root}}'), header: header(c, '{{root}}', '{{switch}}'), footer: footer(c, '{{root}}', legalOn) };
 }
 
 function copyMeridian() {
