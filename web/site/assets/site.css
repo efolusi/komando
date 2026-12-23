@@ -186,10 +186,6 @@ body.pg{background:var(--surface-page);color:var(--text-primary);font:400 var(--
 .table .yes{color:var(--ok);font-weight:600}
 .table .grp td,.table .grp th{background:var(--surface-page);font:600 var(--text-sm)/1.4 var(--font-sans);color:var(--text-muted);padding-block:12px}
 
-.pause{position:absolute;right:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface-card);color:var(--text-primary);font:600 var(--text-md)/1 var(--font-sans);cursor:pointer;transition:border-color var(--dur-fast)}
-.pause .i-play,.pause[aria-pressed="true"] .i-pause{display:none}
-.pause[aria-pressed="true"] .i-play{display:block}
-@media (hover:hover){.pause:hover{border-color:var(--text-muted)}}
 h2+.t-lead{margin-top:16px}
 .status{min-height:0}
 
@@ -209,7 +205,6 @@ h2+.t-lead{margin-top:16px}
   .ph-grid{grid-template-columns:minmax(0,1fr);row-gap:32px}
   .ph-copy,.ph-art{grid-column:1}
   .ph-art{height:216px}
-  .pause{height:44px}
   .tap{display:inline-flex;align-items:center;min-height:44px}
   button.copy,.copy,.term .cpy,.install-line button{min-height:44px;min-width:44px}
 }
@@ -238,9 +233,11 @@ h2+.t-lead{margin-top:16px}
   /* 11 scroll reveals: a section's heading and its main picture rise 12 px once, at 20% in view (site.js adds .in) */
   .js [data-reveal]{opacity:0;transform:translateY(12px);transition:opacity 300ms var(--ease-enter),transform 300ms var(--ease-enter)}
   .js [data-reveal].in{opacity:1;transform:none}
-  /* 3 command pulse: the dashed paths run 2.8 s a cycle, linear, three cycles, when the picture comes into view */
-  .flow.run path[stroke-dasharray="5 6"]{animation:flow 2.8s linear 3}
-  .flow.paused path{animation-play-state:paused}
+  /* 3 command pulse: the dashed paths run 2.8 s a cycle, linear, 1.75 cycles (seven dash periods, so the last frame is
+     the first), when the picture comes into view: every motion rests within 5 s, and no page has a pause button */
+  .flow.run path[stroke-dasharray="5 6"]{animation:flow 2.8s linear 1.75 forwards}
+  /* the wide stage draws 16 px dash periods (--k-dash 8px): five of them, 1⅔ cycles, so it too rests on its first frame */
+  @media (min-width:761px){.stage .flow.run path[stroke-dasharray="5 6"]{animation-iteration-count:1.66667}}
   @keyframes flow{to{stroke-dashoffset:-48}} /* four 12 px dash periods a cycle */
 }
 @media (prefers-reduced-motion:reduce){
@@ -368,32 +365,27 @@ svg.art .k-shackle-in{stroke-width:2}
   .pg-home .stage .audit{animation:rise16 400ms var(--ease-enter) 780ms both}
   /* 4 when the pulse reaches the gate (1.6 s): the window enters from scale .97 and 8 px, from the gate's side (250 ms); the
      pointer glides to Allow once (400 ms); the button presses (.98, 120 ms); the fingerprint turns into a check (300 ms)
-     and the gate's curtain fades out (250 ms) while the pulse goes on to web1; when the pulse rests (8.4 s) the window
-     returns to its first look */
+     and the gate's curtain fades out (250 ms) while the pulse goes on to web1; when the pulse rests (4.9 s) the window
+     returns to its first look, with the pointer on Allow once: the finished frame, which reduced motion shows */
   .pg-home .stage .win{transform-origin:0 50%;animation:win 250ms var(--ease-enter) 1600ms both}
   .pg-home .stage .ptr{animation:ptr 400ms var(--ease-enter) 1900ms both}
   .pg-home .stage .allow{animation:press 120ms var(--ease-enter) 2300ms}
-  .pg-home .stage .allow .fp svg:first-child{animation:fp-out 6500ms linear 2420ms both}
-  .pg-home .stage .allow .fp .fp-ok{animation:fp-in 6500ms linear 2420ms both}
-  .pg-home .stage .curtain{animation:curtain 6500ms linear 2420ms both}
+  .pg-home .stage .allow .fp svg:first-child{animation:fp-out 2480ms linear 2420ms both}
+  .pg-home .stage .allow .fp .fp-ok{animation:fp-in 2480ms linear 2420ms both}
+  .pg-home .stage .curtain{animation:curtain 2480ms linear 2420ms both}
   @keyframes rise16{from{opacity:0;transform:translateY(16px)}}
   @keyframes chip{from{opacity:0;scale:.97}}
   @keyframes win{from{opacity:0;transform:translateY(8px) scale(.97)}}
   @keyframes ptr{from{opacity:0;transform:translate(36px,28px)}}
   @keyframes press{50%{transform:scale(var(--press))}}
-  @keyframes fp-in{0%{opacity:0;transform:scale(.25);filter:blur(4px)}4.6%,95.4%{opacity:1;transform:none;filter:none}100%{opacity:0}}
-  @keyframes fp-out{0%{opacity:1}4.6%,95.4%{opacity:0}100%{opacity:1}}
-  @keyframes curtain{0%{fill-opacity:.18}3.8%,96.2%{fill-opacity:0}100%{fill-opacity:.18}}
-  /* 3 the command pulse: the dashed paths run 2.8 s a cycle, three cycles (the stage has a Pause button); the other
-     drawings have none, so they stop inside 5 s (1.75 cycles, illustration check) */
-  .flow.run path[stroke-dasharray="5 6"]{animation:flow 2.8s linear 1.75 forwards}
-  .stage .flow.run path[stroke-dasharray="5 6"]{animation-iteration-count:3}
-  .flow.paused path,.stage.paused *{animation-play-state:paused!important}
+  @keyframes fp-in{0%{opacity:0;transform:scale(.25);filter:blur(4px)}12%,88%{opacity:1;transform:none;filter:none}100%{opacity:0}}
+  @keyframes fp-out{0%{opacity:1}12%,88%{opacity:0}100%{opacity:1}}
+  @keyframes curtain{0%{fill-opacity:.18}10%,90%{fill-opacity:0}100%{fill-opacity:.18}}
 }
 @media (prefers-reduced-motion:reduce){
-  /* the stage is shown whole and fades in (120 ms); the window and its states are stills, no pointer */
+  /* the stage is shown whole and fades in (120 ms), on its finished frame: the window at its first look, the pointer on
+     Allow once */
   .pg-home .stage{animation:fade 120ms linear both}
-  .pg-home .stage .ptr{display:none}
 }
 
 /* ---------------------------------------------------------------- the session terminal and the rail (motion spec 5, 6) */
@@ -446,12 +438,10 @@ svg.art .k-shackle-in{stroke-width:2}
   .js [data-reveal="stagger"]{opacity:1;transform:none}
 }
 
-/* reduced motion (motion spec 7 and 9): buttons change colour only, no lift on hover and no scale on press; the stage
-   does not move, so its Pause button is not shown */
+/* reduced motion (motion spec 7 and 9): buttons change colour only, no lift on hover and no scale on press */
 @media (prefers-reduced-motion:reduce){
   .btn:not(:disabled):hover,.btn:not(:disabled):active,.btn:not(:disabled):hover:active{transform:none}
   .pg .code .copy:active,.pg .term .tb .cpy:active,.pg-home .install-line button:active{transform:none}
-  .pg-home .stage .pause{display:none}
 }
 /* ---------------------------------------------------------------- home */
 .pg-home .hero{padding-top:88px;padding-bottom:96px}
@@ -607,7 +597,6 @@ svg.art .k-shackle-in{stroke-width:2}
   .pg-home .stage{height:auto;margin-top:32px;padding:256px 12px 12px;border-radius:var(--radius-lg)}
   .pg-home .stage .world{left:-104px;top:0;width:560px;height:335px}
   .pg-home .bubble,.pg-home .tchip,.pg-home .audit{display:none}
-  .pg-home .pause{top:12px;right:12px;bottom:auto}
   .pg-home .suite-art{height:216px}
   .pg-home .win{position:relative;left:auto;top:auto;width:auto}
   .pg-home .win .bar{display:none}
