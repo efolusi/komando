@@ -59,7 +59,7 @@ komando cluster kubernetes add prod-k8s k8s://api.cluster.example:6443 --credent
 <pre class="d-code" data-lang="bash" tabindex="0" role="region" aria-label="Kode"><code>komando host ssh add swarm1 admin@10.0.0.10 --tag swarm
 # manager yang sudah ada di daftar Anda
 komando host ssh edit swarm1 --add-tag swarm</code></pre>
-<p><code>komando cluster swarm raw swarm1 -- ...</code> menjalankan perintah docker di manager itu (lihat <a href="#anything-else-kubectl-or-docker-can-do">Apa pun lainnya</a>). Perintah <code>cluster swarm</code> lainnya (add, edit, list, remove, rename, show, test) menunggu entri Swarm yang diberikan pemindahan data tersimpan (baris C483).</p>
+<p><code>komando cluster swarm raw swarm1 -- ...</code> menjalankan perintah docker di manager itu (lihat <a href="#anything-else-kubectl-or-docker-can-do">Apa pun lainnya</a>). Perintah <code>cluster swarm</code> lainnya (add, edit, list, remove, rename, show, test) menunggu entri Swarm yang diberikan pemindahan data tersimpan.</p>
 <h3 id="remove-a-cluster-from-komando">Menghapus cluster dari komando</h3>
 <pre class="d-code" data-lang="bash" tabindex="0" role="region" aria-label="Kode"><code>komando cluster kubernetes remove prod-k8s # komando melupakannya; cluster-nya tidak disentuh
 # kubeconfig-nya, setelah tidak ada yang memakainya

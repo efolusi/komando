@@ -1,4 +1,4 @@
-// English copy of the draft pages (row W28). Blocks: a string is a paragraph; { h }, { h3 }, { ul }, { pre }, { todo }.
+// English copy of the draft pages. Blocks: a string is a paragraph; { h }, { h3 }, { ul }, { pre }, { todo }.
 // Inline: `code` and [label](href). Every open point is a { todo } block or the word TODO, shown on the page:
 // web/deploy/check_download.py refuses to switch a page on while one is left.
 
@@ -40,7 +40,7 @@ export const download = {
   },
   open: [
     { todo: ' Whether the build runs on Apple silicon only or on Intel too (system requirements).' },
-    { todo: ' Release notes address (`releaseNotesUrl`), and the feed format and paths on komando.efolusi.com, which row M38 builds and confirms.' },
+    { todo: ' Release notes address (`releaseNotesUrl`), and the feed format and paths on komando.efolusi.com, still to be built and confirmed.' },
   ],
 };
 
@@ -49,7 +49,7 @@ export const privacy = {
   description: 'Draft of the Komando privacy policy for Mac, iPhone and iPad.',
   h1: 'Privacy policy',
   blocks: [
-    { todo: ' Effective date. Publish this page at a public URL (the App Store needs it) and have it checked before release (rows O19 and A22).' },
+    { todo: ' Effective date. Publish this page at a public URL (the App Store needs it) and have it checked before release.' },
     'Applies to Komando for Mac, iPhone and iPad.',
     { h: 'The short version' },
     'Komando keeps your data on your device. We do not collect anything: no account, no analytics, no crash reports, no tracking. Komando is free and has no trial, so there is no payment either.',
@@ -107,13 +107,13 @@ export const support = {
   description: 'Draft of the Komando support page.',
   h1: 'Support',
   blocks: [
-    { todo: ' This is a skeleton for App Review (rows O19 and A22). The support address and the issue tracker for the apps wait on the owner.' },
+    { todo: ' This is a skeleton for App Review. The support address and the issue tracker for the apps wait on the owner.' },
     { h: 'Get help' },
     { ul: [
       'Read the [docs](../../../../docs/index.html): CLI, Desktop, Tablet and Mobile.',
       'Command line problems and ideas: [GitHub issues](https://github.com/sgnd/komando/issues).',
     ] },
-    { todo: ' Where an app problem is reported: the support address or tracker (O19).' },
+    { todo: ' Where an app problem is reported: the support address or tracker.' },
     { h: 'Privacy questions' },
     'Email privacy@efolusi.com. The [privacy policy](privacy.html) says what Komando keeps and sends.',
     { h: 'Security reports' },
@@ -127,7 +127,7 @@ export const pricing = {
   description: 'Draft of the Komando plans text. No prices.',
   h1: 'Plans',
   blocks: [
-    { todo: ' Draft text for rows U34 and W27. Not linked. No price or plan name is decided (row O03), so this page names none.' },
+    { todo: ' Draft text. Not linked. No price or plan name is decided, so this page names none.' },
     'The Komando apps for Mac, iPhone and iPad are free today. A paid upgrade is planned and not built. It would add services that need our server, such as sync between devices. This page will list the price when the owner has decided it.',
     { h: 'Before you buy: the command line cannot sync' },
     'Sync works between the Komando apps. The command line on Linux and Windows is not a sync device, so if you only use the command line there, a paid plan gives you nothing to sync.',

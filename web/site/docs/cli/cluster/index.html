@@ -59,7 +59,7 @@ komando cluster kubernetes add prod-k8s k8s://api.cluster.example:6443 --credent
 <pre class="d-code" data-lang="bash" tabindex="0" role="region" aria-label="Code"><code>komando host ssh add swarm1 admin@10.0.0.10 --tag swarm
 # a manager already in your list
 komando host ssh edit swarm1 --add-tag swarm</code></pre>
-<p><code>komando cluster swarm raw swarm1 -- ...</code> runs a docker command on that manager (see <a href="#anything-else-kubectl-or-docker-can-do">Run anything else</a>). The other <code>cluster swarm</code> verbs (add, edit, list, remove, rename, show, test) wait for the Swarm entry that the stored-data move gives (row C483).</p>
+<p><code>komando cluster swarm raw swarm1 -- ...</code> runs a docker command on that manager (see <a href="#anything-else-kubectl-or-docker-can-do">Run anything else</a>). The other <code>cluster swarm</code> verbs (add, edit, list, remove, rename, show, test) wait for the Swarm entry that the stored-data move gives.</p>
 <h3 id="remove-a-cluster-from-komando">Remove a cluster from komando</h3>
 <pre class="d-code" data-lang="bash" tabindex="0" role="region" aria-label="Code"><code>komando cluster kubernetes remove prod-k8s # komando forgets it; the cluster is not touched
 # its kubeconfig, once nothing uses it

@@ -108,7 +108,7 @@ class SymlinkTests(unittest.TestCase):
             self.assertIn(rel, served)
 
     def test_the_not_found_pages_are_published_and_not_listed(self):
-        # W43: Cloudflare serves the nearest 404.html up the path, so both languages ship one; a sitemap names real pages only
+        # Cloudflare serves the nearest 404.html up the path, so both languages ship one; a sitemap names real pages only
         build_dist.main()
         served = {p.relative_to(self.out).as_posix() for p in self.published()}
         self.assertLessEqual({"404.html", "id/404.html"}, served)
@@ -167,7 +167,7 @@ class SymlinkTests(unittest.TestCase):
         self.assertIn("connect-src 'self' https://cloudflareinsights.com;", headers)
 
     def test_csp_is_exactly_the_policy_with_style_src_self_only(self):
-        # W34: no 'unsafe-inline' anywhere; every other directive stays as it was
+        # No 'unsafe-inline' anywhere; every other directive stays as it was
         build_dist.main()
         headers = (self.out / "_headers").read_text()
         csp = re.search(r"^  Content-Security-Policy: (.*)$", headers, re.M).group(1)
@@ -324,7 +324,7 @@ class SymlinkTests(unittest.TestCase):
         self.assertIn("gone.js", str(stop.exception))
 
     def test_the_not_found_page_links_its_assets_from_the_site_root(self):
-        # W43: Cloudflare serves 404.html at any depth, so its links start at "/"; they get a version like any other
+        # Cloudflare serves 404.html at any depth, so its links start at "/"; they get a version like any other
         (self.site / "assets" / "site.css").write_text("css")
         (self.site / "id" / "404.html").write_text(
             page("n", "id").replace("</head>", '<link rel="stylesheet" href="/assets/site.css">\n</head>'))
@@ -430,7 +430,7 @@ class InlineStyleScan(HTMLParser):
 
 
 class RealSiteTests(unittest.TestCase):
-    """Builds the real web/site and proves that nothing in it needs inline style (style-src 'self', W34)."""
+    """Builds the real web/site and proves that nothing in it needs inline style (style-src 'self')."""
 
     @classmethod
     def setUpClass(cls):

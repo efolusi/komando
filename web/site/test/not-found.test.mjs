@@ -1,4 +1,4 @@
-// W43 and W68: the not-found pages (Meridian 2.6.0's shared 404.html, both languages in each file, the page's own first). Cloudflare serves the nearest 404.html for an unknown address, at any depth, so every
+// The not-found pages (Meridian 2.6.0's shared 404.html, both languages in each file, the page's own first). Cloudflare serves the nearest 404.html for an unknown address, at any depth, so every
 // address in the page is from the site's root, and a search engine is told to leave it out.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

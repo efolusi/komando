@@ -81,7 +81,7 @@ CSP = [
     # Cloudflare injects its Web Analytics beacon on the zone; it loads from static.cloudflareinsights.com
     # and reports to cloudflareinsights.com. The inline script hashes are added here as well.
     ("script-src", ["'self'", "https://static.cloudflareinsights.com"]),
-    # no 'unsafe-inline': the drawn app screens take colour from classes (W34) and Meridian 2.4.0 writes no style
+    # no 'unsafe-inline': the drawn app screens take colour from classes and Meridian 2.4.0 writes no style
     # attribute; refuse_inline_style() stops the build when a page brings one back
     ("style-src", ["'self'"]),
     ("font-src", ["'self'"]),  # Meridian's fonts are served from assets/meridian/assets/fonts/
