@@ -120,12 +120,14 @@ test('pages are fetched ahead and the page change does not move under reduced mo
   const js = readFileSync(join(SITE, 'assets', 'site.js'), 'utf8');
   const css = readFileSync(join(SITE, 'assets', 'site.css'), 'utf8');
   const headers = readFileSync(join(out, '_headers'), 'utf8');
-  // Chrome and Edge: the rules file of the header, no inline script, no CSP keyword (Safari rejects it)
+  // Chrome and Edge: the rules file of the header, no inline script, no CSP keyword
   assert.match(headers, /  Speculation-Rules: "\/speculation-rules\.json"/);
   assert.doesNotMatch(headers, /inline-speculation-rules/);
   assert.doesNotMatch(js, /speculationrules/);
   const rules = JSON.parse(readFileSync(join(out, 'speculation-rules.json'), 'utf8'));
-  assert.deepEqual(Object.keys(rules), ['prefetch'], 'no prerender of every link a phone shows');
+  // fetched on a hover, drawn ahead only on a press: never a prerender of every link a phone shows
+  assert.deepEqual(rules.prefetch.map((r) => r.eagerness), ['moderate']);
+  assert.deepEqual(rules.prerender.map((r) => r.eagerness), ['conservative']);
   // every other browser: rel=prefetch from site.js
   assert.match(js, /if \('prerendering' in doc\) return;/);
   assert.match(js, /l\.rel = 'prefetch';/);

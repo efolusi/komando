@@ -218,7 +218,8 @@ writes to `web/dist/`:
   the sha256 of every inline script, worked out at each build (the site has none: Meridian's `theme-init.js` is a same-origin file in the
   head, so `'self'` covers it and no Meridian release can make a hash stale); `frame-ancestors 'none'`, HSTS, `nosniff`,
   a strict referrer policy, `Speculation-Rules: "/speculation-rules.json"` (the file it writes beside the pages:
-  Chrome and Edge fetch a same-site page ahead when a link is held under the pointer for a moment or pressed), and
+  Chrome and Edge fetch a same-site page ahead when a link is held under the pointer for a moment, and draw it ahead
+  when the link is pressed), and
   `Cache-Control: public, max-age=31536000, immutable` for `/assets/*` (safe because every name there carries its
   content: the files that keep their names, the licence and version texts and the icon credits, are published under
   `/notices/` instead). The pages keep the Workers default (`public, max-age=0, must-revalidate`), so a deploy is

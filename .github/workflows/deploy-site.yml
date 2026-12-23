@@ -44,7 +44,7 @@ jobs:
       - run: python3 -I web/deploy/test_build_dist.py
       # A tab left open on the live release asks for that release's file names (a picture after a theme change, a
       # font): build the live release first, and publish its asset files this build does not have, for one more
-      # release. When the live release cannot be read, this only warns.
+      # release. When the live release cannot be read, is not on main or does not build, this only warns.
       - name: Build the live release, for its asset files
         run: |
           live=$(curl -fsS --proto '=https' --max-time 20 https://komando.efolusi.com/ | grep -o 'name="release" content="[0-9a-f]\{40\}"' | grep -o '[0-9a-f]\{40\}' || true)
@@ -52,8 +52,15 @@ jobs:
             echo "::warning::the live release could not be read; its asset files are not kept"
             exit 0
           fi
-          git worktree add --detach "$RUNNER_TEMP/live" "$live"
-          (cd "$RUNNER_TEMP/live" && GITHUB_SHA="$live" python3 -I web/deploy/build_dist.py "$RUNNER_TEMP/live-dist")
+          if ! git merge-base --is-ancestor "$live" refs/remotes/origin/main; then
+            echo "::warning::the live release $live is not on main; its asset files are not kept"
+            exit 0
+          fi
+          if ! { git worktree add --detach "$RUNNER_TEMP/live" "$live" &&
+                 (cd "$RUNNER_TEMP/live" && GITHUB_SHA="$live" python3 -I web/deploy/build_dist.py "$RUNNER_TEMP/live-dist"); }; then
+            echo "::warning::the live release did not build; its asset files are not kept"
+            rm -rf "$RUNNER_TEMP/live-dist"
+          fi
       - run: python3 -I web/deploy/build_dist.py --keep-assets-from "$RUNNER_TEMP/live-dist"
       - run: npx --yes wrangler@4.164.0 deploy
         env:

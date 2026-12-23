@@ -121,8 +121,11 @@ ASSET_CACHE = "public, max-age=31536000, immutable"
 # in a Speculation-Rules header, so no inline script and no CSP keyword are needed (Safari rejects that keyword). A
 # link held under the pointer for a moment, or pressed, is fetched ahead; never a file, another site or the page itself.
 SPECULATION_FILE = "speculation-rules.json"
+SPECULATION_PAGES = {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/*.*"}}]}
+# a page of this site is fetched when its link is held under the pointer for a moment, and drawn ahead when it is pressed
 SPECULATION_RULES = {
-    "prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/*.*"}}]}, "eagerness": "moderate"}],
+    "prefetch": [{"where": SPECULATION_PAGES, "eagerness": "moderate"}],
+    "prerender": [{"where": SPECULATION_PAGES, "eagerness": "conservative"}],
 }
 
 # the files hash_assets() renames; anything else under assets/ (a licence text) keeps its name

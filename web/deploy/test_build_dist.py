@@ -328,6 +328,17 @@ class SymlinkTests(unittest.TestCase):
         sys.argv = ["build_dist.py", "--keep-assets-from", str(Path(self.tmp.name) / "nowhere")]
         build_dist.main()
 
+    def test_a_kept_file_never_replaces_a_file_of_the_new_build(self):
+        build_dist.main()
+        css = next((self.out / "assets").glob("site.*.css"))
+        mine = css.read_bytes()
+        live = Path(self.tmp.name) / "live-dist"
+        (live / css.parent.relative_to(self.out)).mkdir(parents=True)
+        (live / css.relative_to(self.out)).write_text("the live release's file of the same name")
+        sys.argv = ["build_dist.py", "--keep-assets-from", str(live)]
+        build_dist.main()
+        self.assertEqual(css.read_bytes(), mine)
+
     def test_the_deploy_keeps_the_live_releases_asset_files(self):
         flow = (Path(__file__).resolve().parents[2] / ".github" / "workflows" / "deploy-site.yml").read_text()
         live = flow.index("Build the live release, for its asset files")
@@ -337,7 +348,7 @@ class SymlinkTests(unittest.TestCase):
         self.assertIn('GITHUB_SHA="$live" python3 -I web/deploy/build_dist.py "$RUNNER_TEMP/live-dist"', flow)
 
     def test_speculation_rules_are_a_same_origin_file_named_in_a_header(self):
-        # no inline script and no CSP keyword: Safari rejects 'inline-speculation-rules' and then runs no fallback
+        # no inline script and no CSP keyword
         build_dist.main()
         headers = (self.out / "_headers").read_text()
         self.assertIn('  Speculation-Rules: "/speculation-rules.json"', headers.split("\n\n", 1)[0])
@@ -345,7 +356,10 @@ class SymlinkTests(unittest.TestCase):
         self.assertNotIn("inline-speculation-rules", headers)
         rules = json.loads((self.out / "speculation-rules.json").read_text())
         self.assertEqual([r["eagerness"] for r in rules["prefetch"]], ["moderate"])
-        self.assertNotIn("prerender", rules)
+        # drawn ahead only on a press: never a prerender of every link a phone shows
+        self.assertEqual([r["eagerness"] for r in rules["prerender"]], ["conservative"])
+        for kind in ("prefetch", "prerender"):
+            self.assertEqual(rules[kind][0]["where"], {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/*.*"}}]})
 
     def test_assets_take_hashed_names_and_every_link_follows(self):
         (self.site / "assets" / "site.js").write_text("import { x } from './lib.js';\n")
@@ -624,6 +638,89 @@ class RealSiteTests(unittest.TestCase):
         for name, text in self.html.items():
             for src in re.findall(r'<script[^>]*\ssrc="([^"]+)"', text):
                 self.assertNotIn("//", src, f"{name} loads {src}")
+
+
+class LiveReleaseStepTests(unittest.TestCase):
+    """The deploy step that builds the live release only ever warns: it never stops a deploy.
+
+    It runs the step's own text from deploy-site.yml with GitHub's shell (bash -eo pipefail) in a scratch repository,
+    with a curl that answers the home page of a chosen commit and a build_dist.py that passes or fails."""
+
+    STEP = "Build the live release, for its asset files"
+
+    def setUp(self):
+        if not shutil.which("bash") or not shutil.which("git"):
+            self.skipTest("needs bash and git")
+        flow = (HERE.parents[1] / ".github" / "workflows" / "deploy-site.yml").read_text(encoding="utf-8")
+        lines = flow[flow.index(self.STEP):].split("\n")
+        start = next(i for i, l in enumerate(lines) if l.strip() == "run: |") + 1
+        indent = len(lines[start]) - len(lines[start].lstrip())
+        body = []
+        for l in lines[start:]:
+            if l.strip() and len(l) - len(l.lstrip()) < indent:
+                break
+            body.append(l[indent:])
+        self.script = "\n".join(body)
+        self.tmp = tempfile.TemporaryDirectory()
+        base = Path(self.tmp.name)
+        self.repo, self.temp, self.bin = base / "repo", base / "runner-temp", base / "bin"
+        for d in (self.repo / "web" / "deploy", self.temp, self.bin):
+            d.mkdir(parents=True)
+        self.git("init", "-q")
+        self.commit("main one", "import sys, pathlib; pathlib.Path(sys.argv[-1]).mkdir(parents=True)\n")
+        self.on_main = self.git("rev-parse", "HEAD")
+        self.commit("main two (fails)", "import sys, pathlib; pathlib.Path(sys.argv[-1]).mkdir(parents=True); raise SystemExit(1)\n")
+        self.failing = self.git("rev-parse", "HEAD")
+        self.git("update-ref", "refs/remotes/origin/main", "HEAD")
+        self.git("checkout", "-q", "-b", "side", self.on_main)
+        self.commit("not on main", "# a side branch\nimport sys, pathlib; pathlib.Path(sys.argv[-1]).mkdir(parents=True)\n")
+        self.off_main = self.git("rev-parse", "HEAD")
+
+    def env(self, **extra):
+        return {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": str(self.temp), "GIT_CONFIG_GLOBAL": os.devnull,
+                "GIT_CONFIG_NOSYSTEM": "1", "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t",
+                "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t", **extra}
+
+    def git(self, *args):
+        return subprocess.run(["git", *args], cwd=self.repo, env=self.env(), check=True, capture_output=True,
+                              text=True).stdout.strip()
+
+    def commit(self, message, build):
+        (self.repo / "web" / "deploy" / "build_dist.py").write_text(build)
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", message)
+
+    def run_step(self, live):
+        curl = self.bin / "curl"
+        curl.write_text(f"#!/bin/sh\necho '<meta name=\"release\" content=\"{live}\">'\n" if live else "#!/bin/sh\nexit 22\n")
+        curl.chmod(0o755)
+        env = self.env(PATH=f"{self.bin}:{os.environ.get('PATH', '/usr/bin:/bin')}", RUNNER_TEMP=str(self.temp))
+        return subprocess.run(["bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", self.script], cwd=self.repo,
+                              env=env, capture_output=True, text=True)
+
+    def test_a_live_release_on_main_is_built(self):
+        run = self.run_step(self.on_main)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertTrue((self.temp / "live-dist").is_dir())
+
+    def test_a_live_release_that_does_not_build_only_warns(self):
+        run = self.run_step(self.failing)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertIn("::warning::the live release did not build", run.stdout)
+        self.assertFalse((self.temp / "live-dist").exists())
+
+    def test_a_live_release_not_on_main_is_not_built(self):
+        run = self.run_step(self.off_main)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertIn("is not on main", run.stdout)
+        self.assertFalse((self.temp / "live").exists())
+        self.assertFalse((self.temp / "live-dist").exists())
+
+    def test_an_unreadable_live_release_only_warns(self):
+        for live in ("", "f" * 40):
+            run = self.run_step(live)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            self.assertIn("::warning::the live release could not be read", run.stdout)
 
 
 class WorkerConfigTests(unittest.TestCase):

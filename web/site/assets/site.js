@@ -540,10 +540,10 @@ export function setupToc(doc, win) {
   mark(false);
 }
 
-// Page changes that feel instant (owner, after trying the live site: "it feels heavy"; no skeletons, the pages are
-// static): the browser fetches a page of the site before the click. Chrome and Edge read the site's speculation rules
-// from a same-origin file the pages name in a header (Speculation-Rules, written by web/deploy/build_dist.py): a link
-// held under the pointer for a moment, or pressed, is fetched ahead ("moderate"). No script and no CSP keyword are
+// Page changes that feel instant (no skeletons: the pages are static): the browser fetches a page of the site before
+// the click. Chrome and Edge read the site's speculation rules from a same-origin file the pages name in a header
+// (Speculation-Rules, written by web/deploy/build_dist.py): a link held under the pointer for a moment is fetched
+// ahead ("moderate"), and a pressed link is drawn ahead ("conservative" prerender). No script and no CSP keyword are
 // needed for that. Other browsers (Safari, Firefox) get a <link rel="prefetch"> from this script on hover, focus or
 // touch, and for the header links and previous/next once the page has loaded and they are in view. Only same-site
 // pages: never a file, never another site, never the page itself.
