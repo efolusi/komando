@@ -1,6 +1,6 @@
 // Command docsgen builds the komando command line docs on the website: web/site/docs/<slug>/index.html.
 //
-//	go run scripts/docsgen/main.go -src KOMANDO/docs/features -out web/site/docs
+//	go run scripts/docsgen/main.go -src KOMANDO/docs/features -tag vX.Y.Z -out web/site/docs
 //	go run scripts/docsgen/main.go -out web/site/docs -check
 //
 // Run it from the repository root. Standard library only. The built pages are committed, as the guide's are,
@@ -110,6 +110,7 @@ type heading struct {
 func main() {
 	src := flag.String("src", "", "the komando repository's docs/features folder (read only)")
 	out := flag.String("out", "web/site/docs", "where the built pages go; its src/ holds this site's own pages")
+	tag := flag.String("tag", "", "the komando release tag the -src checkout is at (v0.33.1); written on every page")
 	checkOnly := flag.Bool("check", false, "only check the links of the built pages")
 	flag.Parse()
 	outDir = *out
@@ -117,6 +118,10 @@ func main() {
 		if *src == "" {
 			fail("-src is required: the docs/features folder of a komando checkout")
 		}
+		if !tagRe2.MatchString(*tag) {
+			fail("-tag is required: the release tag the -src checkout is at, such as v0.33.1 (written on every page, so the source cannot drift unseen)")
+		}
+		sourceTag = *tag
 		build(*src, *out)
 	}
 	ok := check(*out)
@@ -139,6 +144,29 @@ func read(path string) string {
 		fail("%v", err)
 	}
 	return strings.ReplaceAll(string(b), "\r\n", "\n")
+}
+
+// sourceTag is the komando release the pages are built from; tagRe2 is the form of a release tag
+var (
+	sourceTag string
+	tagRe2    = regexp.MustCompile(`^v\d+\.\d+\.\d+$`)
+)
+
+// rewords are the command line's English words the site does not show: a product page names no "example". They are
+// rewritten here, also across a line break, until the command line's docs say it themselves.
+var rewords = []struct {
+	re  *regexp.Regexp
+	new string
+}{
+	{regexp.MustCompile(`an\s+example\s+message(\s+)and`), "the message it shows${1}and"},
+	{regexp.MustCompile(`\|\s*Example message\s*\|`), "| Message |"},
+}
+
+func reword(text string) string {
+	for _, r := range rewords {
+		text = r.re.ReplaceAllString(text, r.new)
+	}
+	return text
 }
 
 var rangeRe = regexp.MustCompile(`(\d)–(\d)`)
@@ -471,7 +499,7 @@ func load(path, slug, group string, site bool) *page {
 	if strings.HasSuffix(path, ".id.md") {
 		to = "sampai"
 	}
-	text, err := noDashes(read(path), to)
+	text, err := noDashes(reword(read(path)), to)
 	if err != nil {
 		fail("%s: %v", path, err)
 	}
@@ -974,15 +1002,16 @@ func head(title, description, path string, l *lang, hasTwin bool) string {
 <meta charset="utf-8">
 <title>%s</title>
 <meta name="description" content="%s">
-<link rel="canonical" href="%s%s%s">
-%s
-%s
+<meta name="docs-source" content="sgnd/komando %[11]s">
+<link rel="canonical" href="%[4]s%[5]s%[6]s">
+%[7]s
+%[8]s
 <link rel="stylesheet" href="%[9]sdocs/docs.css">
 <!-- built by scripts/docsgen from komando's docs/features and docs/src/; edit the source, not this file -->
 </head>
 <body>
-%s
-`, l.code, esc(title), esc(description), siteURL, l.base, path, alternates(path, hasTwin), shell(l, "head", root, switchTo, ""), root, shell(l, "header", root, switchTo, current))
+%[10]s
+`, l.code, esc(title), esc(description), siteURL, l.base, path, alternates(path, hasTwin), shell(l, "head", root, switchTo, ""), root, shell(l, "header", root, switchTo, current), sourceTag)
 }
 
 func foot(l *lang, path string, hasTwin bool) string {

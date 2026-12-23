@@ -157,7 +157,10 @@ test('the install page lists the newest release in On this page and folds the ol
     assert.equal(top.split(word).length - 1, 1, `${f}: one release at the top`);
     const older = /<li class="g-toc__older"><details><summary>([^<]+)<\/summary><ul>([\s\S]*?)<\/ul><\/details><\/li>/.exec(toc);
     assert.equal(older[1], label);
-    assert.equal(older[2].split(word).length - 1, 22, `${f}: the 22 older releases folded`);
+    // every release heading of the page but the newest
+    const releases = (read(f).match(new RegExp(`<h2 id="[^"]+">${word}`, 'g')) || []).length;
+    assert.ok(releases > 20, `${f}: ${releases} release headings`);
+    assert.equal(older[2].split(word).length - 1, releases - 1, `${f}: the older releases folded`);
     // every heading keeps its anchor
     for (const id of toc.matchAll(/href="#([^"]+)"/g)) assert.match(read(f), new RegExp(`id="${id[1]}"`));
   }

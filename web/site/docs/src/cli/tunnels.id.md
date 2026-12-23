@@ -130,5 +130,6 @@ export NO_PROXY=.internal,10.0.0.0/8     # nama dan jaringan yang dijangkau lang
 | `CANCELLED` | Ctrl-C menghentikan tunnel sebelum aktif; tidak ada yang tersisa berjalan | mulai lagi |
 | `TUNNEL_NOT_FOUND` | tidak ada tunnel dengan ID itu | lihat daftarnya dengan `komando host ssh tunnel list` |
 | `FAR_OWN_ADDRESS_DENIED` | aplikasi meminta `-D` untuk alamat milik server itu sendiri, atau nama yang tidak bisa di-resolve server tanpa `getent` (exit 5; ada di log tunnel dan log audit) | jangkau layanan server itu dengan `-L PORT:127.0.0.1:PORT`, atau berikan alamat |
+| `VPN_RECONNECT_REQUIRED` | tunnel lewat sesi VPN yang dimulai komando versi lama, yang tidak bisa membawanya dengan aman (exit 6); sesinya tetap berjalan | sambungkan ulang VPN saat tidak ada yang membutuhkannya: `komando vpn KIND stop NAME`, lalu `komando vpn KIND start NAME` |
 | `VPN_DOWN` | VPN atau proxy di jalur tidak aktif, atau proxy menolak port | baca pesannya; `komando vpn KIND test NAME` mencoba lagi |
 | `HOST_IN_USE` | server yang ingin dihapus masih menjadi langkah di jalur `--via` server lain | ubah `--via` mereka dulu |
