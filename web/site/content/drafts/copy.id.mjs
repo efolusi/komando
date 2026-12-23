@@ -106,7 +106,7 @@ export const support = {
   description: 'Draf halaman dukungan Komando.',
   h1: 'Dukungan',
   blocks: [
-    { todo: ' Ini kerangka untuk App Review. Alamat dukungan dan pelacak masalah untuk aplikasi menunggu pemilik.' },
+    { todo: ' Ini kerangka untuk App Review. Alamat dukungan dan pelacak masalah untuk aplikasi belum dipilih.' },
     { h: 'Dapatkan bantuan' },
     { ul: [
       'Baca [dokumentasi](../../../../id/docs/index.html): CLI, Desktop, Tablet, dan Ponsel.',
@@ -127,7 +127,7 @@ export const pricing = {
   h1: 'Paket',
   blocks: [
     { todo: ' Teks draf. Tidak ditautkan. Harga dan nama paket belum diputuskan, jadi halaman ini tidak menyebut satu pun.' },
-    'Aplikasi Komando untuk Mac, iPhone, dan iPad gratis saat ini. Peningkatan berbayar direncanakan dan belum dibuat. Peningkatan itu akan menambah layanan yang membutuhkan server kami, seperti sinkronisasi antarperangkat. Halaman ini akan memuat harganya setelah pemilik memutuskannya.',
+    'Aplikasi Komando untuk Mac, iPhone, dan iPad gratis saat ini. Peningkatan berbayar direncanakan dan belum dibuat. Peningkatan itu akan menambah layanan yang membutuhkan server kami, seperti sinkronisasi antarperangkat. Halaman ini akan memuat harganya setelah harga diputuskan.',
     { h: 'Sebelum membeli: baris perintah tidak bisa sinkron' },
     'Sinkronisasi bekerja antaraplikasi Komando. Baris perintah di Linux dan Windows bukan perangkat sinkronisasi, jadi jika Anda hanya memakai baris perintah di sana, paket berbayar tidak memberi Anda apa pun untuk disinkronkan.',
     'Jalur gratis tetap ada. Di satu komputer jalankan `komando export --sealed --to move.kmdseal`, salin berkasnya ke komputer lain, lalu jalankan `komando import komando move.kmdseal` di sana. komando meminta passphrase sepanjang lima belas karakter atau lebih, dan berkas hanya terbuka dengan passphrase itu.',
@@ -145,6 +145,6 @@ export const pricing = {
       'Dukungan lewat GitHub issues dan dokumentasi, serta laporan keamanan lewat SECURITY.md.',
       'Tanpa masa percobaan di aplikasi gratis mana pun, dan tanpa telemetri.',
     ] },
-    { todo: ' Daftar ini diterjemahkan dari plans.md, bagian "What always stays free". Dua catatan dibuang: "(if the owner confirms decision 9)" setelah pertukaran LAN (pastikan sebelum halaman ini tayang) dan penanda "(added by completeness check)"; "(owner decision 2026-11-12)" dibuang dari baris masa percobaan.' },
+    { todo: ' Daftar ini diterjemahkan dari plans.md, bagian "What always stays free". Catatan internalnya dibuang: sebuah syarat setelah pertukaran LAN (pastikan sebelum halaman ini tayang), penanda pemeriksaan kelengkapan, dan tanggal keputusan di baris masa percobaan.' },
   ],
 };

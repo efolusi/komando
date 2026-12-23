@@ -107,7 +107,7 @@ export const support = {
   description: 'Draft of the Komando support page.',
   h1: 'Support',
   blocks: [
-    { todo: ' This is a skeleton for App Review. The support address and the issue tracker for the apps wait on the owner.' },
+    { todo: ' This is a skeleton for App Review. The support address and the issue tracker for the apps are not chosen yet.' },
     { h: 'Get help' },
     { ul: [
       'Read the [docs](../../../../docs/index.html): CLI, Desktop, Tablet and Mobile.',
@@ -128,7 +128,7 @@ export const pricing = {
   h1: 'Plans',
   blocks: [
     { todo: ' Draft text. Not linked. No price or plan name is decided, so this page names none.' },
-    'The Komando apps for Mac, iPhone and iPad are free today. A paid upgrade is planned and not built. It would add services that need our server, such as sync between devices. This page will list the price when the owner has decided it.',
+    'The Komando apps for Mac, iPhone and iPad are free today. A paid upgrade is planned and not built. It would add services that need our server, such as sync between devices. This page will list the price once it is decided.',
     { h: 'Before you buy: the command line cannot sync' },
     'Sync works between the Komando apps. The command line on Linux and Windows is not a sync device, so if you only use the command line there, a paid plan gives you nothing to sync.',
     'The free path stays. On one computer run `komando export --sealed --to move.kmdseal`, copy the file to the other computer, and run `komando import komando move.kmdseal` there. komando asks for a passphrase of 15 characters or more, and the file opens only with it.',
@@ -146,6 +146,6 @@ export const pricing = {
       'Support through GitHub issues and the docs, and security reports through SECURITY.md.',
       'No trial anywhere in the free apps, and no telemetry.',
     ] },
-    { todo: ' The list is word for word from plans.md, section "What always stays free". Two notes were taken out: "(if the owner confirms decision 9)" after the LAN exchange (confirm before this page goes live) and the "(added by completeness check)" tags; "(owner decision 2026-11-12)" was dropped from the trial line.' },
+    { todo: ' The list is word for word from plans.md, section "What always stays free". Its internal notes were taken out: a condition after the LAN exchange (confirm it before this page goes live), the tags of a completeness check, and the decision date on the trial line.' },
   ],
 };
