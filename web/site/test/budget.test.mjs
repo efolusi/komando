@@ -1,4 +1,4 @@
-// The speed budgets of the published site (owner, after trying the live site: "it feels heavy"). build_dist.py writes
+// The speed budgets of the published site, so that it stays light. build_dist.py writes
 // the output into a scratch folder, and every page of it is weighed the way a browser loads it: the page, the
 // stylesheets it needs before the first paint (with anything they import), its scripts (with their imports) and the
 // fonts it preloads, in gzip bytes. A change that goes over a budget fails here; raise a budget only with a
