@@ -289,11 +289,17 @@ svg.art .k-shackle,svg.art .k-shackle-in{vector-effect:none}
 svg.art .k-shackle{stroke-width:4.2}
 svg.art .k-shackle-in{stroke-width:2}
 
-/* the "Coming soon" parts of the suite drawing: dashed and faint, with the badge on the drawing (illustration check) */
+/* the "Coming soon" parts of the suite drawing: dashed and faint (each faint face has an opaque face of the ground's
+   colour under it in the file, so no link shows through), with the badge clear of the drawing above the desktop screen
+   and a short upright leader to the middle of the screen's top. The badge is placed in the drawing's own units: --u is
+   the drawing's scale in its box (the svg fills the box and keeps its shape, centred), and the screen's top is
+   (164.6, 38.7) in a viewBox centred on (34.6, 114) and 440.2 by 272 units; the leader is 12 px longer than the 11.2
+   units the screen's back corner stands above that point, so the badge clears the whole screen. */
 .illo .site-soon:not([stroke-dasharray]){stroke-dasharray:3 3;fill-opacity:.35;stroke:var(--text-muted)}
 .illo .site-soon[stroke-dasharray]{opacity:.5}
-.suite-art,.ph-art{position:relative}
-.art-soon{position:absolute;right:2%;top:44%}
+.suite-art,.ph-art{position:relative;container-type:size}
+.art-soon{--u:min(100cqw / 440.2,100cqh / 272);position:absolute;left:calc(50% + 130 * var(--u));top:calc(50% - 75.3 * var(--u));transform:translate(-50%,calc(-100% - 12px - 11.2 * var(--u)))}
+.art-soon::after{content:"";position:absolute;left:calc(50% - .75px);top:100%;width:1.5px;height:calc(13px + 11.2 * var(--u));background:var(--accent)}
 
 /* ---------------------------------------------------------------- Copy buttons (motion spec 9) */
 
@@ -332,12 +338,14 @@ svg.art .k-shackle-in{stroke-width:2}
 
 /* ---------------------------------------------------------------- the hero stage: targets, the phone key, the motion */
 
-.pg-home .tc1{left:936px;top:200px}
-.pg-home .tc2{left:1010px;top:319px}
-.pg-home .tc3{left:776px;top:380px}
-.pg-home .tc4{left:874px;top:463px}
-.pg-home .tc5{left:640px;top:432px}
-.pg-home .tc6{left:732px;top:521px}
+/* each chip stands above its target with a short upright leader to the middle of the target's top: left and top are
+   that point in the stage (the drawing's top in art/hero.svg, at the stage's scale of 1.7516 px a unit) */
+.pg-home .tc1{left:919.4px;top:216.7px}
+.pg-home .tc2{left:1046.8px;top:310.1px}
+.pg-home .tc3{left:760px;top:342px}
+.pg-home .tc4{left:842px;top:476px}
+.pg-home .tc5{left:660px;top:484.5px}
+.pg-home .tc6{left:537px;top:416.2px}
 .pg-home .allow .fp{display:grid}
 .pg-home .allow .fp svg{grid-area:1/1}
 .pg-home .allow .fp .fp-ok{opacity:0}
@@ -476,9 +484,8 @@ svg.art .k-shackle-in{stroke-width:2}
 .pg-home .deny{border:1px solid var(--border-strong)}
 .pg-home .allow{position:relative;background:var(--text-primary);color:var(--surface-page);box-shadow:0 0 0 3px var(--surface-card),0 0 0 5px var(--accent)}
 .pg-home .allow .ptr{position:absolute;right:16px;top:24px;color:var(--text-primary)}
-.pg-home .tchip{position:absolute;transform:translate(-50%,calc(-100% - 8px));display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:999px;background:var(--surface-card);box-shadow:var(--shadow-md);font-size:12px;color:var(--text-muted);white-space:nowrap}
-.pg-home .tchip.left{transform:translate(calc(-100% - 16px),-50%)}
-.pg-home .tchip.right{transform:translate(16px,-50%)}
+.pg-home .tchip{position:absolute;transform:translate(-50%,calc(-100% - 10px));display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:999px;background:var(--surface-card);box-shadow:var(--shadow-md);font-size:12px;color:var(--text-muted);white-space:nowrap}
+.pg-home .stage .tchip::after{content:"";position:absolute;left:calc(50% - .75px);top:100%;width:1.5px;height:10px;background:var(--text-primary)}
 .pg-home .tchip b{font:600 12px/1 var(--font-mono);color:var(--text-primary)}
 .pg-home .tchip.prot{background:var(--text-primary);color:var(--border-strong)}
 .pg-home .tchip.prot b{color:var(--surface-page)}

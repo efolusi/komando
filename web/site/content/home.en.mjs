@@ -92,7 +92,7 @@ export const drawings = {
   hero: 'Your AI agent asks to restart nginx on web1; komando stops it at the gate until you click Allow once on your own screen, then records who asked and who allowed.',
   suite: 'One komando engine in the middle, linked to the command line on a laptop, which works today, and drawn dashed to the apps on a desktop screen, a phone and a sync server, which are coming soon.',
   reach: 'komando in the middle of eight tiles, one for each kind of target it reaches: servers, databases, caches, queues, storage, clusters, registries and VPNs.',
-  safe: 'A laptop whose line stops short of a locked safe: the agent never reaches the stored values and sees only their names.',
+  safe: 'A laptop linked to a card of names in front of a locked safe: the agent sees only the names, never the stored values.',
   record: 'Five records in a row, each pinned to the one before it: a chain in which an edited record breaks its link.',
   install: 'A laptop linked to a parcel with a shield on it: the installer checks the release signature before komando goes on the computer.',
 };
