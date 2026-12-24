@@ -1184,6 +1184,7 @@ func check(out string) bool {
 			}
 			count++
 			target, frag, _ := strings.Cut(ref, "#")
+			target, _, _ = strings.Cut(target, "?") // a version query (the tab icons) names the same file
 			if strings.HasPrefix(target, "/") {
 				fmt.Printf("BROKEN %s: %s (starts with /: the site's domain is not decided, use a relative link)\n", path, ref)
 				bad++

@@ -1,7 +1,8 @@
 // What web/site/build.mjs renders: the home page and the shell the guide and the docs read.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -152,23 +153,84 @@ test('no em dash in the Indonesian copy', () => {
   assert.ok(!idHome.includes('—') && !idShell.header.includes('—') && !idShell.footer.includes('—'));
 });
 
-// The product mark is the one on efolusi.com (three chevrons, brand/komando.svg), never the K-caret.
-const MARK = readFileSync(join(HERE, '..', 'brand', 'komando.svg'), 'utf8');
+// The product mark is the one on efolusi.com (three chevrons, brand/komando.svg), never the K-caret, in the copper
+// forms of efolusi/efolusi brand/logos/ (2c55a3e): with its box in the header and the tab, without it in the footer.
+const brandFile = (name) => readFileSync(join(HERE, '..', 'brand', name), 'utf8');
+const MARK = brandFile('komando.svg');
 const MARK_PATH = MARK.match(/ d="([^"]+)"/)[1];
+const css = readFileSync(join(HERE, '..', 'assets', 'site.css'), 'utf8');
+// komando's colours in the logo files (efolusi/efolusi brand/logos/README.md, "Forms and colours")
+const COPPER = { light: '#A8623A', dark: '#E7B496', box: '#CD8F69', ink: '#1E1A14' };
 
-test('the header mark and the favicon are the system komando mark, and the K-caret is gone', () => {
+test('the brand files keep the shape of the mark and carry the approved copper', () => {
   assert.match(MARK, /^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" viewBox="0 0 64 64">/);
-  const favicon = readFileSync(join(HERE, '..', 'favicon.svg'), 'utf8');
-  assert.ok(favicon.includes(MARK_PATH), 'favicon.svg does not carry the system mark');
-  assert.doesNotMatch(favicon, /6090ff|linearGradient/i, 'the K-caret is still in favicon.svg');
-  // the mark sits on its square in the header and the footer of every page, in the colour the square gives it
-  for (const page of [home, renderHome(id), shell.header, shell.footer]) {
-    const marks = page.match(/<span class="mark"><svg viewBox="0 0 64 64"[^>]*><path fill="currentColor" d="([^"]+)"\/><\/svg><\/span>/g) ?? [];
-    assert.ok(marks.length >= 1, 'no mark');
-    for (const m of marks) assert.ok(m.includes(MARK_PATH), 'a mark is not the system mark');
+  for (const [name, fill] of [['komando-light.svg', COPPER.light], ['komando-dark.svg', COPPER.dark]]) {
+    const f = brandFile(name);
+    assert.equal(f.match(/ d="([^"]+)"/)[1], MARK_PATH, `${name}: not the shape of the mark`);
+    assert.match(f, new RegExp(`<path fill="${fill}" d=`), `${name}: not ${fill}`);
   }
-  assert.ok((home.match(/<span class="mark">/g) ?? []).length >= 2, 'the home page shows the mark in the header and the footer');
+  for (const name of ['komando-box-light.svg', 'komando-box-dark.svg']) {
+    const fills = [...brandFile(name).matchAll(/<path fill="(#[0-9A-F]{6})"/g)].map((m) => m[1]);
+    assert.deepEqual(fills, [COPPER.box, COPPER.ink], `${name}: box and ink`);
+  }
+});
+
+test('the header carries the mark with its box, the footer the copper mark without it, on every page', () => {
+  const box = brandFile('komando-box-light.svg');
+  const paths = [...box.matchAll(/<path fill="[^"]+" d="[^"]+"\/>/g)].map((m) => m[0]).join('');
+  for (const page of [home, renderHome(id), shell.header]) {
+    const head = page.slice(page.indexOf('<header'), page.indexOf('</header>'));
+    assert.ok(head.includes(`<span class="mark"><svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">${paths}</svg></span>komando`), 'the header has no boxed mark');
+    assert.doesNotMatch(head, /currentColor" d="M9\.48/, 'the header still has the mark without its box');
+  }
+  for (const page of [home, renderHome(id), shell.footer]) {
+    const foot = page.slice(page.indexOf('<footer'));
+    assert.ok(foot.includes(`<span class="mark mark-plain"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="${MARK_PATH}"/></svg></span>komando`), 'the footer has no plain mark');
+  }
+  // the plain mark's copper is the brand file's, in each theme; the old cocoa square is gone
+  const val = (block) => block.match(/--mark-plain:(#[0-9a-f]{6})/)[1].toUpperCase();
+  assert.equal(val(css.slice(css.indexOf(':root{'))), COPPER.light);
+  assert.equal(val(css.slice(css.indexOf('@media (prefers-color-scheme:dark){:root:not('))), COPPER.dark);
+  assert.equal(val(css.slice(css.indexOf(':root[data-theme="dark"]{'))), COPPER.dark);
+  assert.match(css, /\.logo \.mark-plain\{color:var\(--mark-plain\)\}/);
+  assert.doesNotMatch(css, /--brand-ink/);
   assert.doesNotMatch(home, /1659ff|6090ff/i, 'the K-caret blue is on the page');
+});
+
+// the favicon set of efolusi/efolusi 2c55a3e brand/logos/favicons/komando/, byte for byte (sha256 read there)
+const ICONS = {
+  'favicon.ico': '1cc66fe4600e6851a6203ddb43a777de350aba35fcb513c4fba23bda3a87452c',
+  'icon.svg': 'abe198450e7c045597fcc7f377dd84f3451e797834b8d282a983120a05c18b13',
+  'apple-touch-icon.png': 'a7d395020a8934a97884657c44f1a62861c99610d132338ff04f391625a157e0',
+  'icon-192.png': '172c25f8b89275f79afd573f7683a55562df3dba911f6d9bb020eb0e9ed31a52',
+  'icon-512.png': 'c3b2c86e425251c45293a1f4450c873b470260e9764c7aa1d54607cd8cbafb12',
+  'icon-maskable-512.png': '31dfd28e678e82492c12cd26c1623f008f798fd6c4a8b3c3471989baf163eca2',
+};
+
+test('the tab icons are the favicon set of the logo files, linked from every page with their version', () => {
+  for (const [name, sum] of Object.entries(ICONS)) {
+    assert.equal(createHash('sha256').update(readFileSync(join(HERE, '..', name))).digest('hex'), sum, `${name} is not the brand file`);
+  }
+  assert.ok(!existsSync(join(HERE, '..', 'favicon.svg')), 'the old cocoa favicon.svg is still there');
+  const manifest = JSON.parse(readFileSync(join(HERE, '..', 'manifest.webmanifest'), 'utf8'));
+  assert.deepEqual(manifest.icons.map((i) => [i.src.split('?')[0], i.sizes, i.purpose]),
+    [['/icon-192.png', '192x192', 'any'], ['/icon-512.png', '512x512', 'any'], ['/icon-maskable-512.png', '512x512', 'maskable']]);
+  for (const i of manifest.icons) assert.match(i.src, /\?v=2026-12-24$/);
+  const links = (root) => [
+    `<link rel="icon" href="${root}favicon.ico?v=2026-12-24" sizes="32x32">`,
+    `<link rel="icon" href="${root}icon.svg?v=2026-12-24" type="image/svg+xml">`,
+    `<link rel="apple-touch-icon" href="${root}apple-touch-icon.png?v=2026-12-24">`,
+    `<link rel="manifest" href="${root}manifest.webmanifest">`,
+  ].join('\n');
+  assert.ok(home.includes(links('')), 'the home page');
+  assert.ok(renderHome(id).includes(links('../')), 'the Indonesian home page');
+  assert.ok(shell.head.includes(links('{{root}}')), 'the shell the docs read');
+  for (const page of ['404.html', 'id/404.html']) {
+    const nf = readFileSync(join(HERE, '..', page), 'utf8');
+    assert.ok(nf.includes(links('/')), `${page}: icon links`);
+    assert.match(nf, /<img class="ef-notfound__mark" src="\/icon\.svg\?v=2026-12-24"/, `${page}: its mark`);
+  }
+  for (const page of [home, shell.head]) assert.doesNotMatch(page, /favicon\.svg/);
 });
 
 // The drawings of round 4 (art/) take the colours of the approved design: Meridian's tokens and the site's own few
@@ -214,10 +276,11 @@ function jpegSize(file) {
   throw new Error('no size in the jpeg');
 }
 
-test('the social card is 1200 by 630 and its source shows the Komando mark and no version', () => {
+test('the social card is 1200 by 630 and its source shows the Komando mark with its box and no version', () => {
   assert.deepEqual(jpegSize(join(HERE, '..', 'share.jpg')), [1200, 630]);
   const card = readFileSync(join(HERE, '..', 'brand', 'share-card.html'), 'utf8');
-  assert.ok(card.includes(MARK_PATH), 'the card does not draw the system mark');
+  const box = [...brandFile('komando-box-light.svg').matchAll(/<path fill="[^"]+" d="[^"]+"\/>/g)].map((m) => m[0]).join('');
+  assert.ok(card.includes(`<svg viewBox="0 0 64 64" aria-hidden="true">${box}</svg>`), 'the card does not draw the mark with its box');
   assert.doesNotMatch(card, /\bv?\d+\.\d+\.\d+\b/, 'the card names a version number');
   assert.doesNotMatch(card, /1659ff/i, 'the K-caret blue is on the card');
 });

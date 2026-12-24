@@ -44,7 +44,7 @@ test('every local address in a not-found page starts at the root, so it works at
     for (const [, attr, value] of html.matchAll(/\s(href|src)="([^"]*)"/g)) {
       if (/^(https?:|mailto:|#)/.test(value)) continue;
       assert.ok(value.startsWith('/'), `${lang}: ${attr}="${value}" is relative`);
-      const file = value.split('#')[0];
+      const file = value.split(/[?#]/)[0];
       if (file !== '/' && !file.endsWith('/')) assert.ok(existsSync(join(SITE, file)), `${lang}: ${value} does not exist`);
     }
   }
