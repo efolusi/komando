@@ -124,7 +124,8 @@ test('no page, the docs included, calls a part of komando planned, in testing, u
 // a security advisory of a package repository, komando's update notice), never for a notification.
 // each stem with any affix (berkasnya, dicadangkan, pencadangan, memulihkan, pulihkannya ...); "memulihkan" drops the
 // p, so its stem is "mulihkan". "pemulihan" is not caught: a recovery phrase is "frasa pemulihan".
-const ID_FAULTS = /\b\w*(berkas|cadang|pulihkan|mulihkan|peramban|luring|pengaya|faktur)\w*\b|\bbasis data\b|\bmap\b/gi;
+// faktur and pengaya only at the start of a word: "manufaktur" and "pengayaan" are other words
+const ID_FAULTS = /\b\w*(berkas|cadang|pulihkan|mulihkan|peramban|luring)\w*\b|\bfaktur\w*|\bpengaya(?!an)\w*|\bbasis data\b|\bmap\b/gi;
 const NOTICE = /pemberitahuan(?! (privasi|keamanan|update))/gi;
 // "map" as a data type keeps its name: a Redis hash or map, ClickHouse's Map type
 const ID_KEPT = /hash atau map|Array, Map, Tuple/g;
@@ -149,7 +150,7 @@ test('the Indonesian word check catches each replaced form and leaves code and a
     'berkasnya', 'cadangannya', 'dicadangkan', 'mencadangkan', 'pencadangan', 'pulihkannya', 'dipulihkannya', 'memulihkannya', 'fakturnya'])
     assert.ok(s.match(ID_FAULTS), s);
   assert.ok('pemberitahuan push'.match(NOTICE));
-  for (const s of ['Pemberitahuan privasi', 'pemberitahuan keamanan', 'pemberitahuan update', 'frasa pemulihan', 'restore dari backup', 'mapping', 'sitemap'])
+  for (const s of ['Pemberitahuan privasi', 'pemberitahuan keamanan', 'pemberitahuan update', 'frasa pemulihan', 'restore dari backup', 'mapping', 'sitemap', 'manufaktur', 'pengayaan'])
     assert.ok(!s.match(ID_FAULTS) && !s.match(NOTICE), s);
   assert.ok(!prose('<p>run <code>komando map</code></p>').match(ID_FAULTS));
 });

@@ -54,7 +54,7 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, pesan yang d
 | `DECLINED` | 6 | not run: Allow once was clicked, but Touch ID, the Apple Watch or the Mac password did not confirm it; nothing was changed | jalankan lagi untuk ditanya lagi |
 | `DELETE_FAILED` | 1 | cannot delete …: … | periksa izin file |
 | `DELIVERY_LIMIT_NEAR` | 8 | subscription … moves a message to its dead-letter topic after … deliveries, and peek would count as one | jangan peek subscription ini: setiap pengiriman dihitung, dan pesan yang terkirim terlalu sering masuk ke dead-letter topic. Peek subscription dari dead-letter topic, atau naikkan maxDeliveryAttempts |
-| `DEPLOY_FAILED` | 5 | …: …; komando writes through no link, so nothing was written | jadikan ~/.ssh dan file kuncinya file dan folder biasa di server, lalu jalankan `komando credential key install` lagi |
+| `DEPLOY_FAILED` | 5 | …: …; komando writes through no link, so nothing was written | jadikan ~/.ssh dan file key-nya file dan folder biasa di server, lalu jalankan `komando credential key install` lagi |
 | `DNS_ERROR` | 4 | the server's name does not resolve on this computer | nama itu tidak bisa diselesaikan di sini: periksa dengan `komando host ssh show …` dan perbaiki dengan `komando host ssh edit … --address ADDRESS`; nama yang hanya diselesaikan sebuah VPN butuh --via VPN itu |
 | `DOCKER_ERROR` | 5 | docker on the server answered with an error | periksa bahwa Docker berjalan di sana: `komando host ssh exec TARGET --read-only -- docker info` |
 | `DOCKER_MISSING` | 3 | docker not found | instal Docker di server, atau pilih server lain |
@@ -71,7 +71,7 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, pesan yang d
 | `FILE_CHANGED` | 8 | … …; nothing was added | jalankan perintah yang sama lagi (`komando copy SOURCE DESTINATION --continue`): komando membaca panjang file lagi |
 | `FILE_ERROR` | 1 | a file on this computer cannot be read or written | periksa bahwa foldernya ada dan bisa ditulis |
 | `FILE_EXISTS` | 8 | … already exists on this computer | pilih DESTINATION lain, hapus file-nya, atau beri --overwrite |
-| `FILE_NOT_FOUND` | 3 | identity file …: … | beri path file kunci privat, atau daftarkan dengan `komando credential key add NAME FILE` dan pakai --key |
+| `FILE_NOT_FOUND` | 3 | identity file …: … | beri path file private key, atau daftarkan dengan `komando credential key add NAME FILE` dan pakai --key |
 | `FILE_TOO_LARGE` | 8 | …:… is more than …; komando holds a copy from a pod in memory, and stopped | salin bagian yang lebih kecil, atau kemas lebih kecil dulu di pod: `komando cluster kubernetes raw NAME --write -- exec POD -- gzip PATH` |
 | `FOLDER_NOT_FOUND` | 3 | no folder named … | tambahkan -p/--parents untuk membuatnya |
 | `GATE_BINARY_INVALID` | 2 | the server's komando could be replaced by the paired user (owner, mode or place), so no gate line is written | perbaiki di server seperti kata pesannya, lalu jalankan `komando credential key install` lagi |
@@ -108,7 +108,7 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, pesan yang d
 | `KEYSCAN_FAILED` | 4 | cannot fetch host key from …: … | periksa alamat dan port dengan `komando host ssh show …` |
 | `KEY_EXISTS` | 8 | key … already exists | pilih nama lain, atau jalankan `komando credential key remove …` dulu |
 | `KEY_FAILED` | 1 | could not read key …: …; nothing was written | periksa key dengan `komando credential key show …`, atau hilangkan --with-keys |
-| `KEY_INVALID` | 2 | cannot parse …: … | beri file kunci privat OpenSSH atau PEM |
+| `KEY_INVALID` | 2 | cannot parse …: … | beri file private key OpenSSH atau PEM |
 | `KEY_IN_USE` | 8 | server … still uses this key | beri server key lain dulu: `komando host ssh edit … --key OTHER` |
 | `KEY_LINE_CONFLICT` | 8 | …: the key is there already in another line, which sshd would use first; nothing was written | hapus baris lama untuk key ini dari ~/.ssh/authorized_keys milik … di server, lalu jalankan `komando credential key install` lagi |
 | `KEY_PASSPHRASE_REQUIRED` | 2 | key … is encrypted and … | muat key ke ssh-agent dengan `ssh-add PATH`, atau simpan passphrase-nya dengan `komando credential password add NAME` (hint memberi perintah lengkapnya) |

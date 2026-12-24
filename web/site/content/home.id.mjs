@@ -224,7 +224,7 @@ export const faq = {
     ['Apakah komando mengirim data tentang saya?', 'Tidak. komando tidak punya statistik pemakaian dan laporan crash. Paling sering sekali sehari komando menanyakan tag rilis terbaru ke GitHub, dan <code>komando config set update_notice off</code> menghentikannya.'],
     ['Berapa biayanya?', 'Baris perintahnya gratis dan sumber terbuka dengan lisensi AGPL-3.0. Aplikasinya akan gratis untuk satu orang. Sinkronisasi, persetujuan dari ponsel, asisten AI, dan tim adalah paket berbayar yang segera hadir.'],
     ['Di sistem apa saja komando berjalan?', 'Baris perintahnya berjalan di macOS, Linux, dan Windows. Di macOS dan Linux, satu baris memasangnya; di Windows, ambil zip dari halaman rilis. Aplikasi komando untuk desktop, tablet, dan ponsel segera hadir.'],
-    ['Bagaimana kalau kunci host server berubah?', 'komando menolak tersambung dan menyebutkan alasannya (<code>HOSTKEY_MISMATCH</code>). Pada sambungan pertama, komando menunjukkan sidik jari kuncinya.'],
+    ['Bagaimana kalau host key server berubah?', 'komando menolak tersambung dan menyebutkan alasannya (<code>HOSTKEY_MISMATCH</code>). Pada sambungan pertama, komando menunjukkan sidik jari key-nya.'],
   ],
 };
 

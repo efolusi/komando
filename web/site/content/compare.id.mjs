@@ -37,7 +37,7 @@ export const jobs = {
     ['Query database', '`psql -h … -U … -c "select count(*) from users"` dengan kata sandi di variabel lingkungan', '`komando database postgres query prod-db "select count(*) from users"`; hanya membaca kecuali Anda menambahkan --write'],
     ['Membaca key cache', '`redis-cli -h … -a … GET session:42`', '`komando cache redis raw prod-redis -- GET session:42`'],
     ['Melihat daftar pod', '`kubectl --context prod get pods -A`', '`komando cluster kubernetes raw prod-k8s -- get pods -A`'],
-    ['Melihat isi bucket', 'CLI cloud dengan kunci di file kredensial', '`komando storage s3 object list backups`'],
+    ['Melihat isi bucket', 'CLI cloud dengan key di file kredensial', '`komando storage s3 object list backups`'],
     ['Menjangkau jaringan privat', 'Klien VPN terpisah, dinyalakan manual', '`komando vpn wireguard start office`'],
     ['Meminta bantuan agen AI', 'Beri agen shell dan berharap', '`komando agent skill install`; perubahan yang dilindungi bertanya kepada Anda dulu'],
     ['Melihat apa yang sudah dilakukan', 'Riwayat shell di tiap mesin', '`komando audit list --since 2h`'],

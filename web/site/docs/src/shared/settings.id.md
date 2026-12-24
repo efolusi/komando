@@ -116,7 +116,7 @@ komando menyimpan data tersegel dalam satu file:
 
 | File | Isinya |
 |------|--------|
-| `store.db` | server, conn, VPN, key, snippet, pengaturan, secret, fingerprint server yang diingat, dan riwayat setiap tindakan, tiap record tersegel (AES-256-GCM). Hanya ID acak, jenis, versi, dan waktu perubahan yang bisa dibaca tanpa key |
+| `store.db` | server, conn, VPN, key, snippet, pengaturan, secret, fingerprint server yang diingat, dan riwayat setiap tindakan, tiap record tersegel (AES-256-GCM). Hanya ID acak, jenis, versi, dan waktu perubahan yang bisa dibaca tanpa kunci |
 | `store.key` | kunci store, hanya bila tidak ada keychain (tidak ada bila kunci ada di keychain atau `KOMANDO_VAULT_PASS` dipakai) |
 | `store.made` | catatan bahwa folder ini pernah punya store. komando menulisnya bersama store dan menyimpannya, sehingga `store.db` yang hilang diketahui (di bawah). Tidak berisi secret |
 | `runtime.json` | sesi exec, tunnel, login server, dan sesi VPN yang dimulai komando (disegel dengan kunci store; hanya terbuka dengan tanda yang disimpan store.db untuknya, sehingga salinan lama yang dikembalikan terbaca kosong) |
