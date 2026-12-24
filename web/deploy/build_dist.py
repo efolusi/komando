@@ -28,6 +28,8 @@ docs/README.md, docs/build_apps.py, docs/nav.json, docs/src/, redirects.json, pi
 and stops with an error if a file that must never be served is in it (notes, Python, Markdown sources,
 checker state, a demo page under assets/).
 
+Every published stylesheet loses its comments (a /*! licence */ stays); the sources keep them.
+
 Three things are written at build time, never committed, so they cannot drift from the pages:
 
 - The release marker: every page gets <meta name="release" content="<full git sha>"> in its head, so anyone can
@@ -472,6 +474,37 @@ def bundle_meridian(out):
             p.unlink()
 
 
+def _word(c):
+    return c.isalnum() or c in "-_"
+
+
+def strip_comments(text):
+    """A stylesheet without its comments: a /* ... */ outside a string goes, a /*! ... */ (a licence) stays. A comment
+    reads as nothing, so nothing takes its place, except a space between two word characters, which would otherwise
+    run into one word; a line it emptied goes."""
+    out, i, n = [], 0, len(text)
+    while i < n:
+        j = _skip(text, i)
+        if j == i:
+            out.append(text[i])
+            i += 1
+            continue
+        if text.startswith("/*", i) and not text.startswith("/*!", i):
+            if out and j < n and _word(out[-1][-1]) and _word(text[j]):
+                out.append(" ")
+        else:
+            out.append(text[i:j])
+        i = j
+    return re.sub(r"\n[ \t]*(?=\n)", "", "".join(out))
+
+
+def strip_css_comments(out):
+    """Every published stylesheet loses its comments (they are for the people who edit the sources, which keep them):
+    on a docs page they were about a tenth of what the three stylesheets weigh."""
+    for p in sorted((out / "assets").rglob("*.css")):
+        p.write_text(strip_comments(p.read_text(encoding="utf-8")), encoding="utf-8")
+
+
 HASHED_NAME = re.compile(r"\.[0-9a-f]{10}\.[a-z0-9]+$")
 NOTICES = "notices"
 
@@ -725,6 +758,7 @@ def main():
     mark_release(out, sha)
     bundle_meridian(out)
     move_files(out)
+    strip_css_comments(out)
     hash_assets(out)
     refuse_inline_style(out)
     hashes = script_hashes(out)
