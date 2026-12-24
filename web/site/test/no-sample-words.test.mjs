@@ -119,13 +119,13 @@ test('no page, the docs included, calls a part of komando planned, in testing, u
 });
 
 // Indonesian pages use one word per thing, the word the audience says (the Efolusi word list): file, folder, browser,
-// backup, restore, offline, notifikasi, database, plugin, invoice. The words below are the forms they replace. Code
+// backup, restore, offline, notifikasi, database, plugin, invoice, error. The words below are the forms they replace. Code
 // (`code`, <pre>) is left out: a command keeps its own name. "pemberitahuan" stays only for a notice (a privacy notice,
 // a security advisory of a package repository, komando's update notice), never for a notification.
 // each stem with any affix (berkasnya, dicadangkan, pencadangan, memulihkan, pulihkannya ...); "memulihkan" drops the
 // p, so its stem is "mulihkan". "pemulihan" is not caught: a recovery phrase is "frasa pemulihan".
 // faktur and pengaya only at the start of a word: "manufaktur" and "pengayaan" are other words
-const ID_FAULTS = /\b\w*(berkas|cadang|pulihkan|mulihkan|peramban|luring)\w*\b|\bfaktur\w*|\bpengaya(?!an)\w*|\bbasis data\b|\bmap\b/gi;
+const ID_FAULTS = /\b\w*(berkas|cadang|pulihkan|mulihkan|peramban|luring|galat)\w*\b|\bfaktur\w*|\bpengaya(?!an)\w*|\bbasis data\b|\bmap\b/gi;
 const NOTICE = /pemberitahuan(?! (privasi|keamanan|update))/gi;
 // a server or komando logs in ("login", the name of the page "Login dengan key atau kata sandi"), it does not "masuk"
 const LOGIN = /\b(Masuk dengan key|cara (server|Komando|komando|seluruh grup) masuk|(server|Komando|komando) masuk dengan|sudah masuk ke server)\b/gi;
@@ -149,7 +149,7 @@ test('the Indonesian pages say file, folder, backup, restore and the other words
 
 test('the Indonesian word check catches each replaced form and leaves code and a notice alone', () => {
   for (const s of ['Satu berkas', 'buka map itu', 'di peramban', 'dari cadangan', 'pulihkan lagi', 'basis data', 'pengaya', 'faktur', 'luring', 'memulihkan folder',
-    'berkasnya', 'cadangannya', 'dicadangkan', 'mencadangkan', 'pencadangan', 'pulihkannya', 'dipulihkannya', 'memulihkannya', 'fakturnya'])
+    'berkasnya', 'cadangannya', 'dicadangkan', 'mencadangkan', 'pencadangan', 'pulihkannya', 'dipulihkannya', 'memulihkannya', 'fakturnya', 'galat', 'galatnya', 'kegalatan'])
     assert.ok(s.match(ID_FAULTS), s);
   assert.ok('pemberitahuan push'.match(NOTICE));
   for (const s of ['Masuk dengan key atau kata sandi', 'Ubah cara server masuk', 'komando masuk dengan key', 'Anda sudah masuk ke server'])
