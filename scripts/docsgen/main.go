@@ -581,8 +581,8 @@ func esc(s string) string { return html.EscapeString(s) }
 // a host label: at least 3 label characters before it, a label of at least 2 that starts with a letter after it, and a
 // "." or "/" after that label, so a version (v0.33.1, vX.Y.Z) and a file ending (install.sh) never split. Each piece
 // between those points that holds more than ASCII letters, digits and "_" and has at most 24 characters is one
-// unbreakable span (class nb, white-space: nowrap in assets/site.css); a longer piece gets no span, so the code's own
-// overflow-wrap can still break it on a narrow screen. A <wbr> marks each break point.
+// unbreakable span (class nb, white-space: nowrap in assets/site.css); a longer one is cut into spans of at most 24
+// (after its last "-" or "_" that fits, else at 24), joined by <wbr>, so it breaks only at those joins. A <wbr> marks each break point.
 // The same rule as codeText in web/site/parts.mjs and code_html in web/site/docs/build_apps.py.
 func codeHTML(s string) string {
 	var b strings.Builder
@@ -591,10 +591,25 @@ func codeHTML(s string) string {
 		for _, c := range p {
 			plain = plain && codePlain(c)
 		}
-		if plain || len(p) > codePieceMax {
+		if plain {
 			b.WriteString(esc(string(p)))
-		} else {
-			b.WriteString(`<span class="nb">` + esc(string(p)) + `</span>`)
+			return
+		}
+		for k := 0; k < len(p); {
+			end := min(k+codePieceMax, len(p))
+			if end < len(p) {
+				for j := end; j > k; j-- {
+					if p[j-1] == '-' || p[j-1] == '_' {
+						end = j
+						break
+					}
+				}
+			}
+			if k > 0 {
+				b.WriteString("<wbr>")
+			}
+			b.WriteString(`<span class="nb">` + esc(string(p[k:end])) + `</span>`)
+			k = end
 		}
 	}
 	word := func(r []rune) {
@@ -624,7 +639,7 @@ func codeHTML(s string) string {
 	return b.String()
 }
 
-// codePieceMax is the longest piece that gets the nb span: 24 characters of code fit a 320 px screen.
+// codePieceMax is the longest nb span: 24 characters of code fit a 320 px screen.
 const codePieceMax = 24
 
 // codePlain: an ASCII letter, a digit or "_", the characters a browser never breaks between.

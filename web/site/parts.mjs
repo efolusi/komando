@@ -33,14 +33,15 @@ export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
 // a host label: at least 3 label characters before it, a label of at least 2 that starts with a letter after it, and a
 // "." or "/" after that label, so a version (v0.33.1, vX.Y.Z) and a file ending (install.sh) never split. Each piece
 // between those points that holds more than ASCII letters, digits and "_" and has at most 24 characters is one
-// unbreakable span (class nb, white-space: nowrap in assets/site.css); a longer piece gets no span, so the code's own
-// overflow-wrap can still break it on a narrow screen. A <wbr> marks each break point.
+// unbreakable span (class nb, white-space: nowrap in assets/site.css); a longer one is cut into spans of at most 24
+// (after its last "-" or "_" that fits, else at 24), joined by <wbr>, so it breaks only at those joins. A <wbr> marks each break point.
 // The same rule as codeHTML in scripts/docsgen and code_html in docs/build_apps.py.
-export const CODE_PIECE_MAX = 24; // the longest piece that gets the nb span: 24 characters of code fit a 320 px screen
-const plain = (c) => /^[A-Za-z0-9_]$/.test(c);
-const letter = (c) => /^[A-Za-z]$/.test(c);
-// whether a line may end after w[i]
-function breakAfter(w, i) {
+export const CODE_PIECE_MAX = 24; // the longest nb span: 24 characters of code fit a 320 px screen
+const isPlain = (c) => /^[A-Za-z0-9_]$/.test(c);
+// whether a line may end after w[i]; it holds its own helpers, so test/code-wrap.test.mjs can run its source in a page
+export function breakAfter(w, i) {
+  const plain = (c) => /^[A-Za-z0-9_]$/.test(c);
+  const letter = (c) => /^[A-Za-z]$/.test(c);
   if (i + 1 >= w.length || w[i + 1] === w[i]) return false;
   const c = w[i], n = w[i + 1];
   if ('/|'.includes(c)) return true;
@@ -53,7 +54,17 @@ function breakAfter(w, i) {
   const end = i + 1 + after;
   return before >= 3 && after >= 2 && end < w.length && './'.includes(w[end]);
 }
-const piece = (p) => [...p].every(plain) || p.length > CODE_PIECE_MAX ? esc(p) : `<span class="nb">${esc(p)}</span>`;
+function piece(p) {
+  if ([...p].every(isPlain)) return esc(p);
+  const spans = [];
+  for (let k = 0; k < p.length;) {
+    let end = Math.min(k + CODE_PIECE_MAX, p.length);
+    if (end < p.length) for (let j = end; j > k; j--) if ('-_'.includes(p[j - 1])) { end = j; break; }
+    spans.push(`<span class="nb">${esc(p.slice(k, end))}</span>`);
+    k = end;
+  }
+  return spans.join('<wbr>');
+}
 function codeWord(w) {
   const out = []; let start = 0;
   for (let i = 0; i < w.length; i++) if (breakAfter(w, i)) { out.push(piece(w.slice(start, i + 1)), '<wbr>'); start = i + 1; }

@@ -12,7 +12,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { browser, findChrome, serve, sleep } from './chrome.mjs';
-import { CODE_PIECE_MAX, codeText } from '../parts.mjs';
+import { CODE_PIECE_MAX, breakAfter, codeText } from '../parts.mjs';
 
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -26,8 +26,8 @@ export const CASES = [
   ['https://github.com/sgnd/komando/releases/download/vX.Y.Z/checksums.txt', '[https://]|[github.]|[com/]|[sgnd/]|[komando/]|[releases/]|[download/]|[vX.Y.Z/]|[checksums.txt]'],
   ['KOMANDO_VERSION=v0.13.0', '[KOMANDO_VERSION=]|[v0.13.0]'],
   ['DB_PASSWORD=credential:db-main', '[DB_PASSWORD=]|[credential:]|[db-main]'],
-  ['komando_windows_amd64.zip', 'komando_windows_amd64.zip'],
-  ['store-v0-17-backup-YYYY-MM-DD-HHMMSS.kmdseal', 'store-v0-17-backup-YYYY-MM-DD-HHMMSS.kmdseal'],
+  ['komando_windows_amd64.zip', '[komando_windows_]|[amd64.zip]'],
+  ['store-v0-17-backup-YYYY-MM-DD-HHMMSS.kmdseal', '[store-v0-17-backup-YYYY-]|[MM-DD-HHMMSS.kmdseal]'],
   ['a/b', '[a/]|b'],
 ];
 const pieces = (html) => html.split('<wbr>').map((p) => p.replace(/^<span class="nb">(.*)<\/span>$/, '[$1]').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'")).join('|');
@@ -77,9 +77,13 @@ const PAGES = ['/', '/download/', '/security/', '/docs/', '/docs/cli/commands/',
   '/docs/cli/error-codes/', '/docs/desktop/add-a-connection/', '/id/', '/id/download/', '/id/security/',
   '/id/docs/cli/databases/', '/id/docs/desktop/add-a-connection/'];
 
-// Every soft line break inside a code element whose characters on both sides are not a space, "/" or "|".
+// Every soft line break inside a code element that the builders' rule does not allow: not at a space, not at a <wbr>
+// (a break point or the join of two chunks of a long piece), not after a character where breakAfter (parts.mjs) says
+// a line may end, and not inside a run of more than 24 plain characters (letters, digits, _), which carries no span.
 const BREAKS = `(() => {
-  const free = (c) => /[\\s/|]/.test(c);
+  const breakAfter = ${breakAfter.toString()};
+  const space = (c) => /\\s/.test(c);
+  const plain = (c) => /^[A-Za-z0-9_]$/.test(c);
   const SEL = 'code, pre, kbd, samp, .code, .cmd';
   const block = (n) => { let e = n.parentElement; while (e && getComputedStyle(e).display.startsWith('inline')) e = e.parentElement; return e; };
   const bad = [];
@@ -89,25 +93,37 @@ const BREAKS = `(() => {
     if (ws === 'pre' || ws === 'nowrap') continue;
     const chars = [];
     const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let prev = null;
     for (let n; (n = walk.nextNode());) {
       if (n.parentElement.closest('button, .sr-only, [aria-hidden=true]')) continue;
       const home = block(n);
+      // a <wbr> between the last text and this one
+      let wbr = false;
+      if (prev) { const r = document.createRange(); r.setStartAfter(prev); r.setEndBefore(n); wbr = !!r.cloneContents().querySelector('wbr'); }
+      prev = n;
       for (let i = 0; i < n.data.length; i++) {
         const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 1);
         const box = [...r.getClientRects()].find((x) => x.width > 0);
-        chars.push({ c: n.data[i], box, home });
+        chars.push({ c: n.data[i], box, home, wbr: wbr && i === 0 });
       }
     }
     const text = chars.map((x) => x.c).join('');
-    // a "." may end a line inside a word of more than 20 characters
-    const longWord = (at) => { let a = at, z = at; while (a > 0 && !/\\s/.test(text[a - 1])) a--; while (z < text.length && !/\\s/.test(text[z])) z++; return z - a > 20; };
-    let last = null; let gap = '';
+    const span = (at, keep) => { let a = at, z = at + 1; while (a > 0 && keep(text[a - 1])) a--; while (z < text.length && keep(text[z])) z++; return [a, z]; };
+    const allowed = (lastAt, at) => {
+      if (space(text[lastAt]) || space(text[at]) || chars[at].wbr) return true;
+      for (let k = lastAt + 1; k < at; k++) if (space(text[k]) || chars[k].wbr) return true;
+      const [a, z] = span(lastAt, (c) => !space(c));
+      if (breakAfter(text.slice(a, z), lastAt - a)) return true;
+      if (plain(text[lastAt]) && plain(text[at])) { const [pa, pz] = span(lastAt, plain); if (pz - pa > 24) return true; }
+      return false;
+    };
+    let last = null; let lastAt = -1;
     for (const [at, ch] of chars.entries()) {
-      if (!ch.box) { gap += ch.c; continue; }
-      if (last && last.home === ch.home && ch.box.top > last.box.top + last.box.height / 2 && !free(last.c) && !free(ch.c) && ![...gap].some(free) && !(last.c === '.' && longWord(at))) {
+      if (!ch.box) continue;
+      if (last && last.home === ch.home && ch.box.top > last.box.top + last.box.height / 2 && !allowed(lastAt, at)) {
         bad.push(JSON.stringify(text.slice(Math.max(0, at - 20), at) + ' | ' + text.slice(at, at + 12)));
       }
-      last = ch; gap = '';
+      last = ch; lastAt = at;
     }
   }
   return bad;
@@ -148,8 +164,8 @@ test('code breaks only at a space, a "/", a "|" or the "." of a long word, and n
       for (const x of await b.evaluate(BREAKS)) problems.push(`${page} ${width}: breaks inside ${x}`);
       for (const x of await b.evaluate(OUTSIDE)) problems.push(`${page} ${width}: ${x}`);
     }
-    // the narrowest screen a page must reflow at: the home page and the page with the longest code
-    for (const page of ['/', '/docs/cli/output/', '/id/docs/cli/output/']) {
+    // the narrowest screen a page must reflow at: the home page and the pages with the longest code
+    for (const page of ['/', '/docs/cli/output/', '/id/docs/cli/output/', '/docs/cli/vpn/', '/docs/cli/storage/', '/docs/cli/registry/', '/docs/shared/install/']) {
       await open(b, origin + page, 320, true);
       for (const x of await b.evaluate(BREAKS)) problems.push(`${page} 320: breaks inside ${x}`);
       for (const x of await b.evaluate(OUTSIDE)) problems.push(`${page} 320: ${x}`);

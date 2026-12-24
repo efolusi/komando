@@ -372,8 +372,8 @@ func TestCodeHTMLBreaksOnlyWhereTheRuleSays(t *testing.T) {
 		{"https://github.com/sgnd/komando/releases/download/vX.Y.Z/checksums.txt", "[https://]|[github.]|[com/]|[sgnd/]|[komando/]|[releases/]|[download/]|[vX.Y.Z/]|[checksums.txt]"},
 		{"KOMANDO_VERSION=v0.13.0", "[KOMANDO_VERSION=]|[v0.13.0]"},
 		{"DB_PASSWORD=credential:db-main", "[DB_PASSWORD=]|[credential:]|[db-main]"},
-		{"komando_windows_amd64.zip", "komando_windows_amd64.zip"},
-		{"store-v0-17-backup-YYYY-MM-DD-HHMMSS.kmdseal", "store-v0-17-backup-YYYY-MM-DD-HHMMSS.kmdseal"},
+		{"komando_windows_amd64.zip", "[komando_windows_]|[amd64.zip]"},
+		{"store-v0-17-backup-YYYY-MM-DD-HHMMSS.kmdseal", "[store-v0-17-backup-YYYY-]|[MM-DD-HHMMSS.kmdseal]"},
 		{"a/b", "[a/]|b"},
 	}
 	span := regexp.MustCompile(`^<span class="nb">(.*)</span>$`)

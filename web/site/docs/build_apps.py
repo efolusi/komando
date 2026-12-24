@@ -308,7 +308,7 @@ def docs_href(page, target):
 
 
 CODE_PLAIN = set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_")
-CODE_PIECE_MAX = 24   # the longest piece that gets the nb span: 24 characters of code fit a 320 px screen
+CODE_PIECE_MAX = 24   # the longest nb span: 24 characters of code fit a 320 px screen
 
 
 def code_break_after(w, i):
@@ -342,12 +342,20 @@ def code_html(s):
     a host label: at least 3 label characters before it, a label of at least 2 that starts with a letter after it, and a
     "." or "/" after that label, so a version (v0.33.1, vX.Y.Z) and a file ending (install.sh) never split. Each piece
     between those points that holds more than ASCII letters, digits and "_" and has at most 24 characters is one
-    unbreakable span (class nb, white-space: nowrap in assets/site.css); a longer piece gets no span, so the code's own
-    overflow-wrap can still break it on a narrow screen. A <wbr> marks each break point.
+    unbreakable span (class nb, white-space: nowrap in assets/site.css); a longer one is cut into spans of at most 24
+    (after its last "-" or "_" that fits, else at 24), joined by <wbr>, so it breaks only at those joins. A <wbr> marks each break point.
     The same rule as codeText in parts.mjs and codeHTML in scripts/docsgen."""
     def piece(p):
-        e = html.escape(p)
-        return e if set(p) <= CODE_PLAIN or len(p) > CODE_PIECE_MAX else f'<span class="nb">{e}</span>'
+        if set(p) <= CODE_PLAIN:
+            return html.escape(p)
+        spans, k = [], 0
+        while k < len(p):
+            end = min(k + CODE_PIECE_MAX, len(p))
+            if end < len(p):
+                end = next((j for j in range(end, k, -1) if p[j - 1] in "-_"), end)
+            spans.append(f'<span class="nb">{html.escape(p[k:end])}</span>')
+            k = end
+        return "<wbr>".join(spans)
 
     def word(w):
         out, start = [], 0
