@@ -44,6 +44,11 @@ test('no product page calls a price or a plan a sample, an example or a placehol
 
 // the product-ready words, English and Indonesian, and close variants
 const ROADMAP = /\b(planned|in testing|being tested|no date|not yet|early access|preview release|beta|experimental|under development|work in progress|not built( yet)?|not in the app yet|no download( link)?( yet)?|not available yet|not offered for [a-z]+ yet|not live yet|not released yet|when it is released|in this version of komando|direncanakan|sedang diuji|belum ada (tanggal|unduhan|link unduh|halaman)|belum dibuat|belum ada di aplikasi|belum tersedia|belum ada di komando versi ini|belum dirilis|bila sudah dirilis|eksperimental|pratinjau rilis|dalam pengembangan)\b/gi;
+// On the pages about the apps and the plan, which are all Coming soon, a part is "Coming soon" and what works now is
+// "Today" ("Sekarang"): no "is coming", "Until then" or a page that "will say". A command's own docs may say
+// "until then" of a step of that command, so the CLI pages are left out of these.
+const APPS = /^docs\/(desktop|tablet|mobile)\/|^docs\/shared\/cloud-plan\//;
+const APPS_ROADMAP = /\b(is coming(?! soon)|are coming(?! soon)|comes with the|has no button yet|until then|where it will be|what is coming|will say what|meant to add|sampai saat itu|akan (segera )?hadir|belum punya tombol|di tempatnya nanti|yang akan datang|akan menyebut|rencananya)\b/gi;
 // "Komando apps" in the middle of a sentence: the brand is written komando
 const BRAND = /(?<=[a-z0-9,;:)] )(Komando apps?\b|aplikasi Komando\b)/g;
 // what keeps its words, by page (English path; the Indonesian twin has the same) and the text around the word
@@ -87,11 +92,27 @@ const KEEP = [
   ['docs/shared/install/', 'Di komputer yang dipakai aplikasi Komando', UPSTREAM],
   ['docs/shared/safety/', 'from the Komando Mac app (not released yet)', UPSTREAM],
   ['docs/shared/safety/', 'or the Komando app on your phone when it is released', UPSTREAM],
-  ['docs/shared/safety/', 'dari aplikasi Komando untuk Mac (belum dirilis)', UPSTREAM],
-  ['docs/shared/safety/', 'atau aplikasi Komando di ponsel Anda bila sudah dirilis', UPSTREAM],
 ];
 // a hit is kept when its page has a phrase that holds the word and stands in the text around it
 const kept = (rel, word, around) => KEEP.some(([page, phrase]) => rel.startsWith(page) && phrase.includes(word) && around.includes(phrase));
+
+test('the roadmap words catch the app docs phrases and leave Coming soon alone', () => {
+  for (const s of ['Changing it is coming.', 'is coming to Home', 'has no button yet', 'Until then, run it', 'Files are coming.',
+    'Sampai saat itu, pakai', 'akan hadir', 'akan segera hadir', 'belum punya tombol', 'Yang akan datang', 'belum dirilis'])
+    assert.ok(s.match(APPS_ROADMAP) || s.match(ROADMAP), s);
+  for (const s of ['Restart is coming soon.', 'Coming soon', 'Segera hadir', 'Today, run it', 'Sekarang, pakai'])
+    assert.ok(!s.match(APPS_ROADMAP) && !s.match(ROADMAP), s);
+});
+
+test('every page of the apps docs has one Coming soon box at the top', () => {
+  const pages = walk(SITE, [], new Set(['node_modules', 'assets', 'content', '_shell', 'test', 'i18n', 'glyphs', 'brand', 'src', 'cli', 'shared']))
+    .filter((p) => /\/docs\/(desktop|tablet|mobile)\/.+\/index\.html$/.test(p));
+  assert.ok(pages.length >= 40, `only ${pages.length} apps docs pages found: the walk is broken`);
+  for (const path of pages) {
+    const boxes = (readFileSync(path, 'utf8').match(/class="g-status"/g) || []).length;
+    assert.equal(boxes, 1, `${relative(SITE, path)} has ${boxes} Coming soon boxes`);
+  }
+});
 
 test('a kept phrase lets only itself through: a new roadmap sentence on the same page still fails', () => {
   assert.equal(kept('docs/cli/windows/', 'Not yet', 'What works on Windows Works Not yet test , exec'), true);
@@ -107,7 +128,7 @@ test('no page, the docs included, calls a part of komando planned, in testing, u
   for (const path of pages) {
     const rel = relative(SITE, path).replace(/^id\//, '');
     const words = `${text(readFileSync(path, 'utf8'))}`.replace(/\s+/g, ' ');
-    for (const re of [ROADMAP, BRAND]) {
+    for (const re of APPS.test(rel) ? [ROADMAP, APPS_ROADMAP, BRAND] : [ROADMAP, BRAND]) {
       for (const m of words.matchAll(re)) {
         const around = words.slice(Math.max(0, m.index - 80), m.index + m[0].length + 80);
         if (kept(rel, m[0], around)) continue;

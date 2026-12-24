@@ -24,7 +24,7 @@ Installing updates from the app is coming soon. There is no **Allow changes** bo
 
 ## Reboot when an update needs it
 
-When an update needs a reboot, a card at the top says "web-1 needs a reboot to finish an update." and why, such as "The new Linux kernel starts after a reboot." The **Reboot…** button is coming soon. Until then, reboot the server on the command line.
+When an update needs a reboot, a card at the top says "web-1 needs a reboot to finish an update." and why, such as "The new Linux kernel starts after a reboot." The **Reboot…** button is coming soon. Today, reboot the server on the command line.
 
 komando never reboots a server on its own.
 

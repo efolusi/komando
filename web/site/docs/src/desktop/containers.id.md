@@ -13,7 +13,7 @@ Chip menyaring daftar: **All**, **Running**, **Stopped**, dan **Restarting** den
 
 ## Restart, stop, atau start container
 
-Restart, Stop, dan Start segera hadir. Sampai saat itu, jalankan lewat command line (lihat di bawah). {coming:held-screens}
+Restart, Stop, dan Start segera hadir. Sekarang, jalankan lewat command line (lihat di bawah). {coming:held-screens}
 
 ## Image dan ruang kosong
 

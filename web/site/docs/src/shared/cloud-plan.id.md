@@ -14,7 +14,7 @@ Aplikasinya segera hadir, gratis tanpa masa uji coba:
 - Tab terminal, klien database, dan port forwarding.
 - Perbaikan sekali klik, agen, dan menu bar.
 
-## Yang rencananya ditambahkan paket ini
+## Yang ditambahkan paket ini
 
 - Sinkronisasi antar perangkat.
 - Tim.
@@ -23,4 +23,4 @@ Aplikasinya segera hadir, gratis tanpa masa uji coba:
 
 ## Harga
 
-Paketnya segera hadir. Halaman ini akan menyebut harganya.
+Segera hadir.

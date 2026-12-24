@@ -24,7 +24,7 @@ Memasang update dari aplikasi segera hadir. Tab ini tidak punya kotak **Allow ch
 
 ## Reboot saat update membutuhkannya
 
-Saat update butuh reboot, kartu di atas menulis "web-1 needs a reboot to finish an update." dan alasannya, misalnya "The new Linux kernel starts after a reboot." Tombol **Reboot…** segera hadir. Sampai saat itu, reboot server lewat command line.
+Saat update butuh reboot, kartu di atas menulis "web-1 needs a reboot to finish an update." dan alasannya, misalnya "The new Linux kernel starts after a reboot." Tombol **Reboot…** segera hadir. Sekarang, reboot server lewat command line.
 
 komando tidak pernah me-reboot server dengan sendirinya.
 

@@ -1,4 +1,4 @@
-> Layar Services segera hadir. Sampai saat itu, pakai command line di bagian akhir halaman ini. {coming:held-screens}
+> Layar Services segera hadir. Sekarang, pakai command line di bagian akhir halaman ini. {coming:held-screens}
 
 Service adalah program yang terus dijalankan server di latar belakang, misalnya web server (`nginx`) atau database. Tab **Services** menampilkan daftarnya, menunjukkan mana yang berjalan, dan memungkinkan Anda me-restart salah satunya.
 
