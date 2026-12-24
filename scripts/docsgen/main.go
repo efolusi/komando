@@ -424,7 +424,7 @@ func pagesOf(pages []*page, dir string) []*page {
 func writeCLIHome(l *lang, pages []*page, summary map[string]string, ref, out string) {
 	path := "docs/cli/"
 	var b strings.Builder
-	b.WriteString(head(l.ui("CLI")+" · "+l.ui("Docs")+" · "+productName, l.ui("How to use the komando command line, one page per feature."), path, l, true))
+	b.WriteString(head(l.ui("CLI")+" · "+l.ui("Docs")+" · "+productName, l.ui("How to use komando, the free command line for your servers, databases, caches, queues and more: one page per feature, for people and AI agents."), path, l, true))
 	fmt.Fprintf(&b, `<main id="top" class="g-main"><div class="g-wrap g-grid">%s`, sidebar(l, pages, path, "cli"))
 	fmt.Fprintf(&b, `<article class="g-article g-article--index">%s<h1 class="ef-page-title">%s</h1><div class="g-body g-intro">`,
 		breadcrumb(l, []crumb{{l.ui("Docs"), rel(path, "docs/")}, {l.ui("CLI"), ""}}), esc(l.ui("CLI")))

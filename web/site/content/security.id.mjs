@@ -4,7 +4,7 @@
 
 export const meta = {
   title: 'Keamanan · Komando',
-  description: 'Cara komando membiarkan agen AI membantu tanpa memegang kuncinya: brankas tersegel, SSH pascakuantum, pembaruan bertanda tangan, log audit berantai, dan batasannya dengan kata-kata sederhana.',
+  description: 'Cara agen AI membantu tanpa memegang kunci: brankas tersegel, SSH pascakuantum, pembaruan bertanda tangan, log audit berantai, dan batasannya.',
 };
 
 export const hero = {
