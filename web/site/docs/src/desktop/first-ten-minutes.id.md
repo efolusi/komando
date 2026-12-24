@@ -40,8 +40,8 @@ Saat komando menjawab dan Anda belum punya server, Home menampilkan "Welcome to 
 
 1. Klik **Add a Host**. Tab **New host** terbuka.
 2. **Name**: nama pendek tanpa spasi, misalnya `web-1`.
-3. **Address**: user yang Anda pakai untuk masuk, `@`, lalu alamat server, misalnya `deploy@10.0.0.4`. Tambahkan `:2222` di akhir hanya jika SSH tidak memakai port 22.
-4. **Log in with**: pilih **SSH Agent** jika Anda sudah masuk ke server ini dari aplikasi Terminal dengan key. Pilih **Password** untuk mengetik kata sandi server; kata sandi itu disimpan terenkripsi. [Masuk dengan key atau kata sandi](docs:desktop/log-in) menjelaskan setiap pilihan.
+3. **Address**: user yang Anda pakai untuk login, `@`, lalu alamat server, misalnya `deploy@10.0.0.4`. Tambahkan `:2222` di akhir hanya jika SSH tidak memakai port 22.
+4. **Log in with**: pilih **SSH Agent** jika Anda sudah login ke server ini dari aplikasi Terminal dengan key. Pilih **Password** untuk mengetik kata sandi server; kata sandi itu disimpan terenkripsi. [Login dengan key atau kata sandi](docs:desktop/log-in) menjelaskan setiap pilihan.
 5. Klik **Save host** (⌘↩).
 
 Komando menampilkan "web-1 is in the inventory." lalu langsung menguji koneksinya: "Testing the connection…", lalu "Connected". Jika uji gagal, server tetap disimpan dan Komando menjelaskan sebabnya. [Tambah server](docs:desktop/add-a-host#if-the-test-fails) menunjukkan apa yang harus dilakukan.

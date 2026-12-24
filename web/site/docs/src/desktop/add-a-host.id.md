@@ -6,7 +6,7 @@ Server, atau host, adalah komputer yang Anda masuki lewat SSH. Tambahkan setiap 
 2. Tab **New host** terbuka. Isi:
    - **Name**: nama pendek tanpa spasi, misalnya `web-1`.
    - **Address**: `user@address`, misalnya `deploy@10.0.0.4`. Tambahkan `:port` hanya jika SSH tidak mendengarkan di port 22, misalnya `deploy@10.0.0.4:2222`.
-3. Di bawah **Log in with**, pilih cara Komando masuk: **SSH Agent**, **Saved key**, atau **Password**. [Masuk dengan key atau kata sandi](docs:desktop/log-in) menjelaskan masing-masing. {coming:ask-each-time}
+3. Di bawah **Log in with**, pilih cara Komando login: **SSH Agent**, **Saved key**, atau **Password**. [Login dengan key atau kata sandi](docs:desktop/log-in) menjelaskan masing-masing. {coming:ask-each-time}
    Kata sandi disimpan sebagai secret baru, misalnya `credential:web-1-pass`. Kata sandi itu tidak pernah menimpa secret yang sudah ada: jika nama itu sudah dipakai, Komando memilih nama berikutnya yang kosong (`credential:web-1-pass-2`).
 4. Opsional:
    - **Reach through a server or VPN**: nyalakan untuk server yang hanya bisa dijangkau lewat server lain (sering disebut bastion) atau VPN, lalu pilih yang mana.
@@ -31,7 +31,7 @@ Host key adalah cara server membuktikan bahwa ia server yang sama setiap kali. S
 Bandingkan dengan fingerprint yang diberikan pemilik server.
 
 - Cocok: selesai.
-- Berbeda: mungkin ada pihak lain di antara Anda dan server. Jangan pakai web-1, dan beri tahu pemiliknya. Jika Anda masuk dengan kata sandi, uji tadi sudah mengirimnya ke server itu, jadi ganti kata sandi tersebut.
+- Berbeda: mungkin ada pihak lain di antara Anda dan server. Jangan pakai web-1, dan beri tahu pemiliknya. Jika Anda login dengan kata sandi, uji tadi sudah mengirimnya ke server itu, jadi ganti kata sandi tersebut.
 
 Menghapus web-1 tetap menyimpan key yang tersimpan. Setelah pemilik memberi Anda key yang benar, ganti di terminal dengan perintah yang ditampilkan formulir: `komando host ssh trust web-1 --reset`.
 
@@ -39,7 +39,7 @@ Menghapus web-1 tetap menyimpan key yang tersimpan. Setelah pemilik memberi Anda
 
 Uji menampilkan "Saved, but the test failed:" dengan pesan dari komando dan petunjuk. Server tetap masuk inventaris, jadi Anda bisa memperbaikinya di tempat:
 
-- Kata sandi salah: buka **Edit Host…** lalu ketik yang benar di **Set a new password**. Lihat [Ubah cara server masuk](docs:desktop/log-in#change-how-a-server-logs-in).
+- Kata sandi salah: buka **Edit Host…** lalu ketik yang benar di **Set a new password**. Lihat [Ubah cara server login](docs:desktop/log-in#change-how-a-server-logs-in).
 - User atau alamat salah: klik kanan server di **Servers**, pilih **Edit Host…**, lalu ubah **Address**.
 - Server ada di balik VPN atau server lain: nyalakan **Reach through a server or VPN** di sheet yang sama.
 
@@ -65,7 +65,7 @@ Grup adalah nama yang Anda berikan untuk beberapa server, misalnya `web` atau `p
 
 - Untuk memasukkan server ke grup, ketik nama grup di **Groups** saat Anda menambahkannya.
 - Untuk mengganti nama grup, klik ⋯ grup itu di **Servers** lalu pilih **Rename Group…**. Server-nya tetap; hanya namanya yang berubah. **Remove Group…** di menu yang sama menghapus grup dan membiarkan server-nya.
-- Memasukkan beberapa server ke grup sekaligus, memasukkan setiap server yang diimpor ke grup, dan mengubah cara seluruh grup masuk segera hadir. {coming:group-tools}
+- Memasukkan beberapa server ke grup sekaligus, memasukkan setiap server yang diimpor ke grup, dan mengubah cara seluruh grup login segera hadir. {coming:group-tools}
 
 ## Di command line
 

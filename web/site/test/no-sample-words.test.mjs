@@ -127,6 +127,8 @@ test('no page, the docs included, calls a part of komando planned, in testing, u
 // faktur and pengaya only at the start of a word: "manufaktur" and "pengayaan" are other words
 const ID_FAULTS = /\b\w*(berkas|cadang|pulihkan|mulihkan|peramban|luring)\w*\b|\bfaktur\w*|\bpengaya(?!an)\w*|\bbasis data\b|\bmap\b/gi;
 const NOTICE = /pemberitahuan(?! (privasi|keamanan|update))/gi;
+// a server or komando logs in ("login", the name of the page "Login dengan key atau kata sandi"), it does not "masuk"
+const LOGIN = /\b(Masuk dengan key|cara (server|Komando|komando|seluruh grup) masuk|(server|Komando|komando) masuk dengan|sudah masuk ke server)\b/gi;
 // "map" as a data type keeps its name: a Redis hash or map, ClickHouse's Map type
 const ID_KEPT = /hash atau map|Array, Map, Tuple/g;
 const prose = (html) => text(html.replace(/<pre[\s\S]*?<\/pre>/g, ' ').replace(/<code[\s\S]*?<\/code>/g, ' ')).replace(/\s+/g, ' ');
@@ -138,7 +140,7 @@ test('the Indonesian pages say file, folder, backup, restore and the other words
   for (const path of pages) {
     const html = readFileSync(path, 'utf8');
     const words = `${prose(html)} ${meta(html)}`.replace(ID_KEPT, ' ');
-    for (const re of [ID_FAULTS, NOTICE]) {
+    for (const re of [ID_FAULTS, NOTICE, LOGIN]) {
       for (const m of words.matchAll(re)) found.push(`${relative(SITE, path)}: "${m[0]}" in "…${words.slice(Math.max(0, m.index - 60), m.index + 60)}…"`);
     }
   }
@@ -150,6 +152,10 @@ test('the Indonesian word check catches each replaced form and leaves code and a
     'berkasnya', 'cadangannya', 'dicadangkan', 'mencadangkan', 'pencadangan', 'pulihkannya', 'dipulihkannya', 'memulihkannya', 'fakturnya'])
     assert.ok(s.match(ID_FAULTS), s);
   assert.ok('pemberitahuan push'.match(NOTICE));
+  for (const s of ['Masuk dengan key atau kata sandi', 'Ubah cara server masuk', 'komando masuk dengan key', 'Anda sudah masuk ke server'])
+    assert.ok(s.match(LOGIN), s);
+  for (const s of ['Login dengan key atau kata sandi', 'Server tetap masuk inventaris', 'masuk ke brankas komando'])
+    assert.ok(!s.match(LOGIN), s);
   for (const s of ['Pemberitahuan privasi', 'pemberitahuan keamanan', 'pemberitahuan update', 'frasa pemulihan', 'restore dari backup', 'mapping', 'sitemap', 'manufaktur', 'pengayaan'])
     assert.ok(!s.match(ID_FAULTS) && !s.match(NOTICE), s);
   assert.ok(!prose('<p>run <code>komando map</code></p>').match(ID_FAULTS));

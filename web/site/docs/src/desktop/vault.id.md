@@ -41,7 +41,7 @@ Jika brankas Anda terbuka dengan passphrase, **Change Passphrase…** di samping
 
 Di halaman **SSH keys**:
 
-- **New Key…** membuat key baru atau mengimpor file key. Lihat [Membuat atau mengimpor key](docs:desktop/log-in#make-or-import-a-key).
+- **New Key…** membuat key baru atau mengimpor file key. Lihat [Buat atau impor key](docs:desktop/log-in#make-or-import-a-key).
 - Klik kanan sebuah key untuk **Copy Public Key** (baris yang ditambahkan ke `~/.ssh/authorized_keys` di server) dan **Copy Fingerprint** (untuk dibandingkan dengan yang ditampilkan server).
 - **Put on a Host…** menambahkan key ke server, jadi server itu login dengannya mulai sekarang.
 - **Revoke from a Host…** mencabutnya dari server. komando menghitung dulu baris yang memuatnya. Jika itu key yang dipakai komando sendiri untuk login, Anda akan mengunci diri sendiri, jadi sheet menyebutkannya dan meminta Anda mengetik nama key itu.
