@@ -19,7 +19,7 @@ import * as id from './content/home.id.mjs';
 import * as docsEn from './content/docs.en.mjs';
 import * as docsId from './content/docs.id.mjs';
 import { renderDrafts } from './content/drafts/render.mjs';
-import { BASE, GITHUB, HERE, ICONS_V, INSTALL, art, esc, footer, header, headShared, href, icon, iconLinks, inline, logo, renderPage } from './parts.mjs';
+import { BASE, GITHUB, HERE, ICONS_V, INSTALL, art, codeTags, codeText, esc, footer, header, headShared, href, icon, iconLinks, inline, logo, renderPage } from './parts.mjs';
 import { PAGES, copyButton } from './pages.mjs';
 
 export { header, footer };
@@ -49,14 +49,15 @@ function sessionTerm(c) {
   const json = `<span class="m">{ "ok": false,
   "error": { "code": <span class="k">"PROTECTED_TARGET"</span>,
     "message": "this changes protected server: web1",
-    "hint": "check with --dry-run, ask the user; once they agree, run it again with --yes (komando then asks them in a window on their screen)" } }</span>`;
+    "hint": "${codeText('check with --dry-run, ask the user; once they agree, run it again with --yes (komando then asks them in a window on their screen)')}" } }</span>`;
+  const cmd = (text, id = '') => `<span class="cmd"${id ? ` id="${id}"` : ''}>${codeText(text)}</span>`;
   return `<div class="term"><div class="tb"><div class="dots"><b></b><b></b><b></b></div><div class="tab">${icon('terminal', 14)}${esc(ss.tab)}</div>${copyButton(c, 'cpy', 'session-copy', 'komando host ssh exec web1 --yes -- systemctl restart nginx', icon('copy', 14), true, c.common.commandCopied)}</div>
-<pre id="session-cmd" data-type><span class="ln">${p}<span class="cmd">komando host ssh exec web1 -o json -- systemctl restart nginx</span></span>
+<pre id="session-cmd" data-type><span class="ln">${p}${cmd('komando host ssh exec web1 -o json -- systemctl restart nginx')}</span>
 <span class="ln out">${json}</span>
-<span class="ln">${p}<span class="cmd">echo $?</span></span>
+<span class="ln">${p}${cmd('echo $?')}</span>
 <span class="ln out"><span class="p">6</span></span>
-<span class="ln div" data-step="2"><i></i>${icon('message-square', 14)}${esc(ss.asks)}<i></i></span><span class="ln">${p}<span class="cmd" id="session-copy">komando host ssh exec web1 --yes -- systemctl restart nginx</span></span>
-<span class="ln div" data-step="3"><i></i>${icon('fingerprint', 14)}${esc(ss.screen)}<i></i></span><span class="ln" data-step="4">${p}<span class="cmd">komando host ssh exec web1 -- systemctl is-active nginx</span></span>
+<span class="ln div" data-step="2"><i></i>${icon('message-square', 14)}${esc(ss.asks)}<i></i></span><span class="ln">${p}${cmd('komando host ssh exec web1 --yes -- systemctl restart nginx', 'session-copy')}</span>
+<span class="ln div" data-step="3"><i></i>${icon('fingerprint', 14)}${esc(ss.screen)}<i></i></span><span class="ln" data-step="4">${p}${cmd('komando host ssh exec web1 -- systemctl is-active nginx')}</span>
 <span class="ln out"><span class="ok">active</span></span></pre></div>`;
 }
 
@@ -169,7 +170,7 @@ function homeBody(c, root) {
   <div class="wrap grid">
     <div class="faq-intro" data-reveal><h2 class="t-h2">${esc(c.faq.title)}</h2><p class="t-lead">${esc(c.faq.lede)}</p></div>
     <div class="faq">
-      ${c.faq.items.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(q)}<span>${icon('chevron-down', 16)}</span></summary><div class="ans"><p class="t-body">${a}</p></div></details>`).join('\n      ')}
+      ${c.faq.items.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(q)}<span>${icon('chevron-down', 16)}</span></summary><div class="ans"><p class="t-body">${codeTags(a)}</p></div></details>`).join('\n      ')}
     </div>
   </div>
 </section>`;
@@ -178,7 +179,7 @@ function homeBody(c, root) {
   <div class="wrap">
     <div class="band" data-reveal>
       <h2 class="t-h2">${esc(c.closing.title)}</h2>
-      <div class="rt"><div class="code"><span id="band-install">${esc(INSTALL)}</span>${copyButton(c, 'copy', 'band-install', INSTALL, icon('copy', 14), true)}</div>
+      <div class="rt"><div class="code"><span id="band-install">${codeText(INSTALL)}</span>${copyButton(c, 'copy', 'band-install', INSTALL, icon('copy', 14), true)}</div>
       <div class="actions"><a class="btn btn-primary" href="${to('download/')}">${icon('download', 18)}${esc(c.closing.primary)}</a><a class="btn btn-secondary" href="${to('docs/')}">${esc(c.closing.secondary)}</a></div></div>
     </div>
   </div>
@@ -207,7 +208,7 @@ function docsBody(c, d, root) {
   <div class="wrap grid rows24">
     <div class="start"><h2 class="t-h2">${esc(d.start.title)}</h2>
       <ol>
-        ${d.start.steps.map(([t, b, cmd], n) => `<li><span class="n">${n + 1}</span><div><h3 class="t-h4">${esc(t)}</h3><p class="t-small">${esc(b)}</p><code>${esc(cmd)}</code></div></li>`).join('\n        ')}
+        ${d.start.steps.map(([t, b, cmd], n) => `<li><span class="n">${n + 1}</span><div><h3 class="t-h4">${esc(t)}</h3><p class="t-small">${esc(b)}</p><code>${codeText(cmd)}</code></div></li>`).join('\n        ')}
       </ol></div>
     <article class="card agent" id="agents"><div class="disc">${icon('message-square', 22)}</div><h2 class="t-h3">${esc(d.agents.title)}</h2><p class="t-body">${esc(d.agents.body)}</p><a class="btn btn-secondary" href="${to(d.agents.page)}">${esc(d.agents.action)}</a></article>
   </div>

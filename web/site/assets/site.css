@@ -31,6 +31,8 @@ svg.i{flex-shrink:0;display:block}
 .nowrap{white-space:nowrap}
 .mono{font-family:var(--font-mono)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* a piece of a command or flag that never breaks inside (codeText in parts.mjs): lines break only at a space, after a / or after a | */
+.nb{white-space:nowrap}
 .skip{position:absolute;left:16px;top:-64px;z-index:30;display:inline-flex;align-items:center;height:44px;padding:0 16px;border-radius:10px;background:var(--surface-card);color:var(--text-primary);font:600 var(--text-md)/1 var(--font-sans);box-shadow:var(--shadow-md)}
 .skip:focus{top:14px}
 
@@ -589,7 +591,7 @@ svg.art .k-shackle-in{stroke-width:2}
 .pg-home .band .t-h2{color:var(--cocoa-on);grid-column:span 6}
 .pg-home .band .rt{grid-column:8 / span 5;display:flex;flex-direction:column;gap:16px}
 .pg-home .band .code{padding:16px;display:flex;gap:12px;align-items:flex-start;font-size:13px}
-.pg-home .band .code span{flex:1;overflow-wrap:anywhere}
+.pg-home .band .code>span{flex:1;min-width:0}
 .pg-home .band .copy{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;background:var(--copper-edge);color:var(--text-code);font:500 13px/1 var(--font-sans);border:0;flex-shrink:0;cursor:pointer}
 .pg-home .band .btn-secondary{background:transparent;color:var(--cocoa-on);border-color:#6b4a35}
 @media (max-width:760px){
@@ -667,7 +669,7 @@ svg.art .k-shackle-in{stroke-width:2}
 
 /* ---------------------------------------------------------------- security */
 .pg-security .fact{grid-column:span 4;display:flex;flex-direction:column;gap:12px}
-.pg-security .fact code{font:13px/1.6 var(--font-mono);color:var(--text-primary);overflow-wrap:anywhere}
+.pg-security .fact code,.pg-security .layer code{font:13px/1.6 var(--font-mono);color:var(--text-primary);overflow-wrap:anywhere}
 .pg-security .layers{grid-column:span 6}
 .pg-security .layer{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding-block:24px;border-bottom:1px solid var(--border-default)}
 .pg-security .layer:first-child{border-top:1px solid var(--border-default)}
@@ -719,7 +721,7 @@ svg.art .k-shackle-in{stroke-width:2}
 .pg-download .dl .head{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .pg-download .dl .head div{display:flex;align-items:center;gap:12px}
 .pg-download .cmd{display:flex;gap:12px;align-items:flex-start;padding:16px;font-size:13px}
-.pg-download .cmd span{flex:1;min-width:0;overflow-wrap:anywhere}
+.pg-download .cmd>span{flex:1;min-width:0}
 .pg-download .cmd .p{color:var(--copper-fill)}
 .pg-download .copy{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;background:var(--copper-edge);color:var(--text-code);font:500 13px/1 var(--font-sans);border:0;flex-shrink:0;cursor:pointer}
 .pg-download .check{display:flex;gap:8px;align-items:center;font-size:var(--text-md);color:var(--text-secondary)}

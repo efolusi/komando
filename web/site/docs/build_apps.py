@@ -307,6 +307,32 @@ def docs_href(page, target):
     return href + (f"#{anchor}" if anchor else "")
 
 
+def code_html(s):
+    """The HTML inside a <code> element: a command, flag or address wraps only at a space, after a "/" or after a "|",
+    never inside a word or a flag such as --dry-run. Each run between those points is one unbreakable piece (class nb,
+    white-space: nowrap in assets/site.css), with a <wbr> after each "/" or "|". The same rule as codeText in
+    parts.mjs and codeHTML in scripts/docsgen."""
+    out, piece = [], []
+
+    def flush():
+        if piece:
+            out.append(f'<span class="nb">{html.escape("".join(piece))}</span>')
+            piece.clear()
+
+    for i, c in enumerate(s):
+        if c.isspace():
+            flush()
+            out.append(c)
+        elif c in "/|" and i + 1 < len(s) and s[i + 1] != c and not s[i + 1].isspace():
+            piece.append(c)
+            flush()
+            out.append("<wbr>")
+        else:
+            piece.append(c)
+    flush()
+    return "".join(out)
+
+
 def inline(text, page):
     """Escape, then **bold**, `mono`, links and {coming:ID}."""
     codes = []
@@ -349,7 +375,7 @@ def inline(text, page):
         return f'<a data-slot="badge" class="ef-badge ef-badge--warning" href="{href}" title="{title}">{lang.ui("Coming soon")}</a>'
 
     text = re.sub(r"\{coming:([a-z0-9-]+)\}", coming, text)
-    text = re.sub(r"\x00(\d+)\x00", lambda m: f"<code>{html.escape(codes[int(m.group(1))])}</code>", text)
+    text = re.sub(r"\x00(\d+)\x00", lambda m: f"<code>{code_html(codes[int(m.group(1))])}</code>", text)
     return text
 
 

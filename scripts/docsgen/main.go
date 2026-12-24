@@ -35,6 +35,7 @@ import (
 	"regexp"
 	"sort"
 	"strings"
+	"unicode"
 )
 
 // The komando repository's docs on GitHub, for links to files that are not built here.
@@ -574,6 +575,36 @@ func upper(s string) string {
 
 func esc(s string) string { return html.EscapeString(s) }
 
+// codeHTML is the HTML inside a <code> element: a command, flag or address wraps only at a space, after a "/" or after
+// a "|", never inside a word or a flag such as --dry-run. Each run between those points is one unbreakable piece
+// (class nb, white-space: nowrap in assets/site.css), with a <wbr> after each "/" or "|". The same rule as codeText in
+// web/site/parts.mjs and code_html in web/site/docs/build_apps.py.
+func codeHTML(s string) string {
+	var b, piece strings.Builder
+	flush := func() {
+		if piece.Len() > 0 {
+			b.WriteString(`<span class="nb">` + esc(piece.String()) + `</span>`)
+			piece.Reset()
+		}
+	}
+	r := []rune(s)
+	for i, c := range r {
+		switch {
+		case unicode.IsSpace(c):
+			flush()
+			b.WriteRune(c)
+		case (c == '/' || c == '|') && i+1 < len(r) && r[i+1] != c && !unicode.IsSpace(r[i+1]):
+			piece.WriteRune(c)
+			flush()
+			b.WriteString("<wbr>")
+		default:
+			piece.WriteRune(c)
+		}
+	}
+	flush()
+	return b.String()
+}
+
 var tagRe = regexp.MustCompile(`<[^>]+>`)
 
 // plain is the inline HTML of text with the links taken out (for a card, which is itself a link).
@@ -876,7 +907,7 @@ func (r *renderer) inline(text string) string {
 	return keepRe.ReplaceAllStringFunc(text, func(m string) string {
 		var n int
 		fmt.Sscanf(strings.Trim(m, "\x00"), "%d", &n)
-		return "<code>" + esc(codes[n]) + "</code>"
+		return "<code>" + codeHTML(codes[n]) + "</code>"
 	})
 }
 
