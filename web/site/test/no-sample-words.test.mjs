@@ -117,3 +117,36 @@ test('no page, the docs included, calls a part of komando planned, in testing, u
   }
   assert.deepEqual(found, []);
 });
+
+// Indonesian pages use one word per thing, the word the audience says (the Efolusi word list): file, folder, browser,
+// backup, restore, offline, notifikasi, database, plugin, invoice. The words below are the forms they replace. Code
+// (`code`, <pre>) is left out: a command keeps its own name. "pemberitahuan" stays only for a notice (a privacy notice,
+// a security advisory of a package repository, komando's update notice), never for a notification.
+const ID_FAULTS = /\b(berkas|map|peramban|cadangan|cadangkan|pulihkan|dipulihkan|memulihkan|memulihkannya|luring|basis data|pengaya|faktur)\b/gi;
+const NOTICE = /pemberitahuan(?! (privasi|keamanan|update))/gi;
+// "map" as a data type keeps its name: a Redis hash or map, ClickHouse's Map type
+const ID_KEPT = /hash atau map|Array, Map, Tuple/g;
+const prose = (html) => text(html.replace(/<pre[\s\S]*?<\/pre>/g, ' ').replace(/<code[\s\S]*?<\/code>/g, ' ')).replace(/\s+/g, ' ');
+
+test('the Indonesian pages say file, folder, backup, restore and the other words the audience says', () => {
+  const pages = walk(join(SITE, 'id'), [], new Set(['src']));
+  assert.ok(pages.filter((p) => /\/docs\//.test(p)).length >= 60, 'the walk does not reach the Indonesian docs');
+  const found = [];
+  for (const path of pages) {
+    const html = readFileSync(path, 'utf8');
+    const words = `${prose(html)} ${meta(html)}`.replace(ID_KEPT, ' ');
+    for (const re of [ID_FAULTS, NOTICE]) {
+      for (const m of words.matchAll(re)) found.push(`${relative(SITE, path)}: "${m[0]}" in "…${words.slice(Math.max(0, m.index - 60), m.index + 60)}…"`);
+    }
+  }
+  assert.deepEqual(found, []);
+});
+
+test('the Indonesian word check catches each replaced form and leaves code and a notice alone', () => {
+  for (const s of ['Satu berkas', 'buka map itu', 'di peramban', 'dari cadangan', 'pulihkan lagi', 'basis data', 'pengaya', 'faktur', 'luring', 'memulihkan folder'])
+    assert.ok(s.match(ID_FAULTS), s);
+  assert.ok('pemberitahuan push'.match(NOTICE));
+  for (const s of ['Pemberitahuan privasi', 'pemberitahuan keamanan', 'pemberitahuan update', 'frasa pemulihan', 'restore dari backup', 'mapping', 'sitemap'])
+    assert.ok(!s.match(ID_FAULTS) && !s.match(NOTICE), s);
+  assert.ok(!prose('<p>run <code>komando map</code></p>').match(ID_FAULTS));
+});

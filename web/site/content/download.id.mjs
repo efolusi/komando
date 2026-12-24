@@ -9,7 +9,7 @@ export const meta = {
 export const hero = {
   label: 'Unduh',
   title: 'Instal komando dengan satu baris',
-  lede: 'Satu berkas dengan klien SSH, database, dan VPN sendiri. Installer berhenti kalau rilisnya tidak ditandatangani dengan kunci proyek.',
+  lede: 'Satu file dengan klien SSH, database, dan VPN sendiri. Installer berhenti kalau rilisnya tidak ditandatangani dengan kunci proyek.',
 };
 
 export const unix = {
@@ -37,7 +37,7 @@ export const apps = {
   title: 'Aplikasinya',
   lede: 'Mesin yang sama dan aturan keamanan yang sama, dengan jendela, tab, dan sentuhan.',
   items: [
-    ['laptop', 'Mac', 'Tab terminal, berkas, browser melalui VPN Anda, dan seluruh inventaris Anda.'],
+    ['laptop', 'Mac', 'Tab terminal, file, browser melalui VPN Anda, dan seluruh inventaris Anda.'],
     ['smartphone', 'iPhone dan iPad', 'Jangkau server saat bepergian dan setujui permintaan agen Anda.'],
     ['monitor', 'Windows dan Linux', 'Aplikasi desktop untuk dua sistem lain tempat baris perintah berjalan.'],
   ],

@@ -72,6 +72,6 @@ Perintah ini menghubungkan agen (Claude Code, Codex, Cursor, atau Gemini CLI) ke
 ## Langkah berikutnya
 
 - [Target](targets.md): bekerja di satu server, satu grup, satu tag, atau semuanya sekaligus.
-- [File](files.md): membaca, mengedit, dan menyalin file dengan aman.
+- [File](files.md): membaca, mengubah, dan menyalin file dengan aman.
 - [Database](databases.md) dan [Cache](caches.md): query keduanya dari command line yang sama.
 - [Glosarium](glossary.md): kata-kata yang dipakai komando, dalam bahasa sehari-hari.

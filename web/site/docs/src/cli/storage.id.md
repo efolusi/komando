@@ -115,7 +115,7 @@ komando copy ./site backups:site --sync --exclude '*.tmp'
 komando copy backups:2026/ ./restore --sync
 ```
 
-## Membagikan file dengan link sementara
+## Membagikan file dengan tautan sementara
 
 ```bash
 komando storage s3 object link backups 2026/app.sql.gz --expires 24h   # default 1h, paling lama 7d
@@ -130,12 +130,12 @@ komando storage s3 object link media site/report.pdf                   # Google 
 komando storage s3 object link backups 2026/app.sql.gz --endpoint https://files.example.com
 ```
 
-- Untuk agen AI, `storage s3 object link` butuh jawaban ya dari seseorang (`--reveal`): link adalah file apa adanya, melewati penyembunyian yang diterapkan `storage s3 object read` dan `copy`. Tanpanya perintah berhenti dengan `SENSITIVE_FILE`; untuk file yang merupakan secret menurut namanya (`.env`, key) selalu begitu.
-- Link berfungsi untuk siapa pun yang memilikinya sampai kedaluwarsa. Bagikan seperti kata sandi. Link tidak ditulis ke riwayat audit.
+- Untuk agen AI, `storage s3 object link` butuh jawaban ya dari seseorang (`--reveal`): tautan adalah file apa adanya, melewati penyembunyian yang diterapkan `storage s3 object read` dan `copy`. Tanpanya perintah berhenti dengan `SENSITIVE_FILE`; untuk file yang merupakan secret menurut namanya (`.env`, key) selalu begitu.
+- Tautan berfungsi untuk siapa pun yang memilikinya sampai kedaluwarsa. Bagikan seperti kata sandi. Tautan tidak ditulis ke riwayat audit.
 - Di conn yang dilindungi, `link` bertanya dulu kepada orang di terminal; agen AI atau script menambahkan `--yes` setelah seseorang setuju.
-- Link memakai alamat di URL conn. Saat komando menjangkau storage lewat `--via`, hasilnya memperingatkan bahwa orang di luar jaringan itu tidak bisa membukanya. Pakai `--endpoint` untuk menandatanganinya bagi alamat publik.
+- Tautan memakai alamat di URL conn. Saat komando menjangkau storage lewat `--via`, hasilnya memperingatkan bahwa orang di luar jaringan itu tidak bisa membukanya. Pakai `--endpoint` untuk menandatanganinya bagi alamat publik.
 - Unduhan mempertahankan nama file, juga dengan huruf non-ASCII.
-- Conn yang login dengan profil AWS (SSO, role yang di-assume) menandatangani link dengan key sementara, jadi link berhenti berfungsi saat key itu kedaluwarsa, sering setelah satu jam, apa pun kata `--expires`. Hasilnya memperingatkannya. Untuk link yang tahan lama, beri conn access key tersendiri.
+- Conn yang login dengan profil AWS (SSO, role yang di-assume) menandatangani tautan dengan key sementara, jadi tautan berhenti berfungsi saat key itu kedaluwarsa, sering setelah satu jam, apa pun kata `--expires`. Hasilnya memperingatkannya. Untuk tautan yang tahan lama, beri conn access key tersendiri.
 
 ## Membuat folder, memindahkan dan mengganti nama file
 
@@ -206,7 +206,7 @@ komando storage azblob add files azblob://mystorageacct@uploads/2026 --credentia
 
 - Google Cloud Storage tanpa `--credential` memakai login yang disimpan gcloud (`gcloud auth application-default login`), file `GOOGLE_APPLICATION_CREDENTIALS`, atau akun milik server sendiri di Google Cloud. `STORAGE_AUTH` menyatakan bila tidak ada. Key service account adalah file JSON dari konsol.
 - Azure Blob Storage menerima key storage account (`key1` atau `key2`) atau token SAS (bagian setelah `?`, diawali `sv=`). Token SAS yang hanya bisa membaca dan mendaftar membatasi komando pada pembacaan.
-- Link (`storage s3 object link`) butuh key yang bisa menandatanganinya: key service account untuk Google Cloud, key account untuk Azure. Login gcloud sendiri dan token SAS tidak bisa.
+- Tautan (`storage s3 object link`) butuh key yang bisa menandatanganinya: key service account untuk Google Cloud, key account untuk Azure. Login gcloud sendiri dan token SAS tidak bisa.
 - Emulator atau cloud lain menerima `?endpoint=URL`, misalnya `azblob://devstoreaccount1@media?endpoint=http://127.0.0.1:10000/devstoreaccount1` untuk Azurite. Endpoint `http://` di komputer lain mengirim file (dan untuk S3 session token AWS) tanpa enkripsi, jadi ditolak (`INSECURE_PROTOCOL`) kecuali conn lewat `--via` server SSH atau URL menambahkan `&insecure=1`. Endpoint di komputer ini (localhost, 127.0.0.1) tidak masalah.
 - Login gcloud sendiri hanya menuju Google (`https://…googleapis.com`), tidak pernah ke emulator atau endpoint lain. Key service account butuh endpoint `https://`: lewat `http://` tokennya akan berjalan tanpa enkripsi, jadi komando menolaknya (`INSECURE_PROTOCOL`). Token SAS ditolak lewat `http://` karena alasan yang sama; key account Azure hanya menandatangani, jadi emulator seperti Azurite berfungsi dengannya.
 
@@ -270,8 +270,8 @@ komando storage s3 remove backups             # komando melupakannya; file-nya t
 - `storage s3 object read` hanya menampilkan teks, paling banyak `--max-bytes` (1 MiB secara default).
 - `storage s3 object delete` tanpa `--prefix` menerima key yang persis, tanpa pola; dengan `--prefix` berhenti di atas `--max-remove` objek (1000 secara default) dan di atas sejuta objek di bawah prefix.
 - **Bucket yang menyimpan versi lama** (versioning S3, versioning objek atau soft delete Google Cloud, versioning blob atau soft delete Azure): `rm` hanya menghapus objek yang sekarang. Penyedia menyimpan versi lama (S3 menambahkan delete marker), versi itu tetap memakan biaya storage, dan bisa dikembalikan di konsol atau CLI penyedia. Di S3, `--all-versions` mencantumkan dan menghapusnya (lihat [Versi lama](#old-versions-s3-versioning)); di Google Cloud dan Azure komando tidak melakukannya, dan aturan lifecycle pada bucket yang melakukannya.
-- File server (WebDAV, FTPS, SFTP, FTP, SMB) tidak punya link sementara: `storage s3 object link` untuk S3, Google Cloud, dan Azure. Login gcloud sendiri dan token SAS Azure juga tidak bisa menandatangani link.
-- Link yang ditandatangani dengan key AWS sementara berhenti berfungsi saat key itu kedaluwarsa.
+- File server (WebDAV, FTPS, SFTP, FTP, SMB) tidak punya tautan sementara: `storage s3 object link` untuk S3, Google Cloud, dan Azure. Login gcloud sendiri dan token SAS Azure juga tidak bisa menandatangani tautan.
+- Tautan yang ditandatangani dengan key AWS sementara berhenti berfungsi saat key itu kedaluwarsa.
 - SMB: tiket Kerberos tidak dipakai, dan login guest tidak bisa menandatangani, jadi nama user wajib ada.
 - FTP dan FTPS: daftar bisa berakhir lebih awal dan tetap tampak lengkap. Di FTP polos, dan di FTPS saat koneksi menutup setelah enkripsi disiapkan, satu-satunya tanda adalah jawaban server di akhir, dan server yang tetap menyatakan "226 Transfer complete" dipercaya. komando berhenti saat koneksi menutup sebelum enkripsi disiapkan, dan `copy --sync --delete` berhenti sebelum mengosongkan folder yang dicantumkan sumber sebagai kosong (`EMPTY_FOLDER_CONFIRM_REQUIRED`, lihat [files.md](files.md)). Folder yang hanya mencantumkan sebagian file-nya tidak tertangkap: jalankan `copy --sync --delete` dari sumber FTP atau FTPS dengan `--dry-run` dulu dan baca apa yang akan dihapusnya.
 

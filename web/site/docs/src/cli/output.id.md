@@ -132,7 +132,7 @@ Untuk penghentian demi keamanan (exit 6): di terminal, komando bertanya dulu; ag
 | `HOSTKEY_UNKNOWN` | host key diberlakukan ketat dan key server ini belum di-pin; pesan menampilkan fingerprint-nya | bandingkan dengan yang dilihat pemilik server, lalu `komando host ssh trust NAME` |
 | `HOSTKEY_REVOKED` | server menunjukkan host key yang ada di daftar key yang dicabut milik komando | anggap server itu sudah disusupi dan beri tahu pemiliknya; tidak ada yang dikirim |
 | `SECRET_UNRESOLVED` | kata sandi tersimpan atau variabel lingkungan tidak ada | `komando credential list` |
-| `SECRET_IN_USE` | `credential password remove` pada secret yang masih dipakai sesuatu | arahkan pemakainya ke tempat lain, atau ganti namanya dengan `komando credential password rename OLD NEW` |
+| `SECRET_IN_USE` | `credential password remove` pada secret yang masih dipakai sesuatu | arahkan yang memakainya ke tempat lain, atau ganti namanya dengan `komando credential password rename OLD NEW` |
 | `SECRET_EXISTS` | `credential password rename` ke nama yang sudah dipakai; `vpn KIND add` yang key-nya akan masuk ke secret yang sudah ada (`NAME-key`, `NAME-psk`, `NAME-config`) dan bukan milik VPN itu sendiri | pilih nama lain, atau tambahkan `--overwrite` (`credential password rename`); untuk `vpn add`, pilih nama VPN lain atau pindahkan secret-nya dengan `komando credential password rename` |
 | `NAME_TAKEN` | nama baru (dari `host ssh rename`, `database postgres rename`, ...) sudah dipakai, dan tidak ada yang diganti namanya | pilih nama lain, atau ganti nama atau hapus yang menghalangi |
 | `GROUP_EXISTS` | `group rename` ke nama grup lain | pilih nama lain, atau gabungkan: `komando group create NEW @OLD`, lalu `komando group remove OLD` |

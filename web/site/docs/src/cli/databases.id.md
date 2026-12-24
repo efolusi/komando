@@ -1,6 +1,6 @@
 # Database
 
-Query, periksa, backup, dan pulihkan database PostgreSQL, MySQL/MariaDB, SQL Server, Oracle, ClickHouse, Snowflake, BigQuery, SQLite, dan MongoDB dengan aman.
+Query, periksa, backup, dan restore database PostgreSQL, MySQL/MariaDB, SQL Server, Oracle, ClickHouse, Snowflake, BigQuery, SQLite, dan MongoDB dengan aman.
 
 ## Menambah database
 
@@ -531,7 +531,7 @@ komando database snowflake query analytics "select query_id, user_name, executio
 komando database snowflake query analytics --write --allow-dangerous "select system\$cancel_query('QUERY_ID')"   # hentikan satu
 ```
 
-- **URL-nya.** Account ditaruh di tempat jenis lain punya host: account identifier yang ditampilkan Snowflake (`myorg-myaccount`, atau locator dengan region seperti `xy12345.eu-central-1`; `...snowflakecomputing.com` juga berfungsi). Path adalah `/DATABASE/SCHEMA`, keduanya opsional; opsinya adalah `warehouse=`, `role=`, dan `ca=credential:NAME` (proxy yang memeriksa TLS). Selalu HTTPS di port 443 dengan sertifikat diperiksa.
+- **URL-nya.** Akun ditaruh di tempat jenis lain punya host: identifier akun yang ditampilkan Snowflake (`myorg-myaccount`, atau locator dengan region seperti `xy12345.eu-central-1`; `...snowflakecomputing.com` juga berfungsi). Path adalah `/DATABASE/SCHEMA`, keduanya opsional; opsinya adalah `warehouse=`, `role=`, dan `ca=credential:NAME` (proxy yang memeriksa TLS). Selalu HTTPS di port 443 dengan sertifikat diperiksa.
 - **Login.** SQL API Snowflake tidak menerima kata sandi, jadi `--credential` berisi satu dari dua hal:
   - **Private key** (PEM, `-----BEGIN PRIVATE KEY-----`) untuk login key-pair. komando menandatangani token berumur pendek dengannya untuk setiap jam pemakaian. Snowflake perlu mengenal setengah publiknya: `ALTER USER APP_RO SET RSA_PUBLIC_KEY = '...'`. Simpan key tanpa passphrase (vault mengenkripsinya): `openssl pkcs8 -topk8 -nocrypt -in rsa_key.p8 | komando credential password add analytics-key`. Key adalah key RSA, PKCS#8 (`BEGIN PRIVATE KEY`) atau PKCS#1 (`BEGIN RSA PRIVATE KEY`). Key dengan passphrase ditolak; kesalahan menampilkan baris `openssl` yang menghilangkannya. Saat Snowflake menolak key (`DB_AUTH`), hint menampilkan fingerprint key: bandingkan dengan `RSA_PUBLIC_KEY_FP` di `DESC USER APP_RO`.
   - **Programmatic access token** (`ALTER USER APP_RO ADD PROGRAMMATIC ACCESS TOKEN ...`), yang dibiarkan Snowflake menggantikan tempat kata sandi.
@@ -615,7 +615,7 @@ komando database bigquery query warehouse --write --allow-dangerous "call bq.job
 
 **Snowflake**
 
-- Klien Snowflake milik komando dibangun dari dokumentasi Snowflake dan diuji terhadap server pengganti, bukan terhadap account Snowflake sungguhan. Laporkan apa pun yang tidak berfungsi.
+- Klien Snowflake milik komando dibangun dari dokumentasi Snowflake dan diuji terhadap server pengganti, bukan terhadap akun Snowflake sungguhan. Laporkan apa pun yang tidak berfungsi.
 - `PUT` dan `GET` (file stage dari dan ke komputer ini) tidak berjalan: SQL API Snowflake tidak menerimanya. Pakai `COPY INTO` dengan stage, atau tool milik Snowflake sendiri.
 - `SET` dan `USE` dihitung sebagai pembacaan: keduanya hanya mengubah sesi permintaan itu, yang berakhir bersamanya.
 - komando tidak memakai proxy dari `HTTPS_PROXY` dan tidak mengikuti redirect. Untuk proxy perusahaan yang memeriksa TLS, pakai `ca=credential:NAME` dan jangkau lewat `--via` atau VPN `proxy`.

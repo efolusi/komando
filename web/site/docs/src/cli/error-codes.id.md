@@ -14,7 +14,7 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, pesan yang d
 | `AZURE_FAILED` | 4 | …: … | periksa bahwa komputer ini menjangkau login.microsoftonline.com |
 | `AZURE_LOGIN_REQUIRED` | 4 | …: … | atur AZURE_TENANT_ID, AZURE_CLIENT_ID, dan AZURE_CLIENT_SECRET untuk service principal, jalankan komando di Azure dengan managed identity, atau seseorang menjalankan `az login` |
 | `BAD_CA` | 2 | registry CA …: … | simpan sertifikat CA registry (PEM) dengan `komando credential token add NAME < ca.crt` |
-| `BAD_FILE` | 2 | not a backup komando can read: … | beri cadangan yang bisa dibaca komando: teks SQL biasa atau arsip custom pg_dump (-Fc) |
+| `BAD_FILE` | 2 | not a backup komando can read: … | beri backup yang bisa dibaca komando: teks SQL biasa atau arsip custom pg_dump (-Fc) |
 | `BAD_RELEASE` | 1 | … is … bytes, more than komando accepts; nothing was changed | laporkan di …/issues |
 | `BAD_SECRET` | 2 | the password for … contains a line break | simpan kata sandi lagi tanpa jeda baris (`komando credential password add NAME`) |
 | `BUCKET_NOT_FOUND` | 3 | container does not exist | periksa nama container di URL conn (`komando storage azblob show NAME`) |
@@ -152,7 +152,7 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, pesan yang d
 | `PHONE_KEY_INVALID` | 2 | the key does not match the key check the phone shows; nothing was written | periksa bahwa file key berasal dari ponsel, lalu jalankan `komando export --for-phone --to FILE` lagi dan ketik key check yang ditampilkannya |
 | `PKG_FAILED` | 5 | … failed (exit …) | baca output kesalahan (stderr) untuk pesan dari package manager |
 | `POLICY_BLOCKED` | 6 | the command matches destructive rules [rm-rf]: deletes files recursively | periksa dengan --dry-run, tanyakan kepada pengguna; setelah mereka setuju, jalankan lagi dengan --allow-dangerous (komando lalu bertanya kepada mereka di jendela di layar mereka) |
-| `POLICY_MAC_FAILED` | 1 | …: …, so komando does not run (the safety rows no longer match their policy MAC) | sesuatu selain komando mengubah perlindungan, aturan, pengaturan, atau host key yang dipin; seseorang mencari tahu apa, lalu memulihkan folder komando dari cadangan yang dibuat sebelumnya (`komando doctor` lalu menyebut apakah salinan itu lebih lama daripada yang diingat keychain) |
+| `POLICY_MAC_FAILED` | 1 | …: …, so komando does not run (the safety rows no longer match their policy MAC) | sesuatu selain komando mengubah perlindungan, aturan, pengaturan, atau host key yang dipin; seseorang mencari tahu apa, lalu me-restore folder komando dari backup yang dibuat sebelumnya (`komando doctor` lalu menyebut apakah salinan itu lebih lama daripada yang diingat keychain) |
 | `PORT_IN_USE` | 8 | cannot listen on 127.0.0.1:…: … | pilih port LOCAL lain (`komando host ssh tunnel list` menampilkan port yang dipegang komando) |
 | `POWERSHELL_FAILED` | 5 | the login check in PowerShell failed on … (exit …): … | komando menjalankan setiap perintah di Windows dalam Windows PowerShell (powershell.exe): periksa bahwa ada di PATH user yang dipakai login, dan baca pesannya |
 | `PREPARE_FAILED` | 1 | komando did not prepare … for this line, so it runs nothing | jalankan `komando doctor` untuk memeriksa pengaturan komputer ini, lalu laporkan bug komando ini di https://github.com/sgnd/komando/issues |
@@ -181,8 +181,8 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, pesan yang d
 | `RENAME_FAILED` | 1 | the vault cannot rename the VPN's secrets: …; nothing was renamed | periksa bahwa vault terbuka (`komando credential list`, KOMANDO_VAULT_PASS) |
 | `REPOSITORY_NOT_FOUND` | 3 | no repository named … | daftar repositori dengan `komando registry oci image list NAME` |
 | `RESERVED_SECRET` | 2 | secret … belongs to komando's approval code | seseorang mengelolanya dengan `komando config approval-code` |
-| `RESTORE_FAILED` | 5 | the restore stopped at a line: PostgreSQL changed nothing (one transaction), MySQL kept the statements before it | perbaiki filenya, lalu pulihkan lagi: `komando database … restore … --from …` |
-| `RESTORE_SPACE_MISSING` | 3 | not enough free space for the restore's copy; nothing was sent to the database | kosongkan … byte di … (komando memeriksa salinan privat cadangan di sana sebelum database disentuh), lalu pulihkan lagi: `komando database KIND restore NAME --from …` |
+| `RESTORE_FAILED` | 5 | the restore stopped at a line: PostgreSQL changed nothing (one transaction), MySQL kept the statements before it | perbaiki filenya, lalu restore lagi: `komando database … restore … --from …` |
+| `RESTORE_SPACE_MISSING` | 3 | not enough free space for the restore's copy; nothing was sent to the database | kosongkan … byte di … (komando memeriksa salinan privat backup di sana sebelum database disentuh), lalu restore lagi: `komando database KIND restore NAME --from …` |
 | `RESTORE_UNSUPPORTED` | 2 | line … switches to another database: … | file berpindah database (pg_dump --create atau pg_dumpall); dump satu database tanpa --create dan restore ke conn ini |
 | `RESUME_CONFLICT` | 8 | … does not match the source after the copy (sha256 …, the source …); it was left as it is | salin seluruh file lagi tanpa --continue (unduhan menimpa file di sini hanya dengan --overwrite): `komando copy SOURCE DESTINATION` |
 | `RESUME_UNSUPPORTED` | 2 | … cannot be continued: this kind of storage (S3, Google Cloud Storage, Azure Blob, WebDAV) stores a file whole and cannot add to one; nothing was changed | jalankan lagi tanpa --continue untuk menyalin seluruh file: `komando copy SOURCE DESTINATION` |
@@ -244,7 +244,7 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, pesan yang d
 | `SSH_GATE_SYNTAX` | 2 | an ssh-gate key sent more than one komando command, or a character a shell would expand (the message names it) | send one komando command; put an argument with ; \ | & $ atau backquote di dalam tanda kutip tunggal ($ dan backquote ditolak bahkan di dalam tanda kutip ganda) |
 | `SSH_KEY_NOT_FOUND` | 3 | no SSH key named … | lihat dengan `komando credential key list` |
 | `SSM_FAILED` | 4 | AWS Session Manager could not open a session to the instance | periksa ID instance, agen SSM-nya, dan login AWS (`komando login aws`) |
-| `STATE_CORRUPT` | 1 | nothing was changed: … | key tidak membuka setiap record: pulihkan folder komando dari cadangan; bila komando lalu menyebutnya salinan yang lebih lama, jalankan `komando doctor --accept-old-copy` |
+| `STATE_CORRUPT` | 1 | nothing was changed: … | key tidak membuka setiap record: restore folder komando dari backup; bila komando lalu menyebutnya salinan yang lebih lama, jalankan `komando doctor --accept-old-copy` |
 | `STORAGE_AUTH` | 4 | an azblob conn needs the storage account's key or a SAS token | simpan key akun atau token SAS dengan `komando credential token add NAME` dan beri --credential NAME |
 | `STORAGE_CONNECT` | 4 | komando could not reach the bucket or file server | jalankan `komando test TARGET` untuk memeriksa keterjangkauan |
 | `STORAGE_ERROR` | 5 | the file is in use | program lain membuka file itu; tutup di sana dan jalankan lagi |
@@ -253,17 +253,17 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, pesan yang d
 | `STORE_BUSY` | 8 | komando's store stayed busy for …, so the server's host key could not be checked: … | proses komando lain sedang menulis store komando, atau ada yang macet (`komando status` mencantumkan apa yang berjalan): tunggu sampai selesai, lalu jalankan lagi |
 | `STORE_CONFLICT` | 8 | nothing was done: … was replaced, given a new key or checked again while this command ran, and this command still held it as it was | jalankan perintah lagi: komando membuka store lagi dari awal; bila terus terjadi, jalankan `komando doctor` |
 | `STORE_IN_USE` | 8 | … changed after the plan was shown; nothing was changed | jalankan `komando doctor` lagi |
-| `STORE_KEY_CHANGED` | 1 | …: … | jalankan lagi: komando lain mengubah key store saat yang ini berjalan |
+| `STORE_KEY_CHANGED` | 1 | …: … | jalankan lagi: komando lain mengubah kunci store saat yang ini berjalan |
 | `STORE_MIGRATION_FAILED` | 1 | …; nothing was changed | perbaiki dengan komando …, lalu jalankan `komando doctor` lagi |
 | `STORE_NEWER` | 1 | … was made by a newer komando | komando yang lebih baru membuat atau mengubah store ini; perbarui yang ini: `komando update` |
-| `STORE_OLD_COPY` | 6 | … …: servers, rules, secrets or pinned host keys may be old | bila folder komando sengaja dipulihkan dari backup, seseorang menjalankan `komando doctor --accept-old-copy` di terminalnya sendiri; kalau tidak, cari tahu siapa yang mengembalikan salinan lama atau mengubah keychain |
+| `STORE_OLD_COPY` | 6 | … …: servers, rules, secrets or pinned host keys may be old | bila folder komando sengaja di-restore dari backup, seseorang menjalankan `komando doctor --accept-old-copy` di terminalnya sendiri; kalau tidak, cari tahu siapa yang mengembalikan salinan lama atau mengubah keychain |
 | `STORE_REFERENCE_UNSUPPORTED` | 2 | … …: field … still names a secret the old way | arahkan kolom itu ke credential tersimpan lagi dengan komando …, lalu jalankan `komando doctor` |
 | `STORE_REPAIR_REQUIRED` | 6 | …, so no old copy was removed: one may be the only way back to your secrets | jalankan `komando doctor` dulu dan perbaiki store; hapus salinan lama setelah store terbuka |
 | `STREAM_EXISTS` | 8 | stream … already exists | pilih nama lain, atau lihat dengan `komando queue nats topic show NAME …` |
 | `STREAM_NOT_FOUND` | 3 | no stream named … | daftar stream dengan `komando queue nats topic list NAME` |
 | `SUBSCRIPTION_EXISTS` | 8 | subscription … already exists | pilih nama lain, atau lihat dengan `komando queue pubsub topic show NAME subscriptions/…` |
 | `SUBSCRIPTION_NOT_FOUND` | 3 | no subscription named … | daftar subscription dengan `komando queue pubsub consumer list NAME`; `komando queue pubsub topic show NAME TOPIC` menampilkan milik sebuah topic |
-| `SWARM_MANAGER_NOT_FOUND` | 3 | swarm service …: its manager server … is not in your list | tambahkan server manager lagi (`komando host ssh add NAME ADDRESS`), atau hapus servis swarm |
+| `SWARM_MANAGER_NOT_FOUND` | 3 | swarm service …: its manager server … is not in your list | tambahkan server manager lagi (`komando host ssh add NAME ADDRESS`), atau hapus service swarm |
 | `SYMLINK_LOOP` | 8 | …: too many levels of symbolic links | sebuah link menunjuk kembali ke dirinya sendiri; lihat dengan `komando host ssh exec TARGET --read-only -- stat PATH` |
 | `TABLE_NOT_FOUND` | 3 | no table named … | daftar tabel dengan `komando database KIND query NAME` pada katalog |
 | `TARGET_EMPTY` | 3 | target … matched nothing | jalankan `komando list` untuk melihat server, conn, grup, dan tag |
@@ -290,7 +290,7 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, pesan yang d
 | `USAGE` | 2 | --… and --unset … contradict each other | berikan salah satunya |
 | `VAULT_CHANGED` | 8 | …; nothing was changed | jalankan lagi |
 | `VAULT_DECRYPT` | 1 | …; nothing was lost | KOMANDO_VAULT_PASS bukan passphrase yang dipakai saat vault ini disimpan: atur yang benar (`komando doctor` menyebut mode vault mana yang dipakai) |
-| `VAULT_KEY` | 1 | password for … (…): … | pulihkan ~/.komando/store.key dari cadangan, atau pindahkan kembali key dengan `komando config vault keychain` di komputer yang keychain-nya menyimpannya; `komando doctor` memeriksa vault |
+| `VAULT_KEY` | 1 | password for … (…): … | restore ~/.komando/store.key dari backup, atau pindahkan kembali key dengan `komando config vault keychain` di komputer yang keychain-nya menyimpannya; `komando doctor` memeriksa vault |
 | `VAULT_LOCKED` | 1 | password for … (…): … | seseorang menjalankannya di terminal yang tidak dipakai agen AI, dengan KOMANDO_VAULT_PASS diatur hanya di sana (tidak di profil shell, yang dibaca setiap shell, termasuk shell agen); agen AI meminta pengguna menjalankannya dan tidak pernah meminta passphrase |
 | `VERSION_NOT_FOUND` | 3 | komando … has no download for … | pilih versi lain dari …/releases |
 | `VIA_CYCLE` | 2 | server … is in its own --via path | --via menyebut server (atau VPN) di depan server ini, bukan server itu sendiri |

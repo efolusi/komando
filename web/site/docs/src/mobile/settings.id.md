@@ -6,7 +6,7 @@ Settings berisi alamat dan versi mesin komando, **Forget This Computer** (**Forg
 
 ### Notifikasi
 
-Nyalakan **Notify Me** di Settings untuk diberi tahu saat forward berhenti, selama aplikasi terbuka. Notifikasi menyebut di mana kejadiannya dan apa yang terjadi. Notifikasi tidak pernah menampilkan perintah. Pemberitahuan background job yang selesai segera hadir, bersama layar Jobs. {coming:held-screens} Saat lock screen menyembunyikan pratinjau (**Show Previews** di Settings › Notifications pada iPhone), notifikasi hanya menulis "Open Komando to see what changed."
+Nyalakan **Notify Me** di Settings untuk diberi tahu saat forward berhenti, selama aplikasi terbuka. Notifikasi menyebut di mana kejadiannya dan apa yang terjadi. Notifikasi tidak pernah menampilkan perintah. Notifikasi background job yang selesai segera hadir, bersama layar Jobs. {coming:held-screens} Saat lock screen menyembunyikan pratinjau (**Show Previews** di Settings › Notifications pada iPhone), notifikasi hanya menulis "Open Komando to see what changed."
 
 ### Bawa inventaris Anda
 
@@ -16,4 +16,4 @@ Nyalakan **Notify Me** di Settings untuk diberi tahu saat forward berhenti, sela
 2. Di komputer, jalankan `komando export --for-phone --to phone.kmdseal`. Perintah ini meminta key dan mencetak enam kata.
 3. Di ponsel, ketuk **Choose File…** dan pilih filenya. Bandingkan enam kata itu dengan yang dicetak komputer. Bila cocok, ketuk **Words Match, Import**. Bila berbeda, itu bukan file yang Anda buat: jangan diimpor.
 
-Untuk menghapusnya lagi dari ponsel, ketuk **Remove Imported Inventory** di Settings. Aplikasi bertanya dulu "Remove the imported inventory?". Server, koneksi, kata sandi, dan key yang Anda impor keluar dari ponsel, bersama key yang menyegelnya. komando di komputer tetap menyimpan salinannya sendiri, dan Anda bisa mengimpor lagi kapan saja.
+Untuk menghapusnya lagi dari ponsel, ketuk **Remove Imported Inventory** di Settings. Aplikasi bertanya dulu "Remove the imported inventory?". Server, koneksi, kata sandi, dan key yang Anda impor keluar dari ponsel, bersama kunci yang menyegelnya. komando di komputer tetap menyimpan salinannya sendiri, dan Anda bisa mengimpor lagi kapan saja.

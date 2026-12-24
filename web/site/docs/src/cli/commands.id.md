@@ -304,7 +304,7 @@ komando status --changed -o json
 }
 ```
 
-Dalam teks, perintah ini hanya mencetak stamp-nya. Stamp dihitung dari file saja (file store, file apa yang berjalan, dan versi komando): perintah ini tidak pernah membuka store, jadi tidak meminta key atau passphrase dan biayanya kira-kira satu kali komando dijalankan. Penulisan, perubahan apa yang berjalan, pemulihan, pemindahan store, dan update komando masing-masing mengubahnya.
+Dalam teks, perintah ini hanya mencetak stamp-nya. Stamp dihitung dari file saja (file store, file apa yang berjalan, dan versi komando): perintah ini tidak pernah membuka store, jadi tidak meminta key atau passphrase dan biayanya kira-kira satu kali komando dijalankan. Penulisan, perubahan apa yang berjalan, restore, pemindahan store, dan update komando masing-masing mengubahnya.
 
 Stamp adalah petunjuk untuk menggambar ulang layar, bukan pemeriksaan:
 
