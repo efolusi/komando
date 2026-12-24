@@ -15,7 +15,7 @@ export const hero = {
 
 export const facts = [
   ['key', 'Brankas tersegel', 'Kata sandi, kunci, dan token disegel dengan AES-256-GCM. Kuncinya ada di keychain sistem operasi Anda. Yang ditampilkan hanya namanya.'],
-  ['shield-check', 'SSH pascakuantum', 'SSH lebih memilih pertukaran kunci hibrida <code>mlkem768x25519-sha256</code>. Kalau kunci host server berubah, komando tidak mau tersambung.'],
+  ['shield-check', 'SSH pascakuantum', 'SSH lebih memilih pertukaran kunci hibrida <code>mlkem768x25519-sha256</code>. Kalau host key server berubah, komando tidak mau tersambung.'],
   ['badge-check', 'Pembaruan bertanda tangan', 'Setiap rilis menandatangani <code>checksums.txt</code>-nya dengan Ed25519, dan installer memeriksa tanda tangannya.'],
   ['eye-off', 'Tidak ada data tentang Anda yang dikirim', 'Tanpa statistik pemakaian, tanpa laporan crash. Paling sering sekali sehari komando menanyakan tag rilis terbaru ke GitHub, dan Anda bisa mematikannya.'],
   ['file-text', 'Log audit berantai', 'Setiap catatan membawa hash catatan sebelumnya. <code>komando audit check</code> menemukan catatan yang diubah, ditambahkan, atau dihapus.'],

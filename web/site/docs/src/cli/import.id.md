@@ -194,21 +194,21 @@ Passphrase yang salah, atau file yang diubah setelah disegel, berhenti dengan `W
 
 ### Mengirim semuanya ke aplikasi iPhone
 
-Dari Linux atau Windows, dengan hanya sebuah iPhone, `--for-phone` menyegel file ke key yang dibuat aplikasi iPhone untuk ekspor ini. Hanya ponsel itu yang membukanya; terminal tidak bisa:
+Dari Linux atau Windows, dengan hanya sebuah iPhone, `--for-phone` menyegel file ke kunci yang dibuat aplikasi iPhone untuk ekspor ini. Hanya ponsel itu yang membukanya; terminal tidak bisa:
 
 ```bash
 komando export --for-phone --to phone.kmdseal
 ```
 
-komando meminta file key yang dibagikan ponsel (atau key itu sendiri, seperti yang ditampilkan ponsel) dan key check yang ditampilkan ponsel (64 huruf dan angka, spasi dan tanda hubung tidak berpengaruh). Key yang tidak cocok dengan key check ditolak (`PHONE_KEY_INVALID`), sehingga file key yang ditukar di jalan ketahuan. Lalu komando mencetak check phrase berisi enam kata: pindahkan file ke ponsel dengan cara apa pun, dan periksa bahwa ponsel menampilkan enam kata yang sama. Bila berbeda, jangan pakai file itu. Ponsel membaca server, conn, VPN, kata sandinya dan, dengan `--with-keys`, key-nya.
+komando meminta file kunci yang dibagikan ponsel (atau kunci itu sendiri, seperti yang ditampilkan ponsel) dan key check yang ditampilkan ponsel (64 huruf dan angka, spasi dan tanda hubung tidak berpengaruh). Kunci yang tidak cocok dengan key check ditolak (`PHONE_KEY_INVALID`), sehingga file kunci yang ditukar di jalan ketahuan. Lalu komando mencetak check phrase berisi enam kata: pindahkan file ke ponsel dengan cara apa pun, dan periksa bahwa ponsel menampilkan enam kata yang sama. Bila berbeda, jangan pakai file itu. Ponsel membaca server, conn, VPN, kata sandinya dan, dengan `--with-keys`, key-nya.
 
-File disegel dengan enkripsi pasca-kuantum (X-Wing: ML-KEM-768 dengan X25519), sehingga salinan yang tertinggal di email atau backup cloud tetap tertutup bahkan bagi komputer kuantum di masa depan. Butuh aplikasi iPhone untuk iOS 26 atau yang lebih baru. File buatan komando 0.14.0 (hanya X25519) tidak lagi terbuka di ponsel, dan key dari aplikasi yang lebih lama ditolak: perbarui aplikasinya dan buat file lagi.
+File disegel dengan enkripsi pascakuantum (X-Wing: ML-KEM-768 dengan X25519), sehingga salinan yang tertinggal di email atau backup cloud tetap tertutup bahkan bagi komputer kuantum di masa depan. Butuh aplikasi iPhone untuk iOS 26 atau yang lebih baru. File buatan komando 0.14.0 (hanya X25519) tidak lagi terbuka di ponsel, dan kunci dari aplikasi yang lebih lama ditolak: perbarui aplikasinya dan buat file lagi.
 
 Formatnya ada di [desain sealed file](../design/sealed-file.md).
 
 ### Menyalin folder (semuanya, dengan kata sandi)
 
-Key vault wajib ikut berpindah, jadi beri vault passphrase dulu. Key di `store.key` atau di keychain sistem tidak ikut berpindah: folder yang disalin yang key-nya tertinggal di keychain komputer lama tidak bisa membuka secret-nya.
+Kunci vault wajib ikut berpindah, jadi beri vault passphrase dulu. Kunci di `store.key` atau di keychain sistem tidak ikut berpindah: folder yang disalin yang kuncinya tertinggal di keychain komputer lama tidak bisa membuka secret-nya.
 
 ```bash
 komando config vault passphrase                     # di komputer lama: ketik passphrase (15+ karakter)
@@ -217,17 +217,17 @@ read -rs KOMANDO_VAULT_PASS && export KOMANDO_VAULT_PASS   # di terminal yang ti
 komando doctor                                # vault terbuka, server ada di sana
 ```
 
-Di komputer baru, bisa kembali ke file key dan memindahkannya ke keychain: `komando config vault passphrase --off --yes`, lalu `komando config vault keychain`. Salin juga file SSH key yang disimpan di luar `~/.komando` (di `~/.ssh`).
+Di komputer baru, bisa kembali ke file kunci dan memindahkannya ke keychain: `komando config vault passphrase --off --yes`, lalu `komando config vault keychain`. Salin juga file SSH key yang disimpan di luar `~/.komando` (di `~/.ssh`).
 
-### Memulihkan dari backup (Time Machine, komputer baru)
+### Restore dari backup (Time Machine, komputer baru)
 
-Backup `~/.komando` (Time Machine, disk image, salinan) berisi store, tetapi tidak selalu key-nya. `komando doctor` menyatakan di mana key berada; periksa sebelum backup itu dibutuhkan:
+Backup `~/.komando` (Time Machine, disk image, salinan) berisi store, tetapi tidak selalu kuncinya. `komando doctor` menyatakan di mana kunci berada; periksa sebelum backup itu dibutuhkan:
 
 | Key berada di | Backup di komputer ini | Backup di komputer baru |
 |---|---|---|
 | passphrase | terbuka dengan passphrase | terbuka dengan passphrase |
 | `store.key` (di dalam folder) | terbuka | terbuka, jadi perlakukan backup seperti kata sandi itu sendiri |
-| keychain OS (default) | terbuka: keychain masih punya key-nya | secret-nya tidak terbuka: key tertinggal di keychain komputer lama |
+| keychain OS (default) | terbuka: keychain masih punya kuncinya | secret-nya tidak terbuka: kunci tertinggal di keychain komputer lama |
 
 Jadi untuk backup yang bisa dibawa ke komputer baru, beri vault passphrase dulu (`komando config vault passphrase`), atau simpan [ekspor](#export-and-import-no-passwords) di sampingnya dan atur lagi kata sandinya dari password manager.
 
@@ -237,7 +237,7 @@ Kembalikan folder saat komando tidak menjalankan apa pun (tanpa VPN, tunnel, ata
 komando doctor                                # vault terbuka, server ada di sana
 ```
 
-Bila key ada di keychain, keychain juga mengingat berapa banyak perubahan yang dialami store. Salinan yang dipulihkan lebih lama, jadi setiap perintah lalu berhenti dengan `STORE_OLD_COPY` (exit 6): server, aturan, secret, atau host key yang di-pin mungkin sudah usang, dan salinan lama yang dikembalikan orang lain tampak sama. `komando doctor` dan dry run tetap berfungsi. Bila Anda sendiri yang mengembalikannya, terima di terminal Anda sendiri (agen AI tidak bisa):
+Bila kunci ada di keychain, keychain juga mengingat berapa banyak perubahan yang dialami store. Salinan yang di-restore lebih lama, jadi setiap perintah lalu berhenti dengan `STORE_OLD_COPY` (exit 6): server, aturan, secret, atau host key yang di-pin mungkin sudah usang, dan salinan lama yang dikembalikan orang lain tampak sama. `komando doctor` dan dry run tetap berfungsi. Bila Anda sendiri yang mengembalikannya, terima di terminal Anda sendiri (agen AI tidak bisa):
 
 ```bash
 komando doctor --accept-old-copy
@@ -245,21 +245,21 @@ komando doctor --accept-old-copy
 
 Lalu periksa apa yang berubah sejak backup: server atau aturan yang ditambahkan kemudian, dan host key yang di-pin sejak itu (`komando host ssh trust` bertanya lagi untuk server yang tidak lagi dikenalnya).
 
-Baris pengaturan store (mode key, salt, dan biaya scrypt-nya) harus tetap terbaca tanpa key, jadi komando juga menyimpan salinan tersegelnya. Perubahan pada baris itu yang dibuat di luar komando menghentikan setiap perintah dengan `STATE_CORRUPT`; `komando doctor` melaporkan mode key dan biaya scrypt hanya setelah key membuka store. Untuk memulihkannya, di terminal Anda sendiri (agen AI tidak bisa):
+Baris pengaturan store (mode kunci, salt, dan biaya scrypt-nya) harus tetap terbaca tanpa kunci, jadi komando juga menyimpan salinan tersegelnya. Perubahan pada baris itu yang dibuat di luar komando menghentikan setiap perintah dengan `STATE_CORRUPT`; `komando doctor` melaporkan mode kunci dan biaya scrypt hanya setelah kunci membuka store. Untuk memperbaikinya, di terminal Anda sendiri (agen AI tidak bisa):
 
 ```bash
 komando doctor --reseal-meta
 ```
 
-Perintah itu membuka store dengan key Anda, memeriksa bahwa key membuka setiap record, menampilkan mode key dan biaya scrypt yang disimpannya, lalu menyegel baris itu lagi. Bila key Anda tidak membuka store, perintah itu tidak mengubah apa pun: pulihkan folder dari backup. Salinan yang lebih lama dari yang diingat keychain tidak disegel lagi (`STORE_OLD_COPY`): terima dulu, bila Anda memulihkannya dengan sengaja. Store buatan komando yang lebih lama mendapat salinan tersegel itu saat Anda pertama kali menjalankan perintah komando apa pun di terminal Anda sendiri (sebuah catatan di stderr menyebutnya); perintah agen AI atau script tidak pernah menulisnya, dan sampai saat itu `komando doctor` memberi peringatan.
+Perintah itu membuka store dengan kunci Anda, memeriksa bahwa kunci membuka setiap record, menampilkan mode kunci dan biaya scrypt yang disimpannya, lalu menyegel baris itu lagi. Bila kunci Anda tidak membuka store, perintah itu tidak mengubah apa pun: restore folder dari backup. Salinan yang lebih lama dari yang diingat keychain tidak disegel lagi (`STORE_OLD_COPY`): terima dulu, bila Anda me-restore-nya dengan sengaja. Store buatan komando yang lebih lama mendapat salinan tersegel itu saat Anda pertama kali menjalankan perintah komando apa pun di terminal Anda sendiri (sebuah catatan di stderr menyebutnya); perintah agen AI atau script tidak pernah menulisnya, dan sampai saat itu `komando doctor` memberi peringatan.
 
 ## Batasan
 
 - Kata sandi, file private key, dan key yang dibuat komando tidak pernah ikut dalam file ekspor biasa; atur atau salin di komputer lain, atau pakai [ekspor tersegel](#a-sealed-export-everything-with-passwords).
 - Hanya orang di terminal yang membuat atau membuka sealed file. File untuk ponsel hanya terbuka di ponsel itu.
 - Impor tidak mengubah pengaturan apa pun: impor mencantumkan yang berbeda.
-- Folder yang disalin membuka secret-nya di komputer lain hanya bila vault punya passphrase (atau key-nya ada di `store.key`, di dalam folder).
-- Backup yang dikembalikan di komputer yang sama berhenti dengan `STORE_OLD_COPY` sampai seseorang menjalankan `komando doctor --accept-old-copy`, bila key ada di keychain.
+- Folder yang disalin membuka secret-nya di komputer lain hanya bila vault punya passphrase (atau kuncinya ada di `store.key`, di dalam folder).
+- Backup yang dikembalikan di komputer yang sama berhenti dengan `STORE_OLD_COPY` sampai seseorang menjalankan `komando doctor --accept-old-copy`, bila kunci ada di keychain.
 - Termius dan TablePlus tidak punya format ekspor terbuka (lihat [di atas](#coming-from-termius-or-tableplus)).
 
 ## Pemecahan masalah
@@ -271,6 +271,6 @@ Perintah itu membuka store dengan key Anda, memeriksa bahwa key membuka setiap r
 | `FILE_EXISTS` (exit 8) | `export --to` ke file yang sudah ada | tambahkan `--overwrite`, atau pilih file lain |
 | `PROTECTED_TARGET`, `PROTECTED_TARGET` (exit 6) | `--overwrite` pada entri yang dilindungi | di terminal, komando bertanya; script menambahkan `--yes` |
 | `SAFETY_SETTING` (exit 6) | file menyalakan agent forwarding, cipher VPN lama, atau PAP, atau melemahkan VPN yang digantikannya | periksa file; di terminal, komando bertanya, script menambahkan `--yes` |
-| `STORE_OLD_COPY` (exit 6) | backup folder dikembalikan; keychain mengingat store yang lebih baru | bila dipulihkan dengan sengaja, jalankan `komando doctor --accept-old-copy` di terminal Anda sendiri; kalau tidak, cari tahu siapa yang mengembalikannya |
-| `STATE_CORRUPT` (exit 1), "settings row was changed outside komando" | baris pengaturan yang terbaca dari `store.db` tidak lagi cocok dengan salinan tersegelnya | jalankan `komando doctor --reseal-meta` di terminal Anda sendiri; bila key Anda tidak membuka store, pulihkan backup |
+| `STORE_OLD_COPY` (exit 6) | backup folder dikembalikan; keychain mengingat store yang lebih baru | bila di-restore dengan sengaja, jalankan `komando doctor --accept-old-copy` di terminal Anda sendiri; kalau tidak, cari tahu siapa yang mengembalikannya |
+| `STATE_CORRUPT` (exit 1), "settings row was changed outside komando" | baris pengaturan yang terbaca dari `store.db` tidak lagi cocok dengan salinan tersegelnya | jalankan `komando doctor --reseal-meta` di terminal Anda sendiri; bila kunci Anda tidak membuka store, restore backup |
 | `VAULT_LOCKED` (exit 1) | folder yang disalin yang vault-nya punya passphrase, tanpa `KOMANDO_VAULT_PASS` | atur `KOMANDO_VAULT_PASS` di terminal yang tidak dipakai agen AI dan jalankan perintahnya di sana; lihat [Secret](secrets.md#troubleshooting) |

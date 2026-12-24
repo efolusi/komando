@@ -43,7 +43,7 @@ Installer menginstal rilis hanya bila rilis itu ditandatangani dengan key proyek
 Yang berbeda di Windows:
 
 - komando menyimpan datanya di `%USERPROFILE%\.komando`. Folder itu diberi daftar akses tersendiri: hanya user itu dan sistem yang bisa membukanya. `komando doctor` memperingatkan bila ada file di dalamnya yang membuka akses untuk orang lain.
-- Key vault masuk ke Windows Credential Manager (lihat [Tempat komando menyimpan datanya](settings.md#where-komando-keeps-its-data)).
+- Kunci vault masuk ke Windows Credential Manager (lihat [Tempat komando menyimpan datanya](settings.md#where-komando-keeps-its-data)).
 - Path memakai bentuk Windows, misalnya file SQLite `sqlite://C:\data\app.db`.
 - Login lewat browser (login VPN dan cloud) membuka browser default, seperti di macOS dan Linux.
 - Masalah yang diketahui: di komputer Windows dengan prosesor Intel yang punya AMX, kesalahan tak terduga di dalam komando bisa mengakhirinya dengan pesan runtime Go (`exception dispatched below goroutine stack bottom`). Itu kesalahan di runtime Windows milik Go ([Go issue 81238](https://github.com/golang/go/issues/81238)); pemakaian normal tidak mengalaminya, dan akan diperbaiki saat Go merilis perbaikannya.
@@ -80,7 +80,7 @@ A newer version is out: v0.33.1 (this is v0.26.0). Update with: komando update
 - Permintaan berjalan di latar belakang, paling banyak sekali sehari, saat Anda menjalankan `komando` saja atau `komando version` di terminal. Script, pipe, cron, atau output JSON tidak pernah memulainya, begitu pula agen AI, CI, atau root. Tidak ada perintah yang menunggunya. Batasnya 5 detik, dan kegagalan tidak ditampilkan. Jawabannya disimpan di `~/.komando/newest.json`, terpisah dari store: membacanya tidak membuka store.
 - `komando version -o json` memberi jawaban yang sama sebagai `newest` (`tag`, `newer`, `checked_at`), tanpa panggilan jaringan, untuk aplikasi. Aplikasi yang menampilkannya menetapkan `KOMANDO_UPDATE_CHECK=1` agar `version` boleh memulai permintaan harian untuknya. Untuk memeriksa sekarang, `komando update --dry-run` bertanya dan tidak mengubah apa pun. Daftar `features`-nya menyebut apa yang boleh dipakai aplikasi dari komando ini selain perintah dan field-nya: `sign_in_to_app` adalah login VPN yang ditampilkan aplikasi sendiri, `sign_in_to_app_questions` pertanyaan server VPN yang dijawabnya ([VPN](vpn.md#a-sign-in-shown-by-the-desktop-app)).
 - Baris itu hanya menyebut sebuah versi dan `komando update`. komando tidak pernah mengunduh atau menjalankan apa pun untuknya, dan hanya menampilkan teks yang berupa tag rilis (`v1.2.3`, atau pre-release seperti `v1.2.3-rc.1`, yang hanya ditampilkan untuk komando yang juga pre-release).
-- Matikan dengan `komando config set update_notice off`, atau dengan `KOMANDO_UPDATE_NOTICE=off` (juga `0` atau `false`) untuk satu lingkungan (container, komputer offline). Saat mati, komando tidak membuat permintaan dan tidak menampilkan baris itu. Pengaturan disimpan di store dan disalin ke `newest.notice`; perintah yang membuat store menulis salinan itu. Bila salinan itu hilang atau berbeda dari store (pemulihan dari backup, salinan dari komputer lain), perintah berikutnya yang membaca store menulisnya lagi; sampai saat itu, salinan yang hilang dihitung sebagai mati.
+- Matikan dengan `komando config set update_notice off`, atau dengan `KOMANDO_UPDATE_NOTICE=off` (juga `0` atau `false`) untuk satu lingkungan (container, komputer offline). Saat mati, komando tidak membuat permintaan dan tidak menampilkan baris itu. Pengaturan disimpan di store dan disalin ke `newest.notice`; perintah yang membuat store menulis salinan itu. Bila salinan itu hilang atau berbeda dari store (restore dari backup, salinan dari komputer lain), perintah berikutnya yang membaca store menulisnya lagi; sampai saat itu, salinan yang hilang dihitung sebagai mati.
 
 Setelah update, jalankan `komando agent skill install` lagi (tanpa `sudo`), agar agen AI mendapat skill versi baru. Sebelum itu `komando doctor` menyatakan skill berasal dari versi lain.
 
@@ -126,7 +126,7 @@ v0.30.1 berhenti mengulang alamat atau nilai yang diketik di tempat yang salah: 
 
 ## Update ke v0.30.0
 
-v0.30.0 menambahkan `komando site web`, yang menyimpan halaman web dengan nama beserta rute yang menjangkaunya ([Situs web](sites.md)); membuat edit entri database, cache, queue, storage, cluster, registry, atau situs menerima beberapa nama atau selector; dan membuat tanda dilindungi bisa dilepas dari entri yang berbagi server dengan entri lain. Proxy yang disajikan komando untuk sebuah rute kini memeriksa ke mana sambungan menuju (kesalahan baru `OWN_ADDRESS_DENIED`; [VPN](vpn.md)). Versi ini menambahkan `origin` ke JSON `list`, `show`, dan `add` untuk situs dan kesalahan `SITE_URL_INVALID`. Versi ini tidak menghapus atau mengganti nama perintah, flag, kode kesalahan, field JSON, atau exit code dan tidak memindahkan store, jadi `komando update v0.29.0` mengembalikannya.
+v0.30.0 menambahkan `komando site web`, yang menyimpan halaman web dengan nama beserta rute yang menjangkaunya ([Situs web](sites.md)); membuat perintah yang mengubah entri database, cache, queue, storage, cluster, registry, atau situs menerima beberapa nama atau selector; dan membuat tanda dilindungi bisa dilepas dari entri yang berbagi server dengan entri lain. Proxy yang disajikan komando untuk sebuah rute kini memeriksa ke mana sambungan menuju (kesalahan baru `OWN_ADDRESS_DENIED`; [VPN](vpn.md)). Versi ini menambahkan `origin` ke JSON `list`, `show`, dan `add` untuk situs dan kesalahan `SITE_URL_INVALID`. Versi ini tidak menghapus atau mengganti nama perintah, flag, kode kesalahan, field JSON, atau exit code dan tidak memindahkan store, jadi `komando update v0.29.0` mengembalikannya.
 
 ## Update ke v0.29.0
 
@@ -138,11 +138,11 @@ v0.28.0 membuat `komando list` menyebut lebih banyak tentang setiap baris: `labe
 
 ## Update ke v0.27.0
 
-v0.27.0 menambahkan `komando cache redis key list` dan `key read` untuk menelusuri cache Redis ([Daftar key dan membaca satu nilai](caches.md#list-keys-and-read-a-value-redis)). Bagi agen AI, perintah `raw` pada cache yang balasannya bisa memuat nama key atau nilai, dan `queue ... message list`, kini meminta seseorang lebih dulu, seperti `key read`; dry run agen untuk perintah yang harus diizinkan seseorang mencetak rencananya dan tidak menjangkau server. `komando doctor --remove-old-copies` menghapus salinan lama store yang ditinggalkan komando di sampingnya, setelah jawaban ya seseorang, dan store yang dibuat di komputer tanpa keychain menyebut di mana key-nya berada dan menawarkan passphrase lebih dulu. Versi ini tidak menghapus atau mengganti nama perintah, flag, kode kesalahan, field JSON, atau exit code dan tidak memindahkan store, jadi `komando update v0.26.2` mengembalikannya.
+v0.27.0 menambahkan `komando cache redis key list` dan `key read` untuk menelusuri cache Redis ([Daftar key dan membaca satu nilai](caches.md#list-keys-and-read-a-value-redis)). Bagi agen AI, perintah `raw` pada cache yang balasannya bisa memuat nama key atau nilai, dan `queue ... message list`, kini meminta seseorang lebih dulu, seperti `key read`; dry run agen untuk perintah yang harus diizinkan seseorang mencetak rencananya dan tidak menjangkau server. `komando doctor --remove-old-copies` menghapus salinan lama store yang ditinggalkan komando di sampingnya, setelah jawaban ya seseorang, dan store yang dibuat di komputer tanpa keychain menyebut di mana kuncinya berada dan menawarkan passphrase lebih dulu. Versi ini tidak menghapus atau mengganti nama perintah, flag, kode kesalahan, field JSON, atau exit code dan tidak memindahkan store, jadi `komando update v0.26.2` mengembalikannya.
 
 ## Update ke v0.26.2
 
-v0.26.2 membuat `komando doctor --credential-duplicates` memilih key sebagai record yang diberi nama baru saat sebuah key memakai nama yang sama dengan password atau token, mana pun yang terakhir diubah, sehingga yang memakai nama itu tetap mendapat password atau token tersebut ([Tempat komando menyimpan datanya](settings.md#where-komando-keeps-its-data)). Versi ini tidak menghapus atau mengganti nama perintah, flag, kode kesalahan, field JSON, atau exit code, dan tidak memindahkan store, jadi `komando update v0.26.1` mengembalikannya.
+v0.26.2 membuat `komando doctor --credential-duplicates` memilih key sebagai record yang diberi nama baru saat sebuah key memakai nama yang sama dengan kata sandi atau token, mana pun yang terakhir diubah, sehingga yang memakai nama itu tetap mendapat kata sandi atau token tersebut ([Tempat komando menyimpan datanya](settings.md#where-komando-keeps-its-data)). Versi ini tidak menghapus atau mengganti nama perintah, flag, kode kesalahan, field JSON, atau exit code, dan tidak memindahkan store, jadi `komando update v0.26.1` mengembalikannya.
 
 ## Update ke v0.26.1
 
@@ -184,7 +184,7 @@ v0.23.0 menghentikan lebih banyak baris yang merusak. Program yang seluruhnya be
 
 - **Script dan agen AI Anda:** script yang menjalankan baris seperti itu menambahkan `--allow-dangerous` setelah seseorang setuju; untuk agen AI, flag itu membuka jendela di layar Anda. `komando policy check -- LINE` menyebut apa yang dihadapi sebuah baris sebelum Anda menjalankannya.
 - **`VAULT_LOCKED`:** hint-nya memakai kata-kata baru; kode dan exit code tetap.
-- **`komando doctor`:** dua pemeriksaan baru, `security:vault_pass_agent` dan `security:code_signature` (macOS). Baca [Pengaturan dan file, Batasan](settings.md#limits) untuk siapa yang bisa membaca key vault dan apa yang bisa Anda lakukan.
+- **`komando doctor`:** dua pemeriksaan baru, `security:vault_pass_agent` dan `security:code_signature` (macOS). Baca [Pengaturan dan file, Batasan](settings.md#limits) untuk siapa yang bisa membaca kunci vault dan apa yang bisa Anda lakukan.
 
 ## Update ke v0.22.0
 
@@ -205,7 +205,7 @@ Lalu, sesuai versi yang Anda jalankan sekarang:
 
 ## Update ke v0.21.0
 
-v0.21.0 menambahkan SSH key yang diberikan sebagai teksnya dan pertukaran key di `komando test`, serta menolak setiap redirect dari https ke http polos. Versi ini tidak menghapus apa pun dan tidak memindahkan store, jadi `komando update v0.20.1` kembali ke versi sebelumnya.
+v0.21.0 menambahkan SSH key yang diberikan sebagai teksnya dan pertukaran kunci di `komando test`, serta menolak setiap redirect dari https ke http polos. Versi ini tidak menghapus apa pun dan tidak memindahkan store, jadi `komando update v0.20.1` kembali ke versi sebelumnya.
 
 - **Script dan agen AI Anda:** tidak ada yang perlu diubah. Tidak ada perintah, flag, kode kesalahan, field JSON, atau exit code yang dihapus atau diganti namanya, dan `meta.contract` tetap 3. Yang baru: kode kesalahan `REGISTRY_STORAGE_DENIED` dan field `key_exchange`. Jalankan `komando agent skill install` (tanpa `sudo`) agar agen AI Anda mendapat skill versi ini.
 - **Registry yang menyajikan layer dari storage lewat http polos:** `registry oci image copy` berhenti dengan `REGISTRY_STORAGE_DENIED`. Sajikan storage itu lewat https, atau biarkan registry menyajikan layer-nya sendiri (registry:2: `storage.redirect.disable: true`).
@@ -219,7 +219,7 @@ Lalu, menurut apa yang Anda jalankan sekarang:
 
 ## Update ke v0.20.1
 
-v0.20.1 memperbaiki mode interaktif v0.20.0: formulir tambah dari menu menanyakan password dan menyimpannya, sebuah edit hanya mengubah yang Anda pilih, dan kursor ada di tempat Anda mengetik. Rilis ini tidak mengubah perintah, flag, kode kesalahan, atau field JSON, dan tidak memindahkan store, jadi `komando update v0.20.0` bisa kembali.
+v0.20.1 memperbaiki mode interaktif v0.20.0: formulir tambah dari menu menanyakan kata sandi dan menyimpannya, sebuah perubahan hanya mengenai yang Anda pilih, dan kursor ada di tempat Anda mengetik. Rilis ini tidak mengubah perintah, flag, kode kesalahan, atau field JSON, dan tidak memindahkan store, jadi `komando update v0.20.0` bisa kembali.
 
 - **Script dan agen AI Anda:** tidak perlu mengubah apa pun. `meta.contract` tetap 3. Jalankan `komando agent skill install` (tanpa `sudo`) agar agen AI Anda mendapat skill versi ini.
 
@@ -295,7 +295,7 @@ Untuk fish dan PowerShell, lihat `komando completion --help`.
 
 1. Hentikan apa yang masih dijalankan komando. `komando status` mencantumkannya; `komando vpn KIND stop NAME` (sekali untuk setiap VPN yang dicantumkannya) dan `komando host ssh tunnel stop --all` menghentikannya.
 2. Cabut skill dan guard dari agen AI: `komando agent skill uninstall` (tambahkan `--project` di folder tempat Anda menjalankan `agent skill install --project`).
-3. Simpan salinan `~/.komando` bila mungkin butuh server atau secret itu lagi (lihat [Pindah ke komputer lain](import.md#move-to-another-computer)), lalu hapus foldernya. Key vault ada di keychain sistem? Bila salinannya disimpan, jalankan `komando config vault keychain --off` dulu, kalau tidak salinan itu tidak bisa dibuka nanti. Kalau tidak, hapus item keychain bernama `komando vault ...` (macOS: aplikasi Keychain Access; Windows: Credential Manager).
+3. Simpan salinan `~/.komando` bila mungkin butuh server atau secret itu lagi (lihat [Pindah ke komputer lain](import.md#move-to-another-computer)), lalu hapus foldernya. Kunci vault ada di keychain sistem? Bila salinannya disimpan, jalankan `komando config vault keychain --off` dulu, kalau tidak salinan itu tidak bisa dibuka nanti. Kalau tidak, hapus item keychain bernama `komando vault ...` (macOS: aplikasi Keychain Access; Windows: Credential Manager).
 4. Hapus programnya: `rm "$(command -v komando)"` (dengan `sudo` bila ada di `/usr/local/bin`; di Windows hapus `komando.exe`), dan baris `export PATH=...` yang ditambahkan, bila ada.
 
 ## Pemecahan masalah

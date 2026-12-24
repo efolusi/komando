@@ -41,10 +41,10 @@ export const guides = {
   lede: 'Satu halaman untuk setiap jenis pekerjaan.',
   open: 'Buka',
   topics: [
-    ['server', 'Server', 'Jalankan perintah, sesi, berkas, dan tunnel.', 'docs/cli/servers/'],
-    ['database', 'Database', 'Query, cadangkan, dan pulihkan.', 'docs/cli/databases/'],
+    ['server', 'Server', 'Jalankan perintah, sesi, file, dan tunnel.', 'docs/cli/servers/'],
+    ['database', 'Database', 'Query, backup, dan restore.', 'docs/cli/databases/'],
     ['zap', 'Cache dan antrean', 'Baca key, intip topik dan pesan.', 'docs/cli/caches/'],
-    ['hard-drive', 'Storage', 'Bucket dan server berkas.', 'docs/cli/storage/'],
+    ['hard-drive', 'Storage', 'Bucket dan server file.', 'docs/cli/storage/'],
     ['network', 'Cluster dan registry', 'Kubernetes, Docker Swarm, image OCI.', 'docs/cli/cluster/'],
     ['lock', 'VPN', 'Jangkau yang ada di balik jaringan privat.', 'docs/cli/vpn/'],
     ['key', 'Rahasia', 'Brankas, kunci, dan referensi kata sandi.', 'docs/shared/secrets/'],

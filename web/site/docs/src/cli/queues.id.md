@@ -245,13 +245,13 @@ komando queue nats topic delete prod-nats ORDERS
 - `message delete --all` menghapus setiap pesan sebuah stream; stream dan consumer-nya tetap ada. `topic delete` menghapus stream, pesannya, dan consumer-nya. Keduanya tidak bisa dibatalkan, jadi bertanya dulu, seperti untuk [Kafka](#create-delete-and-empty-topics).
 - `consumer list` mencantumkan consumer. **Pending** adalah apa yang belum diberikan kepada consumer (ditampilkan sebagai lag-nya); **ack pending** adalah apa yang sudah diberikan dan belum diakuinya. `state` adalah `active` (push consumer dengan subscriber, atau pull consumer dengan permintaan yang menunggu), `idle`, atau `paused`.
 - Bucket key-value (`KV_NAME`) dan object store (`OBJ_NAME`) juga stream, dan `topic list` mencantumkannya.
-- Server atau account tanpa JetStream: `info` menyatakan `jetstream: false`, dan perintah lain menjawab `NOT_SUPPORTED`.
+- Server atau akun tanpa JetStream: `info` menyatakan `jetstream: false`, dan perintah lain menjawab `NOT_SUPPORTED`.
 
 ## Amazon SQS
 
 ### Menambah region SQS
 
-Conn SQS adalah satu region AWS dari satu account. Nama queue diberikan ke setiap perintah, bukan di URL. komando login dengan login AWS, dengan cara yang sama seperti untuk bucket S3 dan registry ECR, dan tidak butuh aws CLI:
+Conn SQS adalah satu region AWS dari satu akun. Nama queue diberikan ke setiap perintah, bukan di URL. komando login dengan login AWS, dengan cara yang sama seperti untuk bucket S3 dan registry ECR, dan tidak butuh aws CLI:
 
 ```bash
 komando queue sqs add prod-sqs sqs://eu-west-1 --option aws_profile=prod   # profil di ~/.aws (SSO, role, key)
@@ -271,7 +271,7 @@ komando queue sqs message list prod-sqs orders                  # sampai 10 pesa
 | Opsi | Fungsinya |
 |---|---|
 | `endpoint=URL` | server SQS lain: VPC endpoint, atau emulator seperti LocalStack atau moto (`http://localhost:4566`; di localhost tanpa key atau profil, komando login dengan key `test`) |
-| `account=ID` | account AWS 12 digit yang memiliki queue, untuk memakai queue yang dibagikan account lain |
+| `account=ID` | akun AWS 12 digit yang memiliki queue, untuk memakai queue yang dibagikan akun lain |
 | `insecure=1` | terima endpoint `http://` lewat jaringan (tanpa `--via`, bukan komputer ini) |
 
 Endpoint `http://` langsung lewat jaringan ditolak dengan `INSECURE_PROTOCOL` kecuali ditambahkan `?insecure=1`: pesan dan session token login sementara akan berjalan tanpa enkripsi.
@@ -315,7 +315,7 @@ komando queue pubsub message list prod-pubsub billing                 # sampai 1
 ```
 
 - Cara komando login: key service account di `--credential`, atau kalau tidak, di endpoint Google sendiri (`*.googleapis.com`), application default credentials (file `GOOGLE_APPLICATION_CREDENTIALS`, yang dibuat `gcloud auth application-default login`, atau akun milik server sendiri di Google Cloud). Beri login role yang dibutuhkannya: `roles/pubsub.viewer` untuk melihat, `roles/pubsub.subscriber` untuk peek, `roles/pubsub.publisher` untuk mengirim, `roles/pubsub.editor` untuk membuat dan menghapus.
-- `endpoint=` yang bukan milik Google tidak pernah mendapat login gcloud: token itu berlaku untuk seluruh account Google Cloud. Beri endpoint seperti itu key tersendiri dengan `--credential`, atau tanpa key.
+- `endpoint=` yang bukan milik Google tidak pernah mendapat login gcloud: token itu berlaku untuk seluruh akun Google Cloud. Beri endpoint seperti itu key tersendiri dengan `--credential`, atau tanpa key.
 - Login hanya lewat HTTPS. Emulator (`http://`) tidak memakainya, jadi komando tidak mengirim apa pun ke sana: key di `--credential` pada endpoint `http://` ditolak (`USAGE`).
 - `komando test prod-pubsub` login dan mencantumkan satu topic.
 
@@ -391,7 +391,7 @@ komando queue kafka remove prod-kafka          # komando melupakannya; topic-nya
 | `QUEUE_DENIED` | user tidak punya Kafka ACL untuk topic, group, atau cluster, izin RabbitMQ pada vhost atau queue, izin NATS pada subject atau JetStream API, izin IAM untuk SQS (`sqs:ReceiveMessage`, ...), atau role Pub/Sub (`roles/pubsub.subscriber`, ...; atau API Pub/Sub belum diaktifkan): tanyakan kepada admin |
 | `TOPIC_NOT_FOUND`, `CONSUMER_GROUP_NOT_FOUND`, `PARTITION_NOT_FOUND` | periksa nama dengan `topic list`, `consumer list`, atau `topic show` |
 | `TOPIC_EXISTS` | `topic create` pada topic yang sudah ada |
-| `QUEUE_NOT_FOUND`, `QUEUE_EXISTS` | RabbitMQ: tidak ada queue seperti itu di vhost conn, atau sudah ada; periksa vhost di path URL. SQS: periksa region (host URL) dan, untuk queue milik account lain, `?account=` |
+| `QUEUE_NOT_FOUND`, `QUEUE_EXISTS` | RabbitMQ: tidak ada queue seperti itu di vhost conn, atau sudah ada; periksa vhost di path URL. SQS: periksa region (host URL) dan, untuk queue milik akun lain, `?account=` |
 | `SUBSCRIPTION_NOT_FOUND`, `SUBSCRIPTION_EXISTS` | Pub/Sub: tidak ada subscription seperti itu (`consumer list` mencantumkannya; peek menerima subscription, bukan topic), atau sudah ada |
 | `DELIVERY_LIMIT_NEAR` | pesan di quorum queue RabbitMQ mendekati batas pengirimannya, pesan SQS mendekati `maxReceiveCount` queue-nya, atau pesan Pub/Sub mendekati `maxDeliveryAttempts` subscription-nya: berhenti melakukan peek dan biarkan consumer-nya mengambil pesan itu |
 | `STREAM_NOT_FOUND`, `STREAM_EXISTS`, `CONSUMER_NOT_FOUND` | NATS: tidak ada stream seperti itu (untuk `message create`: tidak ada stream yang menyimpan subject itu), sudah ada, atau tidak ada consumer seperti itu; `topic list` dan `consumer list` menampilkan namanya |

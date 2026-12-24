@@ -56,7 +56,7 @@ Setiap perintah memakai apa yang bisa dikerjakannya dan memberi tahu apa yang di
 
 ## Grup, tag, dan label
 
-Atur saat menambah atau mengedit server atau conn:
+Atur saat menambah atau mengubah server atau conn:
 
 ```bash
 komando host ssh edit web1 --add-group prod --add-tag web --label dc=jkt

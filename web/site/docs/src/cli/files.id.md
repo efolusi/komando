@@ -1,8 +1,8 @@
 # File
 
-Baca, edit, dan salin file di server dengan aman.
+Baca, ubah, dan salin file di server dengan aman.
 
-## Membaca, mengedit, memindahkan, dan menghapus file
+## Membaca, mengubah, memindahkan, dan menghapus file
 
 komando tidak punya perintah sendiri untuk satu file di server. Jalankan program yang mengerjakannya lewat [`komando host ssh exec`](system.md), yang memeriksa perintahnya, menyembunyikan secret dari agen AI, dan menyimpan audit log. Kata-kata perintahnya ditaruh setelah `--`.
 

@@ -33,7 +33,7 @@ Menutup jendela tidak membuat Komando keluar. Komando tetap ada di menu bar, dan
 Dari ikon di menu bar, Anda juga bisa:
 
 - menghubungkan VPN yang sedang mati: nama VPN › **Connect**. VPN yang butuh kata sandi membuka Komando untuk memintanya;
-- memulai forward tersimpan yang sedang mati: **Saved forwards** › namanya › **Start Forward**, atau mengeditnya;
+- memulai forward tersimpan yang sedang mati: **Saved forwards** › namanya › **Start Forward**, atau mengubahnya;
 - menghentikan forward yang terbuka: **Stop Forward**.
 
 ## Workspace

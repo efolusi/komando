@@ -144,7 +144,7 @@
     "bold": "tebal",
     "Commands, addresses and file paths are in {mono}.": "Perintah, alamat, dan path file ditulis {mono}.",
     "lists them all.": "mencantumkan semuanya.",
-    "Help link for this page": "Link bantuan untuk halaman ini",
+    "Help link for this page": "Tautan bantuan untuk halaman ini",
     "All docs pages": "Semua halaman dokumentasi",
     "Docs home": "Beranda dokumentasi",
     "Platform": "Platform",
@@ -169,7 +169,7 @@
   },
   "coming": {
     "app-download": {
-      "title": "Link unduh untuk aplikasinya",
+      "title": "Tautan unduh untuk aplikasinya",
       "what": "Situs ini akan menautkan ke Komando untuk Mac dan ke App Store untuk iPhone dan iPad.",
       "waits": "Command line: lihat Mulai."
     },
@@ -186,7 +186,7 @@
     "group-tools": {
       "title": "Alat grup di Servers",
       "what": "Add Servers to Group… (centang beberapa server), Change Login for Group… (satu login untuk setiap server dalam grup, dengan uji coba dulu), dan Add to group saat Anda mengimpor.",
-      "waits": "Anda mengatur grup server di Groups saat menambah atau mengeditnya."
+      "waits": "Anda mengatur grup server di Groups saat menambah atau mengubahnya."
     },
     "held-screens": {
       "title": "Layar lain di aplikasi",

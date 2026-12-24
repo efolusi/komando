@@ -123,7 +123,7 @@ export const suite = {
   lede: 'Baris perintah adalah mesinnya dan sudah siap hari ini. Aplikasi, sinkronisasi, dan tim berjalan di mesin yang sama dengan aturan keamanan yang sama.',
   cli: {
     title: 'Baris perintah komando',
-    body: 'Satu berkas untuk macOS, Linux, dan Windows, dengan klien SSH, database, dan VPN sendiri di dalamnya.',
+    body: 'Satu file untuk macOS, Linux, dan Windows, dengan klien SSH, database, dan VPN sendiri di dalamnya.',
     lines: ['komando test web1', 'komando database postgres query prod-db "select now()"', 'komando agent skill install'],
     points: [
       'Hanya membaca kecuali Anda bilang lain; perintah berbahaya dihentikan',
@@ -134,7 +134,7 @@ export const suite = {
     secondary: 'Baca dokumentasi',
   },
   items: [
-    ['laptop', 'Aplikasi untuk Mac, iPhone, dan iPad', 'Tab terminal, berkas, dan seluruh inventaris Anda, dijalankan oleh mesin yang sama.'],
+    ['laptop', 'Aplikasi untuk Mac, iPhone, dan iPad', 'Tab terminal, file, dan seluruh inventaris Anda, dijalankan oleh mesin yang sama.'],
     ['smartphone', 'Setujui dari ponsel', 'Agen Anda meminta; ponsel Anda menunjukkan perintahnya; Anda mengizinkannya sekali.'],
     ['refresh-cw', 'Sinkronisasi antarperangkat', 'Terenkripsi ujung ke ujung. Server hanya menyimpan yang tidak bisa dibacanya.'],
     ['users', 'Tim', 'Brankas bersama dengan peran, persetujuan tim, dan kit pemulihan.'],
@@ -224,7 +224,7 @@ export const faq = {
     ['Apakah komando mengirim data tentang saya?', 'Tidak. komando tidak punya statistik pemakaian dan laporan crash. Paling sering sekali sehari komando menanyakan tag rilis terbaru ke GitHub, dan <code>komando config set update_notice off</code> menghentikannya.'],
     ['Berapa biayanya?', 'Baris perintahnya gratis dan sumber terbuka dengan lisensi AGPL-3.0. Aplikasinya akan gratis untuk satu orang. Sinkronisasi, persetujuan dari ponsel, asisten AI, dan tim adalah paket berbayar yang segera hadir.'],
     ['Di sistem apa saja komando berjalan?', 'Baris perintahnya berjalan di macOS, Linux, dan Windows. Di macOS dan Linux, satu baris memasangnya; di Windows, ambil zip dari halaman rilis. Aplikasi komando untuk desktop, tablet, dan ponsel segera hadir.'],
-    ['Bagaimana kalau kunci host server berubah?', 'komando menolak tersambung dan menyebutkan alasannya (<code>HOSTKEY_MISMATCH</code>). Pada sambungan pertama, komando menunjukkan sidik jari kuncinya.'],
+    ['Bagaimana kalau host key server berubah?', 'komando menolak tersambung dan menyebutkan alasannya (<code>HOSTKEY_MISMATCH</code>). Pada sambungan pertama, komando menunjukkan sidik jari key-nya.'],
   ],
 };
 

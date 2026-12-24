@@ -15,12 +15,12 @@ export const hero = {
 export const versus = {
   byHand: { title: 'Manual, satu alat untuk tiap target', points: [
     'ssh, psql, mysql, redis-cli, kubectl, CLI cloud, dan klien VPN, masing-masing dengan login sendiri',
-    'Kata sandi di berkas, riwayat shell, dan variabel lingkungan yang bisa dibaca agen',
+    'Kata sandi di file, riwayat shell, dan variabel lingkungan yang bisa dibaca agen',
     'Agen yang punya shell bisa mengubah produksi tanpa bertanya',
     'Yang terjadi tersebar di banyak log, atau tidak tercatat sama sekali',
   ] },
   withKomando: { title: 'Dengan komando, satu gerbang', points: [
-    'Satu berkas dengan klien SSH, database, dan VPN sendiri; setiap target dengan satu nama',
+    'Satu file dengan klien SSH, database, dan VPN sendiri; setiap target dengan satu nama',
     'Kata sandi tersegel di brankas; tidak ada perintah komando yang menunjukkannya kepada agen',
     'Target yang dilindungi menunggu persetujuan Anda di jendela di layar Anda',
     'Satu log audit, setiap catatan terantai ke catatan sebelumnya',
@@ -37,7 +37,7 @@ export const jobs = {
     ['Query database', '`psql -h … -U … -c "select count(*) from users"` dengan kata sandi di variabel lingkungan', '`komando database postgres query prod-db "select count(*) from users"`; hanya membaca kecuali Anda menambahkan --write'],
     ['Membaca key cache', '`redis-cli -h … -a … GET session:42`', '`komando cache redis raw prod-redis -- GET session:42`'],
     ['Melihat daftar pod', '`kubectl --context prod get pods -A`', '`komando cluster kubernetes raw prod-k8s -- get pods -A`'],
-    ['Melihat isi bucket', 'CLI cloud dengan kunci di berkas kredensial', '`komando storage s3 object list backups`'],
+    ['Melihat isi bucket', 'CLI cloud dengan key di file kredensial', '`komando storage s3 object list backups`'],
     ['Menjangkau jaringan privat', 'Klien VPN terpisah, dinyalakan manual', '`komando vpn wireguard start office`'],
     ['Meminta bantuan agen AI', 'Beri agen shell dan berharap', '`komando agent skill install`; perubahan yang dilindungi bertanya kepada Anda dulu'],
     ['Melihat apa yang sudah dilakukan', 'Riwayat shell di tiap mesin', '`komando audit list --since 2h`'],

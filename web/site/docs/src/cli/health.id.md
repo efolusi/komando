@@ -27,7 +27,7 @@ field berikut:
 | `reboot_required`, `reboot_packages` | reboot dibutuhkan, dan untuk package mana (Debian dan Ubuntu; `kernel` bila needrestart melihat kernel yang lebih baru dari yang berjalan); di dnf/yum dari `needs-restarting -r` |
 | `services_need_restart` | service yang menjalankan kode lama, dari `needrestart` (atau `needs-restarting -s` di dnf/yum); `null` tanpa keduanya, atau tanpa sudo |
 | `sudo_nopasswd`, `login_user` | user yang dipakai login, dan apakah sudo bekerja tanpa kata sandi: pemeriksaan yang sama dengan `komando test` |
-| `key_exchange` | pertukaran key SSH yang dipakai koneksi: `protocol` (`ssh`), `name`, `post_quantum`, dan `hint` berisi yang perlu diubah di server bila belum pasca-kuantum ([Standar keamanan](security-standards.md#post-quantum)); tidak ada lewat WinRM |
+| `key_exchange` | pertukaran kunci SSH yang dipakai koneksi: `protocol` (`ssh`), `name`, `post_quantum`, dan `hint` berisi yang perlu diubah di server bila belum pascakuantum ([Standar keamanan](security-standards.md#post-quantum)); tidak ada lewat WinRM |
 | `disks` | setiap file system sungguhan: `mount`, `device`, `size_mb`, `used_mb`, `avail_mb`, dan `used_pct` |
 | `docker` | `installed`, `version`, `daemon_reachable`, `server_version`, `swarm` (perannya: manager, worker, none), `containers_running` |
 | `pm2` | aplikasi Node.js yang dijalankan PM2, di luar container: `daemon_users` (setiap user yang menjalankan PM2), `apps` milik user login (`name`, `status`, `pid`, `restarts`, `cpu_pct`, `memory_mb`), `other_users` |
