@@ -153,7 +153,7 @@ Untuk penghentian demi keamanan (exit 6): di terminal, komando bertanya dulu; ag
 | `NO_MATCHING_TARGETS` | target hanya memilih hal yang tidak bisa dipakai perintah ini | ikuti hint (misalnya, pakai `komando database KIND` untuk database) |
 | `TARGET_NOT_FOUND` | salah ketik pada nama server, conn, atau VPN, apa pun perintahnya | hint menyarankan yang paling mirip; `komando list` |
 | `TARGET_EMPTY` | grup, tag, atau pola tidak memilih apa pun | `komando list GROUP` menunjukkan apa yang dipilihnya |
-| `VAULT_LOCKED`, `VAULT_DECRYPT`, `VAULT_KEY` | vault tidak bisa dibuka: tidak ada passphrase, passphrase salah, atau key-nya hilang | lihat [Credential](secrets.md#troubleshooting); `komando doctor` menyebut yang mana |
+| `VAULT_LOCKED`, `VAULT_DECRYPT`, `VAULT_KEY` | vault tidak bisa dibuka: tidak ada passphrase, passphrase salah, atau kuncinya hilang | lihat [Credential](secrets.md#troubleshooting); `komando doctor` menyebut yang mana |
 | `IMPORT_INCOMPLETE` | impor membawa masuk sebagian besar tetapi menolak beberapa (lihat `skipped`) | perbaiki entri itu di file dan impor lagi |
 | `PARTIAL_FAILURE` | perintah berjalan di beberapa server dan setidaknya satu gagal (dengan satu server, hasilnya kode server itu sendiri, seperti `CONNECTION_REFUSED`, atau `COMMAND_FAILED` bila perintahnya keluar dengan kode bukan nol) | baca `data.results` untuk exit code dan stderr tiap server |
 | `USAGE` | perintah, flag, atau nilai salah; juga `komando` saja atau grup seperti `komando host` tanpa sub-perintahnya, saat lewat pipe | pesan menyebut apa yang salah, sering dengan "did you mean"; hint memberi contoh atau mencantumkan sub-perintahnya |

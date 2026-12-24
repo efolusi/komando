@@ -104,7 +104,7 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, pesan yang d
 | `K8S_POD_NOT_FOUND` | 3 | … has no running pod | periksa dengan `komando cluster kubernetes raw NAME -- get pods` |
 | `KEYCHAIN_FAILED` | 5 | …; the vault still uses store.key, nothing was lost | seseorang membuka kunci keychain (agen AI bertanya kepada pengguna), lalu jalankan lagi; di Linux butuh secret-tool dan keyring |
 | `KEYCHAIN_SLOW` | 1 | nothing was changed: the keychain did not answer in time, so komando could not check that … is the newest copy | jalankan lagi sebentar lagi; bila terus terjadi, jalankan `komando doctor` |
-| `KEYCHAIN_TAKEN` | 8 | …; the vault still uses store.key, nothing was lost | kembalikan vault yang dipindahkan, atau setelah tidak ada vault yang butuh key itu, seseorang menghapus item keychain (agen AI bertanya kepada pengguna), lalu jalankan lagi |
+| `KEYCHAIN_TAKEN` | 8 | …; the vault still uses store.key, nothing was lost | kembalikan vault yang dipindahkan, atau setelah tidak ada vault yang butuh kunci itu, seseorang menghapus item keychain (agen AI bertanya kepada pengguna), lalu jalankan lagi |
 | `KEYSCAN_FAILED` | 4 | cannot fetch host key from …: … | periksa alamat dan port dengan `komando host ssh show …` |
 | `KEY_EXISTS` | 8 | key … already exists | pilih nama lain, atau jalankan `komando credential key remove …` dulu |
 | `KEY_FAILED` | 1 | could not read key …: …; nothing was written | periksa key dengan `komando credential key show …`, atau hilangkan --with-keys |
@@ -132,7 +132,7 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, pesan yang d
 | `NO_JOURNAL` | 3 | journald has no log files on this server | service mungkin mencatat log ke file: baca dengan `komando host ssh exec TARGET -- tail -n 200 /var/log/...` |
 | `NO_MATCHING_TARGETS` | 3 | target … picked no …, only: … | periksa namanya; `komando list` menampilkan server, conn, dan VPN yang dikenal komando |
 | `NO_PACKAGE_MANAGER` | 3 | no supported package manager on this server | komando mengenal apt, dnf, yum, apk, zypper, dan pacman |
-| `NO_PASSPHRASE` | 2 | the vault has no passphrase to take away | vault sudah menyimpan key-nya di store.key atau keychain OS; hint menyebut yang mana |
+| `NO_PASSPHRASE` | 2 | the vault has no passphrase to take away | vault sudah menyimpan kuncinya di store.key atau keychain OS; hint menyebut yang mana |
 | `NO_PUBLIC_KEY` | 2 | komando does not have the public key of … | taruh ….pub di samping key, lalu `komando credential key remove …` dan tambahkan lagi |
 | `NO_SYSTEMD` | 3 | systemd is not running on this server | server ini berjalan tanpa systemd (container?); baca log dengan `komando host ssh exec TARGET -- tail -n 200 /var/log/...` atau snippet docker-logs |
 | `NO_TUNNEL_NEEDED` | 2 | … has no --via, so it is reachable without a tunnel | sambungkan ke … secara langsung |
@@ -149,7 +149,7 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, pesan yang d
 | `PASSPHRASE_MISMATCH` | 2 | the two passphrases you typed differ; nothing was changed | jalankan lagi |
 | `PATH_NOT_FOUND` | 3 | … does not exist; nothing was changed | periksa path sumber |
 | `PERMISSION_DENIED` | 5 | …: access denied | login sebagai user yang punya haknya (Windows tidak punya sudo) |
-| `PHONE_KEY_INVALID` | 2 | the key does not match the key check the phone shows; nothing was written | periksa bahwa file key berasal dari ponsel, lalu jalankan `komando export --for-phone --to FILE` lagi dan ketik key check yang ditampilkannya |
+| `PHONE_KEY_INVALID` | 2 | the key does not match the key check the phone shows; nothing was written | periksa bahwa file kunci berasal dari ponsel, lalu jalankan `komando export --for-phone --to FILE` lagi dan ketik key check yang ditampilkannya |
 | `PKG_FAILED` | 5 | … failed (exit …) | baca output kesalahan (stderr) untuk pesan dari package manager |
 | `POLICY_BLOCKED` | 6 | the command matches destructive rules [rm-rf]: deletes files recursively | periksa dengan --dry-run, tanyakan kepada pengguna; setelah mereka setuju, jalankan lagi dengan --allow-dangerous (komando lalu bertanya kepada mereka di jendela di layar mereka) |
 | `POLICY_MAC_FAILED` | 1 | …: …, so komando does not run (the safety rows no longer match their policy MAC) | sesuatu selain komando mengubah perlindungan, aturan, pengaturan, atau host key yang dipin; seseorang mencari tahu apa, lalu me-restore folder komando dari backup yang dibuat sebelumnya (`komando doctor` lalu menyebut apakah salinan itu lebih lama daripada yang diingat keychain) |
@@ -244,7 +244,7 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, pesan yang d
 | `SSH_GATE_SYNTAX` | 2 | an ssh-gate key sent more than one komando command, or a character a shell would expand (the message names it) | send one komando command; put an argument with ; \ | & $ atau backquote di dalam tanda kutip tunggal ($ dan backquote ditolak bahkan di dalam tanda kutip ganda) |
 | `SSH_KEY_NOT_FOUND` | 3 | no SSH key named … | lihat dengan `komando credential key list` |
 | `SSM_FAILED` | 4 | AWS Session Manager could not open a session to the instance | periksa ID instance, agen SSM-nya, dan login AWS (`komando login aws`) |
-| `STATE_CORRUPT` | 1 | nothing was changed: … | key tidak membuka setiap record: restore folder komando dari backup; bila komando lalu menyebutnya salinan yang lebih lama, jalankan `komando doctor --accept-old-copy` |
+| `STATE_CORRUPT` | 1 | nothing was changed: … | kunci tidak membuka setiap record: restore folder komando dari backup; bila komando lalu menyebutnya salinan yang lebih lama, jalankan `komando doctor --accept-old-copy` |
 | `STORAGE_AUTH` | 4 | an azblob conn needs the storage account's key or a SAS token | simpan key akun atau token SAS dengan `komando credential token add NAME` dan beri --credential NAME |
 | `STORAGE_CONNECT` | 4 | komando could not reach the bucket or file server | jalankan `komando test TARGET` untuk memeriksa keterjangkauan |
 | `STORAGE_ERROR` | 5 | the file is in use | program lain membuka file itu; tutup di sana dan jalankan lagi |
@@ -290,7 +290,7 @@ Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, pesan yang d
 | `USAGE` | 2 | --… and --unset … contradict each other | berikan salah satunya |
 | `VAULT_CHANGED` | 8 | …; nothing was changed | jalankan lagi |
 | `VAULT_DECRYPT` | 1 | …; nothing was lost | KOMANDO_VAULT_PASS bukan passphrase yang dipakai saat vault ini disimpan: atur yang benar (`komando doctor` menyebut mode vault mana yang dipakai) |
-| `VAULT_KEY` | 1 | password for … (…): … | restore ~/.komando/store.key dari backup, atau pindahkan kembali key dengan `komando config vault keychain` di komputer yang keychain-nya menyimpannya; `komando doctor` memeriksa vault |
+| `VAULT_KEY` | 1 | password for … (…): … | restore ~/.komando/store.key dari backup, atau pindahkan kembali kunci dengan `komando config vault keychain` di komputer yang keychain-nya menyimpannya; `komando doctor` memeriksa vault |
 | `VAULT_LOCKED` | 1 | password for … (…): … | seseorang menjalankannya di terminal yang tidak dipakai agen AI, dengan KOMANDO_VAULT_PASS diatur hanya di sana (tidak di profil shell, yang dibaca setiap shell, termasuk shell agen); agen AI meminta pengguna menjalankannya dan tidak pernah meminta passphrase |
 | `VERSION_NOT_FOUND` | 3 | komando … has no download for … | pilih versi lain dari …/releases |
 | `VIA_CYCLE` | 2 | server … is in its own --via path | --via menyebut server (atau VPN) di depan server ini, bukan server itu sendiri |

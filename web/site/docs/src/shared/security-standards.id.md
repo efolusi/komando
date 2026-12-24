@@ -89,7 +89,7 @@ Lalu lintas yang direkam hari ini bisa didekripsi komputer kuantum kelak. komand
 | Pertukaran kunci SSH | `mlkem768x25519-sha256` diminta lebih dulu, lalu curve25519 | Terpenuhi dengan OpenSSH 9.9 atau lebih baru di server |
 | TLS (database, cache, queue, storage, registry, cluster, WinRM, HashiCorp Vault, OpenVPN, SSL VPN, `komando update`) | `X25519MLKEM768` ditawarkan lebih dulu, TLS 1.2 sampai 1.3; tidak ada pengaturan yang menghapusnya | Terpenuhi bila library TLS server memilikinya (OpenSSL 3.5 atau lebih baru). TLS 1.2 tidak punya grup pascakuantum |
 | File tersegel untuk aplikasi iPhone | HPKE dengan X-Wing (ML-KEM-768 dan X25519), AES-256-GCM | Terpenuhi |
-| Vault, store, file tersegel dengan passphrase | AES-256-GCM dengan key 256 bit, scrypt | Terpenuhi: tidak ada public key untuk dipecahkan |
+| Vault, store, file tersegel dengan passphrase | AES-256-GCM dengan kunci 256 bit, scrypt | Terpenuhi: tidak ada public key untuk dipecahkan |
 | WireGuard | X25519, ditambah `PresharedKey` dari `.conf` Anda, yang disimpan komando di vault | Terpenuhi dengan preshared key ([VPN](vpn.md)). Tugas Anda: tambahkan dengan `wg genpsk` |
 | IPsec IKEv2 | grup Diffie-Hellman 14, 19, 20, dan 31 | Belum terpenuhi: IKEv2 milik komando belum punya pertukaran kunci ML-KEM tambahan (RFC 9370) |
 | IKEv1, L2TP, SMB, WinRM lewat HTTP polos, enkripsi native Oracle, Tailscale | pertukaran klasik milik protokolnya | Belum terpenuhi: protokol atau layanannya tidak punya opsi pascakuantum. Pakai IKEv2, TLS, atau preshared key bila bisa |
@@ -102,6 +102,6 @@ Lalu lintas yang direkam hari ini bisa didekripsi komputer kuantum kelak. komand
 Yang tidak dicakup komando:
 
 - Agen AI adalah user Anda sendiri. komando menghentikan kesalahan dan instruksi yang disisipkan; komando tidak bisa menghentikan program yang berjalan sebagai Anda dan berniat jahat. Isolasi sungguhan butuh sandbox OS atau akun user terpisah untuk agen.
-- Key vault tidak berada di hardware key (YubiKey, TPM); keychain OS adalah tempat terkuat untuk komando menyimpannya, dan program yang berjalan sebagai user Anda juga bisa membacanya di sana ([Pengaturan dan file](settings.md#limits)).
+- Kunci vault tidak berada di hardware key (YubiKey, TPM); keychain OS adalah tempat terkuat untuk komando menyimpannya, dan program yang berjalan sebagai user Anda juga bisa membacanya di sana ([Pengaturan dan file](settings.md#limits)).
 - Jendela persetujuan hanya satu klik, kecuali kode persetujuan dinyalakan (`komando config approval-code`): dengan itu jendela juga butuh kode 6 digit dari aplikasi authenticator.
 - Guard hanya berjalan di tempat harness agen memintanya. `komando agent skill install` memasangnya untuk Claude Code, Cursor, Gemini CLI (v0.26+), dan Codex (setujui sekali di `/hooks`). Guard diuji dengan input hook yang didokumentasikan masing-masing. Agen tanpa hook hanya mendapat jendela persetujuan dan penyamaran, dan itu hanya bila komando mengenalinya: Claude Code, Codex, Cursor, Gemini CLI, atau agen apa pun dengan `KOMANDO_AGENT=1`.

@@ -285,7 +285,7 @@ command = "komando status --short"
 when = true
 ```
 
-Perintah ini hanya membaca nomor proses yang disimpan komando di samping store-nya (tanpa nama, tanpa key, tanpa jaringan, tanpa menulis apa pun), tidak mencetak JSON dan tidak pernah gagal, jadi aman dijalankan pada setiap prompt. Ini petunjuk cepat: VPN yang baru saja crash bisa tetap tampil sampai perintah komando berikutnya. `komando status` adalah pemeriksaan penuhnya.
+Perintah ini hanya membaca nomor proses yang disimpan komando di samping store-nya (tanpa nama, tanpa kunci, tanpa jaringan, tanpa menulis apa pun), tidak mencetak JSON dan tidak pernah gagal, jadi aman dijalankan pada setiap prompt. Ini petunjuk cepat: VPN yang baru saja crash bisa tetap tampil sampai perintah komando berikutnya. `komando status` adalah pemeriksaan penuhnya.
 
 ### Membaca lagi hanya setelah ada perubahan
 
@@ -304,7 +304,7 @@ komando status --changed -o json
 }
 ```
 
-Dalam teks, perintah ini hanya mencetak stamp-nya. Stamp dihitung dari file saja (file store, file apa yang berjalan, dan versi komando): perintah ini tidak pernah membuka store, jadi tidak meminta key atau passphrase dan biayanya kira-kira satu kali komando dijalankan. Penulisan, perubahan apa yang berjalan, restore, pemindahan store, dan update komando masing-masing mengubahnya.
+Dalam teks, perintah ini hanya mencetak stamp-nya. Stamp dihitung dari file saja (file store, file apa yang berjalan, dan versi komando): perintah ini tidak pernah membuka store, jadi tidak meminta kunci atau passphrase dan biayanya kira-kira satu kali komando dijalankan. Penulisan, perubahan apa yang berjalan, restore, pemindahan store, dan update komando masing-masing mengubahnya.
 
 Stamp adalah petunjuk untuk menggambar ulang layar, bukan pemeriksaan:
 

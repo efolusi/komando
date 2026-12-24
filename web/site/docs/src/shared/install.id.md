@@ -43,7 +43,7 @@ Installer menginstal rilis hanya bila rilis itu ditandatangani dengan key proyek
 Yang berbeda di Windows:
 
 - komando menyimpan datanya di `%USERPROFILE%\.komando`. Folder itu diberi daftar akses tersendiri: hanya user itu dan sistem yang bisa membukanya. `komando doctor` memperingatkan bila ada file di dalamnya yang membuka akses untuk orang lain.
-- Key vault masuk ke Windows Credential Manager (lihat [Tempat komando menyimpan datanya](settings.md#where-komando-keeps-its-data)).
+- Kunci vault masuk ke Windows Credential Manager (lihat [Tempat komando menyimpan datanya](settings.md#where-komando-keeps-its-data)).
 - Path memakai bentuk Windows, misalnya file SQLite `sqlite://C:\data\app.db`.
 - Login lewat browser (login VPN dan cloud) membuka browser default, seperti di macOS dan Linux.
 - Masalah yang diketahui: di komputer Windows dengan prosesor Intel yang punya AMX, kesalahan tak terduga di dalam komando bisa mengakhirinya dengan pesan runtime Go (`exception dispatched below goroutine stack bottom`). Itu kesalahan di runtime Windows milik Go ([Go issue 81238](https://github.com/golang/go/issues/81238)); pemakaian normal tidak mengalaminya, dan akan diperbaiki saat Go merilis perbaikannya.
@@ -138,7 +138,7 @@ v0.28.0 membuat `komando list` menyebut lebih banyak tentang setiap baris: `labe
 
 ## Update ke v0.27.0
 
-v0.27.0 menambahkan `komando cache redis key list` dan `key read` untuk menelusuri cache Redis ([Daftar key dan membaca satu nilai](caches.md#list-keys-and-read-a-value-redis)). Bagi agen AI, perintah `raw` pada cache yang balasannya bisa memuat nama key atau nilai, dan `queue ... message list`, kini meminta seseorang lebih dulu, seperti `key read`; dry run agen untuk perintah yang harus diizinkan seseorang mencetak rencananya dan tidak menjangkau server. `komando doctor --remove-old-copies` menghapus salinan lama store yang ditinggalkan komando di sampingnya, setelah jawaban ya seseorang, dan store yang dibuat di komputer tanpa keychain menyebut di mana key-nya berada dan menawarkan passphrase lebih dulu. Versi ini tidak menghapus atau mengganti nama perintah, flag, kode kesalahan, field JSON, atau exit code dan tidak memindahkan store, jadi `komando update v0.26.2` mengembalikannya.
+v0.27.0 menambahkan `komando cache redis key list` dan `key read` untuk menelusuri cache Redis ([Daftar key dan membaca satu nilai](caches.md#list-keys-and-read-a-value-redis)). Bagi agen AI, perintah `raw` pada cache yang balasannya bisa memuat nama key atau nilai, dan `queue ... message list`, kini meminta seseorang lebih dulu, seperti `key read`; dry run agen untuk perintah yang harus diizinkan seseorang mencetak rencananya dan tidak menjangkau server. `komando doctor --remove-old-copies` menghapus salinan lama store yang ditinggalkan komando di sampingnya, setelah jawaban ya seseorang, dan store yang dibuat di komputer tanpa keychain menyebut di mana kuncinya berada dan menawarkan passphrase lebih dulu. Versi ini tidak menghapus atau mengganti nama perintah, flag, kode kesalahan, field JSON, atau exit code dan tidak memindahkan store, jadi `komando update v0.26.2` mengembalikannya.
 
 ## Update ke v0.26.2
 
@@ -184,7 +184,7 @@ v0.23.0 menghentikan lebih banyak baris yang merusak. Program yang seluruhnya be
 
 - **Script dan agen AI Anda:** script yang menjalankan baris seperti itu menambahkan `--allow-dangerous` setelah seseorang setuju; untuk agen AI, flag itu membuka jendela di layar Anda. `komando policy check -- LINE` menyebut apa yang dihadapi sebuah baris sebelum Anda menjalankannya.
 - **`VAULT_LOCKED`:** hint-nya memakai kata-kata baru; kode dan exit code tetap.
-- **`komando doctor`:** dua pemeriksaan baru, `security:vault_pass_agent` dan `security:code_signature` (macOS). Baca [Pengaturan dan file, Batasan](settings.md#limits) untuk siapa yang bisa membaca key vault dan apa yang bisa Anda lakukan.
+- **`komando doctor`:** dua pemeriksaan baru, `security:vault_pass_agent` dan `security:code_signature` (macOS). Baca [Pengaturan dan file, Batasan](settings.md#limits) untuk siapa yang bisa membaca kunci vault dan apa yang bisa Anda lakukan.
 
 ## Update ke v0.22.0
 
@@ -295,7 +295,7 @@ Untuk fish dan PowerShell, lihat `komando completion --help`.
 
 1. Hentikan apa yang masih dijalankan komando. `komando status` mencantumkannya; `komando vpn KIND stop NAME` (sekali untuk setiap VPN yang dicantumkannya) dan `komando host ssh tunnel stop --all` menghentikannya.
 2. Cabut skill dan guard dari agen AI: `komando agent skill uninstall` (tambahkan `--project` di folder tempat Anda menjalankan `agent skill install --project`).
-3. Simpan salinan `~/.komando` bila mungkin butuh server atau secret itu lagi (lihat [Pindah ke komputer lain](import.md#move-to-another-computer)), lalu hapus foldernya. Key vault ada di keychain sistem? Bila salinannya disimpan, jalankan `komando config vault keychain --off` dulu, kalau tidak salinan itu tidak bisa dibuka nanti. Kalau tidak, hapus item keychain bernama `komando vault ...` (macOS: aplikasi Keychain Access; Windows: Credential Manager).
+3. Simpan salinan `~/.komando` bila mungkin butuh server atau secret itu lagi (lihat [Pindah ke komputer lain](import.md#move-to-another-computer)), lalu hapus foldernya. Kunci vault ada di keychain sistem? Bila salinannya disimpan, jalankan `komando config vault keychain --off` dulu, kalau tidak salinan itu tidak bisa dibuka nanti. Kalau tidak, hapus item keychain bernama `komando vault ...` (macOS: aplikasi Keychain Access; Windows: Credential Manager).
 4. Hapus programnya: `rm "$(command -v komando)"` (dengan `sudo` bila ada di `/usr/local/bin`; di Windows hapus `komando.exe`), dan baris `export PATH=...` yang ditambahkan, bila ada.
 
 ## Pemecahan masalah

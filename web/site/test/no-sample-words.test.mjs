@@ -122,7 +122,9 @@ test('no page, the docs included, calls a part of komando planned, in testing, u
 // backup, restore, offline, notifikasi, database, plugin, invoice. The words below are the forms they replace. Code
 // (`code`, <pre>) is left out: a command keeps its own name. "pemberitahuan" stays only for a notice (a privacy notice,
 // a security advisory of a package repository, komando's update notice), never for a notification.
-const ID_FAULTS = /\b(berkas|map|peramban|cadangan|cadangkan|pulihkan|dipulihkan|memulihkan|memulihkannya|luring|basis data|pengaya|faktur)\b/gi;
+// each stem with any affix (berkasnya, dicadangkan, pencadangan, memulihkan, pulihkannya ...); "memulihkan" drops the
+// p, so its stem is "mulihkan". "pemulihan" is not caught: a recovery phrase is "frasa pemulihan".
+const ID_FAULTS = /\b\w*(berkas|cadang|pulihkan|mulihkan|peramban|luring|pengaya|faktur)\w*\b|\bbasis data\b|\bmap\b/gi;
 const NOTICE = /pemberitahuan(?! (privasi|keamanan|update))/gi;
 // "map" as a data type keeps its name: a Redis hash or map, ClickHouse's Map type
 const ID_KEPT = /hash atau map|Array, Map, Tuple/g;
@@ -143,7 +145,8 @@ test('the Indonesian pages say file, folder, backup, restore and the other words
 });
 
 test('the Indonesian word check catches each replaced form and leaves code and a notice alone', () => {
-  for (const s of ['Satu berkas', 'buka map itu', 'di peramban', 'dari cadangan', 'pulihkan lagi', 'basis data', 'pengaya', 'faktur', 'luring', 'memulihkan folder'])
+  for (const s of ['Satu berkas', 'buka map itu', 'di peramban', 'dari cadangan', 'pulihkan lagi', 'basis data', 'pengaya', 'faktur', 'luring', 'memulihkan folder',
+    'berkasnya', 'cadangannya', 'dicadangkan', 'mencadangkan', 'pencadangan', 'pulihkannya', 'dipulihkannya', 'memulihkannya', 'fakturnya'])
     assert.ok(s.match(ID_FAULTS), s);
   assert.ok('pemberitahuan push'.match(NOTICE));
   for (const s of ['Pemberitahuan privasi', 'pemberitahuan keamanan', 'pemberitahuan update', 'frasa pemulihan', 'restore dari backup', 'mapping', 'sitemap'])

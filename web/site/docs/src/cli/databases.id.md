@@ -22,7 +22,7 @@ komando menyebut database sebuah **conn** (lihat [glosarium](glossary.md)). Jeni
 | SQL Server | `sqlserver://app@db.internal:1433/sales?encrypt=true` (juga `mssql://`). Lihat [SQL Server](#sql-server). |
 | Oracle | `oracle://app@db.internal:1521/ORCLPDB1?tls=true` (path adalah nama service). Lihat [Oracle](#oracle). |
 | ClickHouse | `clickhouse://app@ch.internal:8443/analytics?tls=true` (antarmuka HTTP). Lihat [ClickHouse](#clickhouse). |
-| Snowflake | `snowflake://APP_RO@myorg-myaccount/ANALYTICS/PUBLIC?warehouse=REPORTING&role=ANALYST_RO` (account sebagai ganti host). Lihat [Snowflake](#snowflake). |
+| Snowflake | `snowflake://APP_RO@myorg-myaccount/ANALYTICS/PUBLIC?warehouse=REPORTING&role=ANALYST_RO` (akun sebagai ganti host). Lihat [Snowflake](#snowflake). |
 | BigQuery | `bigquery://my-project/analytics?location=EU` (project, dan dataset default). Lihat [BigQuery](#bigquery). |
 | SQLite | `sqlite:///var/lib/app.db` (file di komputer ini; di Windows `sqlite://C:\data\app.db`) |
 | MongoDB | `mongodb://app@db1.internal:27017,db2.internal/shop?replicaSet=rs0&authSource=admin` (Atlas: `mongodb+srv://app@cluster0.abcde.mongodb.net/shop`). Lihat [MongoDB](#mongodb). |

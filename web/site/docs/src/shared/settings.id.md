@@ -145,16 +145,16 @@ komando membuat satu kunci untuk setiap keperluan dari kunci store (HKDF-SHA256,
 | Kunci | Menyegel atau menandatangani |
 |-----|------------------------------|
 | kunci baris | setiap record `store.db` dan riwayat |
-| key nilai | nilai tiap secret, di dalam recordnya |
-| key runtime | `runtime.json` |
-| key tiket | tiket yang diperiksa perintah latar belakang komando |
-| key kebijakan | MAC kebijakan atas baris keamanan (di bawah) |
+| kunci nilai | nilai tiap secret, di dalam recordnya |
+| kunci runtime | `runtime.json` |
+| kunci tiket | tiket yang diperiksa perintah latar belakang komando |
+| kunci kebijakan | MAC kebijakan atas baris keamanan (di bawah) |
 
 Kunci baris membuka dan menyegel record. Kunci itu tidak membuka nilai secret mana pun, tidak membuat tiket, dan tidak bisa mengubah baris keamanan tanpa ketahuan.
 
 ### Baris keamanan
 
-Sebagian isi `store.db` menentukan apa yang boleh dilakukan agen AI oleh komando, dan komando bertanya kepada seseorang sebelum melonggarkannya. Baris keamanan ini membawa MAC kebijakan: HMAC-SHA256 dengan key kebijakan, disimpan di sampingnya. Setiap pembacaan dan penulisan store memeriksanya, dan setiap perubahan yang dibuat komando menulisnya lagi dalam langkah yang sama.
+Sebagian isi `store.db` menentukan apa yang boleh dilakukan agen AI oleh komando, dan komando bertanya kepada seseorang sebelum melonggarkannya. Baris keamanan ini membawa MAC kebijakan: HMAC-SHA256 dengan kunci kebijakan, disimpan di sampingnya. Setiap pembacaan dan penulisan store memeriksanya, dan setiap perubahan yang dibuat komando menulisnya lagi dalam langkah yang sama.
 
 | Record | Yang dicakup MAC |
 |--------|------------------|
@@ -165,7 +165,7 @@ Sebagian isi `store.db` menentukan apa yang boleh dilakukan agen AI oleh komando
 | host key yang di-pin | seluruhnya: key-nya, dan login-ask yang dibuat dengannya |
 | host key yang dicabut | seluruhnya |
 | CA host yang dipercaya | seluruhnya |
-| salinan tersegel baris pengaturan | seluruhnya (mode key, salt, biaya scrypt) |
+| salinan tersegel baris pengaturan | seluruhnya (mode kunci, salt, biaya scrypt) |
 
 Nama, catatan, alamat, grup, label, dan pengaturan tampilan tidak dicakup. `--network` dan `--shell-access` milik key `ssh-gate` tidak ada di `store.db`: keduanya ada di baris key itu di `~/.ssh/authorized_keys`. Selama `extra_deny_patterns` memuat aturan, tidak ada key `--shell-access` yang membuka shell: komando tidak melihat apa yang diketik di dalamnya.
 
@@ -173,7 +173,7 @@ Baris keamanan yang diubah oleh selain komando menghentikan setiap perintah deng
 
 Store buatan komando yang lebih lama mendapat MAC kebijakannya sekali, saat komando ini pertama kali membukanya: setiap record disegel lagi di bawah kunci baris, dalam satu langkah, selagi lock store dipegang. Sesudah itu store tanpa MAC-nya berhenti dengan `POLICY_MAC_FAILED`, dan komando yang lebih lama tidak lagi membukanya (`STORE_NEWER`): update setiap komando yang memakai folder itu, dan hentikan lalu mulai lagi sesi VPN, tunnel, dan login server yang dimulai sebelum update.
 
-### Tempat key vault berada
+### Tempat kunci vault berada
 
 Kunci store disimpan dengan salah satu dari tiga cara: di keychain OS, di `store.key`, atau dibuat dari passphrase. `komando doctor` menyatakan mana yang dipakai, dan `komando config vault keychain` serta `komando config vault passphrase` memindahkan dan mengubahnya (lihat [Secret](secrets.md#where-they-are-kept-and-the-key)).
 
@@ -183,11 +183,11 @@ Vault baru menyimpan kuncinya di keychain OS, sehingga salinan folder ini tidak 
 - **Linux:** Secret Service, lewat `secret-tool` di `/usr/bin`, `/bin`, atau `/usr/local/bin`.
 - **Windows:** Credential Manager, sebagai kredensial untuk user itu di komputer ini saja (tidak berpindah ke komputer lain).
 
-komando tidak pernah mencari tool keychain di `PATH`. komando membuat key pada perubahan pertama, membacanya kembali, dan baru setelah itu mengandalkannya. Key yang sudah dipegang keychain untuk folder ini (dari vault yang dipindahkan) dipakai, tidak pernah digantikan.
+komando tidak pernah mencari tool keychain di `PATH`. komando membuat kunci pada perubahan pertama, membacanya kembali, dan baru setelah itu mengandalkannya. Kunci yang sudah dipegang keychain untuk folder ini (dari vault yang dipindahkan) dipakai, tidak pernah digantikan.
 
-komando menyimpan key baru hanya bila keychain menyatakan tidak menyimpan apa pun untuk folder ini. Di Linux, collection yang terkunci menyembunyikan key-nya dari pencarian (dan KeePassXC juga menyembunyikannya dari pencarian), sementara `secret-tool store` meminta membuka kunci collection default lalu menimpa item di sana. Jadi komando lebih dulu menanyakan ke Secret Service, lewat `gdbus` atau `busctl` dari folder sistem yang sama, apakah collection default terbuka, dan baru kemudian memeriksa bahwa `secret-tool search --all` tidak mencantumkan item apa pun.
+komando menyimpan kunci baru hanya bila keychain menyatakan tidak menyimpan apa pun untuk folder ini. Di Linux, collection yang terkunci menyembunyikan kuncinya dari pencarian (dan KeePassXC juga menyembunyikannya dari pencarian), sementara `secret-tool store` meminta membuka kunci collection default lalu menimpa item di sana. Jadi komando lebih dulu menanyakan ke Secret Service, lewat `gdbus` atau `busctl` dari folder sistem yang sama, apakah collection default terbuka, dan baru kemudian memeriksa bahwa `secret-tool search --all` tidak mencantumkan item apa pun.
 
-Bila keychain tidak bisa menyimpan key atau tidak bisa menyatakannya, key masuk ke `store.key` dan `komando doctor` memperingatkan. Itu terjadi pada:
+Bila keychain tidak bisa menyimpan kunci atau tidak bisa menyatakannya, kunci masuk ke `store.key` dan `komando doctor` memperingatkan. Itu terjadi pada:
 
 - server Linux tanpa `secret-tool` atau sesi desktop, collection default yang terkunci, atau tanpa `gdbus` atau `busctl`;
 - Mac yang dijangkau lewat SSH dengan keychain terkunci, atau user Mac tanpa keychain default (`HOME` yang diubah, seperti di bawah `sudo -E`, sandbox, atau CI: komando menanyakan `security default-keychain` dulu, sehingga macOS tidak menampilkan dialog "Keychain Not Found");
@@ -198,7 +198,7 @@ Sebelum komando membuat store baru, komando menanyakan ke keychain apakah masih 
 
 Bila keychain tidak bisa menyatakan (keychain terkunci lewat SSH, tanpa keychain default untuk `HOME` ini, tanpa sesi desktop untuk `secret-tool`, atau tidak menjawab dalam satu detik):
 
-- Orang atau script di folder yang belum pernah punya store (tidak ada file yang tercantum di [Tempat komando menyimpan datanya](#where-komando-keeps-its-data), termasuk `store.made`) tetap mendapat store baru. Key-nya masuk ke `store.key`, tidak pernah keychain, dan komando mencetak satu catatan di stderr: store dijaga hanya oleh file key-nya. Perintah yang membuatnya dilanjutkan. Perintah berikutnya hanya membaca selama keychain tidak bisa dibaca; di komputer tanpa keychain yang berfungsi, atur `KOMANDO_KEYCHAIN=off`.
+- Orang atau script di folder yang belum pernah punya store (tidak ada file yang tercantum di [Tempat komando menyimpan datanya](#where-komando-keeps-its-data), termasuk `store.made`) tetap mendapat store baru. Kuncinya masuk ke `store.key`, tidak pernah keychain, dan komando mencetak satu catatan di stderr: store dijaga hanya oleh file kuncinya. Perintah yang membuatnya dilanjutkan. Perintah berikutnya hanya membaca selama keychain tidak bisa dibaca; di komputer tanpa keychain yang berfungsi, atur `KOMANDO_KEYCHAIN=off`.
 - Perintah agen AI tidak membuat store: `STORE_OLD_COPY`, atau `KEYCHAIN_SLOW` bila keychain tidak menjawab tepat waktu. Minta seseorang menjalankan perintah itu sekali di terminalnya sendiri.
 - Di folder yang pernah punya store (`store.made`, `store.key`, atau file lain tadi), tidak ada perintah siapa pun yang membuatnya, siapa pun yang menjalankan. Kembalikan `store.db` dari backup. Untuk sengaja memulai store kosong setelah keychain menjawab, seseorang menjalankan `komando doctor --accept-old-copy` (bila keychain mengingat hitungan store), atau memindahkan folder itu.
 
@@ -210,7 +210,7 @@ Bila keychain tidak menjawab dalam beberapa detik, komando tetap membaca store t
 
 `KOMANDO_VAULT_PASS` adalah cara lain melindungi vault, terutama untuk komputer tanpa keychain (server Linux tanpa `secret-tool`). Vault baru menentukan modenya pada perubahan pertamanya: dengan variabel diatur sepanjang 15 karakter atau lebih, vault mendapat passphrase itu. Mengatur atau mengubah variabel saja tidak berpengaruh pada vault yang sudah ada; `komando config vault passphrase` yang melakukannya. Vault dengan passphrase butuh passphrase itu di setiap shell yang menjalankan komando (komando meneruskannya ke proses latar belakang yang dimulainya). Atur hanya di terminal yang tidak dipakai agen AI, dan jangan di profil shell, yang dibaca setiap shell: agen dan setiap program yang dimulainya bisa membaca variabel shell-nya ([Batasan](#limits)).
 
-Di komputer yang tidak bisa memakai keychain (tidak ada, atau tidak bisa dibaca), dan tanpa variabel itu, komando bertanya kepada orang di terminal, saat perubahan pertama membuat store, apakah store dilindungi dengan passphrase sebagai ganti `store.key`. Pertanyaannya menyebut harganya: dengan passphrase, setiap script, cron job, dan CI di komputer itu butuh `KOMANDO_VAULT_PASS`. Tidak (bawaan, Enter) mempertahankan file key. Agen AI, script, CI, dan `--yes` tidak pernah ditanya. Setiap kali store baru mendapat key di `store.key`, perintah yang membuatnya menyebutnya sekali, dengan kata-kata yang dipakai `komando doctor`: orang diminta menjalankan `komando config vault passphrase`, agen AI diminta meminta Anda.
+Di komputer yang tidak bisa memakai keychain (tidak ada, atau tidak bisa dibaca), dan tanpa variabel itu, komando bertanya kepada orang di terminal, saat perubahan pertama membuat store, apakah store dilindungi dengan passphrase sebagai ganti `store.key`. Pertanyaannya menyebut harganya: dengan passphrase, setiap script, cron job, dan CI di komputer itu butuh `KOMANDO_VAULT_PASS`. Tidak (bawaan, Enter) mempertahankan file kunci. Agen AI, script, CI, dan `--yes` tidak pernah ditanya. Setiap kali store baru mendapat kunci di `store.key`, perintah yang membuatnya menyebutnya sekali, dengan kata-kata yang dipakai `komando doctor`: orang diminta menjalankan `komando config vault passphrase`, agen AI diminta meminta Anda.
 
 Untuk mengubah passphrase, atau memberi passphrase pada vault yang kuncinya ada di `store.key` atau keychain, jalankan `komando config vault passphrase` di terminal. Perintah menanyakan passphrase baru dua kali (disembunyikan, 15 karakter atau lebih) dan mengenkripsi ulang setiap secret dengannya; bila ada yang tidak bisa didekripsi, tidak ada yang berubah. Bila `KOMANDO_VAULT_PASS` sudah berisi nilai yang baru, perintah menanyakan yang sekarang. `store.key` atau item keychain yang lama dihapus hanya setelah vault baru disimpan dan dibaca kembali. Lalu taruh passphrase baru di `KOMANDO_VAULT_PASS` di setiap tempat yang mengaturnya, dan mulai ulang tunnel dan sesi VPN latar belakang: keduanya masih memegang kunci lama. `--off` kembali ke kunci acak baru di `store.key` (komando bertanya dulu). Hanya orang di terminal yang bisa menjalankannya, tidak pernah agen AI. `KOMANDO_VAULT_PASS` yang diubah tanpanya tidak membuka secret apa pun (tidak ada yang hilang: atur lagi nilai yang lama); `komando doctor` menyatakannya.
 
@@ -224,7 +224,7 @@ Untuk memperbarui komando itu sendiri, lihat [Instal, update, hapus](install.md#
 
 Vault disegel di disk (AES-256-GCM). Bila kuncinya ada di keychain atau di balik passphrase, salinan atau backup folder ini tidak bisa membukanya (kunci di `store.key` ikut terbawa bersama folder). Kunci tidak dijauhkan dari program lain yang berjalan sebagai user Anda sendiri, termasuk agen AI dengan shell. Program seperti itu bisa membaca kunci, dan dengan kunci itu setiap secret di vault, di mana pun komando menyimpannya:
 
-| Tempat key | Siapa yang bisa membacanya tanpa ditanya |
+| Tempat kunci | Siapa yang bisa membacanya tanpa ditanya |
 |---|---|
 | keychain macOS (default di Mac) | program apa pun dari user Anda, selama keychain login tidak terkunci. Program seperti itu juga bisa melumpuhkan pemeriksaan salinan lama (`STORE_OLD_COPY`) |
 | Secret Service Linux | program apa pun di sesi Anda, selama keychain tidak terkunci (KeePassXC bisa diatur agar bertanya dulu) |
@@ -233,7 +233,7 @@ Vault disegel di disk (AES-256-GCM). Bila kuncinya ada di keychain atau di balik
 | passphrase di `KOMANDO_VAULT_PASS` | shell yang menyimpannya dan setiap program yang dimulai shell itu; program lain dari user Anda juga bisa membaca lingkungan sebuah proses |
 
 - Yang dilakukan komando: agen AI tidak mendapat perintah komando yang menampilkan sebuah nilai, dan secret yang dikirimnya ke suatu tempat hanya sampai ke tempat yang diizinkan seseorang (lihat [Keamanan](safety.md)). komando mengeluarkan `KOMANDO_VAULT_PASS` dari lingkungannya sendiri, jadi program yang dijalankannya (ssh, kubectl, client VPN) tidak mendapatkannya. Guard menolak perintah biasa yang ditulis agen untuk membaca folder komando atau item keychain-nya; ini upaya terbaik ([Keamanan](safety.md#limits)). `komando doctor` menyebut batasan ini di baris vault-nya, memperingatkan bila passphrase ada di lingkungan agen AI, dan di Mac menyebut apakah program komando ini ditandatangani dengan Developer ID.
-- Yang tidak dilakukan komando: menghentikan program dari user Anda yang melewati komando dan membaca key sendiri; komando belum bisa mencegahnya. Di Mac, item keychain yang hanya boleh dibaca komando membutuhkan identitas komando yang tetap sama dari satu pembaruan ke pembaruan berikutnya, dan itu perlu tanda tangan Developer ID. Program macOS yang dirilis komando belum punya tanda tangan itu; `komando doctor` menyebutnya untuk program Anda.
+- Yang tidak dilakukan komando: menghentikan program dari user Anda yang melewati komando dan membaca kunci sendiri; komando belum bisa mencegahnya. Di Mac, item keychain yang hanya boleh dibaca komando membutuhkan identitas komando yang tetap sama dari satu pembaruan ke pembaruan berikutnya, dan itu perlu tanda tangan Developer ID. Program macOS yang dirilis komando belum punya tanda tangan itu; `komando doctor` menyebutnya untuk program Anda.
 - Yang bisa Anda lakukan:
   - Jalankan agen AI sebagai user OS lain: akun standar, bukan admin, dengan folder komando sendiri, yang dibuat komando saat pertama kali berjalan di sana. Agen dan program yang dijalankannya lalu tidak bisa membaca vault Anda. Agen bisa membaca setiap secret yang Anda simpan di vault akun itu, jadi simpan di sana hanya yang boleh dipegangnya. Container atau mesin virtual tanpa folder home dan keychain Anda memberi hasil yang sama.
   - Beri vault passphrase (`komando config vault passphrase`) dan atur `KOMANDO_VAULT_PASS` hanya di terminal yang tidak dipakai agen AI, jangan di profil shell, yang dibaca setiap shell. Jangan memulai agen AI dari terminal itu: agen akan mewarisi variabelnya. Perintah komando milik agen AI lalu berhenti dengan `VAULT_LOCKED` (hampir setiap perintah membuka store yang disegel), dan Anda menjalankannya sendiri. Cara ini menjauhkan passphrase dari shell agen; ini bukan batas seperti user terpisah.
@@ -248,7 +248,7 @@ Vault disegel di disk (AES-256-GCM). Bila kuncinya ada di keychain atau di balik
 | `STORE_OLD_COPY` (exit 6) | salinan `store.db` yang lebih lama dikembalikan, `store.db` hilang sementara keychain mengingat hitungan perubahannya, atau keychain tidak bisa menyatakan apakah ia mengingatnya | bila di-restore dengan sengaja, jalankan `komando doctor --accept-old-copy` di terminal Anda sendiri; kalau tidak, cari tahu siapa yang mengembalikannya |
 | `STATE_CORRUPT` (exit 1) yang menyebut dua record credential | dua credential memakai satu nama, yang bisa ditinggalkan komando v0.18.0 sampai v0.26.0 saat membuat key | `komando doctor --credential-duplicates` di terminal Anda sendiri (lihat [Tempat komando menyimpan datanya](#where-komando-keeps-its-data)) |
 | `CREDENTIAL_EXISTS` (exit 8) | key, kata sandi, atau token sudah memakai nama itu | pilih nama lain: semuanya memakai satu daftar nama (`komando credential list`) |
-| `STATE_CORRUPT` (exit 1) | `store.db` hilang di folder yang pernah punya store, atau tidak terbuka dengan key, atau baris pengaturannya diubah di luar komando; atau `runtime.json` tidak terbuka | untuk `store.db`: kembalikan folder dari backup, lalu `komando doctor --accept-old-copy` di terminal Anda sendiri; untuk `runtime.json`: pindahkan dan sambungkan lagi (isinya hanya VPN, login, sesi exec, dan tunnel yang berjalan); untuk baris pengaturan yang diubah: `komando doctor --reseal-meta` di terminal Anda sendiri (lihat [Pindah ke komando](import.md)) |
+| `STATE_CORRUPT` (exit 1) | `store.db` hilang di folder yang pernah punya store, atau tidak terbuka dengan kunci, atau baris pengaturannya diubah di luar komando; atau `runtime.json` tidak terbuka | untuk `store.db`: kembalikan folder dari backup, lalu `komando doctor --accept-old-copy` di terminal Anda sendiri; untuk `runtime.json`: pindahkan dan sambungkan lagi (isinya hanya VPN, login, sesi exec, dan tunnel yang berjalan); untuk baris pengaturan yang diubah: `komando doctor --reseal-meta` di terminal Anda sendiri (lihat [Pindah ke komando](import.md)) |
 | `POLICY_MAC_FAILED` (exit 1) | sebuah baris keamanan (perlindungan, aturan tolak, pengaturan keamanan, host key yang di-pin, host CA, atau salinan tersegel baris pengaturan) diubah di luar komando, atau store kehilangan MAC kebijakannya; pesannya menyebut barisnya | cari tahu apa yang mengubahnya, lalu kembalikan folder dari backup yang dibuat sebelum perubahan (lihat [Baris keamanan](#safety-rows)) |
 | `KEYCHAIN_SLOW` (exit 1) | keychain tidak menjawab tepat waktu, jadi tidak ada yang diubah | jalankan lagi sebentar lagi; `komando doctor` bila terus terjadi |
 | `VAULT_LOCKED`, `VAULT_DECRYPT`, `VAULT_KEY` (exit 1) | vault tidak terbuka | lihat [Secret](secrets.md#troubleshooting) |
