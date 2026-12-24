@@ -92,6 +92,15 @@ test('the home page\'s Storage row names every kind of storage the storage docs 
   }
 });
 
+// docs/features/targets.md:22 and sites.md:62-67: a web site is a kind of target too (kind:web, test @group), so the
+// kinds are more than the eight tiles of the drawing. The pages name no count of kinds.
+test('the home and pricing pages give no count of the kinds of target', () => {
+  for (const lang of ['en', 'id']) {
+    const pages = text(renderHome(PAGES[lang])) + ' ' + text(PAGES_BUILT.pricing(lang));
+    assert.doesNotMatch(pages, /\b(eight|nine|all eight) kinds?\b|\b(ke)?delapan jenis|sembilan jenis/i, `${lang}: a page counts the kinds of target`);
+  }
+});
+
 // The product is shown as it will ship, and a part not built yet keeps its place with Meridian's
 // "Coming soon" mark. The apps, sync, phone approval, teams and the assistant are not released.
 test('while the apps are not released, every app and paid part on the home page carries the soon badge', () => {

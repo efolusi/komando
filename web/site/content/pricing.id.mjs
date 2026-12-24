@@ -15,7 +15,7 @@ export const hero = {
 
 export const plans = [
   { name: 'Gratis', price: '$0', per: 'Untuk satu orang, selamanya', ready: true, action: 'Unduh', href: 'download/',
-    points: ['Baris perintah di macOS, Linux, dan Windows', 'Kedelapan jenis target', 'Brankas tersegel, persetujuan, log audit', 'Skill agen untuk Claude Code, Codex, Cursor, Gemini CLI', 'Aplikasi untuk Mac, iPhone, dan iPad saat dirilis'] },
+    points: ['Baris perintah di macOS, Linux, dan Windows', 'Semua jenis target', 'Brankas tersegel, persetujuan, log audit', 'Skill agen untuk Claude Code, Codex, Cursor, Gemini CLI', 'Aplikasi untuk Mac, iPhone, dan iPad saat dirilis'] },
   { name: 'Pro', pop: true, price: '$9', per: 'Per bulan', ready: false, action: 'Dapatkan kabar', href: '#notify', icon: 'bell',
     points: ['Semua yang ada di Gratis', 'Sinkronisasi antarperangkat, terenkripsi ujung ke ujung', 'Setujui dari ponsel', 'Asisten AI bawaan'] },
   { name: 'Tim', price: '$15', per: 'Per pengguna per bulan', ready: false, action: 'Dapatkan kabar', href: '#notify', icon: 'bell',

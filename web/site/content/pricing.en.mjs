@@ -15,7 +15,7 @@ export const hero = {
 
 export const plans = [
   { name: 'Free', price: '$0', per: 'For one person, forever', ready: true, action: 'Download', href: 'download/',
-    points: ['The command line on macOS, Linux and Windows', 'All eight kinds of target', 'Sealed vault, approvals, audit log', 'Agent skill for Claude Code, Codex, Cursor, Gemini CLI', 'Apps for Mac, iPhone and iPad when they ship'] },
+    points: ['The command line on macOS, Linux and Windows', 'Every kind of target', 'Sealed vault, approvals, audit log', 'Agent skill for Claude Code, Codex, Cursor, Gemini CLI', 'Apps for Mac, iPhone and iPad when they ship'] },
   { name: 'Pro', pop: true, price: '$9', per: 'A month', ready: false, action: 'Get notified', href: '#notify', icon: 'bell',
     points: ['Everything in Free', 'Sync between your devices, end-to-end encrypted', 'Approve from your phone', 'Built-in AI assistant'] },
   { name: 'Team', price: '$15', per: 'A user a month', ready: false, action: 'Get notified', href: '#notify', icon: 'bell',
