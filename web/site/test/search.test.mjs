@@ -73,7 +73,7 @@ test('the home pages name the company, the website, and the command line made an
     assert.equal(person.name, AUTHOR);
     for (const k of ['author', 'copyrightHolder', 'publisher']) assert.deepEqual(app[k], { '@id': person['@id'] }, `${rel}: ${k}`);
     assert.equal(app.softwareVersion, release.replace(/^v/, ''), `${rel}: the release the home page names`);
-    assert.equal(app.description, p.description, `${rel}: the page's own description`);
+    assert.equal(app.description, read(join(out, 'index.html')).description, `${rel}: one #software, the English home description`);
     assert.equal(app.license, 'https://github.com/sgnd/komando/blob/main/LICENSE');
     assert.ok(p.html.includes('href="https://github.com/sgnd/komando/blob/main/LICENSE"'), 'the page links the licence it names');
     assert.deepEqual(app.offers, { '@type': 'Offer', price: '0', priceCurrency: 'USD' });
@@ -126,7 +126,7 @@ test('llms.txt says what komando is, who makes it, its release, and lists every 
   const home = read(join(out, 'index.html'));
   assert.ok(llms.startsWith(`# komando\n\n> ${home.description}\n`));
   assert.ok(llms.includes(`Made and published by ${AUTHOR}.`));
-  assert.ok(llms.includes('PT Efolusi Dunia Teknologi'), 'the website names the company');
+  assert.ok(llms.includes('The website is run by PT Efolusi Dunia Teknologi.'), 'the website names the company');
   assert.ok(llms.includes(`- Release: ${release} (https://github.com/sgnd/komando/releases/tag/${release})`), 'the release of the home page');
   assert.ok(llms.includes('- Licence: AGPL-3.0'));
   const docs = all().filter((p) => /^docs\/[^/]+\//.test(p.rel));

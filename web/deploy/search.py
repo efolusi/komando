@@ -153,7 +153,7 @@ def breadcrumb(f):
     }
 
 
-def graph(rel, f, date):
+def graph(rel, f, date, software_description=None):
     """The JSON-LD of one page, or None for a page that gets none (the not-found pages)."""
     if rel.endswith("404.html") or not f.canonical:
         return None
@@ -162,7 +162,8 @@ def graph(rel, f, date):
             ORGANIZATION,
             {"@type": "WebSite", "@id": WEBSITE_ID, "url": SITE_URL, "name": "komando", "inLanguage": ["en", "id"],
              "publisher": {"@id": ORGANIZATION["@id"]}},
-            {"@type": "SoftwareApplication", "@id": SOFTWARE_ID, "name": "komando", "description": f.description,
+            {"@type": "SoftwareApplication", "@id": SOFTWARE_ID, "name": "komando",
+             "description": software_description or f.description,
              "url": SITE_URL, "image": SITE_URL + "icon-512.png", "applicationCategory": "DeveloperApplication",
              "operatingSystem": SYSTEMS, "softwareVersion": f.release.lstrip("v"), "license": LICENSE, "sameAs": [GITHUB],
              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
@@ -190,11 +191,14 @@ def script(data):
 
 def add_structured_data(out, pages, dates):
     """Put one JSON-LD block before </head> of every page that gets one. Returns how many pages got one."""
+    # both home pages describe the one #software record, so it takes the English home page's description on both
+    home = out / "index.html"
+    english = facts(home.read_text(encoding="utf-8")).description if home.is_file() else None
     done = 0
     for rel in pages:
         page = out / rel
         text = page.read_text(encoding="utf-8")
-        data = graph(rel.as_posix(), facts(text), dates.get(rel.as_posix()))
+        data = graph(rel.as_posix(), facts(text), dates.get(rel.as_posix()), english)
         if data is None:
             continue
         page.write_text(text.replace("</head>", script(data) + "\n</head>", 1), encoding="utf-8")
@@ -345,13 +349,14 @@ def url_of(rel):
 def write_llms(out):
     """Write llms.txt and llms-full.txt into the output. Returns the number of docs pages in them."""
     home = facts((out / "index.html").read_text(encoding="utf-8"))
-    company = home.rights.split(".")[0]  # "© <year> PT Efolusi Dunia Teknologi", the footer's own words
+    # the company named in the footer's rights line ("© <year> PT Efolusi Dunia Teknologi. ...")
+    company = re.sub(r"^©\s*\d{4}\s*", "", home.rights.split(".")[0])
     lines = [
         "# komando",
         "",
         f"> {home.description}",
         "",
-        f"Made and published by {AUTHOR['name']}. The website {SITE_URL}: {company}.",
+        f"Made and published by {AUTHOR['name']}. The website is run by {company}.",
         "",
         f"- Licence: AGPL-3.0, free and open source ({LICENSE})",
         f"- Runs on: {SYSTEMS}",
