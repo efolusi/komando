@@ -116,6 +116,20 @@ test('rest, hover, pressed, focus, the page you are on, and that page hovered an
   assert.ok(!('outline' in focus) && !('box-shadow' in focus), 'keyboard focus keeps Meridian\'s ring');
 });
 
+test('the platform you are in is marked on its pages, with its own look apart from the page you are on', () => {
+  const group = rule('.g-side a[aria-current="true"]');
+  assert.ok(group, 'no rule for the platform you are in');
+  assert.equal(group['font-weight'], '600');
+  assert.ok(!('background' in group), 'the fill belongs to the page you are on');
+  const side = (rel) => /<ul class="g-switch">([\s\S]*?)<\/ul>/.exec(readFileSync(join(SITE, rel), 'utf8'))[1];
+  for (const [rel, name, mark] of [['docs/desktop/add-a-connection/index.html', 'Desktop', 'true'], ['docs/cli/servers/index.html', 'CLI', 'true'],
+    ['docs/desktop/index.html', 'Desktop', 'page'], ['id/docs/mobile/pair/index.html', 'Ponsel', 'true']]) {
+    const marked = [...side(rel).matchAll(/<a [^>]*aria-current="([a-z]+)"[^>]*>([^<]*)<\/a>/g)].map((m) => `${m[2]}:${m[1]}`);
+    assert.deepEqual(marked, [`${name}:${mark}`], rel);
+  }
+  assert.doesNotMatch(side('docs/shared/safety/index.html'), /aria-current/, 'a shared page belongs to no platform');
+});
+
 test('"On this page" in its column leaves room for a row and the focus ring at every edge', () => {
   const col = rule('.g-article > .g-toc', '(min-width: 1280px)');
   const vars = {};

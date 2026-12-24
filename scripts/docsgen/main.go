@@ -1033,7 +1033,11 @@ func sidebar(l *lang, pages []*page, path, platform string) string {
 	}
 	fmt.Fprintf(&b, `<p class="g-label g-side__group">%s</p><ul class="g-switch">`, esc(l.ui("Platform")))
 	for _, id := range nav.Platforms {
-		fmt.Fprintf(&b, `<li><a href="%s"%s>%s</a></li>`, rel(path, "docs/"+id+"/"), cur(id == platform && path == "docs/"+id+"/"), esc(platformName(l, id)))
+		mark := cur(id == platform && path == "docs/"+id+"/")
+		if mark == "" && id == platform {
+			mark = ` aria-current="true"` // a page of this platform: the platform is the group you are in
+		}
+		fmt.Fprintf(&b, `<li><a href="%s"%s>%s</a></li>`, rel(path, "docs/"+id+"/"), mark, esc(platformName(l, id)))
 	}
 	b.WriteString("</ul>")
 	list := func(ps []*page) {

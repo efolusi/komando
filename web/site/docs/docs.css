@@ -37,6 +37,8 @@
 .g-side a[aria-current="page"] { color: var(--accent-subtle-fg); background: var(--accent-subtle); box-shadow: inset 0 0 0 1px var(--accent-subtle-border); font-weight: 600; }
 @media (hover: hover) { .g-side a[aria-current="page"]:hover { color: var(--accent-subtle-fg); background: var(--surface-brand-hover); } }
 .g-side a[aria-current="page"]:active { background: var(--accent-subtle-border); box-shadow: inset 0 0 0 1px var(--accent-edge); }
+/* the platform you are in, on one of its pages: its ink and weight, without the fill of the page you are on */
+.g-side a[aria-current="true"] { color: var(--text-primary); font-weight: 600; }
 .g-side__group { margin: 0 0 var(--space-2); }
 .g-side__home { margin-bottom: var(--space-6); }
 
