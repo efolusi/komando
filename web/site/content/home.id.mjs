@@ -176,7 +176,7 @@ export const kinds = {
     ['database', 'Database', ['postgresql', 'mysql', 'mongodb', 'clickhouse', 'snowflake'], 'Oracle, SQL Server, BigQuery'],
     ['zap', 'Cache', ['redis'], 'Redis, Memcached'],
     ['layers', 'Antrean', ['apachekafka', 'rabbitmq', 'natsdotio'], 'SQS, Pub/Sub'],
-    ['hard-drive', 'Storage', [], 'S3, GCS, Azure Blob, SFTP, SMB, FTP'],
+    ['hard-drive', 'Storage', [], 'S3, GCS, Azure Blob, WebDAV, FTPS, SFTP, SMB, FTP'],
     ['network', 'Cluster', ['kubernetes', 'docker'], 'Kubernetes, Docker Swarm'],
     ['package', 'Registry', [], 'Registry OCI apa pun'],
     ['lock', 'VPN', ['wireguard', 'openvpn', 'tailscale'], 'AnyConnect, GlobalProtect, IPsec'],

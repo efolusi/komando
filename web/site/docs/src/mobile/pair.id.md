@@ -8,7 +8,7 @@ Ponsel tidak menjalankan komando sendiri. Ponsel berbicara dengan mesin tempat k
 4. Di bawah "2. Where komando lives", ketik `user@address`-nya lalu ketuk **Connect**.
 5. Pada kali pertama, ponsel menampilkan identitas mesin itu. Jalankan perintah yang ditampilkan di mesin itu, bandingkan, lalu ketuk **It Matches, Trust This Host**.
 
-Ponsel harus punya passcode. Tanpa passcode, aplikasi menulis "Set a passcode first: Settings → Face ID & Passcode." komando di mesin itu harus versi 0.13.0 atau lebih baru; ponsel memberi tahu dengan jelas bila versinya lebih lama. Aturan jaringan untuk read key di bawah butuh komando 0.15.0.
+Ponsel harus punya passcode. Tanpa passcode, aplikasi menulis "Set a passcode first: Settings → Face ID & Passcode." Bila komando di mesin itu terlalu lama untuk aplikasinya, ponsel memberi tahu dengan jelas.
 
 Untuk melihat-lihat dulu, ketuk **Try the Demo**. Demo menampilkan server dan temuan contoh, tidak ada yang nyata.
 

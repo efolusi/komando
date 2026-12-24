@@ -35,42 +35,6 @@ Klik **View all** di Needs attention. Halaman Findings, di bawah **Safety** di s
 
 Kartu untuk server yang menunggu security update akan hadir di Home. {coming:home-updates} Untuk sekarang, buka tab [Updates](docs:desktop/updates) milik server.
 
-## Setelah update dari komando yang lebih lama
-
-Sejak komando 0.15.0, forward, koneksi VPN, dan login server juga dikenali dari waktu mulainya. Yang dimulai oleh komando yang lebih lama dari 0.15.0 dianggap berakhir setelah Anda meng-update melewati versi itu.
-
-Sekali saja, setelah update, Home menampilkan catatan di atas: "komando was updated. Forwards, VPN connections and server logins started before the update have ended. Start them again where you need them." Tutup dengan ✕. Di iPhone dan iPad, catatan itu menyebut komputer komando.
-
-### Sebelum Anda update
-
-Akhiri sendiri dulu, agar tidak ada yang tertinggal berjalan di latar belakang:
-
-```bash
-komando vpn KIND stop NAME
-```
-
-```bash
-komando host ssh tunnel stop --all
-```
-
-```bash
-komando test SERVER --end
-```
-
-Jalankan baris pertama sekali untuk setiap VPN yang tercantum di `komando status`, dengan jenisnya di tempat `KIND` (`komando vpn wireguard stop office`), dan baris terakhir sekali untuk setiap server yang Anda masuki dengan `komando test NAME`. Lalu update:
-
-```bash
-komando update
-```
-
-Setelah update, mulai lagi forward dan koneksi VPN Anda di tempat yang Anda butuhkan.
-
-### Jika Anda sudah update
-
-Koneksi lama mungkin masih berjalan di latar belakang. Koneksi VPN baru ke jaringan yang sama lalu bisa gagal. Restart Mac Anda, atau hentikan proses `komando` dan `openconnect` yang lama di Activity Monitor, lalu hubungkan lagi.
-
-Ini hanya terjadi sekali, saat Anda meng-update melewati 0.15.0. Update berikutnya membiarkan koneksi yang sedang berjalan.
-
 ## Di command line
 
 `komando doctor` menjalankan pemeriksaan yang sama.
