@@ -297,8 +297,12 @@ class SymlinkTests(unittest.TestCase):
         block = headers.split("/assets/*", 1)[1].split("\n\n", 1)[0]
         self.assertIn("Cache-Control: public, max-age=31536000, immutable", block)
         self.assertNotIn("no-cache", headers)
-        # the pages themselves get no long cache: the Workers default revalidates them, so a deploy is seen at once
-        self.assertEqual(headers.count("Cache-Control"), 1)
+        # the pages themselves get no long cache: the Workers default revalidates them, so a deploy is seen at once;
+        # besides the assets only the sitemap, robots.txt and llms*.txt get one (an hour)
+        self.assertNotIn("Cache-Control", headers.split("\n\n", 1)[0])
+        self.assertEqual(headers.count("Cache-Control"), 1 + len(build_dist.TEXT_FILES))
+        for path in build_dist.TEXT_FILES:
+            self.assertIn(f"\n{path}\n", headers)
 
     def test_files_that_keep_their_names_leave_the_immutable_assets_folder(self):
         (self.site / "assets" / "meridian").mkdir(parents=True)
@@ -852,6 +856,42 @@ class WorkerConfigTests(unittest.TestCase):
         self.assertEqual(self.config["routes"], [{"pattern": "komando.efolusi.com", "custom_domain": True}])
         self.assertFalse(self.config["workers_dev"])
         self.assertFalse(self.config["preview_urls"])
+
+
+class StructuredDataTests(unittest.TestCase):
+    """search.py: the JSON-LD a page gets, from a page made here."""
+
+    PAGE = (
+        '<!doctype html><html lang="en"><head><title>A&lt;/script&gt;&lt;b&gt;x · CLI · Docs · Komando</title>'
+        '<meta name="description" content="Ends &lt;/script&gt; early?">'
+        '<link rel="canonical" href="https://komando.efolusi.com/docs/cli/x/"></head><body><main>'
+        '<article class="g-article"><nav class="g-crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Docs</a></li>'
+        '<li><a href="../">CLI</a></li><li aria-current="page">A</li></ol></nav><h1>A&lt;/script&gt;</h1></article></main></body></html>'
+    )
+
+    def test_a_closing_script_tag_in_the_text_cannot_end_the_block(self):
+        f = build_dist.search.facts(self.PAGE)
+        block = build_dist.search.script(build_dist.search.graph("docs/cli/x/index.html", f, "2026-12-24"))
+        body = block[len('<script type="application/ld+json">'):-len("</script>")]
+        self.assertNotIn("<", body)
+        self.assertIn("A\\u003c/script>", body)
+        data = json.loads(body)
+        article = data["@graph"][1]
+        self.assertEqual(article["headline"], "A</script>")
+        self.assertEqual(article["description"], "Ends </script> early?")
+        self.assertEqual(article["dateModified"], "2026-12-24")
+        self.assertEqual([i["name"] for i in data["@graph"][0]["itemListElement"]], ["komando", "Docs", "CLI", "A"])
+        self.assertEqual(data["@graph"][0]["itemListElement"][2]["item"], "https://komando.efolusi.com/docs/cli/")
+
+    def test_a_landing_and_a_not_found_page(self):
+        landing = self.PAGE.replace('class="g-article"', 'class="g-article g-article--index"')
+        types = [n["@type"] for n in build_dist.search.graph("docs/cli/x/index.html", build_dist.search.facts(landing), None)["@graph"]]
+        self.assertEqual(types, ["BreadcrumbList"])
+        self.assertIsNone(build_dist.search.graph("404.html", build_dist.search.facts(self.PAGE), None))
+
+    def test_no_date_is_written_when_git_has_none(self):
+        g = build_dist.search.graph("docs/cli/x/index.html", build_dist.search.facts(self.PAGE), None)
+        self.assertNotIn("dateModified", g["@graph"][1])
 
 
 if __name__ == "__main__":

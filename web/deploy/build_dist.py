@@ -34,8 +34,10 @@ Three things are written at build time, never committed, so they cannot drift fr
   check from outside which commit is live (as GET /healthz does for the APIs). The sha is GITHUB_SHA (in CI, on a v*
   tag it is the tag's commit) or `git rev-parse HEAD` of the checkout. It must be 40 hex digits. A committed page that
   already has one is refused, and the build checks the result: exactly one marker on every page.
-- sitemap.xml: every page but the two not-found pages, with the hreflang alternates of the pages that exist in both languages.
+- sitemap.xml: every page but the two not-found pages, with the hreflang alternates of the pages that exist in both languages
+  and its lastmod: the day its committed file last changed in git.
 - robots.txt: everything allowed, and the sitemap's address.
+- A JSON-LD block in the head of every page but the not-found pages, and llms.txt and llms-full.txt (search.py).
 - _redirects: every address the site had before the docs were grouped by platform, from web/site/redirects.json (301, each
   rule with and without the trailing slash, in both languages). Test: web/deploy/test_redirects.py.
 
@@ -51,6 +53,7 @@ Scripts may still set styles through the CSSOM (element.style.setProperty), whic
 import base64
 import hashlib
 import html
+import importlib.util
 import json
 import os
 import re
@@ -65,6 +68,17 @@ SITE = REPO / "web" / "site"
 DEFAULT_OUT = REPO / "web" / "dist"
 
 SITE_URL = "https://komando.efolusi.com/"
+
+# search.py beside this file: the structured data, the page dates and llms.txt (loaded by path: python3 -I does not put
+# this folder on the import path)
+_spec = importlib.util.spec_from_file_location("search", Path(__file__).with_name("search.py"))
+search = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(search)
+# what engines read beside the pages: fetched again within the hour, and served stale for a day while a new copy is read,
+# so a crawler never waits on a cold read (the sitemap once took 3.6 s)
+TEXT_CACHE = "public, max-age=3600, stale-while-revalidate=86400"
+TEXT_FILES = {"/sitemap.xml": "application/xml; charset=utf-8", "/robots.txt": "text/plain; charset=utf-8",
+              "/llms.txt": "text/plain; charset=utf-8", "/llms-full.txt": "text/plain; charset=utf-8"}
 
 # 404.html and id/404.html are the not-found pages (wrangler.jsonc: "404-page"): Cloudflare serves the nearest one up the path
 # the tab icons are the favicon set of the logo files (efolusi/efolusi brand/logos/favicons/komando/), copied as they are
@@ -598,8 +612,9 @@ def page_url(rel):
     return SITE_URL + rel.as_posix().removesuffix("index.html")
 
 
-def write_sitemap(out):
-    """sitemap.xml: every page but the not-found pages, and for a page that exists in both languages its hreflang alternates."""
+def write_sitemap(out, dates):
+    """sitemap.xml: every page but the not-found pages, its lastmod when git knows it (dates: search.page_dates()), and
+    for a page that exists in both languages its hreflang alternates."""
     rels = [r for r in pages_of(out) if r.name != "404.html"]
     known = {r.as_posix() for r in rels}
     entries = []
@@ -607,6 +622,8 @@ def write_sitemap(out):
         name = rel.as_posix()
         english = name[3:] if name.startswith("id/") else name
         lines = [f"<loc>{html.escape(page_url(rel))}</loc>"]
+        if dates.get(name):
+            lines.append(f"<lastmod>{dates[name]}</lastmod>")
         if english in known and "id/" + english in known:
             for code, target in (("en", english), ("id", "id/" + english), ("x-default", english)):
                 lines.append(f'<xhtml:link rel="alternate" hreflang="{code}" href="{html.escape(page_url(Path(target)))}"/>')
@@ -677,6 +694,8 @@ def write_headers(out, hashes):
     lines += [f"  {name}: {value}" for name, value in OTHER_HEADERS]
     lines += [f'  Speculation-Rules: "/{SPECULATION_FILE}"']
     lines += ["", f"/{SPECULATION_FILE}", "  Content-Type: application/speculationrules+json"]
+    for path, kind in TEXT_FILES.items():
+        lines += ["", path, f"  Content-Type: {kind}", f"  Cache-Control: {TEXT_CACHE}"]
     lines += ["", "/assets/*", f"  Cache-Control: {ASSET_CACHE}", ""]
     (out / "_headers").write_text("\n".join(lines), encoding="utf-8")
 
@@ -723,6 +742,8 @@ def main():
     copy_site(out)
     check_output(out)
     mark_release(out, sha)
+    dates = search.page_dates(REPO)
+    ld = search.add_structured_data(out, pages_of(out), dates)
     bundle_meridian(out)
     move_files(out)
     hash_assets(out)
@@ -730,13 +751,15 @@ def main():
     hashes = script_hashes(out)
     move_notices(out)
     write_headers(out, hashes)
-    write_sitemap(out)
+    write_sitemap(out, dates)
     write_robots(out)
+    docs = search.write_llms(out)
     write_redirects(out)
     write_speculation_rules(out)
     kept = keep_assets(out, live) if live else 0
     files = [p for p in out.rglob("*") if p.is_file()]
-    print(f"build_dist: {len(files)} files in {out}, {len(hashes)} inline script hashes in _headers"
+    print(f"build_dist: {len(files)} files in {out}, {len(hashes)} inline script hashes in _headers, "
+          f"structured data on {ld} pages, {docs} docs pages in llms.txt, page dates from git: {len(dates)} files"
           + (f", {kept} asset files kept from the live release" if live else ""))
 
 

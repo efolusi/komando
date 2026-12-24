@@ -237,7 +237,17 @@ writes to `web/dist/`:
   notes stay behind. Hidden files and symbolic links are refused.
 - It puts the release marker in the head of every page (see "Where the facts come from"), checks that each page has
   exactly one, and writes `sitemap.xml` (every page but the two not-found pages, with `hreflang` alternates for the pages that exist in both
-  languages) and `robots.txt` (everything allowed, the sitemap's address).
+  languages and a `lastmod`: the day the page's committed file last changed in git) and `robots.txt` (everything allowed, the sitemap's address).
+- `web/deploy/search.py` writes what search and AI answer engines read beside the pages, from the built pages
+  themselves: a JSON-LD block in the head of every page but the not-found pages (the home pages: efolusi.com's
+  company record by its `@id`, the website, the command line as a `SoftwareApplication` whose author, copyright
+  holder and publisher is the person who makes it; every other page a `BreadcrumbList`; a docs article also a
+  `TechArticle` with `dateModified`, the same day as its `lastmod`), `llms.txt` (what komando is, its facts, who makes
+  it, every English docs page) and `llms-full.txt` (every English docs page as Markdown). The sitemap, `robots.txt`
+  and both `llms` files are cached for an hour and served stale for a day while a new copy is read.
+  `test/search.test.mjs` checks all of it, and that every page has its own title and description: the product pages
+  a title of at most 60 characters and a description of 110 to 160; the docs pages that miss that today are listed in
+  `test/search-gaps.json`, by cause, and the list may only shrink.
 - It makes Meridian's `styles.css` one file: its `@import`s are inlined and `components.css` keeps only the rules whose
   `ef-` classes a page or a script uses (the pages render pixel for pixel as before; from about 69 KB of stylesheets in
   ten requests to 27 KB in two, gzip). `docs/docs.css` is published as `assets/docs.css`.

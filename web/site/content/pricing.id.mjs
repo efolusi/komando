@@ -3,7 +3,7 @@
 
 export const meta = {
   title: 'Harga · Komando',
-  description: 'Baris perintah komando gratis. Bayar untuk sinkronisasi, persetujuan dari ponsel, asisten AI, dan tim.',
+  description: 'Baris perintah komando gratis dan sumber terbuka. Pro menambah sinkronisasi, persetujuan dari ponsel, dan asisten AI; Team menambah brankas bersama.',
 };
 
 export const hero = {

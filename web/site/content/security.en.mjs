@@ -4,7 +4,7 @@
 
 export const meta = {
   title: 'Security · Komando',
-  description: 'How komando lets an AI agent help without holding the keys: a sealed vault, post-quantum SSH, signed updates, a chained audit log, and the limits in plain words.',
+  description: 'How komando lets an AI agent help without holding the keys: a sealed vault, post-quantum SSH, signed updates, a chained audit log and its limits.',
 };
 
 export const hero = {
