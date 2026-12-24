@@ -546,7 +546,7 @@ func refText(ref string) string {
 	if ref == "" {
 		return ""
 	}
-	return fmt.Sprintf(" at commit <code>%s</code>", esc(ref))
+	return fmt.Sprintf(" at commit <code>%s</code>", codeHTML(ref))
 }
 
 func source(l *lang, p *page, ref string) string {
@@ -555,7 +555,7 @@ func source(l *lang, p *page, ref string) string {
 		if l.code == "id" {
 			suffix = ".id"
 		}
-		return fmt.Sprintf("%s <code>web/site/docs/src/%s/%s%s.md</code>, %s", esc(l.ui("Source:")), p.dir, p.slug, suffix, esc(l.ui("written from komando's own docs.")))
+		return fmt.Sprintf("%s <code>%s</code>, %s", esc(l.ui("Source:")), codeHTML("web/site/docs/src/"+p.dir+"/"+p.slug+suffix+".md"), esc(l.ui("written from komando's own docs.")))
 	}
 	return fmt.Sprintf(`Source: <a href="%s%s.md">docs/features/%s.md</a> in sgnd/komando%s.`, repoBlob, p.slug, p.slug, refText(ref))
 }
@@ -576,32 +576,44 @@ func upper(s string) string {
 func esc(s string) string { return html.EscapeString(s) }
 
 // codeHTML is the HTML inside a <code> element: a command, flag or address wraps only at a space, after a "/" or after
-// a "|", never inside a word or a flag such as --dry-run. Each run between those points is one unbreakable piece
-// (class nb, white-space: nowrap in assets/site.css), with a <wbr> after each "/" or "|". The same rule as codeText in
-// web/site/parts.mjs and code_html in web/site/docs/build_apps.py.
+// a "|" (and after a "." in a word of more than 20 characters, such as a long host name), never inside a word or a
+// flag such as --dry-run. Each run between those points that holds more than letters, digits and "_" is one
+// unbreakable piece (class nb, white-space: nowrap in assets/site.css); a <wbr> marks each break point. The same rule
+// as codeText in web/site/parts.mjs and code_html in web/site/docs/build_apps.py.
 func codeHTML(s string) string {
-	var b, piece strings.Builder
-	flush := func() {
-		if piece.Len() > 0 {
-			b.WriteString(`<span class="nb">` + esc(piece.String()) + `</span>`)
-			piece.Reset()
+	var b strings.Builder
+	piece := func(p string) {
+		if strings.IndexFunc(p, func(c rune) bool { return !(unicode.IsLetter(c) || unicode.IsDigit(c) || c == '_') }) < 0 {
+			b.WriteString(esc(p))
+		} else {
+			b.WriteString(`<span class="nb">` + esc(p) + `</span>`)
 		}
 	}
-	r := []rune(s)
-	for i, c := range r {
-		switch {
-		case unicode.IsSpace(c):
-			flush()
+	word := func(w string) {
+		r := []rune(w)
+		start := 0
+		for i, c := range r {
+			if i+1 < len(r) && r[i+1] != c && (c == '/' || c == '|' || (c == '.' && len(r) > 20)) {
+				piece(string(r[start : i+1]))
+				b.WriteString("<wbr>")
+				start = i + 1
+			}
+		}
+		if start < len(r) {
+			piece(string(r[start:]))
+		}
+	}
+	w := []rune{}
+	for _, c := range s {
+		if unicode.IsSpace(c) {
+			word(string(w))
+			w = w[:0]
 			b.WriteRune(c)
-		case (c == '/' || c == '|') && i+1 < len(r) && r[i+1] != c && !unicode.IsSpace(r[i+1]):
-			piece.WriteRune(c)
-			flush()
-			b.WriteString("<wbr>")
-		default:
-			piece.WriteRune(c)
+		} else {
+			w = append(w, c)
 		}
 	}
-	flush()
+	word(string(w))
 	return b.String()
 }
 

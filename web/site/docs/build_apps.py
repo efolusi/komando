@@ -308,29 +308,26 @@ def docs_href(page, target):
 
 
 def code_html(s):
-    """The HTML inside a <code> element: a command, flag or address wraps only at a space, after a "/" or after a "|",
-    never inside a word or a flag such as --dry-run. Each run between those points is one unbreakable piece (class nb,
-    white-space: nowrap in assets/site.css), with a <wbr> after each "/" or "|". The same rule as codeText in
-    parts.mjs and codeHTML in scripts/docsgen."""
-    out, piece = [], []
+    """The HTML inside a <code> element: a command, flag or address wraps only at a space, after a "/" or after a "|"
+    (and after a "." in a word of more than 20 characters, such as a long host name), never inside a word or a flag
+    such as --dry-run. Each run between those points that holds more than letters, digits and "_" is one unbreakable
+    piece (class nb, white-space: nowrap in assets/site.css); a <wbr> marks each break point. The same rule as
+    codeText in parts.mjs and codeHTML in scripts/docsgen."""
+    def piece(p):
+        e = html.escape(p)
+        return e if all(c.isalnum() or c == "_" for c in p) else f'<span class="nb">{e}</span>'
 
-    def flush():
-        if piece:
-            out.append(f'<span class="nb">{html.escape("".join(piece))}</span>')
-            piece.clear()
+    def word(w):
+        out, start = [], 0
+        for i, c in enumerate(w):
+            if i + 1 < len(w) and w[i + 1] != c and (c in "/|" or (c == "." and len(w) > 20)):
+                out += [piece(w[start:i + 1]), "<wbr>"]
+                start = i + 1
+        if start < len(w):
+            out.append(piece(w[start:]))
+        return "".join(out)
 
-    for i, c in enumerate(s):
-        if c.isspace():
-            flush()
-            out.append(c)
-        elif c in "/|" and i + 1 < len(s) and s[i + 1] != c and not s[i + 1].isspace():
-            piece.append(c)
-            flush()
-            out.append("<wbr>")
-        else:
-            piece.append(c)
-    flush()
-    return "".join(out)
+    return "".join(word(p) if p and not p.isspace() else p for p in re.split(r"(\s+)", s))
 
 
 def inline(text, page):
@@ -726,7 +723,7 @@ def build_platform(platform, lang, english_ids):
                + f'<article class="g-article">{breadcrumb(trail_head(platform, page.path, lang) + [(title, None)], lang)}'
                + f'<h1 class="ef-page-title">{html.escape(title)}</h1><p class="g-lead">{html.escape(summary)}</p>{app_status(page.path, lang)}{badge}{toc(headings, lang)}'
                + f'<div class="g-body">{body}</div>{prev_next(platform, slug, lang)}'
-               + f'<p class="g-path g-small g-muted">{lang.ui("Help link for this page")}: <code>/{lang.base}{page.path}</code></p>'
+               + f'<p class="g-path g-small g-muted">{lang.ui("Help link for this page")}: <code>{code_html("/" + lang.base + page.path)}</code></p>'
                + '</article></div></main>\n' + foot(page.path, lang))
         os.makedirs(os.path.join(lang.out(platform), slug), exist_ok=True)
         with open(os.path.join(lang.out(platform), slug, "index.html"), "w", encoding="utf-8") as f:
@@ -765,7 +762,7 @@ def build_platform(platform, lang, english_ids):
            + f'<p class="g-lead">{lead_html}</p>{app_status(land.path, lang)}'
            + f'<div class="g-body g-intro">{status_table(platform, lang)}{land_body}{where}{legend}</div>'
            + "".join(cards)
-           + f'<p class="g-path g-small g-muted">{lang.ui("Help link for this page")}: <code>/{lang.base}{land.path}</code></p></article></div></main>\n'
+           + f'<p class="g-path g-small g-muted">{lang.ui("Help link for this page")}: <code>{code_html("/" + lang.base + land.path)}</code></p></article></div></main>\n'
            + foot(land.path, lang))
     os.makedirs(lang.out(platform), exist_ok=True)
     with open(os.path.join(lang.out(platform), "index.html"), "w", encoding="utf-8") as f:

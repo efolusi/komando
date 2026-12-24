@@ -27,12 +27,15 @@ export const DRAFTS_ON = JSON.parse(readFileSync(join(HERE, 'content', 'drafts',
 const YEAR = new Date().getFullYear();
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-// A command, flag or address shown on a page wraps only at a space, after a "/" or after a "|", never inside a word or
-// a flag such as --dry-run: each run between those points is one unbreakable piece, with a break point after each "/".
+// A command, flag or address shown on a page wraps only at a space, after a "/" or after a "|" (and after a "." in a
+// word of more than 20 characters, a long host name), never inside a word or a flag such as --dry-run: each run
+// between those points is one unbreakable piece, with a <wbr> at each break point.
 // The same rule as codeHTML in scripts/docsgen and code_html in docs/build_apps.py.
+// Plain pieces (letters, digits, _) need no span; a word of more than 20 characters also breaks after a dot (a host).
+const piece = (p) => /^\w+$/.test(p) ? esc(p) : `<span class="nb">${esc(p)}</span>`;
 export const codeText = (s) => String(s).split(/(\s+)/).map((part) => !part || /^\s+$/.test(part) ? part
-  : part.split(/(?<=([/|]))(?!\1)/).filter((piece, i) => i % 2 === 0)
-    .map((piece) => `<span class="nb">${esc(piece)}</span>`).join('<wbr>')).join('');
+  : part.split(part.length > 20 ? /(?<=([/|.]))(?!\1)/ : /(?<=([/|]))(?!\1)/).filter((p, i) => i % 2 === 0 && p)
+    .map(piece).join('<wbr>')).join('');
 // The <code> elements of a copy string that holds markup: their text goes through codeText.
 const unesc = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
 export const codeTags = (html) => String(html).replace(/<code>([^<]*)<\/code>/g, (_, t) => `<code>${codeText(unesc(t))}</code>`);
