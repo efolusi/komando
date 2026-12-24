@@ -251,6 +251,8 @@ writes to `web/dist/`:
 - It makes Meridian's `styles.css` one file: its `@import`s are inlined and `components.css` keeps only the rules whose
   `ef-` classes a page or a script uses (the pages render pixel for pixel as before; from about 69 KB of stylesheets in
   ten requests to 27 KB in two, gzip). `docs/docs.css` is published as `assets/docs.css`.
+- It publishes every stylesheet without its comments (a `/*! licence */` stays; the sources keep theirs): the heaviest
+  page's stylesheets go from 33 129 to 21 829 gzip bytes. `test/budget.test.mjs` holds them to 32 KB.
 - It publishes every file under `assets/` with its content in its name (`site.<10 hex of its sha256>.css`) and rewrites
   every link to it: in the pages, in a stylesheet's `url()` and in a script's `import`. A changed file is a new address.
 - It writes `_headers`: a Content-Security-Policy whose `script-src` is `'self'`, Cloudflare's analytics beacon and

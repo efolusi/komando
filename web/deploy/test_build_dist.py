@@ -894,5 +894,42 @@ class StructuredDataTests(unittest.TestCase):
         self.assertNotIn("dateModified", g["@graph"][1])
 
 
+class StripCommentsTests(unittest.TestCase):
+    """The published stylesheets lose their comments; strings, licences and the rules stay as they were."""
+
+    def test_comments_go_and_the_rules_stay(self):
+        css = "/* the shell */\n.a{color:red} /* why */\n.b/* x */.c{content:\"/* not a comment */\"}\n/*! MIT licence */\n"
+        self.assertEqual(build_dist.strip_comments(css), "\n.a{color:red} \n.b.c{content:\"/* not a comment */\"}\n/*! MIT licence */\n")
+
+    def test_two_words_do_not_run_together(self):
+        self.assertEqual(build_dist.strip_comments("@media screen/**/and (x){}"), "@media screen and (x){}")
+        self.assertEqual(build_dist.strip_comments("a{margin:0/**/auto}"), "a{margin:0 auto}")
+
+    def test_a_line_left_empty_goes_and_an_unclosed_comment_ends_the_file(self):
+        self.assertEqual(build_dist.strip_comments(".a{}\n  /* one */\n.b{}\n/* open"), ".a{}\n.b{}\n")
+
+    def test_the_real_site_publishes_no_comment(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        out = Path(tmp.name) / "dist"
+        saved = (sys.argv, os.environ.get("GITHUB_SHA"))
+        sys.argv, os.environ["GITHUB_SHA"] = ["build_dist.py", str(out)], SHA
+        try:
+            build_dist.main()
+        finally:
+            sys.argv = saved[0]
+            if saved[1] is None:
+                os.environ.pop("GITHUB_SHA", None)
+            else:
+                os.environ["GITHUB_SHA"] = saved[1]
+        sheets = sorted((out / "assets").rglob("*.css"))
+        self.assertGreaterEqual(len(sheets), 3)
+        for sheet in sheets:
+            text = re.sub(r'"[^"]*"' + "|'[^']*'", "", sheet.read_text(encoding="utf-8"))
+            self.assertEqual(re.findall(r"/\*(?!!)", text), [], sheet.name)
+        # the sources keep theirs
+        self.assertIn("/*", (build_dist.SITE / "assets" / "site.css").read_text(encoding="utf-8"))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
