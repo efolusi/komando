@@ -1,6 +1,6 @@
 # Agent skill
 
-`komando agent skill install` connects an AI agent to komando. This page says what it sets up, how komando knows an agent, what an agent can do on its own, and what always waits for you.
+`komando agent skill install` connects an AI agent to komando. See what it sets up, what the agent can do alone and what waits for you.
 
 ## Connect an agent
 

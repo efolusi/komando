@@ -1,6 +1,8 @@
 # Mulai
 
-komando adalah satu program yang dijalankan di terminal. Di halaman ini Anda menginstalnya, menambah satu server, memeriksa bahwa komando bisa login, melihat-lihat isi server itu, lalu menghubungkan agen AI.
+Instal komando, tambah satu server, periksa bahwa komando bisa login, lihat-lihat isi server itu, dan hubungkan agen AI dari terminal.
+
+komando adalah satu program yang dijalankan di terminal.
 
 ## 1. Instal komando
 

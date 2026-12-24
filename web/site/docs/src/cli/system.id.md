@@ -1,6 +1,6 @@
 # Service, log, Docker, package, user
 
-Administrasi server sehari-hari, dengan hasil terstruktur sebagai ganti output terminal mentah.
+Periksa dan restart service, baca log, kelola Docker, package, dan user, dengan hasil terstruktur sebagai ganti output terminal mentah.
 
 ## Memeriksa dan me-restart service
 

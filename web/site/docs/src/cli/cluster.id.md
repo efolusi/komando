@@ -1,6 +1,6 @@
 # Cluster (Kubernetes dan Docker Swarm)
 
-Lihat dan ubah apa yang berjalan di Kubernetes dan Docker Swarm dengan satu set perintah. `kubectl` atau `docker` tidak dibutuhkan di komputer ini: komando berbicara ke cluster sendiri.
+Lihat dan ubah apa yang berjalan di Kubernetes dan Docker Swarm dengan satu set perintah, tanpa perlu `kubectl` atau `docker` di komputer ini.
 
 ## Melihat sebuah cluster
 

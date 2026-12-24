@@ -1,6 +1,6 @@
 # Server
 
-Tambahkan server, pilih cara komando login ke sana, dan jaga daftarnya tetap rapi.
+Tambahkan server, pilih cara komando login ke sana dengan key atau kata sandi, lindungi server production, dan jaga daftarnya tetap rapi.
 
 ## Menambah server
 

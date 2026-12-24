@@ -1,1 +1,1 @@
-Komando di desktop menjalankan command line komando untuk Anda, sebagai aplikasi gratis dengan jendela, tab, dan sidebar. Aplikasinya untuk Mac, Windows, dan Linux, segera hadir.
+Pakai Komando di Mac, Windows, atau Linux untuk menjalankan command line komando dalam jendela dengan tab dan sidebar. Gratis, segera hadir.

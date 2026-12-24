@@ -1,6 +1,6 @@
 # Pemeriksaan kesehatan dan jaringan
 
-Cari tahu server apa ini, apakah sehat, dan apa yang bisa dijangkaunya.
+Cari tahu server apa ini, apakah sehat, dan apa yang bisa dijangkaunya lewat jaringan, dengan pemeriksaan siap pakai yang dipanggil per nama.
 
 ## Mengenali sebuah server
 

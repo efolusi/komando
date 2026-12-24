@@ -1,6 +1,6 @@
 # Skill agen
 
-`komando agent skill install` menghubungkan agen AI ke komando. Halaman ini menjelaskan apa yang dipasangnya, bagaimana komando mengenali agen, apa yang bisa dilakukan agen sendiri, dan apa yang selalu menunggu jawaban dari Anda.
+`komando agent skill install` menghubungkan agen AI ke komando. Lihat apa yang dipasang, apa yang bisa agen lakukan sendiri, dan apa yang menunggu Anda.
 
 ## Menghubungkan agen
 

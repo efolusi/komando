@@ -1,6 +1,8 @@
 # Instal, update, hapus
 
-komando adalah satu file program. Halaman ini menunjukkan cara menginstalnya di macOS, Linux, dan Windows, menjaganya tetap terbaru, menyalakan tab completion, dan menghapusnya lagi.
+Instal komando di macOS, Linux, atau Windows, jaga tetap terbaru, nyalakan tab completion, dan hapus lagi bila sudah tidak dipakai.
+
+komando adalah satu file program.
 
 ## Instal di macOS atau Linux
 

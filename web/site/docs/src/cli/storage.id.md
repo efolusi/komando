@@ -1,6 +1,8 @@
 # Storage: bucket dan file server
 
-Telusuri, salin, pindahkan, hapus, dan bagikan file di bucket yang kompatibel dengan S3, Google Cloud Storage, Azure Blob Storage, di server WebDAV, FTPS, SFTP, dan FTP, serta di share Windows (SMB), semuanya dengan perintah yang sama.
+Telusuri, salin, pindahkan, hapus, dan bagikan file di S3, storage Google Cloud dan Azure, server WebDAV, FTP, dan SFTP, serta share Windows.
+
+Termasuk bucket lain yang kompatibel dengan S3 dan server FTPS, semuanya dengan perintah yang sama.
 
 ## Menambah bucket
 

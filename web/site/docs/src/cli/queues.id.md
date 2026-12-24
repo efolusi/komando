@@ -1,6 +1,8 @@
 # Queue
 
-Lihat dan kerjakan message queue dengan aman: Apache Kafka, dan yang berbicara dengan protokolnya (Redpanda, Amazon MSK, Confluent Cloud, Aiven), RabbitMQ, NATS dengan JetStream, Amazon SQS, dan Google Cloud Pub/Sub.
+Lihat dan kerjakan message queue dengan aman: Kafka dan yang sejenis protokolnya, RabbitMQ, NATS JetStream, Amazon SQS, dan Google Cloud Pub/Sub.
+
+Yang berbicara dengan protokol Kafka antara lain Redpanda, Amazon MSK, Confluent Cloud, dan Aiven.
 
 Perintah yang sama berfungsi untuk kelimanya. Kafka menyimpan pesan di **topic**; RabbitMQ dan SQS menyimpannya di **queue**; NATS menyimpannya di **stream**; Pub/Sub menyimpannya di **subscription** milik sebuah topic. Bila halaman ini menyebut "topic", baca "queue" untuk RabbitMQ dan SQS dan "stream" untuk NATS. Apa yang berbeda untuk masing-masing ada di [RabbitMQ](#rabbitmq), [NATS JetStream](#nats-jetstream), [Amazon SQS](#amazon-sqs), dan [Google Cloud Pub/Sub](#google-cloud-pubsub) di bawah.
 

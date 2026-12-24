@@ -1,6 +1,6 @@
 # File
 
-Baca, ubah, dan salin file di server dengan aman.
+Baca, ubah, dan salin file di server dengan aman, pindahkan atau hapus, dan jaga sebuah folder tetap sama antara komputer ini dan server.
 
 ## Membaca, mengubah, memindahkan, dan menghapus file
 

@@ -1,6 +1,8 @@
 # Container registry
 
-Lihat image apa yang disimpan sebuah registry, salin image antar-registry, dan bersihkan yang lama. Berfungsi dengan Docker Hub, GHCR, GitLab, Harbor, Amazon ECR, Azure Container Registry, Google Artifact Registry, dan `registry:2` milik sendiri.
+Lihat image yang disimpan registry, salin image antar-registry, dan bersihkan yang lama, di Docker Hub, GHCR, Harbor, Amazon ECR, dan lainnya.
+
+Berfungsi juga dengan GitLab, Azure Container Registry, Google Artifact Registry, dan `registry:2` milik sendiri.
 
 ## Melihat tag sebuah image
 

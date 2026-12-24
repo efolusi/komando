@@ -1,6 +1,8 @@
 # Secret
 
-Simpan kata sandi, passphrase key, atau token sekali, lalu rujuk sebagai `credential:NAME` alih-alih mengetiknya. komando menampilkan nilai yang tersimpan hanya kepada orang yang memintanya dengan `--reveal` (`credential password show`, `credential key show`), di terminal atau setelah "Allow once" di jendela komando, dan tidak pernah kepada agen AI.
+Simpan kata sandi, passphrase key, atau token sekali, lalu rujuk sebagai `credential:NAME`. Hanya orang yang bisa melihatnya lagi, bukan agen AI.
+
+komando menampilkan nilai yang tersimpan hanya kepada orang yang memintanya dengan `--reveal` (`credential password show`, `credential key show`), di terminal atau setelah "Allow once" di jendela komando, dan tidak pernah kepada agen AI.
 
 ## Menyimpan kata sandi dan memakainya
 

@@ -1,6 +1,6 @@
 # Target
 
-Pilih server, conn, dan VPN yang dikerjakan sebuah perintah: satu nama, satu grup, satu tag, atau semuanya.
+Pilih server, conn, dan VPN yang dikerjakan sebuah perintah: satu nama, grup, tag, atau semuanya, dan periksa dulu apa yang akan terkena.
 
 ## Menulis target
 

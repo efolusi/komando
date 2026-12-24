@@ -1,6 +1,6 @@
 # Situs web
 
-Simpan halaman web dengan nama, beserta rute yang menjangkau masing-masing (bastion, VPN, atau komputer ini).
+Simpan halaman web yang sering dibuka dengan nama, beserta rute yang menjangkaunya, misalnya dashboard di balik bastion atau jaringan privat.
 
 Simpan halaman web yang sering Anda buka dengan nama, beserta rute yang menjangkaunya: dasbor internal di balik bastion, halaman admin di jaringan privat, halaman status di internet. Situs yang disimpan didaftar, dikelompokkan, diberi tag, diganti namanya, dilindungi, dan dihapus seperti entri lain. [Semua dokumen](README.md)
 

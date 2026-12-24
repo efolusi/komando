@@ -1,6 +1,8 @@
 # Keamanan
 
-Sabuk pengaman yang dipasang komando pada setiap perintah, siapa yang ditanya sebelum perintah berisiko berjalan, dan apa yang dilakukan saat sebuah sabuk menghentikan Anda. · [Standar keamanan](security-standards.md)
+Pelajari sabuk pengaman komando pada setiap perintah, siapa yang ditanya sebelum perintah berisiko berjalan, dan apa yang dilakukan bila dihentikan.
+
+[Standar keamanan](security-standards.md)
 
 ## Melindungi production
 

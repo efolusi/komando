@@ -1,4 +1,4 @@
-# Rotasi key dan kata sandi, dan saat seseorang pergi
+# Rotasi key dan kata sandi, saat seseorang pergi
 
 Ganti key atau kata sandi di semua tempat komando memakainya, dengan urutan yang benar, dan cabut akses saat seseorang pergi.
 

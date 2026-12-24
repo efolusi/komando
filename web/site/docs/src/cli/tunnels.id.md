@@ -1,6 +1,6 @@
 # Server privat dan tunnel
 
-Jangkau server dan layanan yang tidak ada di internet, lalu buka di aplikasi di komputer ini.
+Jangkau server dan layanan yang tidak ada di internet lewat bastion atau tunnel, lalu buka di aplikasi yang ada di komputer ini.
 
 ## Menjangkau server privat lewat bastion
 

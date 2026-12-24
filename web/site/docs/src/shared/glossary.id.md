@@ -1,6 +1,6 @@
 # Glosarium
 
-Kata-kata yang dipakai di dokumentasi ini, dalam bahasa sehari-hari.
+Cari arti kata yang dipakai di dokumentasi ini, seperti target, conn, approval window, dan audit log, masing-masing dalam bahasa sehari-hari.
 
 | Kata | Arti |
 |------|------|

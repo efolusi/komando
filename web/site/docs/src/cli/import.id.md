@@ -1,6 +1,6 @@
 # Pindah ke komando dan pindah komputer
 
-Bawa masuk server dan database yang sudah ada, dan pindahkan semuanya ke komputer lain.
+Bawa masuk server dari file komando, SSH config, atau file alat lain, lalu pindahkan semuanya ke komputer lain dengan satu file komando.
 
 ## Mengimpor server
 

@@ -1,6 +1,6 @@
-# Jawaban JSON untuk backup, restore, perubahan user, dan perintah queue
+# Jawaban JSON: backup, restore, user, dan queue
 
-Field `data` dari setiap jawaban, dan apa yang ditambahkan dry run.
+Lihat field dalam jawaban JSON perintah backup, restore, perubahan user, dan queue, serta tambahan dari dry run, agar bisa dibaca skrip Anda.
 
 Aplikasi Mac dan script membaca jawaban ini dengan `-o json`. Setiap jawaban punya `ok`, `command`, `data`, dan `meta` ([Membaca hasil](output.md#read-a-result)); halaman ini mencantumkan field `data` untuk perintah di bawah, dan apa yang ditambahkan dry run. Di dalam satu output contract komando hanya menambah field, jadi field yang tercantum di sini tetap memakai nama dan tipenya ([Apakah script saya tetap berfungsi?](output.md#will-my-scripts-keep-working)).
 

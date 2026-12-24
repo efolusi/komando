@@ -1,4 +1,6 @@
-Komando on a phone is for when you are away from your desk: see what needs attention, fix it with Face ID, run quick checks and ask the agent. It is for iPhone and Android phones, free like the desktop app, coming soon.
+Use Komando on your iPhone or Android phone to see what needs attention, fix it with Face ID, run checks and ask the agent. Coming soon.
+
+It is for when you are away from your desk, and it is free like the desktop app.
 
 The phone has five places: **Home**, **Targets**, **Activity**, **Agent** and **Settings**. Start with [Pair the phone](docs:mobile/pair).
 

@@ -1,6 +1,8 @@
 # Pindah dari Termius
 
-Termius dan komando sama-sama menyimpan daftar server dan login ke sana lewat SSH. Halaman ini menunjukkan cara membawa host ke komando, dan di mana setiap tugas sehari-hari berada setelah itu.
+Bawa host Termius Anda ke komando lewat file SSH config, dan temukan di mana setiap tugas sehari-hari berada setelah server Anda di sana.
+
+Termius dan komando sama-sama menyimpan daftar server dan login ke sana lewat SSH.
 
 ## Bawa host
 

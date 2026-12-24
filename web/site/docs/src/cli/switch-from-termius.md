@@ -1,6 +1,8 @@
 # Switch from Termius
 
-Termius and komando both keep a list of your servers and log in to them over SSH. This page shows how to bring your hosts into komando, and where each everyday task lives once they are there.
+Bring your Termius hosts into komando through an SSH config file, and find where each everyday task lives once your servers are there.
+
+Termius and komando both keep a list of your servers and log in to them over SSH.
 
 ## Bring your hosts over
 

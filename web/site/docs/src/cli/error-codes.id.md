@@ -1,6 +1,8 @@
 # Kode kesalahan
 
-Setiap kode kesalahan yang diberikan komando, dengan exit code-nya, pesan yang ditampilkannya, dan langkah berikutnya yang lazim. `hint` milik kesalahan itu sendiri menyebut apa yang dilakukan dalam kasus Anda. Halaman ini dibuat dari kode (`komando schema` mencantumkan hal yang sama di `error_codes`). [Hasil dan kesalahan](output.md) menjelaskan yang paling umum. Pesan itu adalah kata-kata komando sendiri, jadi tetap dalam bahasa Inggris.
+Cari kode kesalahan komando: exit code, pesan yang ditampilkan, dan langkah berikutnya yang lazim. `hint` menyebut yang perlu Anda lakukan.
+
+Halaman ini dibuat dari kode (`komando schema` mencantumkan hal yang sama di `error_codes`). [Hasil dan kesalahan](output.md) menjelaskan yang paling umum. Pesan itu adalah kata-kata komando sendiri, jadi tetap dalam bahasa Inggris.
 
 | Kode | Exit | Pesan | Langkah berikutnya yang lazim |
 |------|------|--------------|-------------------------------|

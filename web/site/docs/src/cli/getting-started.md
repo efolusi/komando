@@ -1,6 +1,8 @@
 # Getting started
 
-komando is one program you run in a terminal. In this page you install it, add one server, check that komando can log in, look around on it, and connect your AI agent.
+Install komando, add one server, check that komando can log in, look around on it and connect your AI agent, all from a terminal.
+
+komando is one program you run in a terminal.
 
 ## 1. Install komando
 

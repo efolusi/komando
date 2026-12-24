@@ -1,6 +1,6 @@
 # Pengaturan dan file
 
-Ubah pengaturan komando, dan lihat di mana komando menyimpan datanya serta kunci yang membukanya.
+Ubah pengaturan komando, lihat di mana datanya dan kunci yang membukanya disimpan, dan pelajari cara memperbarui komando ke rilis terbaru.
 
 ## Mengubah pengaturan
 
