@@ -492,12 +492,26 @@ def _word(c):
     return c.isalnum() or c in "-_"
 
 
+# url( with no quote after it: everything up to the closing ) is the address
+UNQUOTED_URL = re.compile(r"url\(\s*(?![\s'\"])[^)]*\)", re.I)
+
+
 def strip_comments(text):
     """A stylesheet without its comments: a /* ... */ outside a string goes, a /*! ... */ (a licence) stays. A comment
     reads as nothing, so nothing takes its place, except a space between two word characters, which would otherwise
-    run into one word; a line it emptied goes."""
+    run into one word; a line it emptied goes. An escaped character (a backslash and the one after it) and an unquoted
+    url(...) are copied as they are: a "/*" there starts no comment."""
     out, i, n = [], 0, len(text)
     while i < n:
+        if text[i] == "\\":
+            out.append(text[i:i + 2])
+            i += 2
+            continue
+        m = UNQUOTED_URL.match(text, i)
+        if m:
+            out.append(m.group(0))
+            i = m.end()
+            continue
         j = _skip(text, i)
         if j == i:
             out.append(text[i])

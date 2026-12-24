@@ -905,6 +905,11 @@ class StripCommentsTests(unittest.TestCase):
         self.assertEqual(build_dist.strip_comments("@media screen/**/and (x){}"), "@media screen and (x){}")
         self.assertEqual(build_dist.strip_comments("a{margin:0/**/auto}"), "a{margin:0 auto}")
 
+    def test_an_escaped_slash_and_an_unquoted_url_start_no_comment(self):
+        self.assertEqual(build_dist.strip_comments(".x\\/*y*/{}"), ".x\\/*y*/{}")
+        self.assertEqual(build_dist.strip_comments("a{background:url(a/*b*/c.png)}/* c */"), "a{background:url(a/*b*/c.png)}")
+        self.assertEqual(build_dist.strip_comments("a{b:url( 'x.png' )/* c */}"), "a{b:url( 'x.png' )}")
+
     def test_a_line_left_empty_goes_and_an_unclosed_comment_ends_the_file(self):
         self.assertEqual(build_dist.strip_comments(".a{}\n  /* one */\n.b{}\n/* open"), ".a{}\n.b{}\n")
 
