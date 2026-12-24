@@ -7,6 +7,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { renderHome, renderShell } from '../build.mjs';
+import { ICONS_V } from '../parts.mjs';
 import * as en from '../content/home.en.mjs';
 import * as id from '../content/home.id.mjs';
 
@@ -215,11 +216,13 @@ test('the tab icons are the favicon set of the logo files, linked from every pag
   const manifest = JSON.parse(readFileSync(join(HERE, '..', 'manifest.webmanifest'), 'utf8'));
   assert.deepEqual(manifest.icons.map((i) => [i.src.split('?')[0], i.sizes, i.purpose]),
     [['/icon-192.png', '192x192', 'any'], ['/icon-512.png', '512x512', 'any'], ['/icon-maskable-512.png', '512x512', 'maskable']]);
-  for (const i of manifest.icons) assert.match(i.src, /\?v=2026-12-24$/);
+  // the one version, in the pages (ICONS_V) and in the manifest alike
+  assert.match(ICONS_V, /^\d{4}-\d{2}-\d{2}$/);
+  for (const i of manifest.icons) assert.ok(i.src.endsWith(`?v=${ICONS_V}`), i.src);
   const links = (root) => [
-    `<link rel="icon" href="${root}favicon.ico?v=2026-12-24" sizes="32x32">`,
-    `<link rel="icon" href="${root}icon.svg?v=2026-12-24" type="image/svg+xml">`,
-    `<link rel="apple-touch-icon" href="${root}apple-touch-icon.png?v=2026-12-24">`,
+    `<link rel="icon" href="${root}favicon.ico?v=${ICONS_V}" sizes="32x32">`,
+    `<link rel="icon" href="${root}icon.svg?v=${ICONS_V}" type="image/svg+xml">`,
+    `<link rel="apple-touch-icon" href="${root}apple-touch-icon.png?v=${ICONS_V}">`,
     `<link rel="manifest" href="${root}manifest.webmanifest">`,
   ].join('\n');
   assert.ok(home.includes(links('')), 'the home page');
@@ -228,7 +231,7 @@ test('the tab icons are the favicon set of the logo files, linked from every pag
   for (const page of ['404.html', 'id/404.html']) {
     const nf = readFileSync(join(HERE, '..', page), 'utf8');
     assert.ok(nf.includes(links('/')), `${page}: icon links`);
-    assert.match(nf, /<img class="ef-notfound__mark" src="\/icon\.svg\?v=2026-12-24"/, `${page}: its mark`);
+    assert.ok(nf.includes(`<img class="ef-notfound__mark" src="/icon.svg?v=${ICONS_V}"`), `${page}: its mark`);
   }
   for (const page of [home, shell.head]) assert.doesNotMatch(page, /favicon\.svg/);
 });

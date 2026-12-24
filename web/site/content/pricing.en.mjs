@@ -3,7 +3,7 @@
 
 export const meta = {
   title: 'Pricing · Komando',
-  description: 'The komando command line is free. Pay for sync, phone approvals, the AI assistant and teams.',
+  description: 'The komando command line is free and open source. Pro adds sync, phone approvals and the AI assistant; Team adds shared vaults. Both are coming soon.',
 };
 
 export const hero = {

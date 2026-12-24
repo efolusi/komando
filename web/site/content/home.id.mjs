@@ -11,7 +11,7 @@ export { release };
 export const meta = {
   lang: 'id',
   title: 'Komando · ruang kerja DevOps untuk Anda dan agen AI Anda',
-  description: 'Satu gerbang aman untuk setiap server, database, cache, antrean, bucket, cluster, dan VPN. Agen AI Anda yang bekerja; perubahan yang dilindungi menunggu persetujuan Anda.',
+  description: 'Satu gerbang aman untuk setiap server, database, cache, antrean, bucket, cluster, dan VPN. Agen AI bekerja; perubahan yang dilindungi menunggu persetujuan Anda.',
   ogDescription: 'Agen AI Anda menjalankan perintahnya, Anda yang memberi izin. Target yang dilindungi bertanya dulu, kata sandi tersegel di brankas, dan setiap perintah tercatat.',
 };
 
@@ -218,10 +218,12 @@ export const faq = {
   title: 'Pertanyaan yang pertama kali diajukan',
   lede: 'Jawabannya diambil dari README dan panduan keamanannya.',
   items: [
+    ['Apa itu komando?', 'komando adalah baris perintah DevOps yang gratis dan sumber terbuka, untuk pekerjaan yang Anda lakukan bersama agen AI Anda. Server, database, cache, antrean, bucket, cluster, dan VPN Anda ada di balik satu gerbang aman: kata sandi tetap di brankasnya, dan perubahan pada target yang Anda lindungi menunggu persetujuan Anda.'],
     ['Bisakah agen saya melihat kata sandi saya?', 'Tidak ada perintah komando yang menunjukkan kata sandi kepada agen, dan nilai di keluaran server disembunyikan sebaik yang bisa dilakukan komando. Brankas tidak tersegel dari program lain yang berjalan sebagai pengguna Anda.'],
     ['Agen apa saja yang didukung?', '<code>komando agent skill install</code> mengajari Claude Code, Codex, Cursor, dan Gemini CLI memakai komando. Untuk agen lain, setel <code>KOMANDO_AGENT=1</code> di lingkungan tempat agen itu menjalankan perintah.'],
     ['Apakah komando mengirim data tentang saya?', 'Tidak. komando tidak punya statistik pemakaian dan laporan crash. Paling sering sekali sehari komando menanyakan tag rilis terbaru ke GitHub, dan <code>komando config set update_notice off</code> menghentikannya.'],
     ['Berapa biayanya?', 'Baris perintahnya gratis dan sumber terbuka dengan lisensi AGPL-3.0. Aplikasinya akan gratis untuk satu orang. Sinkronisasi, persetujuan dari ponsel, asisten AI, dan tim adalah paket berbayar yang segera hadir.'],
+    ['Di sistem apa saja komando berjalan?', 'Baris perintahnya berjalan di macOS, Linux, dan Windows. Di macOS dan Linux, satu baris memasangnya; di Windows, ambil zip dari halaman rilis. Aplikasi komando untuk desktop, tablet, dan ponsel segera hadir.'],
     ['Bagaimana kalau kunci host server berubah?', 'komando menolak tersambung dan menyebutkan alasannya (<code>HOSTKEY_MISMATCH</code>). Pada sambungan pertama, komando menunjukkan sidik jari kuncinya.'],
   ],
 };
