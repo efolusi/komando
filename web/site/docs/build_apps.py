@@ -307,20 +307,52 @@ def docs_href(page, target):
     return href + (f"#{anchor}" if anchor else "")
 
 
+CODE_PLAIN = set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_")
+CODE_PIECE_MAX = 24   # the longest piece that gets the nb span: 24 characters of code fit a 320 px screen
+
+
+def code_break_after(w, i):
+    """Whether a line may end after w[i] (see code_html)."""
+    if i + 1 >= len(w) or w[i + 1] == w[i]:
+        return False
+    c, n = w[i], w[i + 1]
+    if c in "/|":
+        return True
+    if c in ",=&":
+        return i >= 2
+    if c == ":":
+        return i >= 2 and n != "/"
+    if c != "." or len(w) <= 20 or not ("a" <= n <= "z" or "A" <= n <= "Z"):
+        return False
+    label = CODE_PLAIN | {"-"}
+    before = 0
+    while i - 1 - before >= 0 and w[i - 1 - before] in label:
+        before += 1
+    after = 0
+    while i + 1 + after < len(w) and w[i + 1 + after] in label:
+        after += 1
+    end = i + 1 + after
+    return before >= 3 and after >= 2 and end < len(w) and w[end] in "./"
+
+
 def code_html(s):
-    """The HTML inside a <code> element: a command, flag or address wraps only at a space, after a "/" or after a "|"
-    (and after a "." in a word of more than 20 characters, such as a long host name), never inside a word or a flag
-    such as --dry-run. Each run between those points that holds more than letters, digits and "_" is one unbreakable
-    piece (class nb, white-space: nowrap in assets/site.css); a <wbr> marks each break point. The same rule as
-    codeText in parts.mjs and codeHTML in scripts/docsgen."""
+    """The HTML inside a <code> element: a command, flag or address wraps only at a space,
+    after a / or |, or after a , = & or : (not a :/) that has two characters before it, never
+    inside a word or a flag such as --dry-run. In a word of more than 20 characters a "." may end a line too, when it ends
+    a host label: at least 3 label characters before it, a label of at least 2 that starts with a letter after it, and a
+    "." or "/" after that label, so a version (v0.33.1, vX.Y.Z) and a file ending (install.sh) never split. Each piece
+    between those points that holds more than ASCII letters, digits and "_" and has at most 24 characters is one
+    unbreakable span (class nb, white-space: nowrap in assets/site.css); a longer piece gets no span, so the code's own
+    overflow-wrap can still break it on a narrow screen. A <wbr> marks each break point.
+    The same rule as codeText in parts.mjs and codeHTML in scripts/docsgen."""
     def piece(p):
         e = html.escape(p)
-        return e if all(c.isalnum() or c == "_" for c in p) else f'<span class="nb">{e}</span>'
+        return e if set(p) <= CODE_PLAIN or len(p) > CODE_PIECE_MAX else f'<span class="nb">{e}</span>'
 
     def word(w):
         out, start = [], 0
-        for i, c in enumerate(w):
-            if i + 1 < len(w) and w[i + 1] != c and (c in "/|" or (c == "." and len(w) > 20)):
+        for i in range(len(w)):
+            if code_break_after(w, i):
                 out += [piece(w[start:i + 1]), "<wbr>"]
                 start = i + 1
         if start < len(w):

@@ -1,6 +1,8 @@
 package main
 
 import (
+	"html"
+	"regexp"
 	"strings"
 	"testing"
 )
@@ -357,5 +359,31 @@ func TestRewordTakesPrivateRowsOut(t *testing.T) {
 	want := "wait for the Swarm entry that the stored-data move gives.\nSee and (Example)"
 	if got != want {
 		t.Fatalf("got %q", got)
+	}
+}
+
+// The wrap rule of codeHTML, the same table as web/site/test/code-wrap.test.mjs ("|" between pieces, [] = nb span).
+func TestCodeHTMLBreaksOnlyWhereTheRuleSays(t *testing.T) {
+	cases := [][2]string{
+		{"--dry-run", "[--dry-run]"},
+		{"HOSTKEY_MISMATCH", "HOSTKEY_MISMATCH"},
+		{"'=https'", "['=https']"},
+		{"https://raw.githubusercontent.com/sgnd/komando/main/install.sh", "[https://]|[raw.]|[githubusercontent.]|[com/]|[sgnd/]|[komando/]|[main/]|[install.sh]"},
+		{"https://github.com/sgnd/komando/releases/download/vX.Y.Z/checksums.txt", "[https://]|[github.]|[com/]|[sgnd/]|[komando/]|[releases/]|[download/]|[vX.Y.Z/]|[checksums.txt]"},
+		{"KOMANDO_VERSION=v0.13.0", "[KOMANDO_VERSION=]|[v0.13.0]"},
+		{"DB_PASSWORD=credential:db-main", "[DB_PASSWORD=]|[credential:]|[db-main]"},
+		{"komando_windows_amd64.zip", "komando_windows_amd64.zip"},
+		{"store-v0-17-backup-YYYY-MM-DD-HHMMSS.kmdseal", "store-v0-17-backup-YYYY-MM-DD-HHMMSS.kmdseal"},
+		{"a/b", "[a/]|b"},
+	}
+	span := regexp.MustCompile(`^<span class="nb">(.*)</span>$`)
+	for _, c := range cases {
+		parts := strings.Split(codeHTML(c[0]), "<wbr>")
+		for i, p := range parts {
+			parts[i] = html.UnescapeString(span.ReplaceAllString(p, "[$1]"))
+		}
+		if got := strings.Join(parts, "|"); got != c[1] {
+			t.Errorf("%s: got %s, want %s", c[0], got, c[1])
+		}
 	}
 }

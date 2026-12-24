@@ -27,15 +27,40 @@ export const DRAFTS_ON = JSON.parse(readFileSync(join(HERE, 'content', 'drafts',
 const YEAR = new Date().getFullYear();
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-// A command, flag or address shown on a page wraps only at a space, after a "/" or after a "|" (and after a "." in a
-// word of more than 20 characters, a long host name), never inside a word or a flag such as --dry-run: each run
-// between those points is one unbreakable piece, with a <wbr> at each break point.
+// codeText is the HTML inside a <code> element: a command, flag or address wraps only at a space,
+// after a / or |, or after a , = & or : (not a :/) that has two characters before it, never
+// inside a word or a flag such as --dry-run. In a word of more than 20 characters a "." may end a line too, when it ends
+// a host label: at least 3 label characters before it, a label of at least 2 that starts with a letter after it, and a
+// "." or "/" after that label, so a version (v0.33.1, vX.Y.Z) and a file ending (install.sh) never split. Each piece
+// between those points that holds more than ASCII letters, digits and "_" and has at most 24 characters is one
+// unbreakable span (class nb, white-space: nowrap in assets/site.css); a longer piece gets no span, so the code's own
+// overflow-wrap can still break it on a narrow screen. A <wbr> marks each break point.
 // The same rule as codeHTML in scripts/docsgen and code_html in docs/build_apps.py.
-// Plain pieces (letters, digits, _) need no span; a word of more than 20 characters also breaks after a dot (a host).
-const piece = (p) => /^\w+$/.test(p) ? esc(p) : `<span class="nb">${esc(p)}</span>`;
-export const codeText = (s) => String(s).split(/(\s+)/).map((part) => !part || /^\s+$/.test(part) ? part
-  : part.split(part.length > 20 ? /(?<=([/|.]))(?!\1)/ : /(?<=([/|]))(?!\1)/).filter((p, i) => i % 2 === 0 && p)
-    .map(piece).join('<wbr>')).join('');
+export const CODE_PIECE_MAX = 24; // the longest piece that gets the nb span: 24 characters of code fit a 320 px screen
+const plain = (c) => /^[A-Za-z0-9_]$/.test(c);
+const letter = (c) => /^[A-Za-z]$/.test(c);
+// whether a line may end after w[i]
+function breakAfter(w, i) {
+  if (i + 1 >= w.length || w[i + 1] === w[i]) return false;
+  const c = w[i], n = w[i + 1];
+  if ('/|'.includes(c)) return true;
+  if (',=&'.includes(c)) return i >= 2;
+  if (c === ':') return i >= 2 && n !== '/';
+  if (c !== '.' || w.length <= 20 || !letter(n)) return false;
+  const label = (x) => plain(x) || x === '-';
+  let before = 0; while (i - 1 - before >= 0 && label(w[i - 1 - before])) before++;
+  let after = 0; while (i + 1 + after < w.length && label(w[i + 1 + after])) after++;
+  const end = i + 1 + after;
+  return before >= 3 && after >= 2 && end < w.length && './'.includes(w[end]);
+}
+const piece = (p) => [...p].every(plain) || p.length > CODE_PIECE_MAX ? esc(p) : `<span class="nb">${esc(p)}</span>`;
+function codeWord(w) {
+  const out = []; let start = 0;
+  for (let i = 0; i < w.length; i++) if (breakAfter(w, i)) { out.push(piece(w.slice(start, i + 1)), '<wbr>'); start = i + 1; }
+  if (start < w.length) out.push(piece(w.slice(start)));
+  return out.join('');
+}
+export const codeText = (s) => String(s).split(/(\s+)/).map((part) => !part || /^\s+$/.test(part) ? part : codeWord(part)).join('');
 // The <code> elements of a copy string that holds markup: their text goes through codeText.
 const unesc = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
 export const codeTags = (html) => String(html).replace(/<code>([^<]*)<\/code>/g, (_, t) => `<code>${codeText(unesc(t))}</code>`);

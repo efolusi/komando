@@ -575,46 +575,93 @@ func upper(s string) string {
 
 func esc(s string) string { return html.EscapeString(s) }
 
-// codeHTML is the HTML inside a <code> element: a command, flag or address wraps only at a space, after a "/" or after
-// a "|" (and after a "." in a word of more than 20 characters, such as a long host name), never inside a word or a
-// flag such as --dry-run. Each run between those points that holds more than letters, digits and "_" is one
-// unbreakable piece (class nb, white-space: nowrap in assets/site.css); a <wbr> marks each break point. The same rule
-// as codeText in web/site/parts.mjs and code_html in web/site/docs/build_apps.py.
+// codeHTML is the HTML inside a <code> element: a command, flag or address wraps only at a space,
+// after a / or |, or after a , = & or : (not a :/) that has two characters before it, never
+// inside a word or a flag such as --dry-run. In a word of more than 20 characters a "." may end a line too, when it ends
+// a host label: at least 3 label characters before it, a label of at least 2 that starts with a letter after it, and a
+// "." or "/" after that label, so a version (v0.33.1, vX.Y.Z) and a file ending (install.sh) never split. Each piece
+// between those points that holds more than ASCII letters, digits and "_" and has at most 24 characters is one
+// unbreakable span (class nb, white-space: nowrap in assets/site.css); a longer piece gets no span, so the code's own
+// overflow-wrap can still break it on a narrow screen. A <wbr> marks each break point.
+// The same rule as codeText in web/site/parts.mjs and code_html in web/site/docs/build_apps.py.
 func codeHTML(s string) string {
 	var b strings.Builder
-	piece := func(p string) {
-		if strings.IndexFunc(p, func(c rune) bool { return !(unicode.IsLetter(c) || unicode.IsDigit(c) || c == '_') }) < 0 {
-			b.WriteString(esc(p))
+	piece := func(p []rune) {
+		plain := true
+		for _, c := range p {
+			plain = plain && codePlain(c)
+		}
+		if plain || len(p) > codePieceMax {
+			b.WriteString(esc(string(p)))
 		} else {
-			b.WriteString(`<span class="nb">` + esc(p) + `</span>`)
+			b.WriteString(`<span class="nb">` + esc(string(p)) + `</span>`)
 		}
 	}
-	word := func(w string) {
-		r := []rune(w)
+	word := func(r []rune) {
 		start := 0
-		for i, c := range r {
-			if i+1 < len(r) && r[i+1] != c && (c == '/' || c == '|' || (c == '.' && len(r) > 20)) {
-				piece(string(r[start : i+1]))
+		for i := range r {
+			if codeBreakAfter(r, i) {
+				piece(r[start : i+1])
 				b.WriteString("<wbr>")
 				start = i + 1
 			}
 		}
 		if start < len(r) {
-			piece(string(r[start:]))
+			piece(r[start:])
 		}
 	}
 	w := []rune{}
 	for _, c := range s {
 		if unicode.IsSpace(c) {
-			word(string(w))
+			word(w)
 			w = w[:0]
 			b.WriteRune(c)
 		} else {
 			w = append(w, c)
 		}
 	}
-	word(string(w))
+	word(w)
 	return b.String()
+}
+
+// codePieceMax is the longest piece that gets the nb span: 24 characters of code fit a 320 px screen.
+const codePieceMax = 24
+
+// codePlain: an ASCII letter, a digit or "_", the characters a browser never breaks between.
+func codePlain(c rune) bool {
+	return c == '_' || ('0' <= c && c <= '9') || ('a' <= c && c <= 'z') || ('A' <= c && c <= 'Z')
+}
+
+// codeBreakAfter says whether a line may end after r[i] (see codeHTML).
+func codeBreakAfter(r []rune, i int) bool {
+	if i+1 >= len(r) || r[i+1] == r[i] {
+		return false
+	}
+	c, n := r[i], r[i+1]
+	switch c {
+	case '/', '|':
+		return true
+	case ',', '=', '&':
+		return i >= 2
+	case ':':
+		return i >= 2 && n != '/'
+	case '.':
+		if len(r) <= 20 || !(('a' <= n && n <= 'z') || ('A' <= n && n <= 'Z')) {
+			return false
+		}
+		label := func(c rune) bool { return codePlain(c) || c == '-' }
+		before := 0
+		for j := i - 1; j >= 0 && label(r[j]); j-- {
+			before++
+		}
+		after := 0
+		for j := i + 1; j < len(r) && label(r[j]); j++ {
+			after++
+		}
+		end := i + 1 + after
+		return before >= 3 && after >= 2 && end < len(r) && (r[end] == '.' || r[end] == '/')
+	}
+	return false
 }
 
 var tagRe = regexp.MustCompile(`<[^>]+>`)

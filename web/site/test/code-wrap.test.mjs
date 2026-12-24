@@ -7,7 +7,70 @@
 // It needs Chrome: set CHROME to its path, or it looks in the usual places.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { dirname, join, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { browser, findChrome, serve, sleep } from './chrome.mjs';
+import { CODE_PIECE_MAX, codeText } from '../parts.mjs';
+
+const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+
+// The rule, by hand: each case and the pieces it must give ("|" between pieces; a piece in [] has the nb span).
+// The same table is in scripts/docsgen/main_test.go, and docs/build_apps.py must agree (the next test).
+export const CASES = [
+  ['--dry-run', '[--dry-run]'],
+  ['HOSTKEY_MISMATCH', 'HOSTKEY_MISMATCH'],
+  ["'=https'", "['=https']"],
+  ['https://raw.githubusercontent.com/sgnd/komando/main/install.sh', '[https://]|[raw.]|[githubusercontent.]|[com/]|[sgnd/]|[komando/]|[main/]|[install.sh]'],
+  ['https://github.com/sgnd/komando/releases/download/vX.Y.Z/checksums.txt', '[https://]|[github.]|[com/]|[sgnd/]|[komando/]|[releases/]|[download/]|[vX.Y.Z/]|[checksums.txt]'],
+  ['KOMANDO_VERSION=v0.13.0', '[KOMANDO_VERSION=]|[v0.13.0]'],
+  ['DB_PASSWORD=credential:db-main', '[DB_PASSWORD=]|[credential:]|[db-main]'],
+  ['komando_windows_amd64.zip', 'komando_windows_amd64.zip'],
+  ['store-v0-17-backup-YYYY-MM-DD-HHMMSS.kmdseal', 'store-v0-17-backup-YYYY-MM-DD-HHMMSS.kmdseal'],
+  ['a/b', '[a/]|b'],
+];
+const pieces = (html) => html.split('<wbr>').map((p) => p.replace(/^<span class="nb">(.*)<\/span>$/, '[$1]').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'")).join('|');
+
+test('the wrap rule gives the pieces written by hand', () => {
+  for (const [s, want] of CASES) assert.equal(pieces(codeText(s)), want, s);
+});
+
+test('docs/build_apps.py breaks code the same way as parts.mjs', () => {
+  const py = 'import json, sys; sys.path.insert(0, sys.argv[1]); import build_apps; print(json.dumps([build_apps.code_html(s) for s in json.loads(sys.argv[2])]))';
+  const run = spawnSync('python3', ['-I', '-c', py, join(SITE, 'docs'), JSON.stringify(CASES.map(([s]) => s))], { encoding: 'utf8' });
+  assert.equal(run.status, 0, run.stderr);
+  assert.deepEqual(JSON.parse(run.stdout).map(pieces), CASES.map(([, want]) => want));
+});
+
+// A 320 px screen leaves a 288 px column (16 px each side). A code character is at most 9.6 px wide (the docs' code
+// at 0.86 of 18 px, a monospace advance of 0.6 em, rounded up), and the code box takes 12 px of padding and border.
+const COLUMN = 288 - 12;
+const CHAR = 9.6;
+const unesc = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, '&');
+function built(dir, out = []) {
+  for (const name of readdirSync(dir)) {
+    if (['node_modules', 'content', 'test', 'src', '_shell', 'assets'].includes(name)) continue;
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) built(path, out); else if (name.endsWith('.html')) out.push(path);
+  }
+  return out;
+}
+
+test('no unbreakable piece on any built page is wider than a 320 px screen can hold', () => {
+  assert.ok(CODE_PIECE_MAX * CHAR <= COLUMN, `the cap of ${CODE_PIECE_MAX} characters is wider than the column`);
+  const pages = built(SITE);
+  assert.ok(pages.length > 100, `only ${pages.length} built pages found`);
+  const wide = [];
+  for (const path of pages) {
+    for (const m of readFileSync(path, 'utf8').matchAll(/<span class="nb">([^<]*)<\/span>/g)) {
+      const text = unesc(m[1]);
+      if (text.length * CHAR > COLUMN) wide.push(`${relative(SITE, path)}: ${text} (${text.length} characters)`);
+    }
+  }
+  assert.deepEqual(wide, []);
+});
+
 
 const chrome = findChrome();
 const PAGES = ['/', '/download/', '/security/', '/docs/', '/docs/cli/commands/', '/docs/cli/databases/',
@@ -84,6 +147,14 @@ test('code breaks only at a space, a "/", a "|" or the "." of a long word, and n
       await open(b, origin + page, width, true);
       for (const x of await b.evaluate(BREAKS)) problems.push(`${page} ${width}: breaks inside ${x}`);
       for (const x of await b.evaluate(OUTSIDE)) problems.push(`${page} ${width}: ${x}`);
+    }
+    // the narrowest screen a page must reflow at: the home page and the page with the longest code
+    for (const page of ['/', '/docs/cli/output/', '/id/docs/cli/output/']) {
+      await open(b, origin + page, 320, true);
+      for (const x of await b.evaluate(BREAKS)) problems.push(`${page} 320: breaks inside ${x}`);
+      for (const x of await b.evaluate(OUTSIDE)) problems.push(`${page} 320: ${x}`);
+      const wide = await b.evaluate(`document.documentElement.scrollWidth`);
+      if (wide > 320) problems.push(`${page} 320: the page is ${wide} px wide`);
     }
     // the typed session puts each command's pieces back when a step button shows it
     for (const page of ['/', '/id/']) {
