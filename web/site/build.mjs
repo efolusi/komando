@@ -111,7 +111,7 @@ function homeBody(c, root) {
     <div class="grid sec-body">
       ${sessionTerm(c)}
       <ol class="rail" aria-label="${esc(ss.stepsLabel)}">
-        ${ss.steps.map(([i, t, b], n) => `<li class="step${n === 2 ? ' on' : ''}" data-step="${n + 1}"><div class="sd">${icon(i, 20)}</div><div><p class="t-label">${esc(ss.step)} ${n + 1}</p><h3 class="t-h4"><button type="button" class="step-go" aria-controls="session-cmd"${n === 2 ? ' aria-current="step"' : ''}>${esc(t)}</button></h3><p class="t-small">${esc(b)}</p></div></li>`).join('\n        ')}
+        ${ss.steps.map(([i, t, b], n) => `<li class="step${n === 2 ? ' on' : ''}" data-step="${n + 1}"><div class="sd">${icon(i, 20)}</div><div><p class="t-label">${esc(ss.step)} ${n + 1}</p><h3 class="t-h4"><button type="button" class="step-go" aria-controls="session-cmd"${n === 2 ? ' aria-current="step"' : ''}>${esc(t)}</button></h3><p class="t-small">${inline(b)}</p></div></li>`).join('\n        ')}
       </ol>
     </div>
   </div>
@@ -121,7 +121,7 @@ function homeBody(c, root) {
   <div class="wrap">
     <div class="sec-head" data-reveal><h2 class="t-h2">${esc(c.callers.title)}</h2><p class="t-lead">${esc(c.callers.lede)}</p></div>
     <div class="grid sec-body rows24">
-      ${c.callers.cards.map(([i, t, b, pre]) => `<article class="card caller lift"><div class="disc">${icon(i, 22)}</div><h3 class="t-h3">${esc(t)}</h3><p class="t-body">${esc(b)}</p><pre>${codeText(pre)}</pre></article>`).join('\n      ')}
+      ${c.callers.cards.map(([i, t, b, pre]) => `<article class="card caller lift"><div class="disc">${icon(i, 22)}</div><h3 class="t-h3">${esc(t)}</h3><p class="t-body">${inline(b)}</p><pre>${codeText(pre)}</pre></article>`).join('\n      ')}
     </div>
   </div>
 </section>`;

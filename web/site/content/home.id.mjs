@@ -152,7 +152,7 @@ export const session = {
   step: 'Langkah',
   steps: [
     ['message-square', 'Agen mencoba', 'web1 dilindungi, jadi komando menghentikan restart, keluar dengan kode 6, dan menjelaskan langkah berikutnya.'],
-    ['user', 'Agen bertanya kepada Anda', 'Di obrolan. Agen menambahkan --yes hanya setelah Anda setuju.'],
+    ['user', 'Agen bertanya kepada Anda', 'Di obrolan. Agen menambahkan `--yes` hanya setelah Anda setuju.'],
     ['fingerprint', 'Anda mengizinkannya sekali', 'Jendela komando sendiri di layar Anda, lalu di Mac Touch ID. Tolak, dan tidak ada yang berjalan.'],
     ['file-text', 'Semuanya tercatat', 'Siapa yang meminta, siapa yang mengizinkan, apa yang berjalan. komando audit check menemukan catatan yang diubah.'],
   ],
@@ -164,7 +164,7 @@ export const callers = {
   cards: [
     ['user', 'Anda, di terminal', 'komando bertanya dulu. Jawaban bawaannya Tidak.', 'web1 (protected): about to run `komando host ssh exec web1 -- systemctl restart nginx`, which can change it. Continue? [y/N]'],
     ['code', 'Skrip atau job CI', 'Tidak ada pertanyaan. Perintah berhenti dengan kode keluar 6 dan sebuah kode kesalahan. Job CI tidak pernah dianggap orang.', 'exit 6   PROTECTED_TARGET'],
-    ['message-square', 'Agen AI Anda', 'Tidak pernah ditanya di terminalnya sendiri. Dengan --yes, sebuah jendela terbuka di layar Anda.', 'Jalankan perintah di web1\n[ Tolak ]  [ Izinkan sekali ]'],
+    ['message-square', 'Agen AI Anda', 'Tidak pernah ditanya di terminalnya sendiri. Dengan `--yes`, sebuah jendela terbuka di layar Anda.', 'Jalankan perintah di web1\n[ Tolak ]  [ Izinkan sekali ]'],
   ],
 };
 

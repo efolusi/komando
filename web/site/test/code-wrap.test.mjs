@@ -156,6 +156,42 @@ async function open(b, url, width, reduce) {
   await b.evaluate(`document.fonts.ready.then(() => true)`);
 }
 
+// Every --flag in the text of a page (outside a <pre> box, which scrolls) stands on one line: its first and last
+// character share a line top.
+const FLAGS = `(() => {
+  const bad = [];
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let text = '', nodes = [];
+  for (let n; (n = walk.nextNode());) {
+    if (n.parentElement.closest('pre, script, style, .sr-only, [hidden], [aria-hidden=true], button')) continue;
+    if (!n.parentElement.getClientRects().length) continue;
+    nodes.push([n, text.length]); text += n.data;
+  }
+  const at = (k) => { let i = nodes.length - 1; while (i > 0 && nodes[i][1] > k) i--; const [n, start] = nodes[i]; const r = document.createRange(); r.setStart(n, k - start); r.setEnd(n, k - start + 1); return [...r.getClientRects()].find((x) => x.width > 0); };
+  for (const m of text.matchAll(/(?<![\\w-])--[a-z][a-z0-9-]*/g)) {
+    const a = at(m.index), z = at(m.index + m[0].length - 1);
+    if (a && z && Math.abs(a.top - z.top) > a.height / 2) bad.push(m[0] + ' in "' + text.slice(Math.max(0, m.index - 30), m.index + m[0].length + 10).replace(/\\s+/g, ' ') + '"');
+  }
+  return bad;
+})()`;
+
+test('no --flag in the running text of any built page breaks after its dashes, at 390', { skip: chrome ? false : 'no Chrome on this machine (set CHROME)', timeout: 600000 }, async () => {
+  const pages = built(SITE).filter((p) => p.endsWith('index.html') && !/content\//.test(p)).map((p) => '/' + relative(SITE, p).replace(/index\.html$/, ''));
+  assert.ok(pages.length > 100, `only ${pages.length} pages`);
+  const server = await serve();
+  const origin = `http://127.0.0.1:${server.address().port}`;
+  let b;
+  try {
+    b = await browser(chrome);
+    const problems = [];
+    for (const page of pages) {
+      await open(b, origin + page, 390, true);
+      for (const x of await b.evaluate(FLAGS)) problems.push(`${page}: ${x}`);
+    }
+    assert.deepEqual(problems, []);
+  } finally { if (b) await b.close(); server.closeAllConnections(); server.close(); }
+});
+
 test('code breaks only where the builders\' rule allows, and no piece sticks out, at 1440, 390 and 320', { skip: chrome ? false : 'no Chrome on this machine (set CHROME)', timeout: 300000 }, async () => {
   const server = await serve();
   const origin = `http://127.0.0.1:${server.address().port}`;

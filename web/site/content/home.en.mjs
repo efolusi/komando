@@ -158,7 +158,7 @@ export const session = {
   step: 'Step',
   steps: [
     ['message-square', 'The agent tries', 'web1 is protected, so komando stops the restart, exits 6 and says what to do next.'],
-    ['user', 'The agent asks you', 'In the chat. It adds --yes only after you agree.'],
+    ['user', 'The agent asks you', 'In the chat. It adds `--yes` only after you agree.'],
     ['fingerprint', 'You allow it once', 'komando\'s own window on your screen, then on a Mac Touch ID. Deny, and nothing runs.'],
     ['file-text', 'It is recorded', 'Who asked, who allowed, what ran. komando audit check finds an edited record.'],
   ],
@@ -170,7 +170,7 @@ export const callers = {
   cards: [
     ['user', 'You, at a terminal', 'komando asks first. The default answer is No.', 'web1 (protected): about to run `komando host ssh exec web1 -- systemctl restart nginx`, which can change it. Continue? [y/N]'],
     ['code', 'A script or a CI job', 'Nothing is asked. It stops with exit 6 and a code. A CI job is never a person.', 'exit 6   PROTECTED_TARGET'],
-    ['message-square', 'Your AI agent', 'Never asked in its own terminal. With --yes, a window opens on your screen.', 'Run a command on web1\n[ Deny ]  [ Allow once ]'],
+    ['message-square', 'Your AI agent', 'Never asked in its own terminal. With `--yes`, a window opens on your screen.', 'Run a command on web1\n[ Deny ]  [ Allow once ]'],
   ],
 };
 
