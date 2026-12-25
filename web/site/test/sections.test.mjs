@@ -27,6 +27,8 @@ test('the security page has "Found a flaw?" as its own section, after the limits
     assert.match(section, /href="https:\/\/github\.com\/sgnd\/komando\/blob\/main\/SECURITY\.md"/);
     assert.doesNotMatch(html, /class="card report"/, `${page}: the old card is still there`);
   }
+  // the limits list starts on a rule, as the checks list above it does
+  assert.match(read('assets/site.css'), /\.pg-security \.limits li:first-child\{border-top:1px solid var\(--border-default\)\}/);
 });
 
 test('the docs home has four step cards with Copy, then "For AI agents" as its own section', () => {
@@ -46,7 +48,7 @@ test('the docs home has four step cards with Copy, then "For AI agents" as its o
     assert.equal((agents.match(/class="btn /g) || []).length, 1);
   }
   // sgnd/komando v0.33.1: the skill knows these four (internal/engine/caller.go:42-47), and KOMANDO_AGENT is read
-  // with any value (internal/engine/caller.go:48)
+  // with any value (internal/engine/caller.go:48 lists it; :69-83 count any value)
   assert.deepEqual(docsEn.agents.names, ['Claude Code', 'Codex', 'Cursor', 'Gemini CLI']);
   assert.equal(docsEn.agents.env, 'KOMANDO_AGENT=1');
 });

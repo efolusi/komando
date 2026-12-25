@@ -43,7 +43,7 @@ export const agents = {
   names: ['Claude Code', 'Codex', 'Cursor', 'Gemini CLI'],
   chipsLabel: 'Agents the skill teaches',
   other: 'Any other agent: set this in the environment it runs commands in.',
-  // internal/cli/guide.go:45 and internal/engine/caller.go:48 (any value counts)
+  // internal/cli/guide.go:45; internal/engine/caller.go:48 lists it, and :69-83 count any value
   env: 'KOMANDO_AGENT=1',
   action: 'Read AGENTS.md',
   page: 'https://github.com/sgnd/komando/blob/main/AGENTS.md',

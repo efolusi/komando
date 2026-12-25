@@ -602,7 +602,7 @@ svg.art .k-shackle-in{stroke-width:2}
 .pg-home .band .rt{grid-column:8 / span 5;display:flex;flex-direction:column;gap:16px}
 .pg-home .band .code{padding:16px;display:flex;gap:12px;align-items:flex-start;font-size:13px}
 /* under 360 px the Copy button goes below the command, so its longest piece (githubusercontent.) has the box's whole width */
-@media (max-width:359px){.pg-home .band .code,.pg-download .cmd,.pg-docs .cmd{flex-direction:column}}
+@media (max-width:359px){.pg-home .band .code,.pg-download .cmd,.pg-docs .cmd{flex-direction:column}.pg-home .band .code>span,.pg-download .cmd>span,.pg-docs .cmd>span{padding-top:0}}
 /* the command's first line sits level with the middle of the Copy button (as in .cmd) */
 .pg-home .band .code>span{flex:1;min-width:0;padding-top:calc((var(--copy-h) - 1.6em) / 2)}
 .pg-home .band .copy{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;background:var(--copper-edge);color:var(--text-code);font:500 13px/1 var(--font-sans);border:0;flex-shrink:0;cursor:pointer}
@@ -680,7 +680,7 @@ svg.art .k-shackle-in{stroke-width:2}
 
 /* ---------------------------------------------------------------- security */
 .pg-security .fact{grid-column:span 4;display:flex;flex-direction:column;gap:12px}
-.pg-security .fact code,.pg-security .layer code{font:13px/1.6 var(--font-mono);color:var(--text-primary);overflow-wrap:anywhere}
+.pg-security .fact code,.pg-security .layer code,.pg-home .step code,.pg-home .caller .t-body code{font:13px/1.6 var(--font-mono);color:var(--text-primary);overflow-wrap:anywhere}
 .pg-security .layers{grid-column:span 6}
 .pg-security .layer{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding-block:24px;border-bottom:1px solid var(--border-default)}
 .pg-security .layer:first-child{border-top:1px solid var(--border-default)}
