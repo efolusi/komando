@@ -1,4 +1,4 @@
-> Tab Keys dan pemeriksaan Info segera hadir. Sampai saat itu, pakai command line di bagian akhir halaman ini. {coming:held-screens}
+> Tab Keys dan pemeriksaan Info segera hadir. Saat ini, pakai command line di bagian akhir halaman ini. {coming:held-screens}
 
 Cache adalah tempat simpan key dan value yang cepat, seperti Redis atau Valkey. Komando memungkinkan Anda mencari key, membacanya, dan mengubahnya hanya dengan sengaja.
 

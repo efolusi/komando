@@ -52,7 +52,7 @@ Kalau diketik tanpa argumen di terminal, sebagian besar perintah ini menanyakan 
 
 ## Yang berbeda
 
-- **Ini command line.** Setiap tugas adalah perintah yang bisa diketik, taruh di script, atau serahkan ke agen AI. Aplikasi komando gratis untuk Mac, iPhone, dan iPad yang menjalankan perintah yang sama segera hadir; dokumentasi [Desktop](site:docs/desktop/), [Tablet](site:docs/tablet/), dan [Ponsel](site:docs/mobile/) menjelaskannya.
+- **Ini command line.** Setiap tugas adalah perintah yang bisa diketik, taruh di script, atau serahkan ke agen AI. Aplikasi Komando gratis untuk Mac, iPhone, dan iPad yang menjalankan perintah yang sama segera hadir; dokumentasi [Desktop](site:docs/desktop/), [Tablet](site:docs/tablet/), dan [Ponsel](site:docs/mobile/) menjelaskannya.
 - **Agen AI memakainya dengan aman.** Kata sandi tetap di vault komando, dan tidak ada perintah komando yang menunjukkannya kepada agen. Hubungkan agen dengan `komando agent skill install` ([Mulai](getting-started.md#5-connect-your-ai-agent)).
 - **Production bertanya dulu.** Tandai server dengan `komando host ssh edit web1 --protected`, dan setiap perubahan di server itu butuh persetujuan Anda ([Keamanan](safety.md)).
 - **Lebih dari server.** Daftar yang sama menyimpan database, cache, queue, storage, cluster, dan VPN.

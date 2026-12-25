@@ -2,7 +2,7 @@ Komando dibuat supaya Anda tidak bisa mengubah server tanpa sengaja. Membaca sel
 
 ## Allow changes
 
-Halaman yang bisa mengubah sesuatu (tab Query database dan agen) punya satu kotak: ☐ **Allow changes**. Services, Updates, Containers, dan Keys milik cache akan punya satu bila perubahannya sudah ada di aplikasi. {coming:held-screens}
+Halaman yang bisa mengubah sesuatu (tab Query database dan agen) punya satu kotak: ☐ **Allow changes**. Services, Updates, Containers, dan Keys milik cache juga mendapatkannya. {coming:held-screens}
 
 - Selama kotak itu mati, tombol yang mengubah sesuatu diredupkan, dengan "Tick Allow changes first". Database menolak perubahan apa pun, bahkan yang Anda ketik sendiri.
 - Saat dicentang, halaman menjelaskan apa yang terjadi selanjutnya, misalnya "Allow changes is on: every change asks before it runs."
@@ -48,7 +48,7 @@ Saat penyalinan berhasil, Komando menulis "Copied" sebentar di atas halaman.
 
 Kunci Komando supaya orang berikutnya di Mac Anda tidak bisa membuka server Anda di aplikasi.
 
-> Kunci ini hanya berlaku untuk aplikasi komando. Kunci ini tidak menghentikan orang di Mac Anda menjalankan `komando` di aplikasi Terminal, yang menjangkau server yang sama. Kunci Mac Anda sendiri (Control-Command-Q) saat Anda meninggalkannya.
+> Kunci ini hanya berlaku untuk aplikasi Komando. Kunci ini tidak menghentikan orang di Mac Anda menjalankan `komando` di aplikasi Terminal, yang menjangkau server yang sama. Kunci Mac Anda sendiri (Control-Command-Q) saat Anda meninggalkannya.
 
 1. Buka **Settings** (⌘,), tab **General**.
 2. Nyalakan **Lock Komando with Touch ID**. macOS meminta Touch ID, atau kata sandi Mac Anda, untuk menyalakannya.

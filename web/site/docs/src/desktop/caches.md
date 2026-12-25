@@ -1,4 +1,4 @@
-> The Keys tab and the Info check are coming soon. Until then, use the command line at the end of this page. {coming:held-screens}
+> The Keys tab and the Info check are coming soon. Today, use the command line at the end of this page. {coming:held-screens}
 
 A cache is a fast store of keys and values, such as Redis or Valkey. Komando lets you find a key, read it, and change it only on purpose.
 
