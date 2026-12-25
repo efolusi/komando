@@ -226,7 +226,7 @@
 .d-fig { margin: 0; }
 .d-cap { margin-bottom: var(--space-2); font-size: var(--text-sm); font-weight: 600; line-height: 1.4; color: var(--text-secondary); }
 .d-table td code { white-space: nowrap; overflow-wrap: normal; }
-.d-table td:last-child code { white-space: normal; overflow-wrap: anywhere; }
+.d-table td:last-child code { white-space: normal; overflow-wrap: normal; } /* breaks by the rule (codeHTML); a wider table scrolls in its box */
 
 .g-body h4 { font-size: var(--text-lg); font-weight: 600; margin-top: var(--space-6); }
 .g-body li { min-width: 0; }

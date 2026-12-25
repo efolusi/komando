@@ -26,10 +26,10 @@ export const checks = {
   title: 'Four checks before anything changes',
   lede: 'They apply to you, your scripts and your agent, each in its own way.',
   items: [
-    ['It reads unless you say otherwise', 'Database queries and cache commands only read until you add --write. --dry-run changes nothing.'],
-    ['Dangerous commands stop', 'rm -rf /, reboot or DROP TABLE wait until a person allows them, and you type the name of what goes.'],
+    ['It reads unless you say otherwise', 'Database queries and cache commands only read until you add `--write`. `--dry-run` changes nothing.'],
+    ['Dangerous commands stop', '`rm -rf /`, `reboot` or `DROP TABLE` wait until a person allows them, and you type the name of what goes.'],
     ['Protected targets ask first', 'Any change on a protected server or connection needs a yes. One protected target stops the whole command before anything runs.'],
-    ['A person allows it once', 'An agent\'s --yes opens komando\'s window on your screen. You click Allow once, then on a Mac confirm with Touch ID.'],
+    ['A person allows it once', 'An agent\'s `--yes` opens komando\'s window on your screen. You click Allow once, then on a Mac confirm with Touch ID.'],
   ],
 };
 
