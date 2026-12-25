@@ -241,7 +241,7 @@ class Lang:
         return SUMMARY[(pf, slug)] if self.words is None else self.words["pages"][f"{pf}/{slug}"]["summary"]
 
     def coming(self, cid):
-        """(title, what it will do, what it waits on) of a COMING entry."""
+        """(title, what it does, what works today instead) of a COMING entry."""
         if self.words is None:
             return COMING[cid][:3]
         t = self.words["coming"][cid]

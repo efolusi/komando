@@ -52,6 +52,16 @@ const APPS_ROADMAP = /\b(is coming(?! soon)|are coming(?! soon)|comes with the|h
 // "Komando apps" in English in the middle of a sentence: written komando. The Indonesian name of the apps is
 // "aplikasi Komando", with a capital K, as a product name a person reads ("aplikasi komando" is the fault)
 const BRAND = /(?<=[a-z0-9,;:)] )Komando apps?\b|\b[Aa]plikasi komando\b/g;
+
+// The items of the Coming soon pages say what a part does, in the present tense, like the rest of the site
+test('the Coming soon items say what a part does, not what it will do', () => {
+  const py = readFileSync(join(SITE, 'docs', 'build_apps.py'), 'utf8');
+  const coming = py.slice(py.indexOf('COMING = {'), py.indexOf('\n}\n', py.indexOf('COMING = {')));
+  const id = JSON.parse(readFileSync(join(SITE, 'i18n', 'apps.id.json'), 'utf8')).coming;
+  assert.ok(coming.length > 500 && Object.keys(id).length >= 10, 'the COMING lists were not found');
+  assert.doesNotMatch(coming, /\bwill\b/i, 'docs/build_apps.py COMING says "will"');
+  for (const [key, e] of Object.entries(id)) assert.doesNotMatch(`${e.what} ${e.waits}`, /\bakan\b/i, `apps.id.json coming.${key} says "akan"`);
+});
 // what keeps its words, by page (English path; the Indonesian twin has the same) and the text around the word
 // What keeps its words: the page (English path; its Indonesian twin is the same path under id/), the exact phrase the
 // word stands in, and why. A phrase is matched literally, so a new sentence with the same word on the same page fails.

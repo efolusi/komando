@@ -5,7 +5,7 @@ The phone uses two keys, both in its secure chip:
 - The **read key** works without Face ID. It can only read.
 - The **change key** works only after Face ID. It is used when you change something.
 
-With komando 0.15.0 and newer, the read key also stays off the network. It can read how your servers are doing, but it cannot make a server or the komando computer reach out to another address. So a stolen or tricked read key cannot send your data somewhere else.
+The read key also stays off the network. It can read how your servers are doing, but it cannot make a server or the komando computer reach out to another address. So a stolen or tricked read key cannot send your data somewhere else.
 
 ### What works without Network checks
 
@@ -42,5 +42,3 @@ Delete the old line and paste the lines again, or turn the switch to match the l
 ### After you update komando
 
 Pull down to refresh on the phone. It reads komando's version again on every refresh, so you do not need to pair again.
-
-With a komando older than 0.15.0 nothing changes: the read key reads as before, the switch has no effect, and Settings says "Reads only".

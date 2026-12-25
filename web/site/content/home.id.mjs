@@ -86,7 +86,7 @@ export const common = {
 export const drawings = {
   hero: 'Agen AI Anda meminta izin memulai ulang nginx di web1; komando menahannya di gerbang sampai Anda mengklik Izinkan sekali di layar Anda sendiri, lalu mencatat siapa yang meminta dan siapa yang mengizinkan.',
   suite: 'Satu mesin komando di tengah, terhubung ke baris perintah di laptop, yang sudah bisa dipakai hari ini, dan dengan garis putus-putus ke aplikasi di layar desktop, ponsel, dan server sinkronisasi, yang segera hadir.',
-  reach: 'komando di tengah delapan petak, satu untuk setiap jenis target yang dijangkaunya: server, database, cache, antrean, storage, cluster, registry, dan VPN.',
+  reach: 'komando di tengah delapan petak: server, database, cache, antrean, storage, cluster, registry, dan VPN.',
   safe: 'Sebuah laptop yang terhubung ke kartu berisi nama di depan brankas terkunci: agen hanya melihat namanya, tidak pernah melihat nilai yang disimpan.',
   record: 'Lima catatan berderet, masing-masing tersemat ke catatan sebelumnya: sebuah rantai yang sambungannya putus bila satu catatan diubah.',
   install: 'Sebuah laptop yang terhubung ke paket berperisai: installer memeriksa tanda tangan rilis sebelum komando masuk ke komputer.',
@@ -169,14 +169,14 @@ export const callers = {
 };
 
 export const kinds = {
-  title: 'Delapan jenis target, satu cara menamainya',
+  title: 'Setiap target, satu cara menamainya',
   lede: 'Tambahkan target sekali. Anda, skrip Anda, dan agen Anda menjangkaunya dengan namanya.',
   rows: [
     ['server', 'Server', [], 'SSH, dengan sesi yang tetap hidup saat koneksi terputus'],
     ['database', 'Database', ['postgresql', 'mysql', 'mongodb', 'clickhouse', 'snowflake'], 'Oracle, SQL Server, BigQuery'],
     ['zap', 'Cache', ['redis'], 'Redis, Memcached'],
     ['layers', 'Antrean', ['apachekafka', 'rabbitmq', 'natsdotio'], 'SQS, Pub/Sub'],
-    ['hard-drive', 'Storage', [], 'S3, GCS, Azure Blob, SFTP, SMB, FTP'],
+    ['hard-drive', 'Storage', [], 'S3, GCS, Azure Blob, WebDAV, FTPS, SFTP, SMB, FTP'],
     ['network', 'Cluster', ['kubernetes', 'docker'], 'Kubernetes, Docker Swarm'],
     ['package', 'Registry', [], 'Registry OCI apa pun'],
     ['lock', 'VPN', ['wireguard', 'openvpn', 'tailscale'], 'AnyConnect, GlobalProtect, IPsec'],

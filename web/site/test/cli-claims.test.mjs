@@ -66,11 +66,38 @@ test('Windows is told the download the release has, and never that it needs WSL'
   assert.ok(INSTALLER_ON_WINDOWS.includes(windows[0]));
   for (const lang of ['en', 'id']) {
     const page = text(PAGES_BUILT.download(lang));
-    assert.ok(page.includes(windows[0]), `${lang}: the download page does not name ${windows[0]}`);
+    for (const zip of windows) assert.ok(page.includes(zip), `${lang}: the download page does not name ${zip}`);
     for (const named of page.match(/komando_[a-z0-9_]+\.(zip|tar\.gz)/g) || []) {
       assert.ok(RELEASE_ASSETS.includes(named), `${lang}: ${named} is not in release ${CLI.tag}`);
     }
     assert.doesNotMatch(page, /runs through WSL|berjalan lewat WSL|needs WSL|perlu WSL/, `${lang}: the page says Windows needs WSL`);
+  }
+});
+
+// docs/features/storage.md:34-45 (the docs page built from it is docs/cli/storage/): the kinds of storage, by the scheme
+// of their address, and the name the home page's Storage row gives each. A scheme the docs add fails here until the row
+// names it.
+const STORAGE = { s3: 'S3', gs: 'GCS', azblob: 'Azure Blob', webdavs: 'WebDAV', ftps: 'FTPS', sftp: 'SFTP', smb: 'SMB', ftp: 'FTP' };
+
+test('the home page\'s Storage row names every kind of storage the storage docs list', () => {
+  const docs = readFileSync(join(SITE, 'docs', 'cli', 'storage', 'index.html'), 'utf8');
+  const schemes = new Set([...docs.matchAll(/<td><code>(?:<span class="nb">)?([a-z0-9]+):\/\//g)].map((m) => m[1]));
+  assert.ok(schemes.size >= 8, `only ${schemes.size} storage address schemes found in the docs: the read is broken`);
+  for (const [lang, c] of Object.entries(PAGES)) {
+    const row = c.kinds.rows.find(([icon]) => icon === 'hard-drive')[3].split(', ');
+    for (const scheme of schemes) {
+      assert.ok(STORAGE[scheme], `the storage docs list ${scheme}://: name it in STORAGE and on the home page`);
+      assert.ok(row.includes(STORAGE[scheme]), `${lang}: the Storage row does not name ${STORAGE[scheme]}`);
+    }
+  }
+});
+
+// docs/features/targets.md:22 and sites.md:62-67: a web site is a kind of target too (kind:web, test @group), so the
+// kinds are more than the eight tiles of the drawing. The pages name no count of kinds.
+test('the home and pricing pages give no count of the kinds of target', () => {
+  for (const lang of ['en', 'id']) {
+    const pages = text(renderHome(PAGES[lang])) + ' ' + text(PAGES_BUILT.pricing(lang));
+    assert.doesNotMatch(pages, /\b(eight|nine|all eight) kinds?\b|\b(ke)?delapan jenis|sembilan jenis/i, `${lang}: a page counts the kinds of target`);
   }
 });
 

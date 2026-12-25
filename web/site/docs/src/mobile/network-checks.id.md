@@ -5,7 +5,7 @@ Ponsel memakai dua key, keduanya di chip amannya:
 - **Read key** bekerja tanpa Face ID. Key ini hanya bisa membaca.
 - **Change key** hanya bekerja setelah Face ID. Key ini dipakai saat Anda mengubah sesuatu.
 
-Dengan komando 0.15.0 dan yang lebih baru, read key juga dijauhkan dari jaringan. Key ini bisa membaca kondisi server Anda, tetapi tidak bisa membuat server atau komputer komando menghubungi alamat lain. Jadi read key yang dicuri atau ditipu tidak bisa mengirim data Anda ke tempat lain.
+Read key juga dijauhkan dari jaringan. Key ini bisa membaca kondisi server Anda, tetapi tidak bisa membuat server atau komputer komando menghubungi alamat lain. Jadi read key yang dicuri atau ditipu tidak bisa mengirim data Anda ke tempat lain.
 
 ### Yang berjalan tanpa Network checks
 
@@ -42,5 +42,3 @@ Hapus baris lama dan tempel lagi baris-barisnya, atau ubah sakelar agar cocok de
 ### Setelah Anda memperbarui komando
 
 Tarik ke bawah untuk refresh di ponsel. Ponsel membaca ulang versi komando setiap kali refresh, jadi Anda tidak perlu memasangkan lagi.
-
-Dengan komando yang lebih lama dari 0.15.0, tidak ada yang berubah: read key membaca seperti sebelumnya, sakelar tidak berpengaruh, dan Settings menulis "Reads only".

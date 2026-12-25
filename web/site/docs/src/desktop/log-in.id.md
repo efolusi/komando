@@ -71,12 +71,6 @@ Jika saat itu server menunjukkan key lain, komando berhenti dan tidak mempercaya
 2. Periksa key di konsol server sekali lagi, atau tanyakan pengelola server. Server mungkin menawarkan jenis key yang berbeda dari yang Anda bandingkan.
 3. Buka terminal lagi. Jika masih menampilkan "Identity changed", mulai dari langkah 1 di atas dengan key yang ditampilkannya sekarang.
 
-#### Dengan komando yang lebih lama dari 0.15.0
-
-komando versi lama tidak bisa diikat ke key yang Anda periksa. Sheet menyebutkannya di bawah perintah, misalnya "komando v0.14.1 is older than 0.15.0, so Komando can't make sure it trusts the key you checked."
-
-Anda tetap bisa mempercayai key itu. Di tab terminal, komando menampilkan key lama dan baru lagi: bandingkan key baru dengan key yang Anda periksa sebelum menjawab. Lebih baik lagi: update komando dulu (lihat [Instal komando](docs:desktop/first-ten-minutes#2-install-komando)).
-
 #### Server yang belum pernah ditemui komando
 
 Saat host key disetel ke strict, komando juga menolak server yang belum pernah dihubunginya. Terminal menampilkan "Identity not checked". **Trust Key…** membuka sheet yang sama dengan satu key, **It shows**. Periksa dengan cara yang sama, centang kotaknya, lalu klik **Trust Key…**.
@@ -104,4 +98,4 @@ Setelah perubahan apa pun, buka server lalu klik **Test** (⇧⌘T) di Overview-
 
 ## Di command line
 
-`komando host ssh add NAME USER@ADDRESS` menambahkan server, `komando host ssh edit` mengubah cara server masuk, dan `komando host ssh trust NAME --fingerprint SHA256:…` mempercayai identitasnya hanya jika server menunjukkan key itu (komando 0.15.0 dan yang lebih baru).
+`komando host ssh add NAME USER@ADDRESS` menambahkan server, `komando host ssh edit` mengubah cara server masuk, dan `komando host ssh trust NAME --fingerprint SHA256:…` mempercayai identitasnya hanya jika server menunjukkan key itu.
