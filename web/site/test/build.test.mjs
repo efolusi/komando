@@ -181,12 +181,12 @@ test('the header carries the mark with its box, the footer the copper mark witho
   const paths = [...box.matchAll(/<path fill="[^"]+" d="[^"]+"\/>/g)].map((m) => m[0]).join('');
   for (const page of [home, renderHome(id), shell.header]) {
     const head = page.slice(page.indexOf('<header'), page.indexOf('</header>'));
-    assert.ok(head.includes(`<span class="mark"><svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">${paths}</svg></span>komando`), 'the header has no boxed mark');
+    assert.ok(head.includes(`<span class="mark"><svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">${paths}</svg></span>Komando`), 'the header has no boxed mark');
     assert.doesNotMatch(head, /currentColor" d="M9\.48/, 'the header still has the mark without its box');
   }
   for (const page of [home, renderHome(id), shell.footer]) {
     const foot = page.slice(page.indexOf('<footer'));
-    assert.ok(foot.includes(`<span class="mark mark-plain"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="${MARK_PATH}"/></svg></span>komando`), 'the footer has no plain mark');
+    assert.ok(foot.includes(`<span class="mark mark-plain"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="${MARK_PATH}"/></svg></span>Komando`), 'the footer has no plain mark');
   }
   // the plain mark's copper is the brand file's, in each theme; the old cocoa square is gone
   const val = (block) => block.match(/--mark-plain:(#[0-9a-f]{6})/)[1].toUpperCase();

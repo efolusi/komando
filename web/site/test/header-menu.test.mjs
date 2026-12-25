@@ -19,7 +19,7 @@ const panelOf = (header) => header.slice(header.indexOf('<div class="mnav"'), he
 test('the bar has the mark and the name in lower case, five page links, then language, theme, GitHub and Download', () => {
   for (const [lang, header] of Object.entries(headers)) {
     const bar = barOf(header);
-    assert.match(bar, /<a class="logo" href="[^"]+" aria-label="[^"]+"><span class="mark"><svg[^>]*aria-hidden="true">.*?<\/svg><\/span>komando<\/a>/s, lang);
+    assert.match(bar, /<a class="logo" href="[^"]+" aria-label="[^"]+"><span class="mark"><svg[^>]*aria-hidden="true">.*?<\/svg><\/span>Komando<\/a>/s, lang);
     assert.equal((bar.match(/data-nav="/g) || []).length, 5, `${lang}: five page links`);
     assert.match(bar, /class="btn btn-m btn-secondary hide-s" href="https:\/\/github\.com\/sgnd\/komando"/, lang);
     assert.match(bar, /class="btn btn-m btn-primary hide-s" href="\{\{root\}\}(id\/)?download\/"/, lang);

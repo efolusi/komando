@@ -1,6 +1,5 @@
 // A product name a person reads starts with a capital: Komando, Meridian. Lower case stays for what a person
-// types or a machine reads (commands, packages, files, hosts, code), for the logo's wordmark beside the mark,
-// and for the words a program prints, which the pages quote as it prints them.
+// types or a machine reads (commands, packages, files, hosts, code), and for the words a program prints, which the pages quote as it prints them.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -36,8 +35,6 @@ function prose(html) {
     .replace(ERROR_ROW, '$1')
     .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/<(script|style|pre|code|kbd|samp)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ')
-    // The wordmark beside the mark.
-    .replace(/(<span class="mark[^"]*">(?:(?!<\/span>)[\s\S])*<\/span>)komando(?=<\/a>)/g, '$1 ')
     .replace(/<[^>]*>/g, (tag) => ` ${[...tag.matchAll(/\b(?:content|alt|title|aria-label|placeholder)="([^"]*)"/g)].map((m) => m[1]).join(' ; ')} `);
 }
 
@@ -53,7 +50,7 @@ test('the rule finds a name in prose and leaves code and commands', () => {
   assert.equal(lowerNames('<p>Then komando asks.</p>').length, 1);
   assert.equal(lowerNames('<meta name="description" content="What komando does">').length, 1);
   assert.deepEqual(lowerNames('<p>Run <code>komando list</code> or komando test web1 at komando.efolusi.com.</p>'), []);
-  assert.deepEqual(lowerNames('<a class="logo"><span class="mark"><svg></svg></span>komando</a>'), []);
+  assert.equal(lowerNames('<a class="logo"><span class="mark"><svg></svg></span>komando</a>').length, 1);
 });
 
 test('every product name in the prose of the built pages starts with a capital', () => {
