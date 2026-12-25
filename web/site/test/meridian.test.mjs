@@ -25,9 +25,9 @@ function pagesIn(dir, out = []) {
 }
 const pages = pagesIn('.');
 
-test('the package is pinned to exactly 2.18.0 and only that version is excluded from the release age', () => {
+test('Meridian is pinned to 2.18.0, a package waits 14 days and only our own are exempt', () => {
   assert.equal(JSON.parse(read('package.json')).dependencies['@efolusi/meridian'], '2.18.0');
-  assert.match(read('pnpm-workspace.yaml'), /^minimumReleaseAgeExclude:\n {2}- '@efolusi\/meridian@2\.18\.0'\n$/);
+  assert.match(read('pnpm-workspace.yaml'), /^minimumReleaseAge: 20160\nminimumReleaseAgeExclude:\n {2}- '@efolusi\/\*'\n$/m);
 });
 
 test('every generator and every committed page sets data-shape="pill" on the html element', () => {
