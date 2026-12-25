@@ -14,19 +14,19 @@ import * as id from '../content/home.id.mjs';
 // sgnd/komando v0.33.1, by file and line:
 // internal/cli/confirm_tty.go:70, the question at a terminal;
 // a script: its stdout is not a terminal, so komando prints JSON (internal/cli/root.go:96-98 and 729-737). The card
-// shows lines 2 to 5 of that envelope as --pretty lays it out (internal/out/out.go:548-556, two spaces a level), each
-// unchanged: the envelope's fields in order (internal/out/out.go:162-168), the error's code first (out.go:33-36),
-// the command ID (docs/features/output.md:69) and the code (internal/cli/common.go:354, internal/cli/errcodes.go:160,
-// exit 6);
+// shows an excerpt of that envelope as --pretty lays it out (internal/out/out.go:548-556, two spaces a level), each
+// line unchanged: "ok", then "error" with its code first (internal/out/out.go:162-168 and 33-36; the "command" line
+// between them is left out), the code (internal/cli/common.go:354, internal/cli/errcodes.go:160, exit 6), and a line
+// of its own with … for the rest;
 // internal/cli/approval_words_id.go:23-27 and 40-44, the approval window's words in English and Indonesian (the title,
 // "Asked by", the command and the two buttons).
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const TERMINAL = 'web1 (protected): about to run `komando host ssh exec web1 -- systemctl restart nginx`, which can change it. Continue? [y/N]';
 const SCRIPT = [
   '  "ok": false,',
-  '  "command": "host.ssh.exec",',
   '  "error": {',
   '    "code": "PROTECTED_TARGET",',
+  '    …',
 ].join('\n');
 const WINDOW = {
   en: 'Run a command on web1\nAsked by Claude Code\nCommand: systemctl restart nginx\n[ Deny ]  [ Allow once ]',
