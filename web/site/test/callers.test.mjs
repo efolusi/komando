@@ -15,15 +15,16 @@ import * as id from '../content/home.id.mjs';
 // internal/cli/confirm_tty.go:70, the question at a terminal;
 // a script: its stdout is not a terminal, so komando prints JSON (internal/cli/root.go:96-98 and 729-737). The card
 // shows an excerpt of that envelope as --pretty lays it out (internal/out/out.go:548-556, two spaces a level), each
-// line unchanged: "ok", then "error" with its code first (internal/out/out.go:162-168 and 33-36; the "command" line
-// between them is left out), the code (internal/cli/common.go:354, internal/cli/errcodes.go:160, exit 6), and a line
-// of its own with … for the rest;
+// line unchanged: "error" with its code first (internal/out/out.go:162-168 and 33-36), the code
+// (internal/cli/common.go:354, internal/cli/errcodes.go:160, exit 6). A left-out run of lines is a line of its own
+// with …: before "error" ("{", "ok", "command") and after the code;
 // internal/cli/approval_words_id.go:23-27 and 40-44, the approval window's words in English and Indonesian (the title,
-// "Asked by", the command and the two buttons).
+// "Asked by", the command and the two buttons). Its gap ("Status: Protected" and a blank line) is not marked: a …
+// line would make it five lines, longer than the other two blocks.
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const TERMINAL = 'web1 (protected): about to run `komando host ssh exec web1 -- systemctl restart nginx`, which can change it. Continue? [y/N]';
 const SCRIPT = [
-  '  "ok": false,',
+  '  …',
   '  "error": {',
   '    "code": "PROTECTED_TARGET",',
   '    …',

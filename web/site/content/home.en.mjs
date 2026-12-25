@@ -170,7 +170,7 @@ export const callers = {
   lede: 'The same command, three callers. Komando tells them apart and never lets an agent answer for you.',
   cards: [
     ['user', 'You, at a terminal', 'Komando asks first. The default answer is No.', 'web1 (protected): about to run `komando host ssh exec web1 -- systemctl restart nginx`, which can change it. Continue? [y/N]'],
-    ['code', 'A script or a CI job', 'Nothing is asked. It stops with exit 6 and a code. A CI job is never a person.', '  "ok": false,\n  "error": {\n    "code": "PROTECTED_TARGET",\n    …'],
+    ['code', 'A script or a CI job', 'Nothing is asked. It stops with exit 6 and a code. A CI job is never a person.', '  …\n  "error": {\n    "code": "PROTECTED_TARGET",\n    …'],
     ['message-square', 'Your AI agent', 'Never asked in its own terminal. With --yes, a window opens on your screen.', 'Run a command on web1\nAsked by Claude Code\nCommand: systemctl restart nginx\n[ Deny ]  [ Allow once ]'],
   ],
 };

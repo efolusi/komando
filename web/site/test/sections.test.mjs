@@ -136,23 +136,25 @@ const LEVEL = `(() => [...document.querySelectorAll('.pg-docs .cmd, .pg-download
   const r = document.createRange(); r.selectNodeContents(text);
   const first = [...r.getClientRects()].filter((x) => x.width > 0).sort((a, b) => a.top - b.top)[0];
   const b = btn.getBoundingClientRect();
-  return { id: (text.querySelector('[id]') || text).id || text.textContent.slice(0, 20), off: (first.top + first.height / 2) - (b.top + b.height / 2) };
+  return { id: (text.querySelector('[id]') || text).id || text.textContent.slice(0, 20), off: (first.top + first.height / 2) - (b.top + b.height / 2), pad: parseFloat(getComputedStyle(text).paddingTop) };
 }))()`;
 
-test('a command\'s first line sits level with the middle of its Copy button', { skip: chrome ? false : 'no Chrome on this machine (set CHROME)', timeout: 60000 }, async () => {
+test('a command\'s first line sits level with the middle of its Copy button (under 360 px: no room above it)', { skip: chrome ? false : 'no Chrome on this machine (set CHROME)', timeout: 60000 }, async () => {
   const server = await serve();
   const origin = `http://127.0.0.1:${server.address().port}`;
   let b;
   try {
     b = await browser(chrome);
     const problems = [];
-    for (const page of ['/docs/', '/id/docs/', '/download/', '/']) for (const width of [1440, 390]) {
+    for (const page of ['/docs/', '/id/docs/', '/download/', '/']) for (const width of [1440, 390, 320]) {
       await b.send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 600 });
       await b.send('Page.navigate', { url: origin + page });
       for (let i = 0; i < 100; i++) { await sleep(50); if (await b.evaluate(`document.readyState === 'complete'`)) break; }
       await b.evaluate(`document.fonts.ready.then(() => true)`);
       const boxes = await b.evaluate(LEVEL);
       if (!boxes.length) problems.push(`${page} ${width}: no command box found`);
+      // under 360 px the button stands under the command: the line starts at the box's top padding, with no room kept
+      if (width < 360) { for (const x of boxes) if (x.pad > 0.5) problems.push(`${page} ${width}: ${x.id} keeps ${x.pad.toFixed(1)} px above its line`); continue; }
       for (const x of boxes) if (Math.abs(x.off) > 1.5) problems.push(`${page} ${width}: ${x.id} sits ${x.off.toFixed(1)} px off the button's middle`);
     }
     assert.deepEqual(problems, []);

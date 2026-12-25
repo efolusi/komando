@@ -178,7 +178,7 @@ test('every page has its own title and description; the product pages keep the l
 });
 
 test('the home page answers what komando is and where it runs, in both languages', () => {
-  for (const [rel, q] of [['index.html', ['What is Komando?', 'Which systems does it run on?']], ['id/index.html', ['Apa itu Komando?', 'Di sistem apa saja komando berjalan?']]]) {
+  for (const [rel, q] of [['index.html', ['What is Komando?', 'Which systems does it run on?']], ['id/index.html', ['Apa itu Komando?', 'Di sistem apa saja Komando berjalan?']]]) {
     const html = readFileSync(join(out, rel), 'utf8');
     for (const question of q) {
       const m = new RegExp(`<summary>${question.replace(/\?/g, '\\?')}<span>[\\s\\S]*?<p class="t-body">([^<]+)</p>`).exec(html);
