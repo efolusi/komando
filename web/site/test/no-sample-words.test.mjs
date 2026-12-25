@@ -44,6 +44,16 @@ test('no product page calls a price or a plan a sample, an example or a placehol
 
 // the product-ready words, English and Indonesian, and close variants
 const ROADMAP = /\b(planned|in testing|being tested|no date|not yet|early access|preview release|beta|experimental|under development|work in progress|not built( yet)?|not in the app yet|no download( link)?( yet)?|not available yet|not offered for [a-z]+ yet|not live yet|not released yet|when it is released|in this version of komando|direncanakan|sedang diuji|belum ada (tanggal|unduhan|link unduh|halaman)|belum dibuat|belum ada di aplikasi|belum tersedia|belum ada di komando versi ini|belum dirilis|bila sudah dirilis|eksperimental|pratinjau rilis|dalam pengembangan)\b/gi;
+// The items of the Coming soon pages say what a part does, in the present tense, like the rest of the site
+test('the Coming soon items say what a part does, not what it will do', () => {
+  const py = readFileSync(join(SITE, 'docs', 'build_apps.py'), 'utf8');
+  const coming = py.slice(py.indexOf('COMING = {'), py.indexOf('\n}\n', py.indexOf('COMING = {')));
+  const id = JSON.parse(readFileSync(join(SITE, 'i18n', 'apps.id.json'), 'utf8')).coming;
+  assert.ok(coming.length > 500 && Object.keys(id).length >= 10, 'the COMING lists were not found');
+  assert.doesNotMatch(coming, /\bwill\b/i, 'docs/build_apps.py COMING says "will"');
+  for (const [key, e] of Object.entries(id)) assert.doesNotMatch(`${e.what} ${e.waits}`, /\bakan\b/i, `apps.id.json coming.${key} says "akan"`);
+});
+
 // "Komando apps" in the middle of a sentence: the brand is written komando
 const BRAND = /(?<=[a-z0-9,;:)] )(Komando apps?\b|aplikasi Komando\b)/g;
 // what keeps its words, by page (English path; the Indonesian twin has the same) and the text around the word

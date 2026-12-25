@@ -170,7 +170,7 @@
   "coming": {
     "app-download": {
       "title": "Tautan unduh untuk aplikasinya",
-      "what": "Situs ini akan menautkan ke Komando untuk Mac dan ke App Store untuk iPhone dan iPad.",
+      "what": "Tautan di situs ini ke Komando untuk Mac dan ke App Store untuk iPhone dan iPad.",
       "waits": "Command line: lihat Mulai."
     },
     "ask-each-time": {

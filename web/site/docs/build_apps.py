@@ -124,12 +124,12 @@ STATUS = {
     "mobile": ["iPhone", "Android phone"],
 }
 
-# id: (title, what it will do, what works today instead, the platforms whose What is coming page lists it).
+# id: (title, what it does, in the present tense, what works today instead, the platforms whose What is coming page lists it).
 # One place: the pages only point here.
 COMING = {
     "app-download": (
         "A download link for the apps",
-        "This site will link to Komando for Mac and to the App Store for iPhone and iPad.",
+        "Links on this site to Komando for Mac and to the App Store for iPhone and iPad.",
         "The command line: see Getting started.",
         ("desktop", "mobile")),
     "ask-each-time": (
@@ -241,7 +241,7 @@ class Lang:
         return SUMMARY[(pf, slug)] if self.words is None else self.words["pages"][f"{pf}/{slug}"]["summary"]
 
     def coming(self, cid):
-        """(title, what it will do, what it waits on) of a COMING entry."""
+        """(title, what it does, what works today instead) of a COMING entry."""
         if self.words is None:
             return COMING[cid][:3]
         t = self.words["coming"][cid]
