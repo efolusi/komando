@@ -1,2 +1,4 @@
+# A package waits 14 days (20160 minutes) after its release before the site takes it. Our own are exempt.
+minimumReleaseAge: 20160
 minimumReleaseAgeExclude:
-  - '@efolusi/meridian@2.18.0'
+  - '@efolusi/*'
