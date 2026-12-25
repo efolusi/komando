@@ -445,9 +445,9 @@ func writeCLIHome(l *lang, pages []*page, summary map[string]string, ref, out st
 	}
 	fmt.Fprintf(&b, `<p>%s %s %s <a href="%s">%s</a>.%s</p>`, esc(l.ui("How to use komando, the free command line for your servers, databases, caches, queues and more, for people and AI agents.")),
 		esc(l.ui("One page per feature.")), esc(l.ui("New to komando? Start with")), rel(path, "docs/cli/getting-started/"), esc(start), agentLine)
-	fmt.Fprintf(&b, `<p>%s %s <code>komando &lt;command&gt; --help</code>.</p>`,
+	fmt.Fprintf(&b, `<p>%s %s <code>%s</code>.</p>`,
 		strings.Replace(esc(l.ui("Commands, flags and file paths are in {mono}.")), "{mono}", "<code>mono</code>", 1),
-		esc(l.ui("Help for any command:")))
+		esc(l.ui("Help for any command:")), codeHTML("komando <command> --help"))
 	b.WriteString(`</div>`)
 	b.WriteString(cards(l, pagesOf(pages, "cli"), summary, path))
 	if l.code == "en" {
