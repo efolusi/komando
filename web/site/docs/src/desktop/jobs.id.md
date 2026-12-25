@@ -4,7 +4,7 @@ Job adalah perintah panjang, misalnya backup, yang terus berjalan di servernya s
 
 ## Lihat job Anda
 
-Bila komando sudah punya perintah job, **Jobs** tampil di grup **Work** di sidebar, dan **View** muncul di samping "3 background jobs" di Home.
+Bila Komando sudah punya perintah job, **Jobs** tampil di grup **Work** di sidebar, dan **View** muncul di samping "3 background jobs" di Home.
 
 Setiap job menulis apa yang dijalankannya dan di mana, beserta statusnya: **Running**, **Done**, **Failed**, atau **Unknown**. Chip menyaringnya. **Refresh** menanyakan lagi ke tiap server apakah job-nya masih berjalan.
 
@@ -28,7 +28,7 @@ Tombol ⋯ milik job, dan klik kanan di barisnya, berisi:
 
 ## Bila ada yang salah
 
-- **Unknown**: komando tidak bisa bertanya ke server, karena server tidak menjawab atau sudah keluar dari inventaris. Klik **Refresh** untuk mencoba lagi.
+- **Unknown**: Komando tidak bisa bertanya ke server, karena server tidak menjawab atau sudah keluar dari inventaris. Klik **Refresh** untuk mencoba lagi.
 - Bila tidak ada job, halaman menulis "No background jobs".
 
 ## Di command line

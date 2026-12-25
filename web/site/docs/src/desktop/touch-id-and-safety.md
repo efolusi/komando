@@ -12,27 +12,27 @@ Pages that can change something (the database Query tab and the agent) have one 
 
 Turn on **Protected** for production servers and databases, when you add them or in **Edit Host…** / **Edit…**. On a protected target, every change asks "This target is protected" first, with the exact command and **Run Anyway**. **Cancel** runs nothing.
 
-## The questions komando asks
+## The questions Komando asks
 
-komando stops a risky command and Komando asks you, in plain words, once:
+Komando stops a risky command and Komando asks you, in plain words, once:
 
 - "This changes data", with **Allow Writes**, when a query would change a database while ☐ Allow changes is off.
 - "This target is protected", with **Run Anyway**.
-- "This command looks destructive", for a command komando's rules call destructive, with **Allow Once**.
+- "This command looks destructive", for a command Komando's rules call destructive, with **Allow Once**.
 
 Each question shows the exact command and names the one flag your yes adds (`--write`, `--yes` or `--allow-dangerous`). Your yes covers that one command only; the next one asks again. **Cancel** always runs nothing.
 
 ## The audit log
 
-The audit log is komando's record of every change it made and every attempt it blocked.
+The audit log is Komando's record of every change it made and every attempt it blocked.
 
 1. Open **Audit log** under **Safety**, or click **Audit log** under Recent activity on Home.
-2. Newest first: when, who (you or the agent), the command, the targets, and the result (Done, Failed, or Blocked when komando stopped it).
+2. Newest first: when, who (you or the agent), the command, the targets, and the result (Done, Failed, or Blocked when Komando stopped it).
 3. Chips filter it: **All**, **Changes**, **Failed**, **Agent**. The **Last 200** menu shows more.
 4. Click a row for the exact command and who allowed it. A row the agent ran has **Open Conversation**. Drag the line beside the details to make them wider or narrower.
-5. Right-click a row for **Copy Command** (a line komando takes, with what ran), **Show Target** (opens that server or connection) and **Show Only This Target** (lists only its entries).
+5. Right-click a row for **Copy Command** (a line Komando takes, with what ran), **Show Target** (opens that server or connection) and **Show Only This Target** (lists only its entries).
 
-To check that nobody edited the record, click ⋯ › **Verify the Record…**. If something was changed outside komando, Home shows a finding.
+To check that nobody edited the record, click ⋯ › **Verify the Record…**. If something was changed outside Komando, Home shows a finding.
 
 {shot:audit-log|The Audit log: changes by you and the agent, one Blocked.}
 
@@ -48,7 +48,7 @@ When a copy worked, Komando says "Copied" for a moment above the page.
 
 Lock Komando so that the next person at your Mac cannot open your servers in the app.
 
-> The lock covers the komando app only. It does not stop someone at your Mac from running `komando` in the Terminal app, which reaches the same servers. Lock your Mac itself (Control-Command-Q) when you walk away.
+> The lock covers the Komando app only. It does not stop someone at your Mac from running `komando` in the Terminal app, which reaches the same servers. Lock your Mac itself (Control-Command-Q) when you walk away.
 
 1. Open **Settings** (⌘,), **General** tab.
 2. Turn on **Lock Komando with Touch ID**. macOS asks for Touch ID, or your Mac's password, to turn it on.
@@ -70,4 +70,4 @@ On the phone, every change asks for Face ID first. See [Komando on a phone](docs
 
 ## On the command line
 
-komando asks the same questions in the Terminal app, and names the flag that allows the command (`--yes`, `--write`, `--allow-dangerous`). `komando audit list` and `komando audit check` show and check the log.
+Komando asks the same questions in the Terminal app, and names the flag that allows the command (`--yes`, `--write`, `--allow-dangerous`). `komando audit list` and `komando audit check` show and check the log.

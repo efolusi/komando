@@ -4,7 +4,7 @@
 
 export const meta = {
   title: 'Security · Komando',
-  description: 'How komando lets an AI agent help without holding the keys: a sealed vault, post-quantum SSH, signed updates, a chained audit log and its limits.',
+  description: 'How Komando lets an AI agent help without holding the keys: a sealed vault, post-quantum SSH, signed updates, a chained audit log and its limits.',
 };
 
 export const hero = {
@@ -15,7 +15,7 @@ export const hero = {
 
 export const facts = [
   ['key', 'Sealed vault', 'Passwords, keys and tokens are sealed with AES-256-GCM. The key lives in your OS keychain. Only names are ever shown.'],
-  ['shield-check', 'Post-quantum SSH', 'SSH prefers the hybrid key exchange <code>mlkem768x25519-sha256</code>. If a server\'s host key changes, komando will not connect.'],
+  ['shield-check', 'Post-quantum SSH', 'SSH prefers the hybrid key exchange <code>mlkem768x25519-sha256</code>. If a server\'s host key changes, Komando will not connect.'],
   ['badge-check', 'Signed updates', 'Every release signs its <code>checksums.txt</code> with Ed25519, and the installer checks the signature.'],
   ['eye-off', 'Nothing about you is sent', 'No usage statistics, no crash reports. At most once a day it asks GitHub for the newest release tag, and you can turn that off.'],
   ['file-text', 'A chained audit log', 'Each record carries the hash of the one before. <code>komando audit check</code> finds a record that was edited, added or removed.'],

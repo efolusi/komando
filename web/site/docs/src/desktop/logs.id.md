@@ -24,7 +24,7 @@ Bila server punya lebih banyak baris daripada yang Anda minta, status bar member
 ## Bila ada yang salah
 
 - Hanya sebagian log yang tampil: banner kuning menulis "You see only what this login user may read. The log may hold more.", dengan **Read with sudo**. Tombol ini membaca ulang sumber itu lewat `sudo` di server.
-- komando gagal: banner merah dengan pesan dan sarannya, dan **Try Again**. Bila log butuh root, banner juga punya **Read with sudo**.
+- Komando gagal: banner merah dengan pesan dan sarannya, dan **Try Again**. Bila log butuh root, banner juga punya **Read with sudo**.
 
 ## Di command line
 

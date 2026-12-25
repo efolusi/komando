@@ -10,14 +10,14 @@ export const meta = {
 export const hero = {
   label: 'Keamanan',
   title: 'Dibuat agar agen bisa membantu tanpa memegang kuncinya',
-  lede: 'Setiap klaim di halaman ini berasal dari panduan keamanan dan kode sumber komando sendiri, yang terbuka untuk dibaca siapa pun.',
+  lede: 'Setiap klaim di halaman ini berasal dari panduan keamanan dan kode sumber Komando sendiri, yang terbuka untuk dibaca siapa pun.',
 };
 
 export const facts = [
   ['key', 'Brankas tersegel', 'Kata sandi, kunci, dan token disegel dengan AES-256-GCM. Kuncinya ada di keychain sistem operasi Anda. Yang ditampilkan hanya namanya.'],
-  ['shield-check', 'SSH pascakuantum', 'SSH lebih memilih pertukaran kunci hibrida <code>mlkem768x25519-sha256</code>. Kalau host key server berubah, komando tidak mau tersambung.'],
+  ['shield-check', 'SSH pascakuantum', 'SSH lebih memilih pertukaran kunci hibrida <code>mlkem768x25519-sha256</code>. Kalau host key server berubah, Komando tidak mau tersambung.'],
   ['badge-check', 'Pembaruan bertanda tangan', 'Setiap rilis menandatangani <code>checksums.txt</code>-nya dengan Ed25519, dan installer memeriksa tanda tangannya.'],
-  ['eye-off', 'Tidak ada data tentang Anda yang dikirim', 'Tanpa statistik pemakaian, tanpa laporan crash. Paling sering sekali sehari komando menanyakan tag rilis terbaru ke GitHub, dan Anda bisa mematikannya.'],
+  ['eye-off', 'Tidak ada data tentang Anda yang dikirim', 'Tanpa statistik pemakaian, tanpa laporan crash. Paling sering sekali sehari Komando menanyakan tag rilis terbaru ke GitHub, dan Anda bisa mematikannya.'],
   ['file-text', 'Log audit berantai', 'Setiap catatan membawa hash catatan sebelumnya. <code>komando audit check</code> menemukan catatan yang diubah, ditambahkan, atau dihapus.'],
   ['code', 'Sumber terbuka', 'Baris perintahnya berlisensi AGPL-3.0. Setiap pemeriksaan keamanan bisa dibaca, diuji, dan dibangun dari kode sumbernya.'],
 ];
@@ -29,7 +29,7 @@ export const checks = {
     ['Hanya membaca kecuali Anda bilang lain', 'Query database dan perintah cache hanya membaca sampai Anda menambahkan `--write`. `--dry-run` tidak mengubah apa pun.'],
     ['Perintah berbahaya dihentikan', '`rm -rf /`, `reboot`, atau `DROP TABLE` menunggu sampai seseorang mengizinkannya, dan Anda mengetik nama yang akan dihapus.'],
     ['Target yang dilindungi bertanya dulu', 'Setiap perubahan di server atau koneksi yang dilindungi perlu persetujuan. Satu target yang dilindungi menghentikan seluruh perintah sebelum apa pun berjalan.'],
-    ['Seseorang mengizinkannya sekali', '`--yes` dari agen membuka jendela komando di layar Anda. Anda mengklik Izinkan sekali, lalu di Mac mengonfirmasi dengan Touch ID.'],
+    ['Seseorang mengizinkannya sekali', '`--yes` dari agen membuka jendela Komando di layar Anda. Anda mengklik Izinkan sekali, lalu di Mac mengonfirmasi dengan Touch ID.'],
   ],
 };
 

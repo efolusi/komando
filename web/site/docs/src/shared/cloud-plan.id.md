@@ -1,6 +1,6 @@
 # Paket cloud
 
-Command line komando gratis dan open source, dan aplikasi komando untuk Mac, iPhone, dan iPad juga gratis. Halaman ini tentang paket berbayar, yang segera hadir.
+Command line Komando gratis dan open source, dan aplikasi Komando untuk Mac, iPhone, dan iPad juga gratis. Halaman ini tentang paket berbayar, yang segera hadir.
 
 ## Yang gratis sekarang
 

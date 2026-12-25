@@ -24,7 +24,7 @@ Tombol ⋯ di atas daftar berisi **Free Up Space…**. Sheet ini menampilkan apa
 ## Bila ada yang salah
 
 - "Docker would not let deploy in": user login tidak diizinkan memakai Docker. Banner menulis "Ask whoever runs web-1 to give deploy access to Docker."
-- komando gagal: banner merah dengan pesannya dan **Try Again**.
+- Komando gagal: banner merah dengan pesannya dan **Try Again**.
 
 ## Di command line
 

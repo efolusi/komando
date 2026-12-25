@@ -31,7 +31,7 @@ komando registry oci add harbor 'registry://alice@harbor.lan:5000?tls=false' --v
 
 Kata sandinya biasanya sebuah access token. Token butuh hak baca untuk melihat, hak tulis untuk menyalin ke registry, dan hak hapus untuk menghapus. Untuk Docker Hub pakai `registry://alice@docker.io`.
 
-`import docker` membaca setiap `docker login` dari `~/.docker/config.json`, dengan bertanya ke credential helper (`credsStore`, `credHelpers`) saat docker menyimpan login di sana. Amazon ECR, registry Google yang login lewat gcloud, dan registry Azure yang login dengan `az acr login` memegang token yang hanya bertahan beberapa jam: komando menambahkannya tanpa token itu dan login dengan login AWS, Google, atau Azure setiap kali (lihat di bawah).
+`import docker` membaca setiap `docker login` dari `~/.docker/config.json`, dengan bertanya ke credential helper (`credsStore`, `credHelpers`) saat docker menyimpan login di sana. Amazon ECR, registry Google yang login lewat gcloud, dan registry Azure yang login dengan `az acr login` memegang token yang hanya bertahan beberapa jam: Komando menambahkannya tanpa token itu dan login dengan login AWS, Google, atau Azure setiap kali (lihat di bawah).
 
 Untuk mengeluarkan registry dari daftar: `komando registry oci remove ghcr` (registry-nya sendiri tidak disentuh).
 
@@ -45,11 +45,11 @@ komando registry oci image show dockerhub nginx        # image resmi: library/ng
 
 - Nama image resmi tanpa `/` (`nginx`) berarti `library/nginx`, seperti pada `docker pull`.
 - Docker Hub tidak punya daftar semua repository: `registry oci image list dockerhub` tanpa repository memberi `REGISTRY_UNSUPPORTED`; sebut satu.
-- Docker Hub membatasi pull (lebih sedikit tanpa login) dan menghitung setiap pembacaan manifest. Melewati batas, komando berhenti dengan `REGISTRY_RATE_LIMIT` dan menyatakan kapan mencoba lagi. `list` dan `rm` membaca tag dengan permintaan yang tidak dihitung Docker Hub; `prune` membaca setiap image sekali.
+- Docker Hub membatasi pull (lebih sedikit tanpa login) dan menghitung setiap pembacaan manifest. Melewati batas, Komando berhenti dengan `REGISTRY_RATE_LIMIT` dan menyatakan kapan mencoba lagi. `list` dan `rm` membaca tag dengan permintaan yang tidak dihitung Docker Hub; `prune` membaca setiap image sekali.
 
 ### Amazon ECR
 
-Login ECR bertahan 12 jam, jadi komando mengambil yang baru dari AWS setiap kali, dengan login AWS yang lazim (tidak butuh aws CLI). Hilangkan `--credential` dan sebut profil AWS-nya:
+Login ECR bertahan 12 jam, jadi Komando mengambil yang baru dari AWS setiap kali, dengan login AWS yang lazim (tidak butuh aws CLI). Hilangkan `--credential` dan sebut profil AWS-nya:
 
 ```bash
 komando registry oci add ecr registry://AWS@123456789012.dkr.ecr.eu-west-1.amazonaws.com --option aws_profile=prod
@@ -57,31 +57,31 @@ komando registry oci add ecr registry://AWS@123456789012.dkr.ecr.eu-west-1.amazo
 
 Bila login SSO sudah kedaluwarsa, kesalahannya `AWS_LOGIN_REQUIRED`: seseorang menjalankan `komando login aws --profile prod` sekali. Lihat [Login cloud](cloud.md).
 
-Login ECR berlaku untuk setiap repository yang dijangkau login AWS, jadi komando mengirimnya hanya lewat https ke registry yang sertifikatnya diperiksa. Conn dengan `?tls=false` atau `?tls=skip-verify` berhenti dengan kesalahan penggunaan. Begitu juga conn registry cloud (ECR, Google, Azure) dengan `?ca=` atau `?resolve=` dan tanpa `--credential`: registry cloud punya sertifikat yang dipercayai setiap komputer, di alamatnya sendiri.
+Login ECR berlaku untuk setiap repository yang dijangkau login AWS, jadi Komando mengirimnya hanya lewat https ke registry yang sertifikatnya diperiksa. Conn dengan `?tls=false` atau `?tls=skip-verify` berhenti dengan kesalahan penggunaan. Begitu juga conn registry cloud (ECR, Google, Azure) dengan `?ca=` atau `?resolve=` dan tanpa `--credential`: registry cloud punya sertifikat yang dipercayai setiap komputer, di alamatnya sendiri.
 
 ### Azure Container Registry
 
-Hilangkan `--credential` dan komando login dengan login Azure, seperti yang dilakukan `az acr login`: komando mengambil token Azure dan menukarnya dengan registry untuk login registry yang bertahan beberapa jam. Ini dilakukan setiap kali, tidak menyimpan apa pun, dan tidak butuh program `az`:
+Hilangkan `--credential` dan Komando login dengan login Azure, seperti yang dilakukan `az acr login`: Komando mengambil token Azure dan menukarnya dengan registry untuk login registry yang bertahan beberapa jam. Ini dilakukan setiap kali, tidak menyimpan apa pun, dan tidak butuh program `az`:
 
 ```bash
 komando registry oci add acr registry://myregistry.azurecr.io
 komando test acr
 ```
 
-komando mencari login Azure dengan urutan ini:
+Komando mencari login Azure dengan urutan ini:
 
 1. service principal: `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, dan `AZURE_CLIENT_SECRET`;
 2. workload identity di AKS: `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, dan `AZURE_FEDERATED_TOKEN_FILE`;
-3. token yang disimpan Azure CLI setelah `az login` (Linux dan macOS). Token bertahan sekitar satu jam, dan perintah `az` apa pun memperbaruinya; komando membacanya tetapi tidak bisa memperbaruinya sendiri;
-4. managed identity mesin Azure tempat komando berjalan (`AZURE_CLIENT_ID` memilih yang user-assigned).
+3. token yang disimpan Azure CLI setelah `az login` (Linux dan macOS). Token bertahan sekitar satu jam, dan perintah `az` apa pun memperbaruinya; Komando membacanya tetapi tidak bisa memperbaruinya sendiri;
+4. managed identity mesin Azure tempat Komando berjalan (`AZURE_CLIENT_ID` memilih yang user-assigned).
 
 Login butuh role `AcrPull` pada registry untuk melihat, `AcrPush` untuk menyalin image ke sana, dan `AcrDelete` untuk menghapus. Tanpa login, kesalahannya `AZURE_LOGIN_REQUIRED`; role yang hilang memberi `REGISTRY_AUTH`. Token registry atau user admin juga berfungsi: taruh user di URL dan berikan `--credential`, seperti untuk registry mana pun.
 
-Token Azure berlaku untuk seluruh subscription, bukan hanya registry-nya, jadi komando mengirimnya hanya lewat https ke registry yang sertifikatnya diperiksa. Conn dengan `?tls=false` atau `?tls=skip-verify` berhenti dengan kesalahan penggunaan; pakai token registry dengan `--credential`.
+Token Azure berlaku untuk seluruh subscription, bukan hanya registry-nya, jadi Komando mengirimnya hanya lewat https ke registry yang sertifikatnya diperiksa. Conn dengan `?tls=false` atau `?tls=skip-verify` berhenti dengan kesalahan penggunaan; pakai token registry dengan `--credential`.
 
 ### Google Artifact Registry dan Container Registry
 
-Host seperti `europe-west1-docker.pkg.dev`, `gcr.io`, `eu.gcr.io`, `us.gcr.io`, dan `asia.gcr.io` login dengan login Google bila conn tidak punya `--credential`, seperti yang disiapkan `gcloud auth configure-docker`: komando mengambil access token Google (bertahan satu jam) setiap kali dan login sebagai `oauth2accesstoken`. Login itu adalah yang dipakai komando untuk storage `gs://` dan `gcp-sm:`: `GOOGLE_APPLICATION_CREDENTIALS` (file key service account), login dari `gcloud auth application-default login`, atau service account milik mesin di Google Cloud. Tidak butuh program `gcloud`:
+Host seperti `europe-west1-docker.pkg.dev`, `gcr.io`, `eu.gcr.io`, `us.gcr.io`, dan `asia.gcr.io` login dengan login Google bila conn tidak punya `--credential`, seperti yang disiapkan `gcloud auth configure-docker`: Komando mengambil access token Google (bertahan satu jam) setiap kali dan login sebagai `oauth2accesstoken`. Login itu adalah yang dipakai Komando untuk storage `gs://` dan `gcp-sm:`: `GOOGLE_APPLICATION_CREDENTIALS` (file key service account), login dari `gcloud auth application-default login`, atau service account milik mesin di Google Cloud. Tidak butuh program `gcloud`:
 
 ```bash
 komando registry oci add gar registry://europe-west1-docker.pkg.dev
@@ -95,11 +95,11 @@ komando credential token add gar-key < key.json
 komando registry oci add gar registry://_json_key@europe-west1-docker.pkg.dev --credential gar-key
 ```
 
-Login butuh role Artifact Registry Reader untuk melihat, Writer untuk menyalin image ke sana, dan Repository Administrator untuk menghapus. Tanpa login Google sama sekali, komando membaca tanpa login, jadi image publik tetap berfungsi; login yang sudah habis, atau file `GOOGLE_APPLICATION_CREDENTIALS` atau file login gcloud yang hilang atau rusak, memberi `GCP_LOGIN_REQUIRED`. Seperti Azure, token Google berlaku untuk seluruh project, jadi hanya dikirim lewat https ke registry yang sertifikatnya diperiksa: tidak dengan `?tls=false` atau `?tls=skip-verify`.
+Login butuh role Artifact Registry Reader untuk melihat, Writer untuk menyalin image ke sana, dan Repository Administrator untuk menghapus. Tanpa login Google sama sekali, Komando membaca tanpa login, jadi image publik tetap berfungsi; login yang sudah habis, atau file `GOOGLE_APPLICATION_CREDENTIALS` atau file login gcloud yang hilang atau rusak, memberi `GCP_LOGIN_REQUIRED`. Seperti Azure, token Google berlaku untuk seluruh project, jadi hanya dikirim lewat https ke registry yang sertifikatnya diperiksa: tidak dengan `?tls=false` atau `?tls=skip-verify`.
 
 ### HTTPS dengan sertifikat sendiri
 
-Secara default komando memeriksa sertifikat registry terhadap CA yang dipercayai komputer ini. Registry dengan sertifikat dari CA privat (mkcert, CA internal) ditolak dengan `REGISTRY_TLS`. Dua cara memperbaikinya:
+Secara default Komando memeriksa sertifikat registry terhadap CA yang dipercayai komputer ini. Registry dengan sertifikat dari CA privat (mkcert, CA internal) ditolak dengan `REGISTRY_TLS`. Dua cara memperbaikinya:
 
 ```bash
 komando credential token add harbor-ca < ca.crt        # 1. lebih baik: percayai CA itu (sertifikat PEM-nya), pemeriksaan tetap menyala
@@ -109,7 +109,7 @@ komando registry oci add harbor 'registry://alice@harbor.lan?tls=skip-verify' --
 
 Opsi URL ada di [Referensi](#reference). Secret CA dihitung dipakai oleh conn: `credential list` menampilkannya, `credential password remove` menolaknya, `credential password rename` mengubah URL juga, dan `export` mencantumkannya di `secrets_needed`.
 
-Bila CA ada di tempat lain (mkcert di komputer lain) dan registry hanya mengirim sertifikatnya sendiri, simpan sertifikat itu sebagai `ca=`. komando lalu mempercayai persis sertifikat itu (di-pin), tetap memeriksa nama dan tanggalnya, dan menolak yang lain. Saat registry mendapat sertifikat baru, simpan yang baru.
+Bila CA ada di tempat lain (mkcert di komputer lain) dan registry hanya mengirim sertifikatnya sendiri, simpan sertifikat itu sebagai `ca=`. Komando lalu mempercayai persis sertifikat itu (di-pin), tetap memeriksa nama dan tanggalnya, dan menolak yang lain. Saat registry mendapat sertifikat baru, simpan yang baru.
 
 ```bash
 komando credential token add harbor-cert < registry.crt    # sertifikat registry sendiri, PEM
@@ -120,13 +120,13 @@ komando registry oci add harbor 'registry://alice@harbor.lan?ca=credential:harbo
 
 Kadang DNS publik registry menunjuk ke tempat selain alamat yang dipakai server, atau nama itu tidak punya DNS sama sekali. Ada dua jalan memutarnya.
 
-Lewat server (`--via`): komando mengirim nama registry ke server terakhir di jalur `--via`, dan server itu yang mencarinya, jadi `/etc/hosts` dan DNS-nya berlaku. Pemeriksaan sertifikat dan header `Host` tetap memakai nama di URL:
+Lewat server (`--via`): Komando mengirim nama registry ke server terakhir di jalur `--via`, dan server itu yang mencarinya, jadi `/etc/hosts` dan DNS-nya berlaku. Pemeriksaan sertifikat dan header `Host` tetap memakai nama di URL:
 
 ```bash
 komando registry oci add harbor 'registry://alice@registry.example.com?ca=credential:harbor-ca' --via web1
 ```
 
-Dengan `?resolve=`: bila registry bisa dijangkau dari komputer ini, server tidak dibutuhkan untuk ini. Berikan alamat IP-nya di URL, seperti `curl --resolve`. komando tersambung ke alamat itu dan tetap mengirim nama, jadi opsi TLS bekerja seperti tanpanya: sertifikat diperiksa terhadap nama (dengan atau tanpa `ca=`), atau tidak diperiksa sama sekali dengan `tls=skip-verify`:
+Dengan `?resolve=`: bila registry bisa dijangkau dari komputer ini, server tidak dibutuhkan untuk ini. Berikan alamat IP-nya di URL, seperti `curl --resolve`. Komando tersambung ke alamat itu dan tetap mengirim nama, jadi opsi TLS bekerja seperti tanpanya: sertifikat diperiksa terhadap nama (dengan atau tanpa `ca=`), atau tidak diperiksa sama sekali dengan `tls=skip-verify`:
 
 ```bash
 komando registry oci add harbor 'registry://alice@registry.example.com?ca=credential:harbor-ca&resolve=203.0.113.10'
@@ -157,11 +157,11 @@ myorg/api:1.4.2
 
 Tag atau repository yang tidak ada adalah "not found" (exit 3), dan pesan menyebut apa yang ada: `mirror/busybox:latest not found; tags: stable`.
 
-Registry lewat https yang menyajikan layer-nya dari storage lewat http polos (registry:2 dengan MinIO http) tidak diikuti ke sana: komando tidak meninggalkan https setelah sebuah permintaan berjalan di atasnya. `image show` tetap mencetak isi manifest, dengan peringatan bahwa tanggal build, label, dan platform tidak ada beserta alasannya; `image copy` berhenti dengan `REGISTRY_STORAGE_DENIED`. Sajikan storage itu lewat https, atau biarkan registry menyajikan layer-nya sendiri (registry:2: `storage.redirect.disable: true`; Harbor: `storage_service.redirect.disable`). Jawaban lain yang meninggalkan https (layanan token, proxy di depan registry) menghentikan perintah dengan `REGISTRY_ERROR`.
+Registry lewat https yang menyajikan layer-nya dari storage lewat http polos (registry:2 dengan MinIO http) tidak diikuti ke sana: Komando tidak meninggalkan https setelah sebuah permintaan berjalan di atasnya. `image show` tetap mencetak isi manifest, dengan peringatan bahwa tanggal build, label, dan platform tidak ada beserta alasannya; `image copy` berhenti dengan `REGISTRY_STORAGE_DENIED`. Sajikan storage itu lewat https, atau biarkan registry menyajikan layer-nya sendiri (registry:2: `storage.redirect.disable: true`; Harbor: `storage_service.redirect.disable`). Jawaban lain yang meninggalkan https (layanan token, proxy di depan registry) menghentikan perintah dengan `REGISTRY_ERROR`.
 
 `list` menampilkan paling banyak 1000 entri (`--limit` mengubahnya). Daftar yang terpotong punya `"truncated": true` di JSON dan baris `(the first 1000 tags in shop/api; there are more: raise -n)` di terminal.
 
-Nama mengikuti aturan OCI: repository berupa huruf kecil, angka, `.`, `_`, `-`, dan `/` di antara bagian (`shop/api`); tag paling banyak 128 huruf, angka, `.`, `_`, dan `-`; digest adalah `sha256:` dan 64 digit heksadesimal. Selain itu ditolak dengan `USAGE` sebelum komando mengirim permintaan.
+Nama mengikuti aturan OCI: repository berupa huruf kecil, angka, `.`, `_`, `-`, dan `/` di antara bagian (`shop/api`); tag paling banyak 128 huruf, angka, `.`, `_`, dan `-`; digest adalah `sha256:` dan 64 digit heksadesimal. Selain itu ditolak dengan `USAGE` sebelum Komando mengirim permintaan.
 
 ## Menyalin image
 
@@ -197,9 +197,9 @@ with it goes every tag on that image: 1.9, latest
 latest is one of them: docker pull without a tag stops working
 ```
 
-komando memeriksa setiap tag repository (sampai 10000); bila lebih banyak, `tags_note` menyatakan tag lain mungkin menunjuk ke image itu juga.
+Komando memeriksa setiap tag repository (sampai 10000); bila lebih banyak, `tags_note` menyatakan tag lain mungkin menunjuk ke image itu juga.
 
-Penghapusan tidak bisa dibatalkan. Di terminal, komando bertanya dulu: komando menyebut image dan setiap tag yang akan hilang, dan Anda mengetik nama image (`Type the name shop/api:1.9 to continue`). Agen AI atau script menambahkan `--allow-dangerous` setelah seseorang setuju; registry yang dilindungi juga butuh `--yes`. Lihat [Keamanan](safety.md#what-needs-a-yes).
+Penghapusan tidak bisa dibatalkan. Di terminal, Komando bertanya dulu: Komando menyebut image dan setiap tag yang akan hilang, dan Anda mengetik nama image (`Type the name shop/api:1.9 to continue`). Agen AI atau script menambahkan `--allow-dangerous` setelah seseorang setuju; registry yang dilindungi juga butuh `--yes`. Lihat [Keamanan](safety.md#what-needs-a-yes).
 
 Ruang disk kembali setelah registry menjalankan garbage collection-nya.
 
@@ -210,7 +210,7 @@ komando registry oci image prune harbor shop/api --keep 10 --dry-run   # apa yan
 komando registry oci image prune harbor shop/api --keep 10 --older-than 30d --match '^v'
 ```
 
-`prune` menghapus image lama dari satu repository. Di terminal, komando bertanya dulu: ketik nama repository. Agen AI atau script menambahkan `--allow-dangerous` setelah seseorang setuju. Berikan `--keep`, `--older-than`, atau keduanya:
+`prune` menghapus image lama dari satu repository. Di terminal, Komando bertanya dulu: ketik nama repository. Agen AI atau script menambahkan `--allow-dangerous` setelah seseorang setuju. Berikan `--keep`, `--older-than`, atau keduanya:
 
 - `--keep N` mempertahankan N tag terbaru yang cocok.
 - `--older-than 30d` hanya menghapus image yang dibuat sebelum usia itu. Dengan keduanya, sebuah tag perlu lolos keduanya untuk dihapus.

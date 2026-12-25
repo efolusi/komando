@@ -1,11 +1,11 @@
-Port forwarding membuat sesuatu di server bisa dijangkau dari Mac ini. Misalnya, database yang hanya mendengarkan di dalam jaringan Anda muncul di `localhost:15432`, jadi alat database Anda sendiri bisa terhubung ke sana. komando menjaga forward tetap terbuka di latar belakang sampai Anda menghentikannya.
+Port forwarding membuat sesuatu di server bisa dijangkau dari Mac ini. Misalnya, database yang hanya mendengarkan di dalam jaringan Anda muncul di `localhost:15432`, jadi alat database Anda sendiri bisa terhubung ke sana. Komando menjaga forward tetap terbuka di latar belakang sampai Anda menghentikannya.
 
 ## Memulai forward
 
 1. Buka **Port forwarding** di sidebar. Jika belum ada yang terbuka, halaman menulis "No forwards open".
 2. Klik **New Forward** di header.
 3. Di **Through**, pilih server, database, atau cache.
-4. Untuk database atau cache, hanya **Local port** yang ditanyakan. Biarkan kosong dan komando memilih port yang bebas.
+4. Untuk database atau cache, hanya **Local port** yang ditanyakan. Biarkan kosong dan Komando memilih port yang bebas.
 5. Untuk server, pilih salah satu dari tiga tab dan ketik **Rule**-nya:
    - **Local**: port di Mac ini menjangkau port di server atau di belakangnya, ditulis `LOCAL_PORT:HOST:PORT` seperti yang dilihat server, misalnya `8080:localhost:80`.
    - **Remote**: port di server menjangkau port di Mac ini, ditulis `SERVER_PORT:HOST:PORT` seperti yang dilihat Mac ini.
@@ -41,8 +41,8 @@ Klik ⋯ pada baris dan pilih **Stop…**. Ia bertanya dulu ("Stop the forward t
 
 ## Jika ada masalah
 
-- **Start** gagal: banner merah menjelaskan sebabnya dengan kata-kata ("The forward did not start."), beserta pesan komando.
-- "komando did not run": buka kunci Komando, atau periksa komando di **Settings**, lalu coba lagi.
+- **Start** gagal: banner merah menjelaskan sebabnya dengan kata-kata ("The forward did not start."), beserta pesan Komando.
+- "komando did not run": buka kunci Komando, atau periksa Komando di **Settings**, lalu coba lagi.
 - Forward yang mati menampilkan **Stopped** berwarna merah. Saat jendela tidak di depan, notifikasi menulis "Forward stopped". Selama Mac atau Komando Anda terkunci, notifikasi tidak menyebut nama forward-nya. Matikan notifikasi ini di **Settings** lewat "Notify me when a forward or VPN stops".
 
 ## Di command line

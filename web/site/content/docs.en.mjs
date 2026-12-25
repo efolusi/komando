@@ -4,12 +4,12 @@
 
 export const meta = {
   title: 'Docs · Komando',
-  description: 'Everything komando does, step by step: the first five minutes, the guide for AI agents and one page per kind of work.',
+  description: 'Everything Komando does, step by step: the first five minutes, the guide for AI agents and one page per kind of work.',
 };
 
 export const hero = {
   label: 'Docs',
-  title: 'Everything komando does, step by step',
+  title: 'Everything Komando does, step by step',
   lede: 'Start with five minutes, then find any task in the feature guide. Every page names the exact command.',
   search: 'Search the docs by task, target or command',
   searchLabel: 'Search the docs',
@@ -27,16 +27,16 @@ export const hero = {
 export const start = {
   title: 'Your first five minutes',
   steps: [
-    ['See what komando does', 'At your terminal it opens a menu with six groups.', 'komando'],
+    ['See what Komando does', 'At your terminal it opens a menu with six groups.', 'komando'],
     ['Add a server', 'It asks one question per line, then shows the command it made.', 'komando host ssh add web1 ubuntu@203.0.113.10 --protected'],
-    ['Test it and look around', 'Can komando reach it, and what is this server?', 'komando test web1'],
+    ['Test it and look around', 'Can Komando reach it, and what is this server?', 'komando test web1'],
     ['Give it to your AI agent', 'Restart the agent, then ask: why is web1 slow?', 'komando agent skill install'],
   ],
 };
 
 export const agents = {
   title: 'For AI agents',
-  body: 'The skill teaches Claude Code, Codex, Cursor and Gemini CLI to use komando. For any other agent, set KOMANDO_AGENT=1 in the environment it runs commands in.',
+  body: 'The skill teaches Claude Code, Codex, Cursor and Gemini CLI to use Komando. For any other agent, set KOMANDO_AGENT=1 in the environment it runs commands in.',
   action: 'Read AGENTS.md',
   page: 'https://github.com/sgnd/komando/blob/main/AGENTS.md',
 };

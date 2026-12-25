@@ -55,7 +55,7 @@ var sections = []struct {
 	slugs     []string
 }{
 	{"cli", "Start here", []string{"getting-started", "switch-from-termius", "import"}},
-	{"cli", "What komando manages", []string{"servers", "databases", "caches", "queues", "storage", "files", "cluster", "registry", "sites", "vpn", "cloud", "tunnels", "windows", "system", "health"}},
+	{"cli", "What Komando manages", []string{"servers", "databases", "caches", "queues", "storage", "files", "cluster", "registry", "sites", "vpn", "cloud", "tunnels", "windows", "system", "health"}},
 	{"cli", "Safety and secrets", []string{"rotate", "agent-skill"}},
 	{"cli", "Reference", []string{"commands", "output", "answers", "error-codes"}},
 	{"shared", sharedName, nil}, // slugs come from nav.json
@@ -425,7 +425,7 @@ func pagesOf(pages []*page, dir string) []*page {
 func writeCLIHome(l *lang, pages []*page, summary map[string]string, ref, out string) {
 	path := "docs/cli/"
 	var b strings.Builder
-	b.WriteString(head(l.ui("CLI")+" · "+l.ui("Docs")+" · "+productName, l.ui("How to use komando, the free command line for your servers, databases, caches, queues and more: one page per feature, for people and AI agents."), path, l, true))
+	b.WriteString(head(l.ui("CLI")+" · "+l.ui("Docs")+" · "+productName, l.ui("How to use Komando, the free command line for your servers, databases, caches, queues and more: one page per feature, for people and AI agents."), path, l, true))
 	fmt.Fprintf(&b, `<main id="top" class="g-main"><div class="g-wrap g-grid">%s`, sidebar(l, pages, path, "cli"))
 	fmt.Fprintf(&b, `<article class="g-article g-article--index">%s<h1 class="ef-page-title">%s</h1><div class="g-body g-intro">`,
 		breadcrumb(l, []crumb{{l.ui("Docs"), rel(path, "docs/")}, {l.ui("CLI"), ""}}), esc(l.ui("CLI")))
@@ -443,8 +443,8 @@ func writeCLIHome(l *lang, pages []*page, summary map[string]string, ref, out st
 	if agent != "" {
 		agentLine = fmt.Sprintf(` %s <a href="agent-skill/">%s</a>.`, esc(l.ui("Connecting an AI agent? Read")), esc(agent))
 	}
-	fmt.Fprintf(&b, `<p>%s %s %s <a href="%s">%s</a>.%s</p>`, esc(l.ui("How to use komando, the free command line for your servers, databases, caches, queues and more, for people and AI agents.")),
-		esc(l.ui("One page per feature.")), esc(l.ui("New to komando? Start with")), rel(path, "docs/cli/getting-started/"), esc(start), agentLine)
+	fmt.Fprintf(&b, `<p>%s %s %s <a href="%s">%s</a>.%s</p>`, esc(l.ui("How to use Komando, the free command line for your servers, databases, caches, queues and more, for people and AI agents.")),
+		esc(l.ui("One page per feature.")), esc(l.ui("New to Komando? Start with")), rel(path, "docs/cli/getting-started/"), esc(start), agentLine)
 	fmt.Fprintf(&b, `<p>%s %s <code>komando &lt;command&gt; --help</code>.</p>`,
 		strings.Replace(esc(l.ui("Commands, flags and file paths are in {mono}.")), "{mono}", "<code>mono</code>", 1),
 		esc(l.ui("Help for any command:")))
@@ -555,7 +555,7 @@ func source(l *lang, p *page, ref string) string {
 		if l.code == "id" {
 			suffix = ".id"
 		}
-		return fmt.Sprintf("%s <code>%s</code>, %s", esc(l.ui("Source:")), codeHTML("web/site/docs/src/"+p.dir+"/"+p.slug+suffix+".md"), esc(l.ui("written from komando's own docs.")))
+		return fmt.Sprintf("%s <code>%s</code>, %s", esc(l.ui("Source:")), codeHTML("web/site/docs/src/"+p.dir+"/"+p.slug+suffix+".md"), esc(l.ui("written from Komando's own docs.")))
 	}
 	return fmt.Sprintf(`Source: <a href="%s%s.md">docs/features/%s.md</a> in sgnd/komando%s.`, repoBlob, p.slug, p.slug, refText(ref))
 }

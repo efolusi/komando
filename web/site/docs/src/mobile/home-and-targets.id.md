@@ -2,9 +2,9 @@
 
 Home menampilkan **Needs attention**, **Running now**, dan **Recent activity**, seperti di Mac.
 
-- Perbaikan yang bertindak di server bertanya dulu. Dialognya menulis "This runs:" dan menampilkan perintah komando yang persis, setiap kata seperti yang akan dijalankan, dengan karakter tersembunyi ditulis lengkap. Lalu Face ID.
-- Perbaikan yang butuh persetujuan tambahan komando (`--yes` atau `--allow-dangerous`), misalnya di target yang dilindungi, tidak punya tombol **Fix** di ponsel. Lakukan di Komando di Mac.
-- Perbaikan yang mengubah pengaturan komando sendiri, misalnya Protect atau Add Password, meminta Anda melakukannya di Komando di Mac.
+- Perbaikan yang bertindak di server bertanya dulu. Dialognya menulis "This runs:" dan menampilkan perintah Komando yang persis, setiap kata seperti yang akan dijalankan, dengan karakter tersembunyi ditulis lengkap. Lalu Face ID.
+- Perbaikan yang butuh persetujuan tambahan Komando (`--yes` atau `--allow-dangerous`), misalnya di target yang dilindungi, tidak punya tombol **Fix** di ponsel. Lakukan di Komando di Mac.
+- Perbaikan yang mengubah pengaturan Komando sendiri, misalnya Protect atau Add Password, meminta Anda melakukannya di Komando di Mac.
 - **Running now** menyebut berapa background job yang sedang berjalan. Layar Jobs, dengan status dan log tiap job serta **Stop Job** dan **Remove Job**, segera hadir. {coming:held-screens}
 - Saat Face ID dibatalkan, atau perubahan gagal, alasannya tampil tepat di bawah tombol yang Anda ketuk.
 - **All Activity**, dan tab **Activity**, membuka audit log, dengan filter **Changes**, **Failed**, dan **Agent**, serta **Check the Record**.

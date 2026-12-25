@@ -77,7 +77,7 @@ komando group remove old                # lebih dari 3 anggota: bertanya dulu
 
 Jika diketik tanpa argumen, `komando group create` menanyakan grup, lalu apa yang masuk ke dalamnya.
 
-Menghapus grup dengan lebih dari 3 anggota bertanya dulu: di terminal, komando bertanya `[y/N]`; agen AI atau script menambahkan `--yes` setelah seseorang setuju ([Keamanan](safety.md)). Di terminal, `group remove` ditutup dengan jalan kembali: `Next: komando group create old TARGET...`.
+Menghapus grup dengan lebih dari 3 anggota bertanya dulu: di terminal, Komando bertanya `[y/N]`; agen AI atau script menambahkan `--yes` setelah seseorang setuju ([Keamanan](safety.md)). Di terminal, `group remove` ditutup dengan jalan kembali: `Next: komando group create old TARGET...`.
 
 ## Batasan
 

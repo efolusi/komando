@@ -24,7 +24,7 @@ The ⋯ above the list holds **Free Up Space…**. It shows what would go (stopp
 ## If something goes wrong
 
 - "Docker would not let deploy in": the login user is not allowed to use Docker. The banner says "Ask whoever runs web-1 to give deploy access to Docker."
-- komando failed: a red banner with its message and **Try Again**.
+- Komando failed: a red banner with its message and **Try Again**.
 
 ## On the command line
 

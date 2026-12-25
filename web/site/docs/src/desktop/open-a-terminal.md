@@ -31,7 +31,7 @@ With two panes or more:
 - Drag the line between two panes to give one more room. Komando remembers the sizes for the next tab and the next time it opens. A pane keeps its size when another pane opens or closes.
 - The × on a pane's head closes only that pane. While its session runs, it asks first: "Close this pane?" The other panes stay open.
 
-> Broadcast Input types the same keys everywhere, without komando's safety checks. To run one command on many servers with the checks, use a snippet instead.
+> Broadcast Input types the same keys everywhere, without Komando's safety checks. To run one command on many servers with the checks, use a snippet instead.
 
 ## When the session ends
 
@@ -39,7 +39,7 @@ When you type `exit`, or the server closes the session, the pane says "Session e
 
 ## If it cannot connect
 
-The pane's head says it could not connect, beside a red dot. komando's error and hint stay on screen above a bar that says "Could not connect to web-1", with **Reconnect** and **Close Pane**.
+The pane's head says it could not connect, beside a red dot. Komando's error and hint stay on screen above a bar that says "Could not connect to web-1", with **Reconnect** and **Close Pane**.
 
 - Wrong password or key: see [Log in with a key or a password](docs:desktop/log-in#change-how-a-server-logs-in).
 - The server is behind a VPN that is down: bring it up (see [VPNs](docs:desktop/vpn)), then click **Reconnect**.

@@ -1,43 +1,43 @@
 # Switch from Termius
 
-Termius and komando both keep a list of your servers and log in to them over SSH. This page shows how to bring your hosts into komando, and where each everyday task lives once they are there.
+Termius and Komando both keep a list of your servers and log in to them over SSH. This page shows how to bring your hosts into Komando, and where each everyday task lives once they are there.
 
 ## Bring your hosts over
 
-komando does not read Termius's data. It reads an SSH config file, the plain list of hosts that `ssh` itself uses:
+Komando does not read Termius's data. It reads an SSH config file, the plain list of hosts that `ssh` itself uses:
 
 1. Put your hosts in `~/.ssh/config`, one `Host` block each, if they are not there already. Copy the address, user, port and key path from each host in Termius.
-2. See what komando would add, without adding anything:
+2. See what Komando would add, without adding anything:
    `komando import ssh-config --dry-run`
 3. Import them, for example into a group:
    `komando import ssh-config --group work`
-4. Check that komando can log in to all of them:
+4. Check that Komando can log in to all of them:
    `komando test @work`
 
 To read another file, add its path: `komando import ssh-config FILE`. `ProxyJump` lines come in too, so a server behind a jump host keeps its way there.
 
-Importing the same file again changes nothing, and komando lists whatever it could not import, with the reason.
+Importing the same file again changes nothing, and Komando lists whatever it could not import, with the reason.
 
 ## Passwords and keys
 
-An SSH config file holds no passwords. At your terminal, komando asks for a password when a server wants one, as `ssh` does. To save it once in komando's vault, so that scripts and AI agents can log in too:
+An SSH config file holds no passwords. At your terminal, Komando asks for a password when a server wants one, as `ssh` does. To save it once in Komando's vault, so that scripts and AI agents can log in too:
 
 ```bash
 komando host ssh edit web1 --ask-password      # stored as credential:web1-pass
 ```
 
-Or move to a key. komando makes one and puts it on your servers, logging in with their current login to do it:
+Or move to a key. Komando makes one and puts it on your servers, logging in with their current login to do it:
 
 ```bash
 komando credential key create deploy
 komando credential key install deploy @work --set-default
 ```
 
-Keys that already work with `ssh` on this computer work with komando too. More in [Servers](servers.md#log-in-with-a-key).
+Keys that already work with `ssh` on this computer work with Komando too. More in [Servers](servers.md#log-in-with-a-key).
 
 ## Where everyday tasks live
 
-| Task | In komando |
+| Task | In Komando |
 |------|------------|
 | Open a terminal on a server | `komando host ssh shell web1` |
 | Run one command on many servers | `komando host ssh exec @web -- uptime` |
@@ -52,8 +52,8 @@ Typed alone at your terminal, most of these ask for what is missing, one line at
 
 ## What works differently
 
-- **It is a command line.** Every task is a command you can type, put in a script, or hand to an AI agent. Free komando apps for Mac, iPhone and iPad that run these same commands are coming soon; the [Desktop](site:docs/desktop/), [Tablet](site:docs/tablet/) and [Mobile](site:docs/mobile/) docs describe them.
-- **AI agents use it safely.** Passwords stay in komando's vault, and no komando command shows them to an agent. Connect yours with `komando agent skill install` ([Getting started](getting-started.md#5-connect-your-ai-agent)).
+- **It is a command line.** Every task is a command you can type, put in a script, or hand to an AI agent. Free Komando apps for Mac, iPhone and iPad that run these same commands are coming soon; the [Desktop](site:docs/desktop/), [Tablet](site:docs/tablet/) and [Mobile](site:docs/mobile/) docs describe them.
+- **AI agents use it safely.** Passwords stay in Komando's vault, and no Komando command shows them to an agent. Connect yours with `komando agent skill install` ([Getting started](getting-started.md#5-connect-your-ai-agent)).
 - **Production asks first.** Mark a server with `komando host ssh edit web1 --protected`, and every change on it needs a yes ([Safety](safety.md)).
 - **More than servers.** The same list holds databases, caches, queues, storage, clusters and VPNs.
 - **A record of everything.** `komando audit list` shows what was done, and by whom.

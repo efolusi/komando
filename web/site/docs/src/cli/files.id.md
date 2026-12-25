@@ -4,7 +4,7 @@ Baca, ubah, dan salin file di server dengan aman.
 
 ## Membaca, mengubah, memindahkan, dan menghapus file
 
-komando tidak punya perintah sendiri untuk satu file di server. Jalankan program yang mengerjakannya lewat [`komando host ssh exec`](system.md), yang memeriksa perintahnya, menyembunyikan secret dari agen AI, dan menyimpan audit log. Kata-kata perintahnya ditaruh setelah `--`.
+Komando tidak punya perintah sendiri untuk satu file di server. Jalankan program yang mengerjakannya lewat [`komando host ssh exec`](system.md), yang memeriksa perintahnya, menyembunyikan secret dari agen AI, dan menyimpan audit log. Kata-kata perintahnya ditaruh setelah `--`.
 
 | Untuk | Jalankan |
 |---|---|
@@ -77,15 +77,15 @@ komando copy - backups:photos/2026/a.jpg --size 2483117 < a.jpg
 pg_dump app | komando copy - backups:dumps/app.sql
 ```
 
-- **stdout milik file.** Dengan tujuan `-`, stdout membawa byte file apa adanya, biner juga, dan tidak ada yang lain, apa pun kata `-o`. Jawaban komando sendiri menuju stderr: dengan `-o json` satu envelope di akhir, hasil atau kesalahan, dan exit code menyatakan yang mana. Hasilnya adalah `{"host": "web1", "path": "/etc/nginx/nginx.conf", "to": "stdout", "bytes": 1234, "sha256": "…"}` (`conn` dan `key` untuk storage). Di mode teks tidak ada yang dinyatakan bila berhasil.
+- **stdout milik file.** Dengan tujuan `-`, stdout membawa byte file apa adanya, biner juga, dan tidak ada yang lain, apa pun kata `-o`. Jawaban Komando sendiri menuju stderr: dengan `-o json` satu envelope di akhir, hasil atau kesalahan, dan exit code menyatakan yang mana. Hasilnya adalah `{"host": "web1", "path": "/etc/nginx/nginx.conf", "to": "stdout", "bytes": 1234, "sha256": "…"}` (`conn` dan `key` untuk storage). Di mode teks tidak ada yang dinyatakan bila berhasil.
 - Bila aliran terputus, byte yang sudah ada di stdout tetap di sana: exit code bukan 0 dan envelope di stderr menyatakan alasannya. Bandingkan `bytes` dan `sha256` bila perlu yakin.
 - **Unggahan dari stdin** menuju satu server atau conn, ke DEST, yang wajib menyebut file-nya (stdin tidak punya nama). Di server, isinya menuju file sementara yang dipindahkan ke tempatnya hanya di akhir; object store menyelesaikan unggahan hanya di akhir aliran. Hasilnya punya `"file": "-"`, `bytes`, dan `sha256`.
 - `--size N` menyatakan berapa byte yang dikirim stdin. Aliran yang berakhir lebih awal, atau mengirim lebih banyak, berhenti dengan `SIZE_CONFLICT` (exit 8) dan tidak mengganti apa pun. Tanpanya, apa pun yang tiba sampai stdin menutup adalah filenya: berikan `--size` setiap kali pengirim bisa terputus.
-- Isi yang memuat nilai yang disembunyikan komando (`[hidden]`, `[credential:NAME]`) ditolak (`HIDDEN_VALUE`): salinan yang disamarkan akan merusak nilai sebenarnya.
-- Untuk agen AI, komando membaca seluruh aliran sebelum bertanya, sampai 16 MiB (lebih dari itu ditolak dengan `FILE_TOO_LARGE`: tulis ke file dan unggah file itu). Jendela persetujuan menampilkan teks yang akan ditulis, seperti pada `exec --stdin-file -`. Teks yang terlalu panjang untuk jendela, bukan teks, atau memuat sesuatu yang tampak seperti secret ditolak di tempat komando akan bertanya; server yang tidak butuh persetujuan menerimanya seperti unggahan mana pun. Byte yang dikirim adalah byte yang ditampilkan.
+- Isi yang memuat nilai yang disembunyikan Komando (`[hidden]`, `[credential:NAME]`) ditolak (`HIDDEN_VALUE`): salinan yang disamarkan akan merusak nilai sebenarnya.
+- Untuk agen AI, Komando membaca seluruh aliran sebelum bertanya, sampai 16 MiB (lebih dari itu ditolak dengan `FILE_TOO_LARGE`: tulis ke file dan unggah file itu). Jendela persetujuan menampilkan teks yang akan ditulis, seperti pada `exec --stdin-file -`. Teks yang terlalu panjang untuk jendela, bukan teks, atau memuat sesuatu yang tampak seperti secret ditolak di tempat Komando akan bertanya; server yang tidak butuh persetujuan menerimanya seperti unggahan mana pun. Byte yang dikirim adalah byte yang ditampilkan.
 - `--continue`, `-r`, dan beberapa server tidak cocok dengan `-` (`USAGE`). Aliran dari server dibaca sebagai user SSH; baca file yang hanya bisa dibaca root dengan `komando host ssh exec TARGET --sudo -- cat PATH`. Unggahan dari stdin menerima `--sudo`, `-p`, dan `--mode` seperti unggahan mana pun.
 - `--dry-run` menyatakan apa yang akan terjadi dan tidak membaca apa pun, dari stdin atau dari server; ia menjawab di stdout, seperti setiap dry run.
-- Untuk agen AI, aliran mempertahankan apa yang dipertahankan unduhan ke file, sebelum satu byte pun ditulis: teks dengan nilai secret sebagai `[hidden]` (hasilnya menyatakan `masked`, tanpa `sha256`), file biner yang memuat nilai vault, secret, atau data pribadi yang disembunyikan komando ditolak (`SENSITIVE_FILE`), dan apa pun di atas 16 MiB ditolak (`FILE_TOO_LARGE`), karena byte di stdout tidak bisa ditarik kembali.
+- Untuk agen AI, aliran mempertahankan apa yang dipertahankan unduhan ke file, sebelum satu byte pun ditulis: teks dengan nilai secret sebagai `[hidden]` (hasilnya menyatakan `masked`, tanpa `sha256`), file biner yang memuat nilai vault, secret, atau data pribadi yang disembunyikan Komando ditolak (`SENSITIVE_FILE`), dan apa pun di atas 16 MiB ditolak (`FILE_TOO_LARGE`), karena byte di stdout tidak bisa ditarik kembali.
 
 ### Menyalin antara dua server atau conn
 
@@ -115,14 +115,14 @@ komando copy ./db.sql.gz web1:/var/backups/db.sql.gz --continue
 komando copy web1:/var/backups/db.sql.gz web2:/var/backups/ --continue
 ```
 
-- Saat tujuan memiliki sebagian file, komando memeriksa bagian itu terhadap bagian yang sama dari sumber (sha256), hanya mengirim sisanya, lalu memeriksa seluruh file terhadap sumber. Hasilnya menyatakan berapa banyak yang sudah ada (`continued_from_bytes`) dan `sha256` file.
+- Saat tujuan memiliki sebagian file, Komando memeriksa bagian itu terhadap bagian yang sama dari sumber (sha256), hanya mengirim sisanya, lalu memeriksa seluruh file terhadap sumber. Hasilnya menyatakan berapa banyak yang sudah ada (`continued_from_bytes`) dan `sha256` file.
 - Dengan `--continue`, file ditulis di tempat, bukan dengan nama sementara, sehingga salinan yang berhenti lagi bisa dilanjutkan lagi. Perintah tidak pernah menulis lewat symbolic link (`USAGE`): sebut file-nya sendiri.
 - Tujuan yang lebih panjang dari sumber, atau berbeda darinya, berhenti dengan `RESUME_CONFLICT` (exit 8) dan tidak disentuh. Salin lagi tanpa `--continue` (unduhan butuh `--overwrite` untuk menggantikannya).
 - File utuh hanya diperiksa; tidak ada yang dikirim.
-- Server menghitung jumlahnya sendiri (`sha256sum` atau `shasum`), jadi bagian yang sudah disalin tidak berjalan lagi. Pada akun yang hanya SFTP, atau dari storage, komando membaca bagian itu sekali lagi untuk memeriksanya.
+- Server menghitung jumlahnya sendiri (`sha256sum` atau `shasum`), jadi bagian yang sudah disalin tidak berjalan lagi. Pada akun yang hanya SFTP, atau dari storage, Komando membaca bagian itu sekali lagi untuk memeriksanya.
 - S3, Google Cloud Storage, Azure Blob, dan WebDAV menyimpan file secara utuh dan tidak bisa menambah ke satu file: `RESUME_UNSUPPORTED` (exit 2). Conn storage SFTP, FTP, FTPS, dan SMB bisa.
 - `--continue` menerima satu file, tidak pernah `-r` (pakai `copy --sync`, yang hanya mengirim apa yang kurang), `--sudo`, atau `--overwrite`, dan butuh server Linux atau Unix lain.
-- Agen AI mendapat file teks sampai 16 MiB dengan nilai secret ditampilkan sebagai `[hidden]`, yang tidak bisa dilanjutkan (`RESUME_UNSUPPORTED`). File yang lebih besar yang memuat nilai dari vault komando berhenti dengan `SENSITIVE_FILE`, dan bagian yang ditambahkan eksekusi itu dihapus lagi.
+- Agen AI mendapat file teks sampai 16 MiB dengan nilai secret ditampilkan sebagai `[hidden]`, yang tidak bisa dilanjutkan (`RESUME_UNSUPPORTED`). File yang lebih besar yang memuat nilai dari vault Komando berhenti dengan `SENSITIVE_FILE`, dan bagian yang ditambahkan eksekusi itu dihapus lagi.
 
 ### Menyalin folder
 
@@ -136,7 +136,7 @@ Folder (`-r`) mengikuti satu aturan, sehingga menjalankan salinan yang sama dua 
 
 Salinan ke conn [storage](storage.md) mengikuti aturan yang sama: tanpa tujuan, `copy ./site backups: -r` menaruh folder di bawah `site/`, dan tujuan yang diakhiri `/` dihitung sebagai folder yang sudah ada.
 
-Folder yang diberikan sebagai symbolic link (`./current -> releases/42`) disalin sebagai folder yang disebutnya, seperti `scp -r`. Symbolic link di dalam folder tidak disalin; dicantumkan sebagai `skipped`. Bila sebagian file di dalam folder tidak bisa dibaca, sisanya tetap disalin; hasilnya mencantumkan kegagalan di `errors` dan komando keluar dengan 5.
+Folder yang diberikan sebagai symbolic link (`./current -> releases/42`) disalin sebagai folder yang disebutnya, seperti `scp -r`. Symbolic link di dalam folder tidak disalin; dicantumkan sebagai `skipped`. Bila sebagian file di dalam folder tidak bisa dibaca, sisanya tetap disalin; hasilnya mencantumkan kegagalan di `errors` dan Komando keluar dengan 5.
 
 ### Apa yang digantikan sebuah salinan
 
@@ -147,7 +147,7 @@ Folder yang diberikan sebagai symbolic link (`./current -> releases/42`) disalin
 ### File besar dan Ctrl-C
 
 - Di terminal, file 8 MiB atau lebih yang menuju atau dari satu server menampilkan progresnya di stderr (`app.tar.gz: 120.0 of 512.0 MB`). Tidak ada yang ditampilkan bila stderr bukan terminal, atau untuk agen AI; stdout tidak pernah mendapatkannya.
-- Program yang menggambar progress bar sendiri (aplikasi, script, agen AI) menambahkan `--progress` ke `copy` dengan `-o json`. Output kesalahan (stderr) lalu mendapat satu objek JSON per baris, paling banyak sekitar empat per detik, dan satu terakhir saat perintah berakhir; hasil di stdout tetap seperti semula. Totalnya `null` selama komando belum bisa mengetahuinya (folder dari server dibaca saat disalin). Baris di stderr yang bukan JSON (peringatan) bukan progress: lewati. Tanpa `-o json`, `--progress` tidak mengubah apa pun.
+- Program yang menggambar progress bar sendiri (aplikasi, script, agen AI) menambahkan `--progress` ke `copy` dengan `-o json`. Output kesalahan (stderr) lalu mendapat satu objek JSON per baris, paling banyak sekitar empat per detik, dan satu terakhir saat perintah berakhir; hasil di stdout tetap seperti semula. Totalnya `null` selama Komando belum bisa mengetahuinya (folder dari server dibaca saat disalin). Baris di stderr yang bukan JSON (peringatan) bukan progress: lewati. Tanpa `-o json`, `--progress` tidak mengubah apa pun.
 
   ```
   {"event":"progress","file":"site/index.html","bytes_done":1048576,"bytes_total":4194304,"files_done":3,"files_total":12}
@@ -155,7 +155,7 @@ Folder yang diberikan sebagai symbolic link (`./current -> releases/42`) disalin
   ```
 
   `file` adalah file yang sedang disalin (di dalam folder, path-nya di folder itu); hitungan mencakup setiap server dalam eksekusi. Baris hanya memuat nama dan hitungan, tidak pernah isi file.
-- Ctrl-C menghentikan salinan, atau sync, dalam sekejap. File yang sedang disalin tidak ditinggalkan, file yang sudah disalin tetap, dan komando keluar dengan 1 dan `CANCELLED`. Jalankan perintah yang sama lagi untuk menyelesaikan: `copy --sync` hanya mengirim apa yang masih kurang. Menutup terminal menghentikannya dengan cara yang sama. Ctrl-C kedua mengakhiri komando seketika, dan tetap menghapus file yang setengah tersalin (dan file sementara lain atau profil browser login yang dibuat eksekusi ini).
+- Ctrl-C menghentikan salinan, atau sync, dalam sekejap. File yang sedang disalin tidak ditinggalkan, file yang sudah disalin tetap, dan Komando keluar dengan 1 dan `CANCELLED`. Jalankan perintah yang sama lagi untuk menyelesaikan: `copy --sync` hanya mengirim apa yang masih kurang. Menutup terminal menghentikannya dengan cara yang sama. Ctrl-C kedua mengakhiri Komando seketika, dan tetap menghapus file yang setengah tersalin (dan file sementara lain atau profil browser login yang dibuat eksekusi ini).
 - Untuk salinan yang mungkin memakan waktu lebih dari beberapa menit, atau lewat tautan yang tidak stabil, jalankan di server dengan `komando host ssh exec`: perintah berjalan di session yang bertahan saat koneksi putus.
 
 ## Menjaga folder tetap sinkron (copy --sync)
@@ -175,7 +175,7 @@ komando copy backups:2026/ ./restore --sync                               # dari
 - Setiap file ditulis dengan nama sementara dan dipindahkan ke tempatnya.
 - Folder tujuan yang belum ada dibuat (`--dry-run` menyatakannya).
 - `--exclude` melewati nama atau path (shell glob, bisa diulang).
-- `--delete` menghapus file untuk selamanya: di terminal, komando meminta Anda mengetik tujuannya (`web1:/var/www/site`); agen AI atau script menambahkan `--allow-dangerous` setelah seseorang setuju.
+- `--delete` menghapus file untuk selamanya: di terminal, Komando meminta Anda mengetik tujuannya (`web1:/var/www/site`); agen AI atau script menambahkan `--allow-dangerous` setelah seseorang setuju.
 - Sumber yang tidak ada adalah kesalahan (`PATH_NOT_FOUND`, exit 3), dan `--delete` tidak pernah berjalan dari sumber kosong, jadi salah ketik tidak bisa mengosongkan tujuan.
 - Key sumber yang tidak bisa disimpan komputer ini sebagai path yang sama (bagian kosong seperti `a//b/x`, `.` atau `..`, garis miring di salah satu ujung) menghentikan seluruh sync sebelum apa pun disalin atau dihapus (`UNSAFE_PATH`, exit 5). Ganti nama objeknya, atau sync sebuah prefix tanpa objek itu.
 - Di storage conn yang menyimpan file dalam folder (SFTP, FTP), prefix yang ditulis dengan `/./` atau `//` menghentikan sync sebelum apa pun disalin atau dihapus (`UNSAFE_PATH`). Tulis sebagai `a/b`. Folder di URL conn seperti itu dibaca sebagai satu ejaan (`srv//site` adalah `srv/site`).
@@ -183,8 +183,8 @@ komando copy backups:2026/ ./restore --sync                               # dari
 - `--delete` mempertahankan file tujuan yang namanya sama dengan nama file sumber dalam huruf besar dan kecil yang lain (`dir/x.txt` di samping `dir/X.txt` milik sumber, `strasse` di samping `Straße`, seperti yang dilipat macOS), atau dengan aksen yang ditulis dengan cara lain (`é` sebagai satu huruf atau sebagai `e` dan sebuah aksen), atau dengan titik atau spasi di akhir sebuah bagian nama (`dir./x.txt` di samping `dir/x.txt`, seperti yang ditulis Windows): di macOS dan Windows itu file yang ditulis salinan.
 - Sumber dengan dua file yang namanya hanya berbeda dalam huruf besar dan kecil (`a/X.txt` dan `a/x.txt`) atau dalam cara menulis aksen menghentikan sync ke folder di macOS atau Windows, yang secara default tidak membedakannya, sebelum apa pun disalin atau dihapus; di Windows begitu juga dua nama yang hanya berbeda dalam titik atau spasi di akhir sebuah bagian (`dir./x.txt`, `dir/x.txt`) (`CASE_NAME_CONFLICT`, exit 8). Ganti nama salah satunya, atau lewati salah satunya dengan `--exclude`.
 - `--delete` juga berhenti sebelum mengosongkan folder yang dicantumkan sumber sebagai kosong sementara tujuan masih punya file di dalamnya (`EMPTY_FOLDER_CONFIRM_REQUIRED`, exit 6): daftar yang terpotong, misalnya oleh koneksi FTP yang putus, tampak persis seperti itu. Kesalahan mencantumkan setiap folder dan berapa banyak file yang akan hilang (`error.details.folders` di JSON).
-  - Di terminal, komando meminta Anda mengetik folder itu.
-  - Agen AI menambahkan `--allow-dangerous` setelah seseorang setuju; komando lalu menyebut folder itu di jendelanya. `--emptied` tidak menggantikan jendela itu untuk agen.
+  - Di terminal, Komando meminta Anda mengetik folder itu.
+  - Agen AI menambahkan `--allow-dangerous` setelah seseorang setuju; Komando lalu menyebut folder itu di jendelanya. `--emptied` tidak menggantikan jendela itu untuk agen.
   - Script menyebut setiap folder yang dikosongkannya dengan sengaja: `--emptied old-assets` (bisa diulang). `--allow-dangerous` saja tidak cukup di sini: eksekusi tanpa pengawas adalah yang akan kehilangan file tanpa ada yang melihat. Nama folder yang tidak cocok dengan apa pun adalah kesalahan.
   - Cara lain: hapus folder di tujuan lebih dulu (`komando host ssh exec web1 -- rm -r /var/www/site/old-assets`, atau `komando storage s3 object delete CONN --prefix old-assets/`), lalu sync.
 - Symbolic link di dalam folder tidak disalin; dicantumkan sebagai `skipped`. Folder yang diberikan sebagai link, di komputer ini atau di server (`current -> releases/42`), di-sync sebagai folder yang disebutnya.
@@ -205,7 +205,7 @@ Untuk satu file, pakai `komando copy` tanpa `--sync`.
 
 | Kode kesalahan | Artinya | Yang perlu dilakukan |
 |------------|---------|----------------------|
-| `HIDDEN_VALUE` | teks atau file memuat nilai yang disembunyikan komando dari agen AI (`[hidden]`, `[credential:NAME]`) | ubah hanya baris yang Anda perlukan di server dengan `komando host ssh exec`; seseorang mengatur secret |
+| `HIDDEN_VALUE` | teks atau file memuat nilai yang disembunyikan Komando dari agen AI (`[hidden]`, `[credential:NAME]`) | ubah hanya baris yang Anda perlukan di server dengan `komando host ssh exec`; seseorang mengatur secret |
 | `FOLDER_NOT_FOUND` | folder untuk file baru tidak ada | tambahkan `-p` (`--parents`) |
 | `FILE_EXISTS` | unduhan akan menggantikan file | tambahkan `--overwrite` bila memang bermaksud begitu |
 | `PATH_NOT_FOUND` | sumber salinan atau sync tidak ada | periksa path-nya |

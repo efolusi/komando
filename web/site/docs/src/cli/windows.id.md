@@ -2,7 +2,7 @@
 
 Kelola server Windows di samping server Linux: jalankan PowerShell, baca dan tulis file, salin file, serta mulai dan hentikan service.
 
-Halaman ini membahas server Windows yang dikelola komando. Untuk menjalankan komando itu sendiri di komputer Windows, lihat [Instal di Windows](install.md#install-on-windows).
+Halaman ini membahas server Windows yang dikelola Komando. Untuk menjalankan Komando itu sendiri di komputer Windows, lihat [Instal di Windows](install.md#install-on-windows).
 
 ## Menambah server Windows
 
@@ -12,9 +12,9 @@ komando test win1                                   # bisakah komando login? apa
 komando snippet exec facts win1                     # versi Windows, dukungan, update, port
 ```
 
-Jika diketik tanpa argumen di terminal, `komando host ssh add` menanyakan setiap bagian, termasuk apa yang dijalankan server (Linux, atau Windows lewat OpenSSH: komando menjalankan perintah di PowerShell pada Windows). `komando host winrm add` yang diketik sendiri menanyakan bagian WinRM: alamat, user, cara WinRM mengenkripsi, dan port.
+Jika diketik tanpa argumen di terminal, `komando host ssh add` menanyakan setiap bagian, termasuk apa yang dijalankan server (Linux, atau Windows lewat OpenSSH: Komando menjalankan perintah di PowerShell pada Windows). `komando host winrm add` yang diketik sendiri menanyakan bagian WinRM: alamat, user, cara WinRM mengenkripsi, dan port.
 
-komando menjangkau Windows lewat OpenSSH atau WinRM. Keduanya memberi perintah yang sama; pilih WinRM bila server sudah menyalakannya, misalnya untuk Ansible.
+Komando menjangkau Windows lewat OpenSSH atau WinRM. Keduanya memberi perintah yang sama; pilih WinRM bila server sudah menyalakannya, misalnya untuk Ansible.
 
 ### Lewat OpenSSH
 
@@ -36,7 +36,7 @@ User domain ditulis `user@domain`, misalnya `deploy@corp.local@10.0.0.10`.
 
 ### Lewat WinRM
 
-Berikan alamat sebagai `winrm://USER@HOST` dan sebuah kata sandi. komando memakai HTTPS (port 5986), memeriksa sertifikat server, dan login dengan NTLM, yang tidak pernah mengirim kata sandinya sendiri.
+Berikan alamat sebagai `winrm://USER@HOST` dan sebuah kata sandi. Komando memakai HTTPS (port 5986), memeriksa sertifikat server, dan login dengan NTLM, yang tidak pernah mengirim kata sandinya sendiri.
 
 ```bash
 komando host winrm add win2 winrm://Administrator@10.0.0.9 --ask-password
@@ -50,11 +50,11 @@ Opsi ditulis setelah `?`, digabung dengan `&`:
 |------|---------|
 | `ca=credential:NAME` | sertifikat berasal dari CA sendiri: simpan PEM-nya dengan `komando credential token add NAME < ca.crt` (pemeriksaan tetap menyala) |
 | `auth=basic` | login Basic (hanya akun lokal) sebagai ganti NTLM; lewat HTTP polos (`tls=off`) ditolak (`WINRM_INSECURE`) |
-| `tls=skip-verify` | sertifikat tidak diperiksa (komando memperingatkan: siapa pun di tengah bisa menyamar sebagai server) |
+| `tls=skip-verify` | sertifikat tidak diperiksa (Komando memperingatkan: siapa pun di tengah bisa menyamar sebagai server) |
 | `tls=off` | HTTP polos di port 5985: perintah dan output berjalan tanpa enkripsi, dan server wajib mengizinkannya |
 | `:PORT` | port selain 5986 (5985 dengan `tls=off`) |
 
-`auth=basic`, `tls=skip-verify`, dan `tls=off` melepas satu perlindungan kata sandi atau pemeriksaan server, jadi agen AI yang mengaturnya (dengan `host winrm add`, `host winrm edit --address`, atau `import`) butuh jawaban ya dari Anda di jendela komando (kalau tidak, `SAFETY_SETTING`). Server yang sudah memiliki pengaturan itu tidak bertanya lagi.
+`auth=basic`, `tls=skip-verify`, dan `tls=off` melepas satu perlindungan kata sandi atau pemeriksaan server, jadi agen AI yang mengaturnya (dengan `host winrm add`, `host winrm edit --address`, atau `import`) butuh jawaban ya dari Anda di jendela Komando (kalau tidak, `SAFETY_SETTING`). Server yang sudah memiliki pengaturan itu tidak bertanya lagi.
 
 `--via` berfungsi: koneksi lewat bastion atau VPN. WinRM hanya membawa perintah, jadi `shell`, tunnel, `host ssh trust`, dan login yang disimpan `test` butuh OpenSSH. Untuk mengembalikan server ke SSH: `komando host winrm edit win2 --unset transport`. Pakai NTLM dengan user domain, lewat HTTPS (lihat [Batasan](#limits) untuk hal yang tidak dilakukan WinRM).
 
@@ -90,7 +90,7 @@ komando host ssh exec win1 --script ./deploy.ps1 --arg staging  # nilai --arg ma
 
 ### `--read-only` di Windows
 
-`--read-only` di server Windows gagal dengan aman: komando hanya menerima sebagian kecil PowerShell yang dibacanya persis seperti PowerShell membacanya, dan menolak yang lain, bahkan perintah yang hanya akan membaca. Perintah yang diterimanya tidak pernah mengubah apa pun, jadi server yang dilindungi tidak meminta `--yes`.
+`--read-only` di server Windows gagal dengan aman: Komando hanya menerima sebagian kecil PowerShell yang dibacanya persis seperti PowerShell membacanya, dan menolak yang lain, bahkan perintah yang hanya akan membaca. Perintah yang diterimanya tidak pernah mengubah apa pun, jadi server yang dilindungi tidak meminta `--yes`.
 
 Yang diterimanya:
 
@@ -137,7 +137,7 @@ komando host ssh exec win1 --read-only -- 'Get-ItemProperty HKLM:\SOFTWARE\Micro
 
 Yang ditolaknya (`READ_ONLY_VIOLATION`, dengan alasannya): `$` apa pun (variabel, `$( )`), backtick, `@` (here-string, splatting), `&`, redirection (`>`, `2>$null`), komentar, `( )`, `[ ]` dan panggilan .NET, `=`, keyword (`if`, `foreach`, `exit`), `.\script.ps1` dan program lewat path, perintah, alias, dan parameter yang tidak ada di daftar (juga nama parameter yang dipersingkat, `-Name:value`, `-ComputerName`, `-Credential`, `-ScriptBlock`), `ForEach-Object Name` (sebuah nama bisa memanggil method), path ke komputer lain (`\\server\share`), dan karakter apa pun di luar ASCII biasa (tanda kutip dan tanda hubung tipografis).
 
-Bila sebuah perintah ditolak, jalankan tanpa `--read-only`: komando lalu memperlakukannya sebagai perubahan, jadi server yang dilindungi bertanya sebelum menjalankannya.
+Bila sebuah perintah ditolak, jalankan tanpa `--read-only`: Komando lalu memperlakukannya sebagai perubahan, jadi server yang dilindungi bertanya sebelum menjalankannya.
 
 Aturan keamanan punya bentuk Windows: `Remove-Item -Recurse C:\`, `Format-Volume`, `Stop-Computer`, `Restart-Computer`, `Stop-Service sshd` (atau WinRM), dan lainnya butuh `--allow-dangerous`, seperti `rm -rf /`.
 
@@ -182,14 +182,14 @@ Perintah yang belum tersedia berhenti dengan `NOT_SUPPORTED` sebelum apa pun ber
 
 ## Batasan
 
-- Script PowerShell komando diuji dengan PowerShell 7 di Linux, bukan di server Windows sungguhan: Windows PowerShell 5.1, OpenSSH Windows, WinRM dengan NTLM, service, dan Windows Update belum dijalankan di sana. Laporkan apa pun yang tidak berfungsi.
+- Script PowerShell Komando diuji dengan PowerShell 7 di Linux, bukan di server Windows sungguhan: Windows PowerShell 5.1, OpenSSH Windows, WinRM dengan NTLM, service, dan Windows Update belum dijalankan di sana. Laporkan apa pun yang tidak berfungsi.
 - WinRM hanya login dengan kata sandi: `--key`, `--identity`, dan `--proxy-command` ditolak. Pakai `--via` untuk lewat bastion.
 - Kerberos, CredSSP, sertifikat klien, dan enkripsi pesan milik WinRM sendiri lewat HTTP polos tidak didukung.
 - WinRM hanya membawa perintah: `shell`, tunnel, `host ssh trust`, dan login yang disimpan `test` butuh OpenSSH.
 - Windows tidak punya sudo: `--sudo` dan `--pty` ditolak.
 - Target yang memilih server Windows dan server lain sekaligus ditolak untuk `host ssh exec` (`MIXED_OS`).
 - `--read-only` hanya menerima sebagian kecil PowerShell yang tercantum di atas.
-- komando menjalankan PowerShell tanpa profil (`-NoProfile`).
+- Komando menjalankan PowerShell tanpa profil (`-NoProfile`).
 
 ## Pemecahan masalah
 
@@ -198,10 +198,10 @@ Perintah yang belum tersedia berhenti dengan `NOT_SUPPORTED` sebelum apa pun ber
 | `NOT_SUPPORTED` | perintah belum berfungsi di server Windows | jalankan PowerShell dengan `komando host ssh exec SERVER -- ...`, atau kecualikan: `TARGET,!os:windows` |
 | `MIXED_OS` | target memilih server Windows dan server lain | jalankan dua kali, dengan `TARGET,os:windows` dan `TARGET,!os:windows` |
 | `READ_ONLY_VIOLATION` | PowerShell-nya tidak termasuk bagian kecil yang diterima `--read-only` | hilangkan `--read-only`; server yang dilindungi lalu bertanya dulu |
-| `POWERSHELL_FAILED` | komando bisa login tetapi PowerShell tidak menjawab | periksa bahwa `powershell.exe` ada di PATH user yang dipakai login |
+| `POWERSHELL_FAILED` | Komando bisa login tetapi PowerShell tidak menjawab | periksa bahwa `powershell.exe` ada di PATH user yang dipakai login |
 | `WINRM_TLS` | sertifikat WinRM server tidak tepercaya | dari CA perusahaan: tambahkan `?ca=credential:NAME` ke alamat |
 | `WINRM_INSECURE` | login Basic lewat HTTP polos akan mengirim kata sandi tanpa enkripsi | pakai HTTPS, atau NTLM (hilangkan `auth=basic`) |
 | `AUTH_FAILED` lewat WinRM | user atau kata sandi salah, atau user tidak boleh memakai WinRM | periksa keduanya; login Basic hanya untuk akun lokal, dan user wajib administrator atau anggota Remote Management Users |
 
 - **`pending updates unknown`** di `facts`: Windows tidak membiarkan banyak login jarak jauh mencari di Windows Update. Update terakhir yang terpasang tetap ditampilkan.
-- **Perintah berfungsi di PowerShell sendiri tetapi tidak lewat komando**: komando menjalankan PowerShell tanpa profil (`-NoProfile`), jadi alias dan modul dari profil tidak ada di sana.
+- **Perintah berfungsi di PowerShell sendiri tetapi tidak lewat Komando**: Komando menjalankan PowerShell tanpa profil (`-NoProfile`), jadi alias dan modul dari profil tidak ada di sana.

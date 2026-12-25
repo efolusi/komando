@@ -55,7 +55,7 @@ const KEEP = [
   ['docs/shared/settings/', 'turn on features still being tested', FACT],
   ['docs/shared/settings/', 'turn on VPN kinds still being tested', FACT],
   ['docs/cli/vpn/', 'else inside komando (experimental', FACT],
-  ['docs/cli/vpn/', 'jika tidak di dalam komando (eksperimental', FACT],
+  ['docs/cli/vpn/', 'jika tidak di dalam Komando (eksperimental', FACT],
   ['docs/cli/vpn/', 'fortinet , f5 and pulse are experimental', FACT],
   ['docs/cli/vpn/', 'fortinet , f5 , dan pulse eksperimental', FACT],
   ['docs/cli/databases/', 'unrun or only planned', FACT],

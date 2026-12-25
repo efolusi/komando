@@ -1,6 +1,6 @@
 # Rotasi key dan kata sandi, dan saat seseorang pergi
 
-Ganti key atau kata sandi di semua tempat komando memakainya, dengan urutan yang benar, dan cabut akses saat seseorang pergi.
+Ganti key atau kata sandi di semua tempat Komando memakainya, dengan urutan yang benar, dan cabut akses saat seseorang pergi.
 
 ## Rotasi key SSH
 
@@ -19,11 +19,11 @@ Jika diketik tanpa argumen, `komando credential key install` menanyakan key, lal
 
 Key yang dipakai server dengan user berbeda punya satu salinan per user (`deploy-admin` di samping `deploy`; `komando credential key list` menampilkannya). Setiap salinan dirotasi dan dihapus dengan namanya sendiri: `credential key remove deploy` tidak menyentuh `deploy-admin`.
 
-`credential key uninstall` berhenti sebelum mencabut key yang masih dipakai komando sendiri untuk login (Anda akan mengunci diri sendiri). Di terminal, ketik nama key itu untuk melanjutkan. Agen AI atau script menambahkan `--allow-dangerous` setelah seseorang setuju.
+`credential key uninstall` berhenti sebelum mencabut key yang masih dipakai Komando sendiri untuk login (Anda akan mengunci diri sendiri). Di terminal, ketik nama key itu untuk melanjutkan. Agen AI atau script menambahkan `--allow-dangerous` setelah seseorang setuju.
 
 ## Rotasi kata sandi server
 
-Ganti kata sandi di server seperti biasa, lalu berikan yang baru ke komando. Nilai lama diganti di bawah nama yang sama, jadi setiap server yang memakainya ikut berubah:
+Ganti kata sandi di server seperti biasa, lalu berikan yang baru ke Komando. Nilai lama diganti di bawah nama yang sama, jadi setiap server yang memakainya ikut berubah:
 
 ```bash
 komando host ssh edit web1 --ask-password        # ketik yang baru (disimpan sebagai credential:web1-pass)
@@ -63,26 +63,26 @@ Pada conn yang dilindungi, `database postgres user edit` dan `database postgres 
 
 3. Ganti setiap kata sandi yang mereka tahu: `komando credential list` menunjukkan tiap secret dan apa yang memakainya; rotasi seperti di atas.
 4. Apakah mereka tahu passphrase vault? Beri passphrase baru: `komando config vault passphrase` (lalu atur `KOMANDO_VAULT_PASS` yang baru di setiap tempat yang memakainya).
-5. Lihat apa yang mereka lakukan dengan komando:
+5. Lihat apa yang mereka lakukan dengan Komando:
 
    ```bash
    komando audit list --actor alice --since 30d
    ```
 
-`--actor` cocok dengan nama di `KOMANDO_ACTOR`, agen AI (`claude`, `codex` ...), atau akun komputer yang menjalankan komando.
+`--actor` cocok dengan nama di `KOMANDO_ACTOR`, agen AI (`claude`, `codex` ...), atau akun komputer yang menjalankan Komando.
 
 ## Batasan
 
 - `credential key remove` ditolak selama masih ada server yang memakai key itu: arahkan server tersebut ke key baru dulu (`credential key install --set-default` melakukannya).
 - `credential key uninstall` menghapus key dari `~/.ssh/authorized_keys` milik user yang dipakai login, atau milik `--user NAME` (dengan sudo). Key di file user lain tidak disentuh.
-- `audit list --actor` hanya menemukan apa yang dilakukan lewat komando.
+- `audit list --actor` hanya menemukan apa yang dilakukan lewat Komando.
 
 ## Pemecahan masalah
 
 | Kesalahan | Artinya | Yang perlu dilakukan |
 |-------|---------|----------------------|
-| `POLICY_BLOCKED` (exit 6) | `credential key uninstall` pada key yang dipakai komando untuk login | deploy key lain dengan `--set-default` dulu |
+| `POLICY_BLOCKED` (exit 6) | `credential key uninstall` pada key yang dipakai Komando untuk login | deploy key lain dengan `--set-default` dulu |
 | `KEY_IN_USE` (exit 8) | `credential key remove` pada key yang masih dipakai server | arahkan server ke key lain dulu |
 | `KEY_EXISTS` (exit 8) | `credential key create` ke nama yang sudah dipakai | pilih nama lain, atau jalankan `komando credential key remove NAME` dulu |
-| `PROTECTED_TARGET`, `PROTECTED_TARGET` (exit 6) | perubahan di server atau conn yang dilindungi | di terminal, komando bertanya dulu; script menambahkan `--yes` |
+| `PROTECTED_TARGET`, `PROTECTED_TARGET` (exit 6) | perubahan di server atau conn yang dilindungi | di terminal, Komando bertanya dulu; script menambahkan `--yes` |
 | `AUTH_FAILED` (exit 4) | key atau kata sandi baru tidak bisa login | periksa sebelum mencabut yang lama; lihat [Hasil dan kesalahan](output.md#troubleshooting) |

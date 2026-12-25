@@ -19,13 +19,13 @@ Klik sebuah service untuk melihat statusnya di kanan: statusnya, sudah berapa la
 
 Tombol ⋯ di samping tombol-tombol itu berisi **Reload** (service membaca ulang pengaturannya tanpa berhenti), **Start at Boot** atau **Don't Start at Boot**, dan **Copy Name**.
 
-Di server yang dilindungi, komando bertanya "This target is protected" sebelum apa pun berjalan.
+Di server yang dilindungi, Komando bertanya "This target is protected" sebelum apa pun berjalan.
 
 > Hapus centang ☐ Allow changes setelah selesai. Opsi ini mati lagi setiap kali Anda membuka tab.
 
 ## Bila ada yang salah
 
-- Server tidak menjawab: banner merah dengan pesan komando, dan **Read Again**.
+- Server tidak menjawab: banner merah dengan pesan Komando, dan **Read Again**.
 - Perubahan gagal: Komando menampilkan status service dan baris yang ditulisnya ke log, supaya Anda bisa melihat sebabnya.
 
 ## Di command line

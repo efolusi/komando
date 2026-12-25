@@ -1,14 +1,14 @@
-# komando site
+# Komando site
 
-The website of komando at <https://komando.efolusi.com>: the home page and the docs, grouped by platform (CLI, Desktop, Tablet, Mobile).
+The website of Komando at <https://komando.efolusi.com>: the home page and the docs, grouped by platform (CLI, Desktop, Tablet, Mobile).
 It is static HTML served by the Cloudflare Worker `komando` (`wrangler.jsonc`).
 
 - `web/site/`: the pages. How they are built and where each fact comes from: `web/site/README.md`.
-- `web/deploy/`: `build_dist.py` writes `web/dist` and its `_headers`; `set_release.py` writes a komando release into
+- `web/deploy/`: `build_dist.py` writes `web/dist` and its `_headers`; `set_release.py` writes a Komando release into
   the pages; `check_release.py` says when the checkout or the live site names an older release (see "Release").
-- `scripts/docsgen/`: builds the command line docs from komando's `docs/features`.
+- `scripts/docsgen/`: builds the command line docs from Komando's `docs/features`.
 
-The komando command line is at <https://github.com/sgnd/komando>.
+The Komando command line is at <https://github.com/sgnd/komando>.
 
 ## Develop
 
@@ -29,7 +29,7 @@ The deploy job, in order:
 2. Refuses a tag whose commit is the live release's commit or does not hold it (an older commit, or an old side
    branch merged into `main` after the live release): no tag goes backwards. The live commit is the home page's
    `<meta name="release">`; when it cannot be read, this only warns, so a broken site stays fixable by a new tag.
-3. Refuses a commit whose home page names an older komando release than the newest one
+3. Refuses a commit whose home page names an older Komando release than the newest one
    (`check_release.py`; a failed GitHub lookup only warns).
 4. Builds `web/dist` and deploys it.
 5. Reads the live site (`check_release.py --live --sha <tag commit>`): it waits up to two minutes until both home pages
@@ -37,18 +37,18 @@ The deploy job, in order:
    the commit and that it is the newest one. A red last step means the deploy did not reach visitors, or the page lags.
 
 The site's `v*` tags are the site's own numbers, one patch higher than the last site tag (`git tag --sort=-v:refname`).
-They are not the komando release the page names: site tag `v0.16.2` shipped komando `v0.17.0`.
+They are not the Komando release the page names: site tag `v0.16.2` shipped Komando `v0.17.0`.
 
 ## Release
 
-The komando release the site names lives in one place, `web/site/content/home.en.mjs` (`release`).
+The Komando release the site names lives in one place, `web/site/content/home.en.mjs` (`release`).
 Only `web/deploy/set_release.py` writes it, and it writes the same tag into the home and download pages, in both languages,
 and into both first Desktop pages (with the sha256 of that tag's `install.sh`).
 The page never asks GitHub at build or visit time.
 
-Checklist for each komando release (CLI tag `vX.Y.Z` in sgnd/komando), the same day:
+Checklist for each Komando release (CLI tag `vX.Y.Z` in sgnd/komando), the same day:
 
-1. The komando release `vX.Y.Z` is published (it is "Latest" on <https://github.com/sgnd/komando/releases>).
+1. The Komando release `vX.Y.Z` is published (it is "Latest" on <https://github.com/sgnd/komando/releases>).
 2. In a site branch from `main`: `python3 -I web/deploy/set_release.py vX.Y.Z`. It reads that tag's `install.sh`, writes
    the tag and its sha256, and rebuilds the Desktop docs. Commit every file it changed, run the site checks
    (`web/site/README.md`) and open a pull request.
@@ -77,10 +77,10 @@ checks the live site. Its message names the fix:
 
 | The check says | Fix |
 |---|---|
-| the home page (or the live page) names `vA`, the newest komando release is `vB` | steps 2 to 4 with `vB` |
+| the home page (or the live page) names `vA`, the newest Komando release is `vB` | steps 2 to 4 with `vB` |
 | the live page names `vA`, this checkout names `vB` | step 4: the release is merged, not deployed |
 | `https://komando.efolusi.com/` serves commit `X`, not the deployed `Y` | the deploy did not reach visitors: run "Deploy site" again on the tag |
 
 A lookup of the newest release that fails (no network, a rate limit) only warns, so a GitHub outage blocks nothing.
-To go back to an older site, revert on `main` and tag again; the deploy refuses a commit that names an older komando
+To go back to an older site, revert on `main` and tag again; the deploy refuses a commit that names an older Komando
 release than the newest one.

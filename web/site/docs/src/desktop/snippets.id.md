@@ -20,7 +20,7 @@ Cara lain:
 
 ## Server yang dilindungi
 
-Jika ada server di grup yang dilindungi dan snippet itu mengubah server, komando bertanya dulu, "This target is protected", dengan perintah persisnya dan **Run Anyway**. Ia bertanya sebelum mulai, jadi snippet berjalan di semua server atau tidak sama sekali. **Cancel** menghentikan seluruh run. Snippet bertanda **Only reads** tidak bertanya.
+Jika ada server di grup yang dilindungi dan snippet itu mengubah server, Komando bertanya dulu, "This target is protected", dengan perintah persisnya dan **Run Anyway**. Ia bertanya sebelum mulai, jadi snippet berjalan di semua server atau tidak sama sekali. **Cancel** menghentikan seluruh run. Snippet bertanda **Only reads** tidak bertanya.
 
 > Satu jawaban ya berlaku untuk seluruh run: setiap perintah di snippet, dengan isiannya, di setiap server dalam grup. Pertanyaannya mungkin tidak menyebut semuanya satu per satu. Jadi baca seluruh snippet sebelum Anda klik **Run Anyway**: buka dengan **Edit…** (atau **Duplicate…** untuk snippet siap pakai), atau jalankan `komando snippet show restart-nginx` di Terminal. `komando snippet exec restart-nginx @production --dry-run` menunjukkan apa yang akan berjalan, tanpa mengubah apa pun.
 

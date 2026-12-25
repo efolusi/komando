@@ -880,7 +880,7 @@ class StructuredDataTests(unittest.TestCase):
         self.assertEqual(article["headline"], "A</script>")
         self.assertEqual(article["description"], "Ends </script> early?")
         self.assertEqual(article["dateModified"], "2026-12-24")
-        self.assertEqual([i["name"] for i in data["@graph"][0]["itemListElement"]], ["komando", "Docs", "CLI", "A"])
+        self.assertEqual([i["name"] for i in data["@graph"][0]["itemListElement"]], ["Komando", "Docs", "CLI", "A"])
         self.assertEqual(data["@graph"][0]["itemListElement"][2]["item"], "https://komando.efolusi.com/docs/cli/")
 
     def test_a_landing_and_a_not_found_page(self):

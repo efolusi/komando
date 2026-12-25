@@ -18,7 +18,7 @@ A server's folders are listed read-only. Komando reads them with `host ssh exec 
 
 1. Select one or more files or folders on a side.
 2. Click **Copy to web-1** to send them from This Mac to the server, or **Copy to This Mac** to bring them back. The button's name says where the copy goes. The keys are ⌥⌘→ (left to right) and ⌥⌘← (right to left). In a narrow window the buttons keep only their arrows, and their tooltips have the names. You can also drag the selection to the other side. Two sides that both show This Mac cannot copy to each other: use Finder.
-3. Each copy gets a row under **Transfers**: the item, where it goes, and a word at the right. **Done** when it finished, **Asks first** while komando waits for your yes, or the reason it failed, in red.
+3. Each copy gets a row under **Transfers**: the item, where it goes, and a word at the right. **Done** when it finished, **Asks first** while Komando waits for your yes, or the reason it failed, in red.
 
 Each row has one button: **Cancel** while the copy runs, **Retry** after it failed or was cancelled, and **Show** after it is done. **Show** opens the folder in Finder, or Files on the server it went to. **Clear Finished** empties the list. The arrow at the head folds the list.
 
@@ -35,7 +35,7 @@ Right-click an item, or a selection, for its menu. The menu acts on the item you
 - **Copy to a Group…** (one item on This Mac): sends it to every server of a group. Pick the **Group** and the **Folder on each server**; a folder also has **Only copy changed files**. A protected server asks first, once.
 - **Copy Paths**, **Reveal in Finder** (on This Mac) and **Copy Link for 1 Hour** (a file on a storage).
 - **New Folder…**: on This Mac and on a storage that has folders. A bucket has no empty folders, so it does not offer it.
-- **Delete…**: on This Mac it moves the item to the Trash, asks first, and you can put it back. On a storage it asks first with komando's exact command, says "This can't be undone", and the button is **Delete**.
+- **Delete…**: on This Mac it moves the item to the Trash, asks first, and you can put it back. On a storage it asks first with Komando's exact command, says "This can't be undone", and the button is **Delete**.
 
 Renaming, moving and deleting a server's files, and making a new folder on it, from Files are coming soon. {coming:held-screens}
 
@@ -45,13 +45,13 @@ The ⋯ at the right of the toolbar also holds **Go to Folder…**, **Show Hidde
 
 ## If something goes wrong
 
-- A protected server or storage: the status bar says "web-1 is protected: changes ask first". A copy that adds or replaces a file, and a change from the menu, asks first, with komando's exact command and **Run Anyway**. **Cancel** leaves the row "Not uploaded".
+- A protected server or storage: the status bar says "web-1 is protected: changes ask first". A copy that adds or replaces a file, and a change from the menu, asks first, with Komando's exact command and **Run Anyway**. **Cancel** leaves the row "Not uploaded".
 - A download onto a file that is already on this Mac asks "Replace app.log on this Mac?" with **Replace**.
 - A failed copy says why, in red, in its own row. **Retry** runs the same copy again.
 
 ## Copy between two servers
 
-Pick a server on each side and copy across: komando copies the file from one server to the other, through this Mac, and saves nothing here. **Only copy changed files** works when this Mac is one side.
+Pick a server on each side and copy across: Komando copies the file from one server to the other, through this Mac, and saves nothing here. **Only copy changed files** works when this Mac is one side.
 
 ## On the command line
 

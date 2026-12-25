@@ -35,7 +35,7 @@ komando cache redis add prod-redis 'rediss://default@cache.internal:6380/1?ca=cr
 
 ### Redis Cluster dan Sentinel
 
-Tambahkan Redis Cluster (atau cluster Valkey, atau ElastiCache dan MemoryDB dalam mode cluster) lewat alamat satu node dengan `?cluster=1`: komando menemukan node lainnya dari sana. Di balik Sentinel, tambahkan alamat satu Sentinel dengan `?sentinel=` dan nama master: komando menanyakan ke Sentinel di mana master sekarang, sehingga failover tidak butuh perubahan.
+Tambahkan Redis Cluster (atau cluster Valkey, atau ElastiCache dan MemoryDB dalam mode cluster) lewat alamat satu node dengan `?cluster=1`: Komando menemukan node lainnya dari sana. Di balik Sentinel, tambahkan alamat satu Sentinel dengan `?sentinel=` dan nama master: Komando menanyakan ke Sentinel di mana master sekarang, sehingga failover tidak butuh perubahan.
 
 ```bash
 komando cache redis add sessions 'rediss://default@clustercfg.sessions.abc123.cache.amazonaws.com:6379?cluster=1' --credential sessions-pass
@@ -72,7 +72,7 @@ more: komando cache redis key list prod-redis --cursor 48213
 - Di Cluster, `key list` memindai satu master demi satu master; cursor menyebut masternya. Bila master berubah di antara halaman, master itu dipindai lagi dari awal, dengan peringatan. Key yang slot-nya pindah ke master yang sudah dipindai saat Anda berpindah halaman (resharding) tidak tercantum, dan tidak ada yang memberi tahu: daftar ulang dari awal setelahnya. Sentinel membaca master saat ini. Valkey menjawab dengan cara yang sama.
 - JSON hanya memuat teks: di `-o json`, byte nama key atau nilai yang bukan UTF-8 tampil sebagai U+FFFD, jadi nama seperti itu mungkin bukan nama key yang persis.
 - Bagi agen AI kedua perintah seketat query yang merusak: nama dan nilai key bisa memuat token sesi aktif dan data pribadi yang tidak dibedakan oleh nama atau bentuk apa pun, jadi agen menambahkan `--allow-dangerous` dan Anda menjawab ya di jendela persetujuan; di conn yang dilindungi agen juga menambahkan `--yes`, yang ditanyakan di jendela yang sama. `--dry-run` agen tidak mengirim apa pun ke cache dan tidak membuka jendela, flag apa pun yang ditambahkannya: perintah ini menampilkan apa yang akan ditanyakan oleh jalan sungguhan. Bagi Anda, dan bagi aplikasi Mac yang bertindak untuk Anda, keduanya hanya membaca.
-- Yang masih disembunyikan output adalah yang bisa dikenali komando: nilai vault-nya, untuk semua orang; untuk agen AI juga yang bernama atau berbentuk secret (field hash bernama `password` atau `token`, nilai yang tampak seperti key). ID sesi yang buram tidak punya keduanya, itulah sebabnya agen bertanya dulu.
+- Yang masih disembunyikan output adalah yang bisa dikenali Komando: nilai vault-nya, untuk semua orang; untuk agen AI juga yang bernama atau berbentuk secret (field hash bernama `password` atau `token`, nilai yang tampak seperti key). ID sesi yang buram tidak punya keduanya, itulah sebabnya agen bertanya dulu.
 - memcached tidak punya cara mendaftar key satu halaman demi satu halaman: pakai `cache memcached raw NAME -- lru_crawler metadump all` (di bawah).
 
 ## Melihat data dan mengubahnya
@@ -90,7 +90,7 @@ komando cache redis raw prod-redis --write -- SET maintenance on EX 1800
 - Conn yang dilindungi bertanya kepada orang di terminal sebelum setiap perubahan; agen AI atau script menambahkan `--yes` setelah seseorang setuju (tanpanya: `PROTECTED_TARGET`, exit 6).
 - Redis tidak bisa membatalkan, jadi `--dry-run` tidak mengirim perubahan sama sekali: perintah ini menampilkan apa yang akan dikirim.
 - Jangan pernah memakai `KEYS`: perintah itu memblokir server pada cache besar. Pakai `SCAN`.
-- Perintah yang menghapus key (`DEL`, `UNLINK`, `FLUSHALL`, ...) juga butuh `--allow-dangerous`, dan key yang dihapus tidak bisa kembali. Di terminal, komando tidak lagi meminta Anda mengetik nama key: flag `--allow-dangerous` adalah jawaban ya tambahan dari orangnya. Lihat [Keamanan](safety.md#what-needs-a-yes).
+- Perintah yang menghapus key (`DEL`, `UNLINK`, `FLUSHALL`, ...) juga butuh `--allow-dangerous`, dan key yang dihapus tidak bisa kembali. Di terminal, Komando tidak lagi meminta Anda mengetik nama key: flag `--allow-dangerous` adalah jawaban ya tambahan dari orangnya. Lihat [Keamanan](safety.md#what-needs-a-yes).
 
 ## Perintah Redis lainnya
 
@@ -136,7 +136,7 @@ komando cache redis remove prod-redis          # hapus dari daftar Anda (cache-n
 
 ### Backup cache
 
-komando tidak punya perintah backup untuk cache. Redis menyimpan snapshot-nya sendiri, yang lalu bisa diambil dari servernya:
+Komando tidak punya perintah backup untuk cache. Redis menyimpan snapshot-nya sendiri, yang lalu bisa diambil dari servernya:
 
 ```bash
 komando cache redis raw prod-redis --write -- BGSAVE
@@ -156,7 +156,7 @@ komando cache memcached raw prod-memcached -- stats slabs
 ```
 
 - `cache memcached raw` mengirim satu baris perintah dan hanya membaca kecuali `--write`. `flush_all` dan perintah yang mengubah atau menghentikan server bersifat merusak.
-- Perintah penyimpanan (`set`, `add`, `replace`, `append`, `cas`, ...) butuh blok data, yang tidak dikirim raw: komando tidak bisa menyimpan nilai memcached (kehilangan yang sudah diketahui akibat dihapusnya `cache set`). `SET` Redis berfungsi.
+- Perintah penyimpanan (`set`, `add`, `replace`, `append`, `cas`, ...) butuh blok data, yang tidak dikirim raw: Komando tidak bisa menyimpan nilai memcached (kehilangan yang sudah diketahui akibat dihapusnya `cache set`). `SET` Redis berfungsi.
 - Baris dipecah pada spasi seperti cara memcached membacanya, dan kata perintah dikirim dalam huruf kecil.
 
 ## Batasan
@@ -166,13 +166,13 @@ komando cache memcached raw prod-memcached -- stats slabs
 - Cluster hanya punya database 0.
 - Di Cluster, `SCAN`, `RANDOMKEY`, `KEYS`, `FLUSHALL`, `FLUSHDB`, dan `SWAPDB` hanya akan menjangkau satu master, jadi berhenti dengan `NOT_SUPPORTED` (untuk memindai atau mengosongkan, tambahkan setiap master sebagai conn tersendiri). Perintah atas beberapa key dari slot berbeda (`MGET a b`) gagal dengan `CROSSSLOT`: pakai satu perintah per key, atau `{tag}` yang sama di nama key.
 - Mencantumkan key di memcached butuh LRU crawler (menyala secara default sejak memcached 1.5).
-- komando tidak punya perintah backup untuk cache (lihat [Backup cache](#back-up-a-cache)).
+- Komando tidak punya perintah backup untuk cache (lihat [Backup cache](#back-up-a-cache)).
 
 ## Pemecahan masalah
 
 | Kesalahan | Artinya | Yang perlu dilakukan |
 |-------|---------|----------------------|
-| `CACHE_CONNECT` | komando tidak bisa menjangkau cache, atau tidak bisa memeriksa sertifikatnya | `komando test prod-redis`; untuk CA privat tambahkan `?ca=credential:NAME`, atau jangkau `--via` sebuah server |
+| `CACHE_CONNECT` | Komando tidak bisa menjangkau cache, atau tidak bisa memeriksa sertifikatnya | `komando test prod-redis`; untuk CA privat tambahkan `?ca=credential:NAME`, atau jangkau `--via` sebuah server |
 | `CACHE_AUTH` | cache menolak login | periksa user di URL dan rujukan kata sandi (`komando cache redis show prod-redis`) |
 | `CACHE_ERROR` | memcached tidak bisa mencantumkan key | jalankan memcached dengan LRU crawler menyala; `get KEY` berfungsi tanpanya |
 | `INSECURE_PROTOCOL` | `redis://` atau `memcached://` melewati jaringan tanpa enkripsi | pakai `rediss://` atau `memcacheds://`, atau `--via`, atau tambahkan `?insecure=1` |

@@ -1,6 +1,6 @@
 # Server
 
-Tambahkan server, pilih cara komando login ke sana, dan jaga daftarnya tetap rapi.
+Tambahkan server, pilih cara Komando login ke sana, dan jaga daftarnya tetap rapi.
 
 ## Menambah server
 
@@ -23,7 +23,7 @@ NAME  KIND  RESULT  LATENCY  USER    SUDO  NOTE
 web1  host  ok      48ms     ubuntu  yes   -
 ```
 
-Jika diketik tanpa argumen di terminal, `komando host ssh add` menanyakan setiap bagian, satu baris sekali waktu: nama, alamat, user, port, cara komando login, dan apakah ini production. Perintah apa pun yang diketik dengan argumen yang kurang menanyakannya dengan cara yang sama (lihat [Menjalankan perintah](commands.md#at-your-terminal-komando-asks-for-what-is-missing)); script dan agen AI mendapat kesalahan penggunaan dengan contoh.
+Jika diketik tanpa argumen di terminal, `komando host ssh add` menanyakan setiap bagian, satu baris sekali waktu: nama, alamat, user, port, cara Komando login, dan apakah ini production. Perintah apa pun yang diketik dengan argumen yang kurang menanyakannya dengan cara yang sama (lihat [Menjalankan perintah](commands.md#at-your-terminal-komando-asks-for-what-is-missing)); script dan agen AI mendapat kesalahan penggunaan dengan contoh.
 
 Cara penulisan lainnya:
 
@@ -39,23 +39,23 @@ Flag yang paling sering dipakai:
 | Flag | Fungsinya |
 |------|-----------|
 | `-g`, `--group` / `-t`, `--tag` / `--label KEY=VALUE` | Mengelompokkan server agar satu [target](targets.md) bisa memilih banyak. |
-| `--key NAME` / `--identity PATH` | Login dengan key dari daftar key komando (`komando credential key`), atau dengan file key. |
+| `--key NAME` / `--identity PATH` | Login dengan key dari daftar key Komando (`komando credential key`), atau dengan file key. |
 | `--credential` / `--sudo-credential` | Credential tersimpan yang memuat kata sandi login atau sudo (lihat [Memakai kata sandi](#use-a-password)). |
-| `--login ask\|password\|key\|agent` | Cara komando login, dengan kata yang sama dengan yang dicetak `host ssh show`: `ask` (kata sandi diketik di setiap koneksi, tidak pernah disimpan: lihat [Mengetik kata sandi setiap kali](#type-the-password-each-time---login-ask)), `password` (yang tersimpan, dengan `--ask-password` atau `--password-ref`), `key` (dengan `--key` atau `--identity`), `agent` (hanya ssh-agent dan `~/.ssh`). |
+| `--login ask\|password\|key\|agent` | Cara Komando login, dengan kata yang sama dengan yang dicetak `host ssh show`: `ask` (kata sandi diketik di setiap koneksi, tidak pernah disimpan: lihat [Mengetik kata sandi setiap kali](#type-the-password-each-time---login-ask)), `password` (yang tersimpan, dengan `--ask-password` atau `--password-ref`), `key` (dengan `--key` atau `--identity`), `agent` (hanya ssh-agent dan `~/.ssh`). |
 | `--via bastion` | Jangkau server lewat server lain atau VPN lebih dulu ([tunnel](tunnels.md)). |
 | `--protected` | Tandai server production (lihat [Melindungi server production](#protect-a-production-server)). |
-| `-e`, `--env KEY=VALUE` | Ekspor variabel sebelum setiap perintah di server ini. Nilai dari vault (`KEY=credential:NAME`) dikeluarkan dari perintah agen AI: agen bisa membacanya kembali tanpa disamarkan (`printenv KEY \| rev`). Nilai itu menuju `exec` milik agen hanya bila agen menambahkan `--yes` dan Anda mengizinkannya di jendela komando. |
+| `-e`, `--env KEY=VALUE` | Ekspor variabel sebelum setiap perintah di server ini. Nilai dari vault (`KEY=credential:NAME`) dikeluarkan dari perintah agen AI: agen bisa membacanya kembali tanpa disamarkan (`printenv KEY \| rev`). Nilai itu menuju `exec` milik agen hanya bila agen menambahkan `--yes` dan Anda mengizinkannya di jendela Komando. |
 | `--notes TEXT` | Catatan bebas; agen melihatnya di `host ssh show`. |
 | `--port N` | Port SSH (default 22); sama dengan `:N` setelah alamat. |
 | `--overwrite` | Menggantikan server yang sudah punya nama ini (yang dilindungi tetap dilindungi). |
 
-komando memeriksa apa yang disimpan: port (1-65535), nama user, bahwa alamat tidak diawali `-` (ssh akan membacanya sebagai opsi), bahwa setiap langkah `--via` ada dan tidak berputar kembali, dan bahwa file `--identity` ada. Jalur yang menyebut satu langkah dua kali (`--via a,b,a`) berhenti dengan `VIA_CYCLE`. Server di alamat dan port yang sama dengan yang dilindungi (dengan huruf besar atau kecil lain, dengan `.` di akhir, atau nama yang di-resolve ke IP yang sama) juga dilindungi, dengan peringatan. `komando doctor` memeriksa seluruh daftar dengan cara yang sama. Mematikan perlindungan pada salah satunya hanya melepas tandanya sendiri; server itu tetap dilindungi selama server lain di sana masih punya tandanya, dan perubahan itu menyebut mereka beserta satu perubahan yang melepas semuanya (`komando host ssh edit web1 web1-alt --protected=false`, satu jawaban ya).
+Komando memeriksa apa yang disimpan: port (1-65535), nama user, bahwa alamat tidak diawali `-` (ssh akan membacanya sebagai opsi), bahwa setiap langkah `--via` ada dan tidak berputar kembali, dan bahwa file `--identity` ada. Jalur yang menyebut satu langkah dua kali (`--via a,b,a`) berhenti dengan `VIA_CYCLE`. Server di alamat dan port yang sama dengan yang dilindungi (dengan huruf besar atau kecil lain, dengan `.` di akhir, atau nama yang di-resolve ke IP yang sama) juga dilindungi, dengan peringatan. `komando doctor` memeriksa seluruh daftar dengan cara yang sama. Mematikan perlindungan pada salah satunya hanya melepas tandanya sendiri; server itu tetap dilindungi selama server lain di sana masih punya tandanya, dan perubahan itu menyebut mereka beserta satu perubahan yang melepas semuanya (`komando host ssh edit web1 web1-alt --protected=false`, satu jawaban ya).
 
 `komando test` menyatakan, per server, user yang dipakai login dan apakah sudo bekerja tanpa kata sandi (`SUDO`). `komando snippet exec facts` melaporkan pemeriksaan sudo yang sama, ditambah banyak hal lain ([Kesehatan](health.md)). Perintah itu juga menyebut pertukaran kunci yang dipilih server (`key_exchange` di JSON), dan di bawah tabel, bila belum pascakuantum, apa yang perlu diubah di server ([Standar keamanan](security-standards.md#post-quantum)). Database, cache, queue, atau registry mendapat hal yang sama untuk grup TLS-nya.
 
 Server di belakang host `--via` yang sama berbagi satu koneksi ke host itu dalam satu perintah: `komando host ssh exec @db -P 10` login ke bastion sekali dan menjangkau sepuluh server lewatnya, seperti ControlMaster milik OpenSSH. Batas koneksi bastion (`MaxStartups`) dan log loginnya melihat satu klien.
 
-Sudah punya server di `~/.ssh/config`, atau di komputer lain? Impor saja ([Pindah ke komando](import.md)):
+Sudah punya server di `~/.ssh/config`, atau di komputer lain? Impor saja ([Pindah ke Komando](import.md)):
 
 ```bash
 komando import ssh-config
@@ -63,7 +63,7 @@ komando import ssh-config
 
 ### Server Windows
 
-Tambahkan `--os windows` untuk server dengan OpenSSH, atau berikan alamat `winrm://` untuk server dengan WinRM. komando lalu menjalankan PowerShell di sana. Lihat [Server Windows](windows.md) untuk penyiapan dan apa yang berfungsi.
+Tambahkan `--os windows` untuk server dengan OpenSSH, atau berikan alamat `winrm://` untuk server dengan WinRM. Komando lalu menjalankan PowerShell di sana. Lihat [Server Windows](windows.md) untuk penyiapan dan apa yang berfungsi.
 
 ```bash
 komando host ssh add win1 Administrator@10.0.0.9 --os windows --ask-password
@@ -97,7 +97,7 @@ komando import csv servers.csv --dry-run      # periksa setiap baris, tidak meng
 komando import csv servers.csv --group fleet  # tambahkan semuanya (dan ke grup fleet)
 ```
 
-Hanya `name` dan `address` yang dibutuhkan. Kolomnya adalah `name`, `address` (atau `ip`), `user`, `port`, `key`, `identity`, `credential`, `sudo-credential`, `via`, `groups` (atau `role`), `tags`, `protected` (yes atau no), dan `notes`; sel dengan beberapa grup atau tag memisahkannya dengan koma, `;`, atau spasi. Setiap baris diperiksa seperti `host add`, dan baris boleh saling memakai di `via`. komando memeriksa setiap baris sebelum menulis apa pun: satu baris yang buruk (kolom yang tidak dikenal, port yang buruk, `via` ke server yang tidak ada) menghentikan seluruh impor dan mencantumkan setiap masalah. Server yang sudah ada dilewati; `--overwrite` menggantikannya (yang dilindungi bertanya dulu dan tetap dilindungi). Baris yang diawali `#` adalah komentar.
+Hanya `name` dan `address` yang dibutuhkan. Kolomnya adalah `name`, `address` (atau `ip`), `user`, `port`, `key`, `identity`, `credential`, `sudo-credential`, `via`, `groups` (atau `role`), `tags`, `protected` (yes atau no), dan `notes`; sel dengan beberapa grup atau tag memisahkannya dengan koma, `;`, atau spasi. Setiap baris diperiksa seperti `host add`, dan baris boleh saling memakai di `via`. Komando memeriksa setiap baris sebelum menulis apa pun: satu baris yang buruk (kolom yang tidak dikenal, port yang buruk, `via` ke server yang tidak ada) menghentikan seluruh impor dan mencantumkan setiap masalah. Server yang sudah ada dilewati; `--overwrite` menggantikannya (yang dilindungi bertanya dulu dan tetap dilindungi). Baris yang diawali `#` adalah komentar.
 
 Kata sandi tidak pernah masuk ke file: arahkan `credential` dan `sudo-credential` ke vault (`komando credential password add ubuntu-sudo` dulu).
 
@@ -123,7 +123,7 @@ komando host ssh edit @web --sudo-credential ubuntu-sudo
 komando host ssh edit web1 web2 db1 --add-tag canary
 ```
 
-Satu jawaban ya mencakup seluruh perintah. Saat agen AI meminta, jendela komando mencantumkan setiap server yang diubah perintah dan mana di antaranya yang dilindungi, sehingga orangnya menjawab ya sekali, dengan mengetahui semuanya. `--address` hanya berfungsi pada satu server (dua server tidak pernah berbagi satu).
+Satu jawaban ya mencakup seluruh perintah. Saat agen AI meminta, jendela Komando mencantumkan setiap server yang diubah perintah dan mana di antaranya yang dilindungi, sehingga orangnya menjawab ya sekali, dengan mengetahui semuanya. `--address` hanya berfungsi pada satu server (dua server tidak pernah berbagi satu).
 
 ## Melindungi server production
 
@@ -131,9 +131,9 @@ Satu jawaban ya mencakup seluruh perintah. Saat agen AI meminta, jendela komando
 komando host ssh edit web1 --protected
 ```
 
-Di server yang dilindungi, setiap perubahan pada server butuh jawaban ya. Untuk entrinya sendiri, begitu juga: mengubah cara komando login (alamat, port, user, key, kata sandi, `--via`), mengganti secret yang dipakainya, mematikan perlindungan, mengganti namanya, dan menghapusnya. Tag, grup, label, dan catatan berubah tanpa itu.
+Di server yang dilindungi, setiap perubahan pada server butuh jawaban ya. Untuk entrinya sendiri, begitu juga: mengubah cara Komando login (alamat, port, user, key, kata sandi, `--via`), mengganti secret yang dipakainya, mematikan perlindungan, mengganti namanya, dan menghapusnya. Tag, grup, label, dan catatan berubah tanpa itu.
 
-Di terminal, komando bertanya dulu (``web1 (protected): about to run `komando ...`, which can change it. Continue? [y/N]``); agen AI atau script menambahkan `--yes` setelah seseorang setuju, dan `--yes` milik agen membuka jendela persetujuan komando. Lihat [Keamanan](safety.md) untuk detailnya.
+Di terminal, Komando bertanya dulu (``web1 (protected): about to run `komando ...`, which can change it. Continue? [y/N]``); agen AI atau script menambahkan `--yes` setelah seseorang setuju, dan `--yes` milik agen membuka jendela persetujuan Komando. Lihat [Keamanan](safety.md) untuk detailnya.
 
 ## Mengganti nama server
 
@@ -148,13 +148,13 @@ Alamat, login, rujukan, tanda dilindungi, grup, tag, dan label tetap. Server, co
 
 Tidak ada perintah yang mengganti nama hanya dengan nama atau dengan prefix: pakai perintah rename dari setiap jenis. `komando list` dan `komando credential list` menampilkan namanya.
 
-`credential key rename OLD NEW` mengganti nama satu key: server yang memakainya ikut. Key yang dibuat komando berada di store tersegel, jadi tidak ada file yang berpindah; key yang ditambahkan dengan `credential key add` tetap di tempatnya. Public key yang sudah terpasang di server mempertahankan komentarnya; key itu tetap berfungsi, karena key-nya sendiri tidak berubah.
+`credential key rename OLD NEW` mengganti nama satu key: server yang memakainya ikut. Key yang dibuat Komando berada di store tersegel, jadi tidak ada file yang berpindah; key yang ditambahkan dengan `credential key add` tetap di tempatnya. Public key yang sudah terpasang di server mempertahankan komentarnya; key itu tetap berfungsi, karena key-nya sendiri tidak berubah.
 
 `group rename OLD NEW` mengganti nama grup pada setiap anggota (bertanya dulu bila ada server atau conn yang dilindungi di dalamnya). Untuk menggabungkan dua grup, pakai `group create NEW @OLD` lalu `group remove OLD`.
 
 ## Menghapus server
 
-`host ssh remove` menghapus server dari daftar komando. Perintah ini tidak menyentuh server itu sendiri. Perintah ini menerima nama atau [target](targets.md):
+`host ssh remove` menghapus server dari daftar Komando. Perintah ini tidak menyentuh server itu sendiri. Perintah ini menerima nama atau [target](targets.md):
 
 ```bash
 komando host ssh remove @old --dry-run         # daftarkan apa yang akan dihapus
@@ -168,11 +168,11 @@ Server yang dilindungi bertanya dulu. Server yang masih dijangkau server lain le
 
 ## Login dengan key
 
-Bila `ssh` sudah berfungsi di komputer ini, komando biasanya berfungsi juga: komando memakai key yang sama (file seperti `~/.ssh/id_ed25519`, dan ssh-agent yang menyimpan key yang terbuka).
+Bila `ssh` sudah berfungsi di komputer ini, Komando biasanya berfungsi juga: Komando memakai key yang sama (file seperti `~/.ssh/id_ed25519`, dan ssh-agent yang menyimpan key yang terbuka).
 
-Key dengan passphrase berfungsi selama ssh-agent menyimpannya (setelah `ssh-add`, atau dari Keychain macOS), juga saat itu adalah `--key` atau `--identity` server (yang diatur `import ssh-config` dari `IdentityFile`): komando menemukan salinan agent menurut public key-nya, seperti `ssh`. Bila agent tidak menyimpannya, server gagal dengan `KEY_PASSPHRASE_REQUIRED`, dan hint menyatakan cara memuatnya atau menyimpan passphrase-nya di vault.
+Key dengan passphrase berfungsi selama ssh-agent menyimpannya (setelah `ssh-add`, atau dari Keychain macOS), juga saat itu adalah `--key` atau `--identity` server (yang diatur `import ssh-config` dari `IdentityFile`): Komando menemukan salinan agent menurut public key-nya, seperti `ssh`. Bila agent tidak menyimpannya, server gagal dengan `KEY_PASSPHRASE_REQUIRED`, dan hint menyatakan cara memuatnya atau menyimpan passphrase-nya di vault.
 
-Untuk memakai key baru, buat dan pasang di server. komando login dengan login server saat ini (misalnya kata sandi) untuk memasangnya:
+Untuk memakai key baru, buat dan pasang di server. Komando login dengan login server saat ini (misalnya kata sandi) untuk memasangnya:
 
 ```bash
 komando credential key create deploy                  # ed25519; --type rsa|ecdsa, -b BITS, -C COMMENT
@@ -184,9 +184,9 @@ komando credential key show deploy                          # bagian publiknya
 komando credential key show deploy --reveal                 # seseorang: private key dari key yang dibuat komando
 ```
 
-Key yang dibuat dengan `credential key create` disegel di store komando (`store.db`); tidak pernah ditulis ke file, jadi `ssh`, `scp`, atau `git` biasa tidak bisa memakainya: untuk itu, pakai file key milik Anda sendiri. Key RSA butuh paling sedikit 3072 bit.
+Key yang dibuat dengan `credential key create` disegel di store Komando (`store.db`); tidak pernah ditulis ke file, jadi `ssh`, `scp`, atau `git` biasa tidak bisa memakainya: untuk itu, pakai file key milik Anda sendiri. Key RSA butuh paling sedikit 3072 bit.
 
-Untuk memakai file key yang sudah ada, tambahkan ke daftar key komando. File tetap di tempatnya. Bila punya passphrase, simpan passphrase-nya di vault dulu:
+Untuk memakai file key yang sudah ada, tambahkan ke daftar key Komando. File tetap di tempatnya. Bila punya passphrase, simpan passphrase-nya di vault dulu:
 
 ```bash
 komando credential password add work-pass
@@ -202,36 +202,36 @@ komando credential key add deploy < deploy.key  # atau lewat pipe
 pbpaste | komando credential key add deploy
 ```
 
-komando menyimpan key seperti itu di store tersegel, sama seperti key yang dibuatnya (`credential key show NAME --reveal` mengembalikannya kepada seseorang, `--delete-file` pada `credential key remove` menghapusnya). Key itu tetap di komputer ini: komando tidak mengirimnya ke perangkat lain. Yang ditampilkan hanya jenis, fingerprint, dan bagian publiknya, tidak pernah teks privatnya.
+Komando menyimpan key seperti itu di store tersegel, sama seperti key yang dibuatnya (`credential key show NAME --reveal` mengembalikannya kepada seseorang, `--delete-file` pada `credential key remove` menghapusnya). Key itu tetap di komputer ini: Komando tidak mengirimnya ke perangkat lain. Yang ditampilkan hanya jenis, fingerprint, dan bagian publiknya, tidak pernah teks privatnya.
 
 - Pertanyaan selesai sendiri setelah baris `-----END ... PRIVATE KEY-----`, tanpa Enter. Esc, Ctrl-C, atau Ctrl-D sebelum ada isi menghentikannya dan tidak menyimpan apa pun.
-- Yang ikut tertempel setelah key dibuang. Bila itu teks (lebih dari baris baru terakhir tempelan), satu baris menyebut berapa byte, tidak pernah isinya. komando menyalakan bracketed paste terminal (lewat stderr, tempat pertanyaan tampil), jadi ia tahu di mana tempelan berakhir dan membaca sampai akhir itu. Ctrl-C selama itu menghentikannya, dan tidak ada yang disimpan; bila tempelan belum berakhir, peringatan menyebut bahwa sisanya masuk ke shell Anda.
-- Penantian itu dibatasi 5 detik dan 1 MiB setelah key. Tempelan yang lebih panjang (koneksi yang sangat lambat, clipboard yang sangat besar) tidak lagi dibuang: komando menyimpan key, dan peringatan menyebut bahwa shell Anda menjalankan setiap baris sisanya begitu tiba, langsung, tanpa Enter. Tekan Ctrl-C saat itu atau tutup terminal, lalu periksa apa yang berjalan.
-- Terminal yang tidak menandai tempelan, atau stderr yang bukan terminal, tidak memberi akhir: komando lalu membuang yang datang sampai tidak ada yang baru selama 0,3 detik (paling lama 5 detik). Lewat koneksi lambat, sisanya bisa tiba belakangan dan dijalankan shell, jadi di sana tempel key itu saja.
+- Yang ikut tertempel setelah key dibuang. Bila itu teks (lebih dari baris baru terakhir tempelan), satu baris menyebut berapa byte, tidak pernah isinya. Komando menyalakan bracketed paste terminal (lewat stderr, tempat pertanyaan tampil), jadi ia tahu di mana tempelan berakhir dan membaca sampai akhir itu. Ctrl-C selama itu menghentikannya, dan tidak ada yang disimpan; bila tempelan belum berakhir, peringatan menyebut bahwa sisanya masuk ke shell Anda.
+- Penantian itu dibatasi 5 detik dan 1 MiB setelah key. Tempelan yang lebih panjang (koneksi yang sangat lambat, clipboard yang sangat besar) tidak lagi dibuang: Komando menyimpan key, dan peringatan menyebut bahwa shell Anda menjalankan setiap baris sisanya begitu tiba, langsung, tanpa Enter. Tekan Ctrl-C saat itu atau tutup terminal, lalu periksa apa yang berjalan.
+- Terminal yang tidak menandai tempelan, atau stderr yang bukan terminal, tidak memberi akhir: Komando lalu membuang yang datang sampai tidak ada yang baru selama 0,3 detik (paling lama 5 detik). Lewat koneksi lambat, sisanya bisa tiba belakangan dan dijalankan shell, jadi di sana tempel key itu saja.
 - Teks lewat pipe berisi satu key: key kedua ditolak dengan `KEY_INVALID`, dan teks setelah baris END key tidak diikutkan, dengan peringatan. Sertifikat setelah key juga ditolak: berikan sebagai file dengan `--cert`.
 - Akhir baris Windows dan baris baru terakhir yang hilang tidak masalah. Public key (`.pub`), sertifikat, key PuTTY (`.ppk`), atau security key (FIDO2) ditolak dengan `KEY_INVALID`, dan penolakannya tidak mengulang teksnya. Paling banyak 32 KiB.
-- Key dengan passphrase disimpan seperti diberikan, tetap terenkripsi. Dengan `--passphrase-credential NAME`, kata sandi itu wajib bisa membukanya. Bila ditempel di pertanyaan tanpa opsi itu, komando menanyakan passphrase (tersembunyi, paling banyak tiga kali) dan menyimpannya sebagai `NAME-passphrase`, bersama key-nya atau tidak sama sekali. Bila `NAME-passphrase` sudah dipakai, komando berhenti sebelum bertanya (`SECRET_EXISTS`). Lewat pipe tanpa opsi itu, key OpenSSH disimpan dengan peringatan; key PEM lama yang terenkripsi ditolak.
+- Key dengan passphrase disimpan seperti diberikan, tetap terenkripsi. Dengan `--passphrase-credential NAME`, kata sandi itu wajib bisa membukanya. Bila ditempel di pertanyaan tanpa opsi itu, Komando menanyakan passphrase (tersembunyi, paling banyak tiga kali) dan menyimpannya sebagai `NAME-passphrase`, bersama key-nya atau tidak sama sekali. Bila `NAME-passphrase` sudah dipakai, Komando berhenti sebelum bertanya (`SECRET_EXISTS`). Lewat pipe tanpa opsi itu, key OpenSSH disimpan dengan peringatan; key PEM lama yang terenkripsi ditolak.
 - Key yang diketik di command line (`credential key add NAME "$(cat key)"`) ditolak dengan `SECRET_IN_ARGS`, tanpa mengulangnya: key itu sudah ada di riwayat shell Anda, jadi hapus dari sana.
 - Agen AI tidak pernah memberikan teks private key, juga tidak lewat pipe (berbeda dengan `credential password add`, yang menerima nilai buatan program lewat pipe): agen mendapat `NEEDS_PERSON` dan meminta Anda menjalankan perintahnya sendiri.
 
 Form tambah server di menu menawarkan **A key I paste** di samping **A key file**: form itu menambahkan key dengan namanya sendiri (`SERVER-key`), lalu server dengan `--key`, lalu mengujinya.
 
-`komando credential key remove NAME` mengeluarkan key dari daftar key komando; perintah menolak selama server masih memakainya (`KEY_IN_USE`). `--delete-file` juga menghapus key itu sendiri, tetapi hanya untuk key yang dibuat komando (menghapus record tersegel; key yang ditambahkan dengan `credential key add` tetap di disk). Key seperti itu tidak punya salinan, jadi di terminal Anda mengetik nama key; agen AI atau script menambahkan `--allow-dangerous` setelah seseorang setuju.
+`komando credential key remove NAME` mengeluarkan key dari daftar key Komando; perintah menolak selama server masih memakainya (`KEY_IN_USE`). `--delete-file` juga menghapus key itu sendiri, tetapi hanya untuk key yang dibuat Komando (menghapus record tersegel; key yang ditambahkan dengan `credential key add` tetap di disk). Key seperti itu tidak punya salinan, jadi di terminal Anda mengetik nama key; agen AI atau script menambahkan `--allow-dangerous` setelah seseorang setuju.
 
-Satu key login sebagai satu user. Bila sebuah server memakai key yang dipakai server lain dengan user lain, komando memberi user itu salinan tersendiri bernama `KEY-USER` (key yang dibuat komando disalin, disegel seperti aslinya). Keduanya terpisah sejak saat itu: memutar atau menghapus satu tidak memengaruhi yang lain, jadi `komando credential key list` menampilkan keduanya dan masing-masing diputar dan dihapus dengan namanya sendiri. Audit log mencatat setiap salinan.
+Satu key login sebagai satu user. Bila sebuah server memakai key yang dipakai server lain dengan user lain, Komando memberi user itu salinan tersendiri bernama `KEY-USER` (key yang dibuat Komando disalin, disegel seperti aslinya). Keduanya terpisah sejak saat itu: memutar atau menghapus satu tidak memengaruhi yang lain, jadi `komando credential key list` menampilkan keduanya dan masing-masing diputar dan dihapus dengan namanya sendiri. Audit log mencatat setiap salinan.
 
 Untuk mengganti key di mana-mana, berurutan, lihat [Rotasi key dan kata sandi](rotate.md).
 
 ### Key dengan sertifikat
 
-Di tempat server mempercayai otoritas sertifikat (SSH CA, `TrustedUserCAKeys`) sebagai ganti setiap key, komando login dengan sertifikat user OpenSSH milik key itu, seperti `ssh`: `KEY-cert.pub` di samping file key (`credential key add`, `--identity`, `~/.ssh/id_*`) ditawarkan lebih dulu, lalu key saja. Untuk sertifikat yang disimpan di tempat lain, atau untuk key yang dibuat komando, sebut namanya:
+Di tempat server mempercayai otoritas sertifikat (SSH CA, `TrustedUserCAKeys`) sebagai ganti setiap key, Komando login dengan sertifikat user OpenSSH milik key itu, seperti `ssh`: `KEY-cert.pub` di samping file key (`credential key add`, `--identity`, `~/.ssh/id_*`) ditawarkan lebih dulu, lalu key saja. Untuk sertifikat yang disimpan di tempat lain, atau untuk key yang dibuat Komando, sebut namanya:
 
 ```bash
 komando credential key add corp ~/.ssh/id_corp --cert ~/certs/id_corp-cert.pub
 komando credential key edit deploy --cert ~/Downloads/deploy-cert.pub   # --unset cert kembali ke KEY-cert.pub
 ```
 
-komando membaca sertifikat pada setiap login, jadi file yang diperbarui langsung dipakai. Sertifikat untuk key lain ditolak (`KEY_INVALID`); yang tidak valid sekarang dikeluarkan (`credential key add` memperingatkan), dan key saja yang ditawarkan. ssh-agent yang menyimpan sertifikat juga menawarkannya.
+Komando membaca sertifikat pada setiap login, jadi file yang diperbarui langsung dipakai. Sertifikat untuk key lain ditolak (`KEY_INVALID`); yang tidak valid sekarang dikeluarkan (`credential key add` memperingatkan), dan key saja yang ditawarkan. ssh-agent yang menyimpan sertifikat juga menawarkannya.
 
 ### Server dengan sertifikat host
 
@@ -247,25 +247,25 @@ komando credential certificate remove corp
 
 Untuk menaruh host key atau key CA di daftar jangan-percayai, tulis sebagai baris `@revoked` di file `known_hosts` dan berikan file itu ke `credential certificate add --from`. File yang hanya berisi baris `@revoked` tidak menambah CA dan menyatakan `revoked`; setiap key mendapat baris audit (`revoked: true`). Untuk berhenti memercayai sebuah CA, hapus (`credential certificate remove`) dan tandatangani ulang key server dengan CA lain.
 
-Server yang namanya cocok dengan pola sebuah CA diminta sertifikat host-nya lebih dulu. Pin selalu menang: key server yang di-pin, polos atau di dalam sertifikat, harus cocok dengan pin-nya, kalau tidak koneksi berhenti dengan `HOSTKEY_MISMATCH`. Untuk server tanpa pin, sertifikat dipercaya, tanpa pin, bila CA yang menandatanganinya, nama yang dihubungi komando ada di antara namanya, sertifikat valid sekarang, dan baik key-nya maupun CA-nya tidak dicabut. Sertifikat lain kembali ke key polosnya dan pin. Dengan `host_key_policy strict`, sertifikat yang dipercaya dianggap sudah dikenal. Server `--login ask` tidak pernah dipercaya lewat CA: kata sandi yang diketik hanya pergi ke tempat yang key-nya pernah ditemui seseorang.
+Server yang namanya cocok dengan pola sebuah CA diminta sertifikat host-nya lebih dulu. Pin selalu menang: key server yang di-pin, polos atau di dalam sertifikat, harus cocok dengan pin-nya, kalau tidak koneksi berhenti dengan `HOSTKEY_MISMATCH`. Untuk server tanpa pin, sertifikat dipercaya, tanpa pin, bila CA yang menandatanganinya, nama yang dihubungi Komando ada di antara namanya, sertifikat valid sekarang, dan baik key-nya maupun CA-nya tidak dicabut. Sertifikat lain kembali ke key polosnya dan pin. Dengan `host_key_policy strict`, sertifikat yang dipercaya dianggap sudah dikenal. Server `--login ask` tidak pernah dipercaya lewat CA: kata sandi yang diketik hanya pergi ke tempat yang key-nya pernah ditemui seseorang.
 
 Pola menyebut domain paling sedikit: `*.corp.example`, `web*.corp.example`, `10.1.2.*`. `*`, `*.*`, `*.com`, dan public suffix lain, seperti `*.co.uk` atau `*.github.io`, ditolak (`CA_HOSTS_INVALID`). Sertifikat yang tidak menyebut server ditolak. Nama dicocokkan apa pun huruf besar atau kecilnya dan dengan satu titik di akhir.
 Menambah CA berarti memercayai setiap server yang pernah ditandatanganinya, jadi hanya orang di terminal yang bisa menambahnya (`NEEDS_PERSON`); agen AI boleh melihat pratinjaunya dengan `--dry-run` dan menghapus CA, yang hanya mempersempit kepercayaan.
 
 ### Meminjamkan ssh-agent ke jump host
 
-Sebagian pekerjaan butuh key di server itu sendiri, misalnya `git pull` di sana lewat SSH, atau hop yang tidak dibuat komando. `--forward-agent` meminjamkan key di ssh-agent ke server selama komando tersambung, seperti `ssh -A`:
+Sebagian pekerjaan butuh key di server itu sendiri, misalnya `git pull` di sana lewat SSH, atau hop yang tidak dibuat Komando. `--forward-agent` meminjamkan key di ssh-agent ke server selama Komando tersambung, seperti `ssh -A`:
 
 ```bash
 komando host ssh edit bastion --forward-agent        # bertanya dulu
 komando host ssh edit bastion --unset forward-agent  # berhenti meminjamkan
 ```
 
-Siapa pun yang menjadi root di server itu bisa memakai key itu selama komando tersambung ke sana, jadi ini mati secara default, diatur per server, dan menyalakannya bertanya dulu kepada Anda (`SAFETY_SETTING`; agen AI butuh jawaban ya Anda di jendela). Agent hanya menyimpan key yang ditambahkan (`ssh-add`); key yang disimpan tersegel oleh komando tidak pernah ada di dalamnya.
+Siapa pun yang menjadi root di server itu bisa memakai key itu selama Komando tersambung ke sana, jadi ini mati secara default, diatur per server, dan menyalakannya bertanya dulu kepada Anda (`SAFETY_SETTING`; agen AI butuh jawaban ya Anda di jendela). Agent hanya menyimpan key yang ditambahkan (`ssh-add`); key yang disimpan tersegel oleh Komando tidak pernah ada di dalamnya.
 
 ### Security key (FIDO2)
 
-Key pada security key (YubiKey, SoloKey, dibuat dengan `ssh-keygen -t ed25519-sk` atau `-t ecdsa-sk`) ditandatangani oleh perangkat, jadi komando memakainya lewat ssh-agent, seperti `ssh`:
+Key pada security key (YubiKey, SoloKey, dibuat dengan `ssh-keygen -t ed25519-sk` atau `-t ecdsa-sk`) ditandatangani oleh perangkat, jadi Komando memakainya lewat ssh-agent, seperti `ssh`:
 
 ```bash
 ssh-add ~/.ssh/id_ed25519_sk                     # sentuh key saat berkedip
@@ -273,11 +273,11 @@ komando credential key add yubikey ~/.ssh/id_ed25519_sk     # membaca public key
 komando host ssh edit web1 --key yubikey
 ```
 
-Pada setiap login key meminta sentuhan. Tanpa ssh-agent yang menyimpannya, server gagal dengan `KEY_PASSPHRASE_REQUIRED` dan hint menyuruh `ssh-add`. Simpan `id_ed25519_sk.pub` di samping file key: komando menemukan key di agent dengannya.
+Pada setiap login key meminta sentuhan. Tanpa ssh-agent yang menyimpannya, server gagal dengan `KEY_PASSPHRASE_REQUIRED` dan hint menyuruh `ssh-add`. Simpan `id_ed25519_sk.pub` di samping file key: Komando menemukan key di agent dengannya.
 
 ## Mencabut key dari server
 
-Saat seseorang pergi, atau key diganti, cabut di mana-mana sekaligus. `credential key uninstall` menerima key dari daftar key komando, file `.pub`, atau barisnya sendiri:
+Saat seseorang pergi, atau key diganti, cabut di mana-mana sekaligus. `credential key uninstall` menerima key dari daftar key Komando, file `.pub`, atau barisnya sendiri:
 
 ```bash
 komando credential key uninstall ~/keys/alice.pub @web --dry-run   # berapa baris per server
@@ -286,11 +286,11 @@ komando credential key uninstall old-deploy @web --user deploy     # file user l
 komando credential key uninstall ~/keys/alice.pub @web --all-users --dry-run   # file setiap user: siapa yang memilikinya
 ```
 
-`--all-users` (dengan sudo) mencari di `authorized_keys` setiap user di server: orang yang pergi mungkin menaruh key itu di akun lain juga. Hasilnya mencantumkan setiap user yang filenya memuatnya (`users`). File `authorized_keys` mempertahankan pemilik dan modenya, dan dibaca serta ditulis sebagai user pemiliknya sendiri. Mencabut key yang dipakai komando sendiri untuk login butuh `--allow-dangerous`, karena Anda akan mengunci diri sendiri.
+`--all-users` (dengan sudo) mencari di `authorized_keys` setiap user di server: orang yang pergi mungkin menaruh key itu di akun lain juga. Hasilnya mencantumkan setiap user yang filenya memuatnya (`users`). File `authorized_keys` mempertahankan pemilik dan modenya, dan dibaca serta ditulis sebagai user pemiliknya sendiri. Mencabut key yang dipakai Komando sendiri untuk login butuh `--allow-dangerous`, karena Anda akan mengunci diri sendiri.
 
 ## Memakai kata sandi
 
-Di terminal, komando menanyakan kata sandi saat server menginginkannya, seperti `ssh` (`web1: Password:`, disembunyikan saat diketik). Simpan sekali untuk melewati pertanyaan itu, dan agar agen AI dan script bisa login: mereka tidak punya siapa pun untuk ditanya. Kata sandi diketik, tidak ada yang ditampilkan, dan disimpan terenkripsi di vault komando (lihat [Secret](secrets.md)). Dalam satu langkah, saat menambah server atau nanti:
+Di terminal, Komando menanyakan kata sandi saat server menginginkannya, seperti `ssh` (`web1: Password:`, disembunyikan saat diketik). Simpan sekali untuk melewati pertanyaan itu, dan agar agen AI dan script bisa login: mereka tidak punya siapa pun untuk ditanya. Kata sandi diketik, tidak ada yang ditampilkan, dan disimpan terenkripsi di vault Komando (lihat [Secret](secrets.md)). Dalam satu langkah, saat menambah server atau nanti:
 
 ```bash
 komando host ssh add web2 root@203.0.113.20 --ask-password   # disimpan sebagai credential:web2-pass
@@ -306,13 +306,13 @@ komando host ssh edit web1 --credential web1-pass
 
 `--credential NAME` yang credential-nya belum tersimpan langsung ditolak, beserta perintah `credential password add` yang menyimpannya.
 
-Kata sandi menuju alamat server pada setiap login. Jadi saat agen AI memberi server atau conn sebuah rujukan kata sandi, atau memindahkan yang punya satu ke alamat, port, atau jalur `--via` lain, seseorang mengizinkannya di jendela komando (`SECRET_DESTINATION`); lihat [Keamanan](safety.md#seatbelts-for-ai-agents).
+Kata sandi menuju alamat server pada setiap login. Jadi saat agen AI memberi server atau conn sebuah rujukan kata sandi, atau memindahkan yang punya satu ke alamat, port, atau jalur `--via` lain, seseorang mengizinkannya di jendela Komando (`SECRET_DESTINATION`); lihat [Keamanan](safety.md#seatbelts-for-ai-agents).
 
-komando mengirim kata sandi tersimpan paling banyak sekali per login, dan hanya saat server meminta kata sandi (disembunyikan saat diketik); yang ditolak tidak dikirim lagi, jadi kata sandi yang salah di vault tidak bisa mengunci akun.
+Komando mengirim kata sandi tersimpan paling banyak sekali per login, dan hanya saat server meminta kata sandi (disembunyikan saat diketik); yang ditolak tidak dikirim lagi, jadi kata sandi yang salah di vault tidak bisa mengunci akun.
 
 ### Mengetik kata sandi setiap kali (`--login ask`)
 
-Sebagian kata sandi tidak boleh disimpan di laptop. Dengan `--login ask`, komando tidak menyimpan apa pun: seseorang mengetik kata sandi setiap kali komando tersambung, dan dipakai hanya untuk satu perintah itu.
+Sebagian kata sandi tidak boleh disimpan di laptop. Dengan `--login ask`, Komando tidak menyimpan apa pun: seseorang mengetik kata sandi setiap kali Komando tersambung, dan dipakai hanya untuk satu perintah itu.
 
 ```bash
 komando host ssh add web2 root@203.0.113.21 --login ask   # tidak pernah disimpan
@@ -323,37 +323,37 @@ komando host ssh edit web1 --login password --ask-password   # kembali ke kata s
 
 `--login` menerima kata yang dicetak `host ssh show` dan `host ssh list` di field `login`-nya, dan masing-masing terbaca kembali seperti ditulis:
 
-| `--login` | Cara komando login | Butuh |
+| `--login` | Cara Komando login | Butuh |
 |---|---|---|
 | `ask` | seseorang mengetik kata sandi di setiap koneksi; tidak pernah disimpan | tanpa `--credential` atau `--ask-password` |
 | `password` | kata sandi tersimpan, tanpa key | `--ask-password` atau `--credential` (atau yang sudah tersimpan) |
-| `key` | key yang disebut komando, lalu kata sandi tersimpan bila ada | `--key NAME` atau `--identity PATH` (atau yang sudah diatur) |
+| `key` | key yang disebut Komando, lalu kata sandi tersimpan bila ada | `--key NAME` atau `--identity PATH` (atau yang sudah diatur) |
 | `agent` | ssh-agent dan key di `~/.ssh` | tanpa key, identity, atau kata sandi tersimpan |
 
 Pengaturannya juga menyatakannya sendiri: `--key` memberi `key`, `--credential` memberi `password`. `--login` mengosongkan apa yang bertentangan dengannya (`password` membuang key, `agent` membuang key dan kata sandi tersimpan). Server WinRM login dengan kata sandi: `password` atau `ask`.
 
 Siapa yang mengetiknya, dan di mana:
 
-- **Anda, di terminal**: komando menanyakan `web1: Password:` (disembunyikan) saat server menginginkannya, setelah key mana pun, seperti `ssh`.
-- **Perintah agen AI**: komando membuka jendelanya sendiri di layar. Jendela menyebut agen, server sebagai `user@address:port`, jalan yang ditempuh komando ke sana (VPN, setiap jump host dengan alamatnya, proxy command) dan perintahnya (atau menyatakan perintah itu disembunyikan), dan Anda mengetik kata sandi di sana. komando tidak pernah menunjukkannya kepada agen. Setiap perintah yang tersambung bertanya, bahkan yang hanya melihat (`komando test`, `komando host ssh exec --read-only`). Bila Anda menekan Cancel, perintah berhenti dengan `DECLINED`, dan jendela tetap tertutup untuk server itu selama semenit (mengganti nama tidak membukanya lagi) (perintah berikutnya langsung mendapat `DECLINED`), sehingga agen tidak bisa bertanya lagi dan lagi. Tanpa layar (sesi SSH, `KOMANDO_NO_DIALOG=1`, `ssh-gate`) perintah berhenti dengan `NEEDS_PERSON`.
+- **Anda, di terminal**: Komando menanyakan `web1: Password:` (disembunyikan) saat server menginginkannya, setelah key mana pun, seperti `ssh`.
+- **Perintah agen AI**: Komando membuka jendelanya sendiri di layar. Jendela menyebut agen, server sebagai `user@address:port`, jalan yang ditempuh Komando ke sana (VPN, setiap jump host dengan alamatnya, proxy command) dan perintahnya (atau menyatakan perintah itu disembunyikan), dan Anda mengetik kata sandi di sana. Komando tidak pernah menunjukkannya kepada agen. Setiap perintah yang tersambung bertanya, bahkan yang hanya melihat (`komando test`, `komando host ssh exec --read-only`). Bila Anda menekan Cancel, perintah berhenti dengan `DECLINED`, dan jendela tetap tertutup untuk server itu selama semenit (mengganti nama tidak membukanya lagi) (perintah berikutnya langsung mendapat `DECLINED`), sehingga agen tidak bisa bertanya lagi dan lagi. Tanpa layar (sesi SSH, `KOMANDO_NO_DIALOG=1`, `ssh-gate`) perintah berhenti dengan `NEEDS_PERSON`.
 - **Script** (tanpa terminal): `NEEDS_PERSON`. Tidak ada yang bisa mengetiknya.
-- **Aplikasi** yang menjalankan komando mendapat pertanyaan yang sama di jendelanya sendiri.
+- **Aplikasi** yang menjalankan Komando mendapat pertanyaan yang sama di jendelanya sendiri.
 
-Kata sandi menuju apa pun yang menjawab di ujung jalan ke sana. Bila agen AI bisa memilih jalan itu, agen bisa mengarahkan Anda ke server yang dikendalikannya dan menangkap apa yang Anda ketik, sementara jendela tetap menyebut server yang benar. Jadi komando menjaga jalannya di tangan Anda:
+Kata sandi menuju apa pun yang menjawab di ujung jalan ke sana. Bila agen AI bisa memilih jalan itu, agen bisa mengarahkan Anda ke server yang dikendalikannya dan menangkap apa yang Anda ketik, sementara jendela tetap menyebut server yang benar. Jadi Komando menjaga jalannya di tangan Anda:
 
-- **Hanya Anda yang menentukan ke mana kata sandi menuju.** Agen AI yang menambah server `--login ask`, mengubah satu menjadi `--login ask`, mengubah alamat, port, user, jalur `--via`, proxy command, transport WinRM, atau `tls=`, `ca=`, atau `auth=`-nya, mengubah `default_user` selama server tidak punya user, atau mengubah server atau VPN di jalannya (alamat jump host, server VPN; juga lewat `vpn KIND add --overwrite`, impor, atau mengganti secret yang memuat profil OpenVPN) berhenti dengan `NEEDS_PERSON`. Server tanpa user login sebagai akun tempat komando berjalan, diambil dari sistem, tidak pernah dari `$USER`, yang bisa diatur agen. Tidak ada flag yang mengangkatnya: jalankan perintah itu di terminal Anda sendiri bila Anda menginginkannya. Dry run tidak pernah diblokir dan menyebut penghentian itu di `meta.would_be_blocked`. Perubahan lain (tag, catatan, grup) berlanjut.
-- **Key yang belum pernah Anda pakai login butuh Anda.** Koneksi pertama ke server `--login ask`, yang host key-nya belum pernah dilihat komando, butuh orang di terminal: perintah agen AI berhenti dengan `NEEDS_PERSON`, tidak membuka jendela, dan tidak mem-pin apa pun. Jalankan `komando test web1` (atau perintah apa pun) di terminal Anda sekali: komando mencetak key baru untuk dibandingkan, lalu menanyakan kata sandi. Key yang di-pin saja tidak cukup: komando mem-pin key menurut alamat, dan agen bisa mem-pin apa pun yang menjawab di sebuah alamat lewat server mana pun yang ditambahkannya di sana. Jadi kata sandi yang diketik hanya menuju key yang pernah Anda pakai login ke server ini; key yang di-pin dengan cara lain dihitung sebagai koneksi pertama (`nobody has logged in to web1 ... with a typed password yet`). Mengganti nama mempertahankan apa yang pernah Anda temui; `host ssh trust --reset` melupakannya. Jendela aplikasi memperingatkan pada koneksi atau login pertama. Hal yang sama berlaku selama `host_key_policy` adalah `off`, dan untuk server WinRM dengan `tls=off` atau `tls=skip-verify`: tidak ada yang memeriksa siapa yang menjawab di sana.
+- **Hanya Anda yang menentukan ke mana kata sandi menuju.** Agen AI yang menambah server `--login ask`, mengubah satu menjadi `--login ask`, mengubah alamat, port, user, jalur `--via`, proxy command, transport WinRM, atau `tls=`, `ca=`, atau `auth=`-nya, mengubah `default_user` selama server tidak punya user, atau mengubah server atau VPN di jalannya (alamat jump host, server VPN; juga lewat `vpn KIND add --overwrite`, impor, atau mengganti secret yang memuat profil OpenVPN) berhenti dengan `NEEDS_PERSON`. Server tanpa user login sebagai akun tempat Komando berjalan, diambil dari sistem, tidak pernah dari `$USER`, yang bisa diatur agen. Tidak ada flag yang mengangkatnya: jalankan perintah itu di terminal Anda sendiri bila Anda menginginkannya. Dry run tidak pernah diblokir dan menyebut penghentian itu di `meta.would_be_blocked`. Perubahan lain (tag, catatan, grup) berlanjut.
+- **Key yang belum pernah Anda pakai login butuh Anda.** Koneksi pertama ke server `--login ask`, yang host key-nya belum pernah dilihat Komando, butuh orang di terminal: perintah agen AI berhenti dengan `NEEDS_PERSON`, tidak membuka jendela, dan tidak mem-pin apa pun. Jalankan `komando test web1` (atau perintah apa pun) di terminal Anda sekali: Komando mencetak key baru untuk dibandingkan, lalu menanyakan kata sandi. Key yang di-pin saja tidak cukup: Komando mem-pin key menurut alamat, dan agen bisa mem-pin apa pun yang menjawab di sebuah alamat lewat server mana pun yang ditambahkannya di sana. Jadi kata sandi yang diketik hanya menuju key yang pernah Anda pakai login ke server ini; key yang di-pin dengan cara lain dihitung sebagai koneksi pertama (`nobody has logged in to web1 ... with a typed password yet`). Mengganti nama mempertahankan apa yang pernah Anda temui; `host ssh trust --reset` melupakannya. Jendela aplikasi memperingatkan pada koneksi atau login pertama. Hal yang sama berlaku selama `host_key_policy` adalah `off`, dan untuk server WinRM dengan `tls=off` atau `tls=skip-verify`: tidak ada yang memeriksa siapa yang menjawab di sana.
 - **Proses latar belakang login milik Anda.** Agen AI tidak bisa memulai sendiri proses latar belakang dari login yang disimpan (`NEEDS_PERSON`): ia akan menjawab pertanyaannya seolah-olah ia adalah Anda.
 
-Satu perintah bertanya sekali per server: `komando host ssh exec @web -P 10` menanyakan setiap server login-ask sekali, dan jump host sekali untuk setiap server di belakangnya. Kata sandi yang ditolak server tidak dikirim lagi: perintah melupakannya, dan koneksi berikutnya (dalam perintah yang sama atau berikutnya) bertanya lagi. Kata sandi yang diketik disembunyikan di semua output (`[hidden]`), tidak pernah ditulis ke disk, audit log, atau lingkungan program. komando menolkan salinannya sendiri saat perintah berakhir; salinan yang dibuat library SSH tidak bisa dinolkan dan hilang saat proses perintah berakhir.
+Satu perintah bertanya sekali per server: `komando host ssh exec @web -P 10` menanyakan setiap server login-ask sekali, dan jump host sekali untuk setiap server di belakangnya. Kata sandi yang ditolak server tidak dikirim lagi: perintah melupakannya, dan koneksi berikutnya (dalam perintah yang sama atau berikutnya) bertanya lagi. Kata sandi yang diketik disembunyikan di semua output (`[hidden]`), tidak pernah ditulis ke disk, audit log, atau lingkungan program. Komando menolkan salinannya sendiri saat perintah berakhir; salinan yang dibuat library SSH tidak bisa dinolkan dan hilang saat proses perintah berakhir.
 
 Untuk mengetik sekali selama beberapa waktu, jalankan `komando test web1` (di bawah): setiap perintah, milik agen AI juga, memakai login itu sampai berakhir, dan tidak ada yang ditanya. Server yang mencetak kembali kata sandi tidak bisa disamarkan saat itu: perintah yang memakai login tidak pernah memilikinya. Tunnel berjalan di latar belakang, jadi `komando host ssh tunnel start` bertanya sekarang dan menyerahkan kata sandi ke proses tunnel lewat inputnya; proses itu menyimpannya di memori selama seluruh hidup tunnel (sambung ulangnya), sampai tunnel berhenti. `tunnel start` hanya bertanya untuk server yang sudah Anda pakai login dengan key yang di-pin untuknya: proses latar belakang tidak bisa menampilkan key baru kepada siapa pun.
 
-Mengubah server ke `--login ask` atau `--login agent` melepas kata sandi tersimpannya. komando tidak pernah menghapus secret itu sendiri: bila tidak ada server atau conn lain yang memakainya, hasilnya menyebutnya di `secrets_unused` beserta `komando credential password remove` yang menghapusnya. Mengatur kata sandi tersimpan nanti (`--credential`, `--ask-password`) mengakhiri `--login ask`. Mengubah login server yang dilindungi butuh jawaban ya yang sama dengan perubahan apa pun padanya.
+Mengubah server ke `--login ask` atau `--login agent` melepas kata sandi tersimpannya. Komando tidak pernah menghapus secret itu sendiri: bila tidak ada server atau conn lain yang memakainya, hasilnya menyebutnya di `secrets_unused` beserta `komando credential password remove` yang menghapusnya. Mengatur kata sandi tersimpan nanti (`--credential`, `--ask-password`) mengakhiri `--login ask`. Mengubah login server yang dilindungi butuh jawaban ya yang sama dengan perubahan apa pun padanya.
 
 ### Login dua faktor
 
-Saat server juga meminta kode sekali pakai (atau pertanyaan lain), komando menampilkan pertanyaan server beserta namanya (`web1: Verification code:`) dan mengirim apa yang Anda ketik, disembunyikan kecuali server membiarkannya tampil. Server yang login sekaligus (`komando host ssh exec @web`) bertanya satu per satu. Ctrl-C menghentikan login (`CANCELLED`). Hanya orang di terminal yang ditanya: untuk agen AI atau script, login berhenti dengan `AUTH_FAILED`, pesan mengutip pertanyaan server, dan tidak ada kode salah yang dihitung terhadap akun. Agen meminta Anda login sekali untuknya:
+Saat server juga meminta kode sekali pakai (atau pertanyaan lain), Komando menampilkan pertanyaan server beserta namanya (`web1: Verification code:`) dan mengirim apa yang Anda ketik, disembunyikan kecuali server membiarkannya tampil. Server yang login sekaligus (`komando host ssh exec @web`) bertanya satu per satu. Ctrl-C menghentikan login (`CANCELLED`). Hanya orang di terminal yang ditanya: untuk agen AI atau script, login berhenti dengan `AUTH_FAILED`, pesan mengutip pertanyaan server, dan tidak ada kode salah yang dihitung terhadap akun. Agen meminta Anda login sekali untuknya:
 
 ```bash
 komando test web1          # ketik kata sandi dan kode sekali
@@ -361,7 +361,7 @@ komando test web1 --end    # akhiri lebih awal
 komando test --end         # akhiri setiap login yang disimpan
 ```
 
-`komando test` di terminal menanyakan apa yang ditanyakan server lalu menjaga login itu tetap terbuka di latar belakang selama 8 jam (pengaturan `login_for`). Setiap perintah ke web1 memakainya, milik agen AI juga, sehingga tidak ada yang mengetik kode lagi sampai berakhir; aturan, persetujuan, dan audit komando tetap berlaku untuk setiap perintah. Login ke jump host dipakai untuk setiap server di belakangnya. `komando status` mencantumkan login yang disimpan, dan login berakhir lebih awal saat server menutupnya atau alamatnya berubah.
+`komando test` di terminal menanyakan apa yang ditanyakan server lalu menjaga login itu tetap terbuka di latar belakang selama 8 jam (pengaturan `login_for`). Setiap perintah ke web1 memakainya, milik agen AI juga, sehingga tidak ada yang mengetik kode lagi sampai berakhir; aturan, persetujuan, dan audit Komando tetap berlaku untuk setiap perintah. Login ke jump host dipakai untuk setiap server di belakangnya. `komando status` mencantumkan login yang disimpan, dan login berakhir lebih awal saat server menutupnya atau alamatnya berubah.
 
 Hanya orang di terminal yang ditanya: `komando test web1` milik agen AI melaporkan kegagalan, dan hint-nya menyebut `komando test web1` untuk Anda jalankan. Mengakhiri login yang disimpan hanya mencabut akses, jadi agen AI boleh menjalankan `komando test web1 --end`; di server yang dilindungi perlu `--yes`.
 
@@ -378,20 +378,20 @@ Semua hal lain tentang vault (mencantumkan, memeriksa, mengganti nama, dan mengh
 
 ## Kata sandi dari password manager
 
-Kata sandi yang disimpan komando untuk server, service, atau VPN (`--credential`, `--sudo-credential`, `--psk-credential`, `--passphrase-credential`) adalah sebuah credential: disimpan dengan `komando credential password add NAME` dan disebut dengan NAME (tersimpan sebagai `credential:NAME`). Rujukan ke store lain pada flag seperti itu (`env:VAR`, `op://...`) ditolak dengan `USAGE`. Store yang masih menyimpan satu rujukan seperti itu tidak pindah ke format 3: perpindahan tidak mengubah apa pun, menyebut setiap server, service, VPN, atau key menurut jenis dan field-nya, dan memberi langkah perbaikannya (rilis v0.17 terakhir dan baris instalnya, `secret set NAME` dan `secret:NAME` di sana, lalu `komando update` lagi). `komando doctor --dry-run` memberi hal yang sama, sehingga Anda bisa memperbaikinya sebelum update: lihat [Update ke v0.18.0](install.md#update-to-v0180).
+Kata sandi yang disimpan Komando untuk server, service, atau VPN (`--credential`, `--sudo-credential`, `--psk-credential`, `--passphrase-credential`) adalah sebuah credential: disimpan dengan `komando credential password add NAME` dan disebut dengan NAME (tersimpan sebagai `credential:NAME`). Rujukan ke store lain pada flag seperti itu (`env:VAR`, `op://...`) ditolak dengan `USAGE`. Store yang masih menyimpan satu rujukan seperti itu tidak pindah ke format 3: perpindahan tidak mengubah apa pun, menyebut setiap server, service, VPN, atau key menurut jenis dan field-nya, dan memberi langkah perbaikannya (rilis v0.17 terakhir dan baris instalnya, `secret set NAME` dan `secret:NAME` di sana, lalu `komando update` lagi). `komando doctor --dry-run` memberi hal yang sama, sehingga Anda bisa memperbaikinya sebelum update: lihat [Update ke v0.18.0](install.md#update-to-v0180).
 
-Di tempat komando membaca nilai hanya untuk satu perintah (`--env` milik `exec` dan `credential run`, serta `--env` milik sebuah server), nilainya ditulis langsung, atau berupa credential tersimpan: `--env DB_PASSWORD=credential:db-main`. komando tidak membaca rujukan lain di sana. Nilai yang diawali seperti rujukan ke penyimpanan lain (`env:`, `file:`, `vault:`, `aws-sm:`, `gcp-sm:`, `azure-kv:`, `op://`, `bw://`, atau `kdbx:`) ditolak dengan `USAGE`, karena program atau server akan menerima teks itu sebagai nilainya:
+Di tempat Komando membaca nilai hanya untuk satu perintah (`--env` milik `exec` dan `credential run`, serta `--env` milik sebuah server), nilainya ditulis langsung, atau berupa credential tersimpan: `--env DB_PASSWORD=credential:db-main`. Komando tidak membaca rujukan lain di sana. Nilai yang diawali seperti rujukan ke penyimpanan lain (`env:`, `file:`, `vault:`, `aws-sm:`, `gcp-sm:`, `azure-kv:`, `op://`, `bw://`, atau `kdbx:`) ditolak dengan `USAGE`, karena program atau server akan menerima teks itu sebagai nilainya:
 
 ```bash
 komando credential password add db-main                    # menanyakan nilainya, tersembunyi
 komando host ssh exec web1 --env DB_PASSWORD=credential:db-main -- ./migrate.sh
 ```
 
-Password manager luar (HashiCorp Vault dan OpenBao, secret manager AWS, Google, dan Azure, Bitwarden, 1Password, dan file KeePass) rencananya masuk ke komando sebagai provider baca-saja di bawah `credential`, supaya satu tempat mencantumkan setiap credential di mana pun ia berada. Itu belum dibuat; sampai saat itu, simpan nilainya dengan `komando credential password add NAME`. Login yang akan dipakai komando untuk tiap penyimpanan dicatat di [Outside secret stores](../design/outside-secret-stores.md).
+Password manager luar (HashiCorp Vault dan OpenBao, secret manager AWS, Google, dan Azure, Bitwarden, 1Password, dan file KeePass) rencananya masuk ke Komando sebagai provider baca-saja di bawah `credential`, supaya satu tempat mencantumkan setiap credential di mana pun ia berada. Itu belum dibuat; sampai saat itu, simpan nilainya dengan `komando credential password add NAME`. Login yang akan dipakai Komando untuk tiap penyimpanan dicatat di [Outside secret stores](../design/outside-secret-stores.md).
 
 ## Server tanpa port SSH terbuka (AWS SSM, GCP IAP, Cloudflare)
 
-Sebagian server dijangkau lewat tool cloud sebagai ganti port SSH biasa. Berikan perintah tool itu ke komando, seperti `ProxyCommand` milik OpenSSH (`%h` adalah alamat, `%p` port, `%r` user):
+Sebagian server dijangkau lewat tool cloud sebagai ganti port SSH biasa. Berikan perintah tool itu ke Komando, seperti `ProxyCommand` milik OpenSSH (`%h` adalah alamat, `%p` port, `%r` user):
 
 ```bash
 komando host ssh add web1 ec2-user@i-0abc123 --ssm     # AWS Systems Manager: alamatnya adalah instance ID
@@ -402,13 +402,13 @@ komando database postgres add prod-db postgres://app@mydb.xyz.rds.amazonaws.com/
 
 Tool `--proxy-command` wajib terinstal dan login di komputer ini. Di Windows perintah berjalan di cmd.exe, jadi tulis untuk cmd.exe. Proxy command berjalan di komputer ini, jadi agen AI butuh jawaban ya dari seseorang untuk menambah atau mengimpornya.
 
-Untuk `--ssm`, komando berbicara AWS Session Manager sendiri bila aws CLI atau session-manager-plugin-nya tidak terinstal. komando memakai login AWS yang lazim (`komando login aws` untuk SSO). Atur `KOMANDO_EXPERIMENTAL=ssm` untuk memakai klien bawaan bahkan saat keduanya terinstal. Sesi yang dienkripsi akun dengan KMS juga berfungsi: komando meminta key sesi ke KMS dengan login Anda, jadi login itu butuh `kms:GenerateDataKey` pada key tersebut, seperti plugin.
+Untuk `--ssm`, Komando berbicara AWS Session Manager sendiri bila aws CLI atau session-manager-plugin-nya tidak terinstal. Komando memakai login AWS yang lazim (`komando login aws` untuk SSO). Atur `KOMANDO_EXPERIMENTAL=ssm` untuk memakai klien bawaan bahkan saat keduanya terinstal. Sesi yang dienkripsi akun dengan KMS juga berfungsi: Komando meminta key sesi ke KMS dengan login Anda, jadi login itu butuh `kms:GenerateDataKey` pada key tersebut, seperti plugin.
 
 ## Key server (host key)
 
-Saat pertama kali komando tersambung ke server, komando mengingat key server (fingerprint-nya) di `known_hosts` miliknya sendiri. Bila key berubah kemudian, komando menolak tersambung (`HOSTKEY_MISMATCH`), karena mungkin ada yang berpura-pura menjadi server Anda.
+Saat pertama kali Komando tersambung ke server, Komando mengingat key server (fingerprint-nya) di `known_hosts` miliknya sendiri. Bila key berubah kemudian, Komando menolak tersambung (`HOSTKEY_MISMATCH`), karena mungkin ada yang berpura-pura menjadi server Anda.
 
-Pada saat pertama itu, tidak ada yang membuktikan bahwa key itu benar milik server itu. komando menyatakan di stderr key mana yang dipercayainya:
+Pada saat pertama itu, tidak ada yang membuktikan bahwa key itu benar milik server itu. Komando menyatakan di stderr key mana yang dipercayainya:
 
 ```text
 komando: first connection to web1 (203.0.113.10:22): trusted its ssh-ed25519 host key SHA256:pVt2...
@@ -425,7 +425,7 @@ komando host ssh trust web1 --reset --dry-run   # berapa key yang di-pin akan hi
 komando host ssh trust web1 --reset             # menampilkan key lama dan baru, bertanya sekali
 ```
 
-Hanya orang di terminal yang mengganti key yang di-pin: komando menampilkan fingerprint lama dan baru dan bertanya sekali. Agen AI atau script mendapat `NEEDS_PERSON` (exit 6) flag apa pun yang ditambahkannya, karena agen yang mem-pin ulang key bisa sedang berbicara dengan penipu; hint-nya menyebut perintah untuk Anda jalankan. Tanpa `--reset`, `host ssh trust` tidak pernah menambah key kedua: key yang berbeda berhenti dengan `HOSTKEY_MISMATCH`, dan server yang tidak bisa dijangkau mempertahankan key lamanya.
+Hanya orang di terminal yang mengganti key yang di-pin: Komando menampilkan fingerprint lama dan baru dan bertanya sekali. Agen AI atau script mendapat `NEEDS_PERSON` (exit 6) flag apa pun yang ditambahkannya, karena agen yang mem-pin ulang key bisa sedang berbicara dengan penipu; hint-nya menyebut perintah untuk Anda jalankan. Tanpa `--reset`, `host ssh trust` tidak pernah menambah key kedua: key yang berbeda berhenti dengan `HOSTKEY_MISMATCH`, dan server yang tidak bisa dijangkau mempertahankan key lamanya.
 
 Setelah seluruh grup dibangun ulang (alamat sama, key baru), berikan grup itu ke `host ssh trust` sebagai ganti satu nama. Perintah ini menerima setiap jenis target, seperti `host ssh exec`: `@group`, `tag:`, `'web*'`, atau `a,b`.
 
@@ -440,16 +440,16 @@ komando host ssh trust @web --reset         # setelah pembangunan ulang: satu ja
 
 ### Mem-pin key sebelum koneksi pertama
 
-`komando host ssh trust web1` (tanpa `--reset`) mem-pin key sebelum koneksi pertama; key yang sama lagi tidak mengubah apa pun. Key diambil dengan cara komando menjangkau server: langsung, atau lewat jalur `--via`, VPN, atau proxy command-nya.
+`komando host ssh trust web1` (tanpa `--reset`) mem-pin key sebelum koneksi pertama; key yang sama lagi tidak mengubah apa pun. Key diambil dengan cara Komando menjangkau server: langsung, atau lewat jalur `--via`, VPN, atau proxy command-nya.
 
-Untuk memeriksa setiap server baru sebelum dipakai komando, tolak key yang tidak dikenal dan pin satu per satu, dengan lebih dulu membandingkan `fingerprint` di setiap jawaban dengan milik server sendiri:
+Untuk memeriksa setiap server baru sebelum dipakai Komando, tolak key yang tidak dikenal dan pin satu per satu, dengan lebih dulu membandingkan `fingerprint` di setiap jawaban dengan milik server sendiri:
 
 ```bash
 komando config set host_key_policy strict   # key yang tidak dikenal berhenti dengan HOSTKEY_UNKNOWN
 komando host ssh trust web1                     # data.results[0] punya key_type dan fingerprint
 ```
 
-Bila fingerprint-nya sudah ada (dari konsol server atau penyedia cloud), biarkan komando membandingkannya sendiri: `--fingerprint` mem-pin key hanya bila server menunjukkan yang itu.
+Bila fingerprint-nya sudah ada (dari konsol server atau penyedia cloud), biarkan Komando membandingkannya sendiri: `--fingerprint` mem-pin key hanya bila server menunjukkan yang itu.
 
 ```bash
 komando host ssh trust web1 --fingerprint SHA256:pVt2...   # di-pin hanya bila cocok
@@ -457,17 +457,17 @@ komando host ssh trust web1 --fingerprint SHA256:pVt2...   # di-pin hanya bila c
 
 Key lain berhenti dengan `HOSTKEY_MISMATCH` (exit 4) dan tidak ada yang di-pin; pesan menampilkan kedua fingerprint. Berikan fingerprint dari jenis key yang ditawarkan server (`key_type` di jawaban; `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` di server mencetaknya). Perintah ini menerima satu server, dan jawabannya punya `expected_fingerprint` di samping `fingerprint`. Aturan lain tetap: dengan `strict`, pin pertama agen AI tetap butuh jawaban ya Anda, dan mengganti key yang di-pin tetap butuh `--reset` di terminal.
 
-`HOSTKEY_UNKNOWN` menyatakan fingerprint mana yang ditunjukkan server. Dengan `strict`, agen AI tidak bisa mem-pin key pertama sendiri: `host ssh trust` butuh jawaban ya Anda di jendela komando, yang menampilkan fingerprint untuk dibandingkan (dengan `accept-new` yang default, login pertama mem-pin-nya juga).
+`HOSTKEY_UNKNOWN` menyatakan fingerprint mana yang ditunjukkan server. Dengan `strict`, agen AI tidak bisa mem-pin key pertama sendiri: `host ssh trust` butuh jawaban ya Anda di jendela Komando, yang menampilkan fingerprint untuk dibandingkan (dengan `accept-new` yang default, login pertama mem-pin-nya juga).
 
 ## Batasan
 
 - Nama server memakai huruf, angka, `.`, `_`, dan `-` (lihat [Target](targets.md#limits)). Server tidak boleh bernama `aws`, `gcp`, atau `azure`: `komando login aws` adalah login AWS.
 - `--address` di `host ssh edit` hanya berfungsi pada satu server.
-- File key yang ditambahkan dengan `credential key add` tidak pernah dipindahkan atau dihapus komando.
+- File key yang ditambahkan dengan `credential key add` tidak pernah dipindahkan atau dihapus Komando.
 - `--ask-password`, login yang disimpan `komando test`, dan mengganti host key yang di-pin (`host ssh trust --reset`) butuh orang di terminal.
 - Kata sandi server `--login ask` diketik oleh seseorang: script, cron, atau job CI menjangkaunya hanya lewat `komando test` yang dijalankan seseorang, dan koneksi pertamanya butuh orang di terminal. Server WinRM tidak punya login yang disimpan. Hanya orang yang mengubah ke mana kata sandi menuju, atau server atau VPN di jalannya, atau `default_user` selama server login-ask tidak punya user sendiri.
-- Apa yang tidak bisa dihentikan `--login ask`. komando mengenal agen AI hanya dari lingkungannya (`CLAUDECODE`, `KOMANDO_AGENT`, dan sejenisnya); program yang menyembunyikannya diperlakukan sebagai orang. Program apa pun milik user yang sama bisa menggambar jendela yang tampak seperti milik komando, mengganti binary komando, atau membaca memori komando yang sedang berjalan. Ketik kata sandi hanya ke jendela yang dibuka oleh perintah yang Anda harapkan, dan jauhkan agen dari file akun bila itu penting. Di Windows, jendela kata sandi komando adalah jendela persetujuannya, jadi tombolnya bertuliskan Deny dan "Allow once", dan spasi di sekitar kata sandi dibuang. Di Linux dan BSD teksnya tampil di jendela tersendiri, dengan jendela kedua untuk kata sandi; keduanya membawa tag permintaan yang sama di judulnya, menutup jendela teks membatalkan, dan permintaan kedua menunggu sampai jendela permintaan pertama tertutup.
-- Token tersimpan Azure CLI berfungsi sekitar satu jam; komando tidak menjalankan `az` dan tidak bisa memperbaruinya.
+- Apa yang tidak bisa dihentikan `--login ask`. Komando mengenal agen AI hanya dari lingkungannya (`CLAUDECODE`, `KOMANDO_AGENT`, dan sejenisnya); program yang menyembunyikannya diperlakukan sebagai orang. Program apa pun milik user yang sama bisa menggambar jendela yang tampak seperti milik Komando, mengganti binary Komando, atau membaca memori Komando yang sedang berjalan. Ketik kata sandi hanya ke jendela yang dibuka oleh perintah yang Anda harapkan, dan jauhkan agen dari file akun bila itu penting. Di Windows, jendela kata sandi Komando adalah jendela persetujuannya, jadi tombolnya bertuliskan Deny dan "Allow once", dan spasi di sekitar kata sandi dibuang. Di Linux dan BSD teksnya tampil di jendela tersendiri, dengan jendela kedua untuk kata sandi; keduanya membawa tag permintaan yang sama di judulnya, menutup jendela teks membatalkan, dan permintaan kedua menunggu sampai jendela permintaan pertama tertutup.
+- Token tersimpan Azure CLI berfungsi sekitar satu jam; Komando tidak menjalankan `az` dan tidak bisa memperbaruinya.
 - Server yang dijangkau server lain lewat `--via` tidak bisa dihapus sampai server-server itu berubah.
 
 ## Pemecahan masalah
@@ -484,8 +484,8 @@ Key lain berhenti dengan `HOSTKEY_MISMATCH` (exit 4) dan tidak ada yang di-pin; 
 | `VPN_IN_USE` | penggantian nama butuh VPN yang tersambung diputus | `komando vpn KIND stop NAME` dulu |
 | `KEY_IN_USE` | `credential key remove` pada key yang masih dipakai server | beri server key lain: `komando host ssh edit SERVER --key OTHER` |
 | `KEY_EXISTS` | `credential key create`, `credential key add`, atau `credential key rename` ke nama yang sudah dipakai | pilih nama lain, atau `komando credential key remove NAME` dulu |
-| `SECRET_DESTINATION` | agen AI meminta mengirim kata sandi ke sebuah server | seseorang mengizinkannya di jendela komando |
-| `SECRET_UNRESOLVED` | komando tidak bisa membaca sebuah rujukan (tanpa login untuk password manager, atau tidak ada secret seperti itu) | ikuti hint: hint menyebut login yang berfungsi |
+| `SECRET_DESTINATION` | agen AI meminta mengirim kata sandi ke sebuah server | seseorang mengizinkannya di jendela Komando |
+| `SECRET_UNRESOLVED` | Komando tidak bisa membaca sebuah rujukan (tanpa login untuk password manager, atau tidak ada secret seperti itu) | ikuti hint: hint menyebut login yang berfungsi |
 | `NEEDS_PERSON` | hanya orang di terminal yang bisa melakukan ini (`host ssh trust --reset`), atau kata sandi server `--login ask` dan tidak ada yang bisa mengetiknya, atau koneksi pertamanya (host key yang belum pernah dipakai login siapa pun), atau agen AI mengubah ke mana kata sandinya menuju (alamat, port, user, `--via`, proxy command, server atau VPN di jalannya) | jalankan perintah di terminal Anda sendiri, atau `komando test SERVER` sekali |
 | `DECLINED` | orangnya membatalkan jendela kata sandi server `--login ask` (atau melakukannya kurang dari semenit lalu) | seseorang menjalankan `komando test SERVER` |
 | `IMPORT_INCOMPLETE` | sebagian server tidak diimpor (dicantumkan di `skipped`) | perbaiki di sumbernya dan impor lagi |

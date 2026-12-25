@@ -1,10 +1,10 @@
 # Getting started
 
-komando is one program you run in a terminal. In this page you install it, add one server, check that komando can log in, look around on it, and connect your AI agent.
+Komando is one program you run in a terminal. In this page you install it, add one server, check that Komando can log in, look around on it, and connect your AI agent.
 
-## 1. Install komando
+## 1. Install Komando
 
-Copy the install line from [Install komando in one line](site:download/) on the download page and paste it into a terminal (on macOS the **Terminal** app). On Windows, and for other ways to install, read [Install, update, remove](install.md).
+Copy the install line from [Install Komando in one line](site:download/) on the download page and paste it into a terminal (on macOS the **Terminal** app). On Windows, and for other ways to install, read [Install, update, remove](install.md).
 
 Then check that it works:
 
@@ -12,17 +12,17 @@ Then check that it works:
 komando version
 ```
 
-It says `command not found`? The installer put komando in a folder your terminal does not look in yet. Run the `export PATH=...` line it printed, and add that line to `~/.zshrc` (macOS) or `~/.bashrc` (Linux) so it stays.
+It says `command not found`? The installer put Komando in a folder your terminal does not look in yet. Run the `export PATH=...` line it printed, and add that line to `~/.zshrc` (macOS) or `~/.bashrc` (Linux) so it stays.
 
 ## 2. Add a server
 
-Type `komando` alone and pick Servers, or type `komando host ssh add`, and answer the questions on one screen: a name, the address, the user, the port, how komando logs in, and whether it is production. Set `prompt_style` to `lines` if you want one question per line. komando shows the full command before it runs, so next time you can type it yourself:
+Type `komando` alone and pick Servers, or type `komando host ssh add`, and answer the questions on one screen: a name, the address, the user, the port, how Komando logs in, and whether it is production. Set `prompt_style` to `lines` if you want one question per line. Komando shows the full command before it runs, so next time you can type it yourself:
 
 ```bash
 komando host ssh add web1 ubuntu@203.0.113.10
 ```
 
-If `ssh` already works on this computer, komando usually works too: it uses the same keys and the same ssh-agent. More about logins in [Servers](servers.md).
+If `ssh` already works on this computer, Komando usually works too: it uses the same keys and the same ssh-agent. More about logins in [Servers](servers.md).
 
 Already have a list of servers in `~/.ssh/config`? Bring them all in at once. The dry run shows what would be added first:
 
@@ -59,7 +59,7 @@ Mark a production server as protected. Every change on it then asks you first, a
 komando host ssh edit web1 --protected
 ```
 
-[Safety](safety.md) explains what komando stops, and what to do when it stops you.
+[Safety](safety.md) explains what Komando stops, and what to do when it stops you.
 
 ## 5. Connect your AI agent
 
@@ -67,11 +67,11 @@ komando host ssh edit web1 --protected
 komando agent skill install
 ```
 
-This connects your agent (Claude Code, Codex, Cursor or Gemini CLI) to komando. Passwords stay in komando's vault, and no komando command shows them to the agent. Run it again after each `komando update`. [Agent skill](agent-skill.md) says what it sets up and what still asks you first.
+This connects your agent (Claude Code, Codex, Cursor or Gemini CLI) to Komando. Passwords stay in Komando's vault, and no Komando command shows them to the agent. Run it again after each `komando update`. [Agent skill](agent-skill.md) says what it sets up and what still asks you first.
 
 ## Where to go next
 
 - [Targets](targets.md): work on one server, a group, a tag or everything at once.
 - [Files](files.md): read, edit and copy files safely.
 - [Databases](databases.md) and [Caches](caches.md): query them from the same command line.
-- [Glossary](glossary.md): the words komando uses, in plain language.
+- [Glossary](glossary.md): the words Komando uses, in plain language.

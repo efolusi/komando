@@ -14,7 +14,7 @@ Key-key muncul dengan tipe dan TTL-nya, yaitu waktu sebelum cache melupakan key 
 
 Klik sebuah key. Hash menampilkan field-nya sebagai tabel; value JSON tampil berwarna di bawahnya.
 
-- Klik kanan sebuah key, atau pakai ⋯-nya, untuk **Copy Key Name** dan **Copy Value**. Status bar menulis "Copied …" sebentar. Untuk value yang sangat besar, komando hanya membaca bagian awalnya, dan status bar menyebutkannya.
+- Klik kanan sebuah key, atau pakai ⋯-nya, untuk **Copy Key Name** dan **Copy Value**. Status bar menulis "Copied …" sebentar. Untuk value yang sangat besar, Komando hanya membaca bagian awalnya, dan status bar menyebutkannya.
 - ⋯ pada daftar key berisi **Refresh**, **Copy Pattern**, dan **Show One Type**.
 - Klik judul kolom di tabel hash untuk mengurutkan menurut kolom itu, dan seret tepi kolom untuk mengubah lebarnya. Lihat [Mengurutkan dan mengatur lebar hasil](docs:desktop/databases#sort-and-size-the-results).
 - Seret garis di antara key dan value untuk memberi salah satunya ruang lebih. Komando mengingatnya.
@@ -30,9 +30,9 @@ Klik sebuah key. Hash menampilkan field-nya sebagai tabel; value JSON tampil ber
    - **Set Value…** mengganti value key string.
    - **Add Field…** menambah field ke hash.
    - **New String Key…** membuat key baru.
-3. Tiap perubahan menunjukkan perintah persis komando sebelum dijalankan. Lalu banner mengonfirmasinya, misalnya "Deleted session:7f3a9c21."
+3. Tiap perubahan menunjukkan perintah persis Komando sebelum dijalankan. Lalu banner mengonfirmasinya, misalnya "Deleted session:7f3a9c21."
 
-Pada cache yang dilindungi, satu pertanyaan sebelum perubahan itu adalah satu-satunya yang ditanyakan komando.
+Pada cache yang dilindungi, satu pertanyaan sebelum perubahan itu adalah satu-satunya yang ditanyakan Komando.
 
 ## Di command line
 

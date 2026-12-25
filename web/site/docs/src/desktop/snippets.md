@@ -20,7 +20,7 @@ Other ways in:
 
 ## Protected servers
 
-If a server in the group is protected and the snippet changes the server, komando asks first, "This target is protected", with the exact command and **Run Anyway**. It asks before it starts, so the snippet runs on every server or on none. **Cancel** stops the whole run. A snippet marked **Only reads** does not ask.
+If a server in the group is protected and the snippet changes the server, Komando asks first, "This target is protected", with the exact command and **Run Anyway**. It asks before it starts, so the snippet runs on every server or on none. **Cancel** stops the whole run. A snippet marked **Only reads** does not ask.
 
 > One yes covers the whole run: every command in the snippet, with its blanks filled in, on every server in the group. The question may not list each of them. So read the whole snippet before you click **Run Anyway**: open it with **Edit…** (or **Duplicate…** for a ready-made one), or run `komando snippet show restart-nginx` in Terminal. `komando snippet exec restart-nginx @production --dry-run` shows what would run, changing nothing.
 

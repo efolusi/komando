@@ -111,18 +111,18 @@
       "kind": "window",
       "width": 1280,
       "height": 820,
-      "page": "the state when komando is not installed (stand-in komando missing)",
-      "must_show": "the window that says the komando command line is not installed: the install command, Copy Command, Choose komando, Check Again",
+      "page": "the state when Komando is not installed (stand-in Komando missing)",
+      "must_show": "the window that says the Komando command line is not installed: the install command, Copy Command, Choose Komando, Check Again",
       "alt": {
-        "en": "The window Komando shows when komando is not installed: the install command, Copy Command, Choose komando and Check Again.",
-        "id": "Jendela yang ditampilkan Komando saat komando belum terinstal: perintah instal, Copy Command, Choose komando, dan Check Again."
+        "en": "The window Komando shows when Komando is not installed: the install command, Copy Command, Choose Komando and Check Again.",
+        "id": "Jendela yang ditampilkan Komando saat Komando belum terinstal: perintah instal, Copy Command, Choose Komando, dan Check Again."
       },
       "status": "pending",
       "sha256": {
         "light": null,
         "dark": null
       },
-      "hold": "not drawn: the app would find the komando on this Mac (apps builder, 2026-12-05)"
+      "hold": "not drawn: the app would find the Komando on this Mac (apps builder, 2026-12-05)"
     },
     {
       "name": "welcome",
@@ -311,8 +311,8 @@
       "page": "agent drawer with a refused call",
       "must_show": "the approval and refusal rows",
       "alt": {
-        "en": "A command's row that was refused: a plain sentence, then komando's own words.",
-        "id": "Baris perintah yang ditolak: satu kalimat sederhana, lalu kata-kata komando sendiri."
+        "en": "A command's row that was refused: a plain sentence, then Komando's own words.",
+        "id": "Baris perintah yang ditolak: satu kalimat sederhana, lalu kata-kata Komando sendiri."
       },
       "status": "pending",
       "sha256": {

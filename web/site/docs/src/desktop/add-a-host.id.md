@@ -1,4 +1,4 @@
-Server, atau host, adalah komputer yang Anda masuki lewat SSH. Tambahkan setiap server ke inventaris komando sekali saja, lalu Komando bisa membuka terminal, membaca log dan service-nya, dan menjaganya tetap ter-update.
+Server, atau host, adalah komputer yang Anda masuki lewat SSH. Tambahkan setiap server ke inventaris Komando sekali saja, lalu Komando bisa membuka terminal, membaca log dan service-nya, dan menjaganya tetap ter-update.
 
 ## Tambah server
 
@@ -26,7 +26,7 @@ Lalu klik **Open web-1** untuk membuka server sebagai tab, atau **Close**.
 
 ### Periksa host key
 
-Host key adalah cara server membuktikan bahwa ia server yang sama setiap kali. Setelah uji, formulir menampilkan "Host key komando saved for web-1": tipe key (misalnya ED25519) dan fingerprint lengkapnya, dengan tombol untuk menyalinnya.
+Host key adalah cara server membuktikan bahwa ia server yang sama setiap kali. Setelah uji, formulir menampilkan "Host key Komando saved for web-1": tipe key (misalnya ED25519) dan fingerprint lengkapnya, dengan tombol untuk menyalinnya.
 
 Bandingkan dengan fingerprint yang diberikan pemilik server.
 
@@ -37,7 +37,7 @@ Menghapus web-1 tetap menyimpan key yang tersimpan. Setelah pemilik memberi Anda
 
 ### Jika uji gagal
 
-Uji menampilkan "Saved, but the test failed:" dengan pesan dari komando dan petunjuk. Server tetap masuk inventaris, jadi Anda bisa memperbaikinya di tempat:
+Uji menampilkan "Saved, but the test failed:" dengan pesan dari Komando dan petunjuk. Server tetap masuk inventaris, jadi Anda bisa memperbaikinya di tempat:
 
 - Kata sandi salah: buka **Edit Host…** lalu ketik yang benar di **Set a new password**. Lihat [Ubah cara server masuk](docs:desktop/log-in#change-how-a-server-logs-in).
 - User atau alamat salah: klik kanan server di **Servers**, pilih **Edit Host…**, lalu ubah **Address**.
@@ -50,7 +50,7 @@ Lalu buka server dan klik **Test** (⇧⌘T) di Overview-nya untuk mencoba lagi.
 Jika Anda sudah menyimpan server di tool lain, impor saja daripada mengetik satu per satu.
 
 1. Klik **Add** (⌘N). Di bawah "Or import what you already have", klik sumbernya, misalnya **SSH Config…**. Di Home yang masih kosong, **Import from ~/.ssh/config** melakukan hal yang sama, begitu juga **File** › **Import from SSH Config…**.
-2. komando menjalankan percobaan yang tidak menambahkan apa pun, lalu menampilkan apa yang akan ditambahkannya.
+2. Komando menjalankan percobaan yang tidak menambahkan apa pun, lalu menampilkan apa yang akan ditambahkannya.
 3. Klik **Import 3 Targets** (tombolnya menghitung jumlahnya). Komando menampilkan "Added 3 targets." dan daftarnya.
 
 Sumber lainnya adalah .pgpass, my.cnf, .env, kubeconfig, Docker, DBeaver, AWS, rclone, dan FileZilla. Entri dari DBeaver masuk tanpa kata sandinya: barisnya menampilkan "Password missing", dengan **Add Password**. Lihat [Vault](docs:desktop/vault).

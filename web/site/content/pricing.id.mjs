@@ -3,7 +3,7 @@
 
 export const meta = {
   title: 'Harga · Komando',
-  description: 'Baris perintah komando gratis dan sumber terbuka. Pro (sinkronisasi, persetujuan dari ponsel, asisten AI) dan Tim (brankas bersama) segera hadir.',
+  description: 'Baris perintah Komando gratis dan sumber terbuka. Pro (sinkronisasi, persetujuan dari ponsel, asisten AI) dan Tim (brankas bersama) segera hadir.',
 };
 
 export const hero = {
@@ -21,7 +21,7 @@ export const plans = [
   { name: 'Tim', price: '$15', per: 'Per pengguna per bulan', ready: false, action: 'Dapatkan kabar', href: '#notify', icon: 'bell',
     points: ['Semua yang ada di Pro', 'Brankas bersama dengan tingkat akses', 'Persetujuan tim dan aturan dua orang', 'Kit pemulihan, dua dari beberapa orang'] },
   { name: 'Lisensi komersial', price: 'Hubungi kami', per: 'Untuk produk sumber tertutup', ready: null, action: 'Baca lisensinya', href: 'https://github.com/sgnd/komando/blob/main/COMMERCIAL_LICENSE.md',
-    points: ['Pasang komando di produk yang tidak Anda buka kodenya', 'Untuk perusahaan yang tidak bisa memakai perangkat lunak AGPL', 'Kode yang sama, pemeriksaan keamanan yang sama'] },
+    points: ['Pasang Komando di produk yang tidak Anda buka kodenya', 'Untuk perusahaan yang tidak bisa memakai perangkat lunak AGPL', 'Kode yang sama, pemeriksaan keamanan yang sama'] },
 ];
 
 export const table = {

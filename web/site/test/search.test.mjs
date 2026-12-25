@@ -121,10 +121,10 @@ test('the sitemap dates each page by the last commit that changed it, and is cac
   }
 });
 
-test('llms.txt says what komando is, who makes it, its release, and lists every English docs page', () => {
+test('llms.txt says what Komando is, who makes it, its release, and lists every English docs page', () => {
   const llms = readFileSync(join(out, 'llms.txt'), 'utf8');
   const home = read(join(out, 'index.html'));
-  assert.ok(llms.startsWith(`# komando\n\n> ${home.description}\n`));
+  assert.ok(llms.startsWith(`# Komando\n\n> ${home.description}\n`));
   assert.ok(llms.includes(`Made and published by ${AUTHOR}.`));
   assert.ok(llms.includes('The website is run by PT Efolusi Dunia Teknologi.'), 'the website names the company');
   assert.ok(llms.includes(`- Release: ${release} (https://github.com/sgnd/komando/releases/tag/${release})`), 'the release of the home page');
@@ -177,8 +177,8 @@ test('every page has its own title and description; the product pages keep the l
   assert.deepEqual(missName, [...GAPS.name.pages].sort(), 'docs page names over 50 characters (search-gaps.json)');
 });
 
-test('the home page answers what komando is and where it runs, in both languages', () => {
-  for (const [rel, q] of [['index.html', ['What is komando?', 'Which systems does it run on?']], ['id/index.html', ['Apa itu komando?', 'Di sistem apa saja komando berjalan?']]]) {
+test('the home page answers what Komando is and where it runs, in both languages', () => {
+  for (const [rel, q] of [['index.html', ['What is Komando?', 'Which systems does it run on?']], ['id/index.html', ['Apa itu Komando?', 'Di sistem apa saja Komando berjalan?']]]) {
     const html = readFileSync(join(out, rel), 'utf8');
     for (const question of q) {
       const m = new RegExp(`<summary>${question.replace(/\?/g, '\\?')}<span>[\\s\\S]*?<p class="t-body">([^<]+)</p>`).exec(html);
