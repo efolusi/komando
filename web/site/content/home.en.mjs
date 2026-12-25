@@ -224,7 +224,7 @@ export const faq = {
   title: 'Questions people ask first',
   lede: 'The answers come from the README and the safety guide.',
   items: [
-    ['What is komando?', 'komando is a free, open-source command line for the DevOps work you share with your AI agent. Your servers, databases, caches, queues, buckets, clusters and VPNs sit behind one safe gate: passwords stay in its vault, and a change to a target you protect waits for your yes.'],
+    ['What is Komando?', 'Komando is a free, open-source command line for the DevOps work you share with your AI agent. Your servers, databases, caches, queues, buckets, clusters and VPNs sit behind one safe gate: passwords stay in its vault, and a change to a target you protect waits for your yes.'],
     ['Can my agent see my passwords?', 'No komando command shows a password to an agent, and a value in a server\'s output is hidden as well as komando can. The vault is not sealed against other programs that run as your user.'],
     ['Which agents does it work with?', '<code>komando agent skill install</code> teaches Claude Code, Codex, Cursor and Gemini CLI to use komando. For any other agent, set <code>KOMANDO_AGENT=1</code> in the environment it runs commands in.'],
     ['Does komando send anything about me?', 'No. It has no usage statistics and no crash reports. At most once a day it asks GitHub for the newest release tag, and <code>komando config set update_notice off</code> stops that.'],
