@@ -11,6 +11,8 @@ import { fileURLToPath } from 'node:url';
 import * as en from '../content/home.en.mjs';
 import * as id from '../content/home.id.mjs';
 
+// The blocks hold the CLI's words; a no-break space (\u00a0) inside a drawn button and after "code": keeps
+// each on one line at 1024 px, where the cards are narrow.
 // sgnd/komando v0.33.1, by file and line:
 // internal/cli/confirm_tty.go:70, the question at a terminal;
 // a script: its stdout is not a terminal, so komando prints JSON (internal/cli/root.go:96-98 and 729-737). The card
@@ -26,12 +28,12 @@ const TERMINAL = 'web1 (protected): about to run `komando host ssh exec web1 -- 
 const SCRIPT = [
   '  "ok": false,',
   '  "error": {',
-  '    "code": "PROTECTED_TARGET",',
+  '    "code":\u00a0"PROTECTED_TARGET",',
   '    …',
 ].join('\n');
 const WINDOW = {
-  en: 'Run a command on web1\nAsked by Claude Code\nCommand: systemctl restart nginx\n[ Deny ]  [ Allow once ]',
-  id: 'Jalankan perintah di web1\nDiminta oleh Claude Code\nPerintah: systemctl restart nginx\n[ Tolak ]  [ Izinkan sekali ]',
+  en: 'Run a command on web1\nAsked by Claude Code\nCommand: systemctl restart nginx\n[\u00a0Deny\u00a0]  [\u00a0Allow\u00a0once\u00a0]',
+  id: 'Jalankan perintah di web1\nDiminta oleh Claude Code\nPerintah: systemctl restart nginx\n[\u00a0Tolak\u00a0]  [\u00a0Izinkan\u00a0sekali\u00a0]',
 };
 
 test('the home page names the product Komando in its prose; commands, code and addresses stay komando', () => {

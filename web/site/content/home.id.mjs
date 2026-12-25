@@ -164,8 +164,8 @@ export const callers = {
   lede: 'Perintah yang sama, tiga pemanggil. Komando membedakan ketiganya dan tidak pernah membiarkan agen menjawab untuk Anda.',
   cards: [
     ['user', 'Anda, di terminal', 'Komando bertanya dulu. Jawaban bawaannya Tidak.', 'web1 (protected): about to run `komando host ssh exec web1 -- systemctl restart nginx`, which can change it. Continue? [y/N]'],
-    ['code', 'Skrip atau job CI', 'Tidak ada pertanyaan. Berhenti dengan kode keluar 6 dan kode error. Job CI bukan orang.', '  "ok": false,\n  "error": {\n    "code": "PROTECTED_TARGET",\n    …'],
-    ['message-square', 'Agen AI Anda', 'Tidak ditanya di terminalnya. Dengan `--yes`, jendela terbuka di layar Anda.', 'Jalankan perintah di web1\nDiminta oleh Claude Code\nPerintah: systemctl restart nginx\n[ Tolak ]  [ Izinkan sekali ]'],
+    ['code', 'Skrip atau job CI', 'Tidak ada pertanyaan. Berhenti dengan kode keluar 6 dan kode error. Job CI bukan orang.', '  "ok": false,\n  "error": {\n    "code":\u00a0"PROTECTED_TARGET",\n    …'],
+    ['message-square', 'Agen AI Anda', 'Tidak ditanya di terminalnya. Dengan `--yes`, jendela terbuka di layar Anda.', 'Jalankan perintah di web1\nDiminta oleh Claude Code\nPerintah: systemctl restart nginx\n[\u00a0Tolak\u00a0]  [\u00a0Izinkan\u00a0sekali\u00a0]'],
   ],
 };
 
