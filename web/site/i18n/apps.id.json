@@ -100,7 +100,7 @@
       "summary": "Ubah server atau koneksi, lindungi, atau keluarkan dari inventaris."
     },
     "desktop/coming": {
-      "title": "Yang akan datang",
+      "title": "Segera hadir",
       "summary": "Bagian komando di desktop yang dijelaskan halaman-halaman ini dan segera hadir."
     },
     "mobile/pair": {
@@ -124,7 +124,7 @@
       "summary": "Mesin komando, notifikasi, dan membawa inventaris Anda."
     },
     "mobile/coming": {
-      "title": "Yang akan datang",
+      "title": "Segera hadir",
       "summary": "Bagian komando di ponsel yang dijelaskan halaman-halaman ini dan segera hadir."
     }
   },
@@ -138,8 +138,7 @@
     "Previous and next page": "Halaman sebelumnya dan berikutnya",
     "The command line works today: see": "Command line sudah bisa dipakai sekarang: lihat",
     "Getting started": "Mulai",
-    "What is coming": "Yang akan datang",
-    "Until then, each page says what to do today.": "Sampai saat itu, setiap halaman menjelaskan apa yang bisa Anda lakukan sekarang.",
+    "The parts marked Coming soon are listed on the {link} page.": "Bagian yang bertanda Segera hadir tercantum di halaman {link}.",
     "The app's own button names are in {bold}.": "Nama tombol aplikasi ditulis {bold}.",
     "bold": "tebal",
     "Commands, addresses and file paths are in {mono}.": "Perintah, alamat, dan path file ditulis {mono}.",
@@ -154,23 +153,21 @@
     "Mobile": "Ponsel",
     "System": "Sistem",
     "On these pages:": "Di halaman:",
-    "The komando apps put your servers, databases and the rest of your inventory in one window on a computer, and on your phone or tablet, with every change confirmed first. These pages describe them.": "Aplikasi komando menaruh server, database, dan isi inventaris Anda lainnya dalam satu jendela di komputer, dan di ponsel atau tablet Anda, dengan setiap perubahan dikonfirmasi dulu. Halaman-halaman ini menjelaskannya.",
+    "The komando apps put your servers, databases and the rest of your inventory in one window on a computer, and on your phone or tablet, with every change confirmed first. These pages describe them.": "Aplikasi Komando menaruh server, database, dan isi inventaris Anda lainnya dalam satu jendela di komputer, dan di ponsel atau tablet Anda, dengan setiap perubahan dikonfirmasi dulu. Halaman-halaman ini menjelaskannya.",
     "Coming soon": "Segera hadir",
     "Parts coming soon": "Sebagian segera hadir",
     "coming soon": "segera hadir",
-    "Parts of this page are coming soon; they are marked.": "Sebagian isi halaman ini segera hadir dan sudah ditandai.",
-    "These parts of komando are coming soon.": "Bagian komando berikut segera hadir.",
     "Today:": "Saat ini:",
     "this list only": "hanya di daftar ini",
     "A {pill} pill marks a part that is coming soon;": "Label {pill} menandai bagian yang segera hadir;",
     "State": "Kondisi",
     "The systems this group covers": "Sistem yang dicakup grup ini",
-    "These pages mark each one with a {pill} pill where it will be.": "Halaman-halaman ini menandai masing-masing dengan label {pill} di tempatnya nanti."
+    "Each page marks them with a {pill} pill and says what to do today.": "Setiap halaman menandainya dengan label {pill} dan menjelaskan apa yang bisa dilakukan saat ini."
   },
   "coming": {
     "app-download": {
       "title": "Tautan unduh untuk aplikasinya",
-      "what": "Tautan di situs ini ke Komando untuk Mac dan ke App Store untuk iPhone dan iPad.",
+      "what": "Tautan ke Komando untuk Mac dan ke App Store untuk iPhone dan iPad.",
       "waits": "Command line: lihat Mulai."
     },
     "ask-each-time": {

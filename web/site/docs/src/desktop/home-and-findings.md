@@ -3,7 +3,7 @@ Home is the first place in the sidebar (⌘1). It tells you what needs attention
 ## The three sections
 
 - **Needs attention**: up to two findings, each one sentence ("web-1 allows root to log in with a password."), what the button does, and the button. A finding is something komando's health check, its doctor, found wrong.
-- **Running now**: VPNs and forwards that are up. A line for background jobs comes with the Jobs screen, which is coming soon. {coming:held-screens}
+- **Running now**: VPNs and forwards that are up. A line for background jobs, with the Jobs screen, is coming soon. {coming:held-screens}
 - **Recent activity**: what happened lately, with a link to the **Audit log**.
 
 When nothing needs attention, the section says "Everything looks fine." with **Refresh**.
@@ -33,7 +33,7 @@ Click **View all** in Needs attention. The Findings page, under **Safety** in th
 
 ## Security updates
 
-A card for servers with security updates waiting is coming to Home. {coming:home-updates} Today, open a server's [Updates](docs:desktop/updates) tab.
+A card on Home for servers with security updates waiting is coming soon. {coming:home-updates} Today, open a server's [Updates](docs:desktop/updates) tab.
 
 ## On the command line
 
