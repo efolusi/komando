@@ -33,7 +33,7 @@ test('the docs home has four step cards with Copy, then "For AI agents" as its o
     const steps = html.slice(html.indexOf('<ol class="steps'), html.indexOf('</ol>', html.indexOf('<ol class="steps')));
     assert.equal((steps.match(/<li class="card step">/g) || []).length, 4, page);
     assert.equal((steps.match(/data-copy-text="/g) || []).length, 4, `${page}: each step has a Copy button`);
-    assert.match(steps, /<a href="#agents">/, `${page}: step 4 points down to the agents section`);
+    assert.match(steps, /<a class="more-link" href="#agents">/, `${page}: step 4 points down to the agents section, as an in-text link`);
     const at = html.indexOf('id="agents"');
     assert.ok(at > html.indexOf('id="start"'), `${page}: the agents section is not after the steps`);
     const agents = html.slice(at, html.indexOf('</section>', at));
@@ -71,6 +71,12 @@ test('the headings above cards or plans on the home page start left, never centr
     }
     assert.doesNotMatch(html, /class="t-small center/, `${page}: the plans' link is centred`);
   }
+});
+
+test('every command box with a Copy button puts the first line level with the button\'s middle', () => {
+  const css = read('assets/site.css');
+  for (const sel of ['\\.pg-download \\.cmd>span,\\.pg-docs \\.cmd>span\\{', '\\.pg-home \\.band \\.code>span\\{'])
+    assert.match(css, new RegExp(sel + '[^}]*padding-top:calc\\(\\(32px - 1\\.6em\\) / 2\\)'), sel);
 });
 
 const chrome = findChrome();
@@ -114,6 +120,34 @@ test('on the home page the headings above cards or plans start at the content co
       await b.send('Page.navigate', { url: origin + page });
       for (let i = 0; i < 100; i++) { await sleep(50); if (await b.evaluate(`document.readyState === 'complete'`)) break; }
       for (const x of await b.evaluate(LEFT)) problems.push(`${page} ${width}: ${x}`);
+    }
+    assert.deepEqual(problems, []);
+  } finally { if (b) await b.close(); server.closeAllConnections(); server.close(); }
+});
+
+const LEVEL = `(() => [...document.querySelectorAll('.pg-docs .cmd, .pg-download .cmd, .pg-home .band .code')].filter((b) => b.getClientRects().length).map((box) => {
+  const text = box.querySelector(':scope > span'), btn = box.querySelector('button');
+  const r = document.createRange(); r.selectNodeContents(text);
+  const first = [...r.getClientRects()].filter((x) => x.width > 0).sort((a, b) => a.top - b.top)[0];
+  const b = btn.getBoundingClientRect();
+  return { id: (text.querySelector('[id]') || text).id || text.textContent.slice(0, 20), off: (first.top + first.height / 2) - (b.top + b.height / 2) };
+}))()`;
+
+test('a command\'s first line sits level with the middle of its Copy button', { skip: chrome ? false : 'no Chrome on this machine (set CHROME)', timeout: 60000 }, async () => {
+  const server = await serve();
+  const origin = `http://127.0.0.1:${server.address().port}`;
+  let b;
+  try {
+    b = await browser(chrome);
+    const problems = [];
+    for (const page of ['/docs/', '/id/docs/', '/download/', '/']) for (const width of [1440, 390]) {
+      await b.send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 600 });
+      await b.send('Page.navigate', { url: origin + page });
+      for (let i = 0; i < 100; i++) { await sleep(50); if (await b.evaluate(`document.readyState === 'complete'`)) break; }
+      await b.evaluate(`document.fonts.ready.then(() => true)`);
+      const boxes = await b.evaluate(LEVEL);
+      if (!boxes.length) problems.push(`${page} ${width}: no command box found`);
+      for (const x of boxes) if (Math.abs(x.off) > 1.5) problems.push(`${page} ${width}: ${x.id} sits ${x.off.toFixed(1)} px off the button's middle`);
     }
     assert.deepEqual(problems, []);
   } finally { if (b) await b.close(); server.closeAllConnections(); server.close(); }

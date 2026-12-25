@@ -208,7 +208,7 @@ function docsBody(c, d, root) {
   <div class="wrap">
     <div class="sec-head"><h2 class="t-h2">${esc(d.start.title)}</h2></div>
     <ol class="steps sec-body">
-      ${d.start.steps.map(([t, b, cmd], n) => `<li class="card step"><span class="n">${n + 1}</span><h3 class="t-h4">${esc(t)}</h3><p class="t-small">${esc(b)}${n === d.start.steps.length - 1 ? ` <a href="#agents">${esc(d.start.more)}</a>` : ''}</p><div class="code cmd"><span id="start-${n + 1}">${codeText(cmd)}</span>${copyButton(c, 'copy', `start-${n + 1}`, cmd, icon('copy', 14), true, c.common.copiedLine.replace('{line}', cmd))}</div></li>`).join('\n      ')}
+      ${d.start.steps.map(([t, b, cmd], n) => `<li class="card step"><span class="n">${n + 1}</span><h3 class="t-h4">${esc(t)}</h3><p class="t-small">${esc(b)}${n === d.start.steps.length - 1 ? ` <a class="more-link" href="#agents">${esc(d.start.more)}</a>` : ''}</p><div class="code cmd"><span id="start-${n + 1}">${codeText(cmd)}</span>${copyButton(c, 'copy', `start-${n + 1}`, cmd, icon('copy', 14), true, c.common.copiedLine.replace('{line}', cmd))}</div></li>`).join('\n      ')}
     </ol>
   </div>
 </section>

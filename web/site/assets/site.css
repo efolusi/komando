@@ -593,7 +593,8 @@ svg.art .k-shackle-in{stroke-width:2}
 .pg-home .band .code{padding:16px;display:flex;gap:12px;align-items:flex-start;font-size:13px}
 /* under 360 px the Copy button goes below the command, so its longest piece (githubusercontent.) has the box's whole width */
 @media (max-width:359px){.pg-home .band .code,.pg-download .cmd,.pg-docs .cmd{flex-direction:column}}
-.pg-home .band .code>span{flex:1;min-width:0}
+/* the command's first line sits level with the middle of the 32 px Copy button (as in .cmd) */
+.pg-home .band .code>span{flex:1;min-width:0;padding-top:calc((32px - 1.6em) / 2)}
 .pg-home .band .copy{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;background:var(--copper-edge);color:var(--text-code);font:500 13px/1 var(--font-sans);border:0;flex-shrink:0;cursor:pointer}
 .pg-home .band .btn-secondary{background:transparent;color:var(--cocoa-on);border-color:#6b4a35}
 @media (max-width:760px){
@@ -716,7 +717,7 @@ svg.art .k-shackle-in{stroke-width:2}
 .pg-download .dl .head{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .pg-download .dl .head div{display:flex;align-items:center;gap:12px}
 .pg-download .cmd,.pg-docs .cmd{display:flex;gap:12px;align-items:flex-start;padding:16px;font-size:13px}
-.pg-download .cmd>span,.pg-docs .cmd>span{flex:1;min-width:0}
+.pg-download .cmd>span,.pg-docs .cmd>span{flex:1;min-width:0;padding-top:calc((32px - 1.6em) / 2)}
 .pg-download .cmd .p{color:var(--copper-fill)}
 .pg-download .copy,.pg-docs .copy{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;background:var(--copper-edge);color:var(--text-code);font:500 13px/1 var(--font-sans);border:0;flex-shrink:0;cursor:pointer}
 .pg-download .check{display:flex;gap:8px;align-items:center;font-size:var(--text-md);color:var(--text-secondary)}
