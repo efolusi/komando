@@ -167,9 +167,9 @@ function homeBody(c, root) {
 </section>`;
 
   const faq = `<section class="sec sunken" id="faq">
-  <div class="wrap grid">
-    <div class="faq-intro" data-reveal><h2 class="t-h2">${esc(c.faq.title)}</h2><p class="t-lead">${esc(c.faq.lede)}</p></div>
-    <div class="faq">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2 class="t-h2">${esc(c.faq.title)}</h2><p class="t-lead">${esc(c.faq.lede)}</p></div>
+    <div class="faq sec-body">
       ${c.faq.items.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(q)}<span>${icon('chevron-down', 16)}</span></summary><div class="ans"><p class="t-body">${codeTags(a)}</p></div></details>`).join('\n      ')}
     </div>
   </div>

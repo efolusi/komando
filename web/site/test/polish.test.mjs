@@ -86,7 +86,7 @@ test('the FAQ opens in 180 ms and closes in 150 ms, ease-out, with room between 
   assert.match(JS, /const FAQ_OPEN_MS = 180;/);
   assert.match(JS, /const FAQ_CLOSE_MS = 150;/);
   assert.match(JS, /const EASE_OUT = 'cubic-bezier\(\.22,1,\.36,1\)';/);
-  assert.match(CSS, /\.pg-home \.faq\{grid-column:span 8;display:flex;flex-direction:column;gap:var\(--space-4\)\}/);
+  assert.match(CSS, /\.pg-home \.faq\{max-width:792px;display:flex;flex-direction:column;gap:var\(--space-4\)\}/);
   assert.match(CSS, /\.pg-home \.faq details\[open\]\{border-color:var\(--border-strong\)\}/);
   assert.doesNotMatch(CSS, /\.faq details[^{]*\{[^}]*box-shadow/);
   // the space under an answer is inside it, so the height animation carries it and nothing jumps at the end

@@ -49,6 +49,17 @@ test('the docs home has four step cards with Copy, then "For AI agents" as its o
   assert.equal(docsEn.agents.env, 'KOMANDO_AGENT=1');
 });
 
+test('the home page\'s questions stand under their heading, not beside it', () => {
+  for (const page of ['index.html', 'id/index.html']) {
+    const html = read(page);
+    const at = html.indexOf('id="faq"');
+    const section = html.slice(at, html.indexOf('</section>', at));
+    assert.match(section, /^id="faq">\s*<div class="wrap">\s*<div class="sec-head" data-reveal><h2 class="t-h2">/, page);
+    assert.match(section, /<div class="faq sec-body">/, page);
+    assert.doesNotMatch(section, /faq-intro|class="wrap grid"/, `${page}: the heading still stands in a column beside the questions`);
+  }
+});
+
 const chrome = findChrome();
 const COLUMN = `(() => {
   const wrap = document.querySelector('main .wrap, .wrap').getBoundingClientRect();
