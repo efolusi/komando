@@ -16,7 +16,7 @@ export const meta = {
 };
 
 export const shell = {
-  brandLabel: 'Beranda komando',
+  brandLabel: 'Beranda Komando',
   skip: 'Langsung ke konten',
   navLabel: 'Utama',
   menu: 'Menu',
@@ -61,7 +61,7 @@ export const shell = {
       { label: 'Status', href: 'https://stats.uptimerobot.com/SrVLCmD6V7' },
     ],
     star: 'Bintangi di GitHub',
-    starLabel: 'komando di GitHub',
+    starLabel: 'Komando di GitHub',
   },
 };
 
@@ -77,6 +77,7 @@ export const common = {
   copied: 'Tersalin',
   copiedStatus: 'Perintah instal tersalin.',
   commandCopied: 'Perintah tersalin: komando host ssh exec web1 --yes -- systemctl restart nginx.',
+  copiedLine: 'Tersalin: {line}.',
   blockedStatus: 'Browser memblokir clipboard. Perintahnya sudah terpilih: tekan Cmd-C atau Ctrl-C.',
   copyInstall: 'Salin perintah instal',
   ready: 'Tersedia sekarang',
@@ -84,23 +85,23 @@ export const common = {
 };
 
 export const drawings = {
-  hero: 'Agen AI Anda meminta izin memulai ulang nginx di web1; komando menahannya di gerbang sampai Anda mengklik Izinkan sekali di layar Anda sendiri, lalu mencatat siapa yang meminta dan siapa yang mengizinkan.',
-  suite: 'Satu mesin komando di tengah, terhubung ke baris perintah di laptop, yang sudah bisa dipakai hari ini, dan dengan garis putus-putus ke aplikasi di layar desktop, ponsel, dan server sinkronisasi, yang segera hadir.',
-  reach: 'komando di tengah delapan petak: server, database, cache, antrean, storage, cluster, registry, dan VPN.',
+  hero: 'Agen AI Anda meminta izin memulai ulang nginx di web1; Komando menahannya di gerbang sampai Anda mengklik Izinkan sekali di layar Anda sendiri, lalu mencatat siapa yang meminta dan siapa yang mengizinkan.',
+  suite: 'Satu mesin Komando di tengah, terhubung ke baris perintah di laptop, yang sudah bisa dipakai hari ini, dan dengan garis putus-putus ke aplikasi di layar desktop, ponsel, dan server sinkronisasi, yang segera hadir.',
+  reach: 'Komando di tengah delapan petak: server, database, cache, antrean, storage, cluster, registry, dan VPN.',
   safe: 'Sebuah laptop yang terhubung ke kartu berisi nama di depan brankas terkunci: agen hanya melihat namanya, tidak pernah melihat nilai yang disimpan.',
   record: 'Lima catatan berderet, masing-masing tersemat ke catatan sebelumnya: sebuah rantai yang sambungannya putus bila satu catatan diubah.',
-  install: 'Sebuah laptop yang terhubung ke paket berperisai: installer memeriksa tanda tangan rilis sebelum komando masuk ke komputer.',
+  install: 'Sebuah laptop yang terhubung ke paket berperisai: installer memeriksa tanda tangan rilis sebelum Komando masuk ke komputer.',
 };
 
 export const hero = {
   title: 'Agen AI Anda menjalankan perintahnya. Anda yang memberi izin.',
-  sub: 'komando adalah ruang kerja DevOps untuk Anda dan agen AI Anda. Setiap server, database, cache, antrean, bucket, cluster, dan VPN ada di balik satu gerbang aman, dan perubahan yang dilindungi menunggu Anda.',
-  primary: 'Unduh komando',
+  sub: 'Komando adalah ruang kerja DevOps untuk Anda dan agen AI Anda. Setiap server, database, cache, antrean, bucket, cluster, dan VPN ada di balik satu gerbang aman, dan perubahan yang dilindungi menunggu Anda.',
+  primary: 'Unduh Komando',
   secondary: 'Tonton sesi nyata',
   installShort: 'curl -fsSL …/sgnd/komando/main/install.sh | sh',
   bubble: { author: 'Claude Code', text: 'nginx di web1 tidak merespons. Anda sudah setuju, jadi saya mulai ulang.' },
   command: 'komando host ssh exec web1 --yes -- systemctl restart nginx',
-  window: { label: 'Jendela persetujuan komando: Jalankan perintah di web1, Tolak atau Izinkan sekali', panel: 'komando minta persetujuan Anda', title: 'Jalankan perintah di web1', askedBy: 'Diminta oleh Claude Code', status: 'Status: Dilindungi', deny: 'Tolak', allow: 'Izinkan sekali' },
+  window: { label: 'Jendela persetujuan Komando: Jalankan perintah di web1, Tolak atau Izinkan sekali', panel: 'komando minta persetujuan Anda', title: 'Jalankan perintah di web1', askedBy: 'Diminta oleh Claude Code', status: 'Status: Dilindungi', deny: 'Tolak', allow: 'Izinkan sekali' },
   chips: [['web1', 'protected'], ['prod-db', 'postgres'], ['prod-k8s', 'kubernetes'], ['prod-redis', 'redis'], ['office', 'wireguard'], ['backups', 's3']],
   chipsLabel: 'Target pada gambar',
   audit: 'Tercatat: siapa yang meminta, siapa yang mengizinkan, apa yang berjalan',
@@ -122,12 +123,12 @@ export const suite = {
   title: 'Satu ruang kerja DevOps, di setiap layar',
   lede: 'Baris perintah adalah mesinnya dan sudah siap hari ini. Aplikasi, sinkronisasi, dan tim berjalan di mesin yang sama dengan aturan keamanan yang sama.',
   cli: {
-    title: 'Baris perintah komando',
+    title: 'Baris perintah Komando',
     body: 'Satu file untuk macOS, Linux, dan Windows, dengan klien SSH, database, dan VPN sendiri di dalamnya.',
     lines: ['komando test web1', 'komando database postgres query prod-db "select now()"', 'komando agent skill install'],
     points: [
       'Hanya membaca kecuali Anda bilang lain; perintah berbahaya dihentikan',
-      'Kata sandi tersegel di brankas yang tidak bisa dibaca agen Anda lewat komando',
+      'Kata sandi tersegel di brankas yang tidak bisa dibaca agen Anda lewat Komando',
       'Teks untuk Anda, JSON untuk agen Anda, catatan untuk semuanya',
     ],
     primary: 'Unduh CLI',
@@ -144,27 +145,27 @@ export const suite = {
 
 export const session = {
   title: 'Satu perubahan di server yang dilindungi, dari awal sampai akhir',
-  lede: 'Terminal agen dengan pesan komando sendiri. Jendelanya, dan di Mac pemeriksaan Touch ID, muncul di layar Anda, bukan di layar agen.',
+  lede: 'Terminal agen dengan pesan Komando sendiri. Jendelanya, dan di Mac pemeriksaan Touch ID, muncul di layar Anda, bukan di layar agen.',
   tab: 'Claude Code',
   asks: 'Claude Code bertanya kepada Anda di obrolan. Anda setuju.',
   screen: 'Di layar Anda: Izinkan sekali, lalu di Mac Touch ID.',
   stepsLabel: 'Empat langkahnya',
   step: 'Langkah',
   steps: [
-    ['message-square', 'Agen mencoba', 'web1 dilindungi, jadi komando menghentikan restart, keluar dengan kode 6, dan menjelaskan langkah berikutnya.'],
+    ['message-square', 'Agen mencoba', 'web1 dilindungi, jadi Komando menghentikan restart, keluar dengan kode 6, dan menjelaskan langkah berikutnya.'],
     ['user', 'Agen bertanya kepada Anda', 'Di obrolan. Agen menambahkan `--yes` hanya setelah Anda setuju.'],
-    ['fingerprint', 'Anda mengizinkannya sekali', 'Jendela komando sendiri di layar Anda, lalu di Mac Touch ID. Tolak, dan tidak ada yang berjalan.'],
-    ['file-text', 'Semuanya tercatat', 'Siapa yang meminta, siapa yang mengizinkan, apa yang berjalan. komando audit check menemukan catatan yang diubah.'],
+    ['fingerprint', 'Anda mengizinkannya sekali', 'Jendela Komando sendiri di layar Anda, lalu di Mac Touch ID. Tolak, dan tidak ada yang berjalan.'],
+    ['file-text', 'Semuanya tercatat', 'Siapa yang meminta, siapa yang mengizinkan, apa yang berjalan. `komando audit check` menemukan catatan yang diubah.'],
   ],
 };
 
 export const callers = {
   title: 'Siapa yang menjalankan perintah menentukan siapa yang ditanya',
-  lede: 'Perintah yang sama, tiga pemanggil. komando membedakan ketiganya dan tidak pernah membiarkan agen menjawab untuk Anda.',
+  lede: 'Perintah yang sama, tiga pemanggil. Komando membedakan ketiganya dan tidak pernah membiarkan agen menjawab untuk Anda.',
   cards: [
-    ['user', 'Anda, di terminal', 'komando bertanya dulu. Jawaban bawaannya Tidak.', 'web1 (protected): about to run `komando host ssh exec web1 -- systemctl restart nginx`, which can change it. Continue? [y/N]'],
-    ['code', 'Skrip atau job CI', 'Tidak ada pertanyaan. Perintah berhenti dengan kode keluar 6 dan sebuah kode kesalahan. Job CI tidak pernah dianggap orang.', 'exit 6   PROTECTED_TARGET'],
-    ['message-square', 'Agen AI Anda', 'Tidak pernah ditanya di terminalnya sendiri. Dengan `--yes`, sebuah jendela terbuka di layar Anda.', 'Jalankan perintah di web1\n[ Tolak ]  [ Izinkan sekali ]'],
+    ['user', 'Anda, di terminal', 'Komando bertanya dulu. Jawaban bawaannya Tidak.', 'web1 (protected): about to run `komando host ssh exec web1 -- systemctl restart nginx`, which can change it. Continue? [y/N]'],
+    ['code', 'Skrip atau job CI', 'Tidak ada pertanyaan. Berhenti dengan kode keluar 6 dan kode error. Job CI bukan orang.', '  "ok": false,\n  "error": {\n    "code": "PROTECTED_TARGET",\n    …'],
+    ['message-square', 'Agen AI Anda', 'Tidak ditanya di terminalnya. Dengan `--yes`, jendela terbuka di layar Anda.', 'Jalankan perintah di web1\nDiminta oleh Claude Code\nPerintah: systemctl restart nginx\n[ Tolak ]  [ Izinkan sekali ]'],
   ],
 };
 
@@ -185,11 +186,11 @@ export const kinds = {
 
 export const vault = {
   title: 'Kata sandi tetap di brankas, jauh dari agen Anda',
-  lede: 'Agen bekerja dengan nama. komando mengambil nilainya, memakainya, dan menjauhkannya dari apa yang dibaca agen.',
+  lede: 'Agen bekerja dengan nama. Komando mengambil nilainya, memakainya, dan menjauhkannya dari apa yang dibaca agen.',
   chip: 'Hanya nama yang ditampilkan',
   points: [
     ['key', 'Tersegel dengan AES-256-GCM, kuncinya di keychain sistem operasi Anda', false],
-    ['eye-off', 'Tidak ada perintah komando yang menunjukkan nilainya kepada agen', false],
+    ['eye-off', 'Tidak ada perintah Komando yang menunjukkan nilainya kepada agen', false],
     ['triangle-alert', 'Tidak tersegel dari program lain yang berjalan sebagai pengguna Anda', true],
   ],
 };
@@ -219,17 +220,17 @@ export const faq = {
   lede: 'Jawabannya diambil dari README dan panduan keamanannya.',
   items: [
     ['Apa itu Komando?', 'Komando adalah baris perintah DevOps yang gratis dan sumber terbuka, untuk pekerjaan yang Anda lakukan bersama agen AI Anda. Server, database, cache, antrean, bucket, cluster, dan VPN Anda ada di balik satu gerbang aman: kata sandi tetap di brankasnya, dan perubahan pada target yang Anda lindungi menunggu persetujuan Anda.'],
-    ['Bisakah agen saya melihat kata sandi saya?', 'Tidak ada perintah komando yang menunjukkan kata sandi kepada agen, dan nilai di keluaran server disembunyikan sebaik yang bisa dilakukan komando. Brankas tidak tersegel dari program lain yang berjalan sebagai pengguna Anda.'],
-    ['Agen apa saja yang didukung?', '<code>komando agent skill install</code> mengajari Claude Code, Codex, Cursor, dan Gemini CLI memakai komando. Untuk agen lain, setel <code>KOMANDO_AGENT=1</code> di lingkungan tempat agen itu menjalankan perintah.'],
-    ['Apakah komando mengirim data tentang saya?', 'Tidak. komando tidak punya statistik pemakaian dan laporan crash. Paling sering sekali sehari komando menanyakan tag rilis terbaru ke GitHub, dan <code>komando config set update_notice off</code> menghentikannya.'],
+    ['Bisakah agen saya melihat kata sandi saya?', 'Tidak ada perintah Komando yang menunjukkan kata sandi kepada agen, dan nilai di keluaran server disembunyikan sebaik yang bisa dilakukan Komando. Brankas tidak tersegel dari program lain yang berjalan sebagai pengguna Anda.'],
+    ['Agen apa saja yang didukung?', '<code>komando agent skill install</code> mengajari Claude Code, Codex, Cursor, dan Gemini CLI memakai Komando. Untuk agen lain, setel <code>KOMANDO_AGENT=1</code> di lingkungan tempat agen itu menjalankan perintah.'],
+    ['Apakah Komando mengirim data tentang saya?', 'Tidak. Komando tidak punya statistik pemakaian dan laporan crash. Paling sering sekali sehari Komando menanyakan tag rilis terbaru ke GitHub, dan <code>komando config set update_notice off</code> menghentikannya.'],
     ['Berapa biayanya?', 'Baris perintahnya gratis dan sumber terbuka dengan lisensi AGPL-3.0. Aplikasinya akan gratis untuk satu orang. Sinkronisasi, persetujuan dari ponsel, asisten AI, dan tim adalah paket berbayar yang segera hadir.'],
-    ['Di sistem apa saja komando berjalan?', 'Baris perintahnya berjalan di macOS, Linux, dan Windows. Di macOS dan Linux, satu baris memasangnya; di Windows, ambil zip dari halaman rilis. Aplikasi Komando untuk desktop, tablet, dan ponsel segera hadir.'],
-    ['Bagaimana kalau host key server berubah?', 'komando menolak tersambung dan menyebutkan alasannya (<code>HOSTKEY_MISMATCH</code>). Pada sambungan pertama, komando menunjukkan sidik jari key-nya.'],
+    ['Di sistem apa saja Komando berjalan?', 'Baris perintahnya berjalan di macOS, Linux, dan Windows. Di macOS dan Linux, satu baris memasangnya; di Windows, ambil zip dari halaman rilis. Aplikasi Komando untuk desktop, tablet, dan ponsel segera hadir.'],
+    ['Bagaimana kalau host key server berubah?', 'Komando menolak tersambung dan menyebutkan alasannya (<code>HOSTKEY_MISMATCH</code>). Pada sambungan pertama, Komando menunjukkan sidik jari key-nya.'],
   ],
 };
 
 export const closing = {
   title: 'Mulai dengan baris perintah yang gratis',
-  primary: 'Unduh komando',
+  primary: 'Unduh Komando',
   secondary: 'Baca dokumentasi',
 };

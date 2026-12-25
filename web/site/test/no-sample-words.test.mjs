@@ -124,6 +124,18 @@ test('every page of the apps docs has one Coming soon box at the top', () => {
   }
 });
 
+test('while an app is Coming soon, its docs landing says so once and its page cards carry no chip', () => {
+  for (const path of ['docs/desktop/index.html', 'docs/tablet/index.html', 'docs/mobile/index.html', 'id/docs/desktop/index.html', 'id/docs/tablet/index.html', 'id/docs/mobile/index.html']) {
+    const html = readFileSync(join(SITE, path), 'utf8');
+    assert.equal((html.match(/class="g-status"/g) || []).length, 1, `${path}: one box at the top`);
+    const cards = [...html.matchAll(/<a class="g-card"[\s\S]*?<\/a>/g)].map((m) => m[0]);
+    assert.ok(cards.length >= 1, `${path}: no page cards found`);
+    for (const card of cards) assert.doesNotMatch(card, /ef-badge/, `${path}: a page card carries a chip while the app is Coming soon`);
+  }
+  // the rule lives in docs/build_apps.py: a card's chip shows only for a platform whose app has shipped
+  assert.match(readFileSync(join(SITE, 'docs', 'build_apps.py'), 'utf8'), /\nRELEASED = set\(\)\n[\s\S]*if platform in RELEASED and pages\[slug\]\.coming/);
+});
+
 test('a kept phrase lets only itself through: a new roadmap sentence on the same page still fails', () => {
   assert.equal(kept('docs/cli/windows/', 'Not yet', 'What works on Windows Works Not yet test , exec'), true);
   assert.equal(kept('docs/cli/windows/', 'Belum', 'Belum: logs over WinRM'), false);

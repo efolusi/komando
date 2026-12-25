@@ -124,6 +124,11 @@ STATUS = {
     "mobile": ["iPhone", "Android phone"],
 }
 
+# The platforms whose app can be downloaded. While a platform's whole app is Coming soon, its landing page says so
+# once (the box at the top and the systems table) and its page cards carry no chip; once the app ships, a card whose
+# page marks parts as Coming soon carries the "Parts coming soon" chip.
+RELEASED = set()
+
 # id: (title, what it does, in the present tense, what works today instead, the platforms whose Coming soon page lists it).
 # One place: the pages only point here.
 COMING = {
@@ -776,7 +781,8 @@ def build_platform(platform, lang, english_ids):
                 cards.append("</div></section>")
             cards.append(f'<section class="g-group" id="{slugify(sec)}"><h2>{html.escape(lang.group(sec))}</h2><div class="g-cards">')
             section = sec
-        parts = f' <span data-slot="badge" class="ef-badge ef-badge--warning">{lang.ui("Parts coming soon")}</span>' if pages[slug].coming and slug != "coming" else ""
+        parts = (f' <span data-slot="badge" class="ef-badge ef-badge--warning">{lang.ui("Parts coming soon")}</span>'
+                 if platform in RELEASED and pages[slug].coming and slug != "coming" else "")
         cards.append(f'<a class="g-card" href="{slug}/"><span class="g-card__title">{html.escape(lang.title(platform, slug))}</span>{parts}'
                      f'<span class="g-small g-muted">{html.escape(lang.summary(platform, slug))}</span></a>')
     if section is not None:

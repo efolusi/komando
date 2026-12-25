@@ -19,7 +19,7 @@ import * as id from './content/home.id.mjs';
 import * as docsEn from './content/docs.en.mjs';
 import * as docsId from './content/docs.id.mjs';
 import { renderDrafts } from './content/drafts/render.mjs';
-import { BASE, GITHUB, HERE, ICONS_V, INSTALL, art, codeTags, codeText, esc, footer, header, headShared, href, icon, iconLinks, inline, logo, renderPage } from './parts.mjs';
+import { BASE, GITHUB, HERE, ICONS_V, INSTALL, art, codeTags, codeText, esc, sectionHead, footer, header, headShared, href, icon, iconLinks, inline, logo, renderPage } from './parts.mjs';
 import { PAGES, copyButton } from './pages.mjs';
 
 export { header, footer };
@@ -107,7 +107,7 @@ function homeBody(c, root) {
 
   const session = `<section class="sec sunken" id="session">
   <div class="wrap">
-    <div class="sec-head center" data-reveal><h2 class="t-h2">${esc(ss.title)}</h2><p class="t-lead">${esc(ss.lede)}</p></div>
+    <div class="sec-head" data-reveal><h2 class="t-h2">${esc(ss.title)}</h2><p class="t-lead">${esc(ss.lede)}</p></div>
     <div class="grid sec-body">
       ${sessionTerm(c)}
       <ol class="rail" aria-label="${esc(ss.stepsLabel)}">
@@ -158,18 +158,18 @@ function homeBody(c, root) {
 
   const plans = `<section class="sec" id="plans">
   <div class="wrap">
-    <div class="sec-head center" data-reveal><h2 class="t-h2">${esc(p.title)}</h2><p class="t-lead">${esc(p.lede)}</p></div>
+    <div class="sec-head" data-reveal><h2 class="t-h2">${esc(p.title)}</h2><p class="t-lead">${esc(p.lede)}</p></div>
     <div class="grid sec-body rows24">
       ${p.plans.map((pl) => `<article class="card plan lift${pl.pop ? ' pop' : ''}"><div class="row-sb0"><h3 class="t-h3">${esc(pl.name)}</h3><span class="badge ${pl.ready ? 'badge-ready' : 'badge-soon'}">${esc(pl.ready ? c.common.ready : c.common.soon)}</span></div><div class="price">${esc(pl.price)}${pl.per ? `<small>${esc(pl.per)}</small>` : ''}</div><p class="t-small">${esc(pl.note)}</p><ul>${pl.points.map((t) => `<li>${icon('check', 16)}${esc(t)}</li>`).join('')}</ul><a class="btn ${pl.ready ? 'btn-primary' : 'btn-secondary'}" href="${to(pl.page)}">${esc(pl.action)}</a></article>`).join('\n      ')}
     </div>
-    <p class="t-small center mt24"><a class="tap more-link" href="${to('pricing/')}">${esc(p.compare)}</a></p>
+    <p class="t-small mt24"><a class="tap more-link" href="${to('pricing/')}">${esc(p.compare)}</a></p>
   </div>
 </section>`;
 
   const faq = `<section class="sec sunken" id="faq">
-  <div class="wrap grid">
-    <div class="faq-intro" data-reveal><h2 class="t-h2">${esc(c.faq.title)}</h2><p class="t-lead">${esc(c.faq.lede)}</p></div>
-    <div class="faq">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2 class="t-h2">${esc(c.faq.title)}</h2><p class="t-lead">${esc(c.faq.lede)}</p></div>
+    <div class="faq sec-body">
       ${c.faq.items.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(q)}<span>${icon('chevron-down', 16)}</span></summary><div class="ans"><p class="t-body">${codeTags(a)}</p></div></details>`).join('\n      ')}
     </div>
   </div>
@@ -192,7 +192,7 @@ export function renderHome(c = en) {
   return renderPage(c, { slug: '', page: 'home', title: c.meta.title, description: c.meta.description, ogDescription: c.meta.ogDescription, current: 'product', body: (root) => homeBody(c, root) });
 }
 
-/** The docs home of the design: the first five minutes, the agents card and the feature guide. */
+/** The docs home: the first five minutes (four step cards), the section for AI agents and the feature guide. */
 function docsBody(c, d, root) {
   const to = (page) => href(page, root, c.meta.lang);
   return `<section class="page-hero">
@@ -204,13 +204,23 @@ function docsBody(c, d, root) {
   </div><div class="ph-art illo flow">${art('hero')}</div></div>
   </div>
 </section>
-<section class="sec sec-top">
-  <div class="wrap grid rows24">
-    <div class="start"><h2 class="t-h2">${esc(d.start.title)}</h2>
-      <ol>
-        ${d.start.steps.map(([t, b, cmd], n) => `<li><span class="n">${n + 1}</span><div><h3 class="t-h4">${esc(t)}</h3><p class="t-small">${esc(b)}</p><code>${codeText(cmd)}</code></div></li>`).join('\n        ')}
-      </ol></div>
-    <article class="card agent" id="agents"><div class="disc">${icon('message-square', 22)}</div><h2 class="t-h3">${esc(d.agents.title)}</h2><p class="t-body">${esc(d.agents.body)}</p><a class="btn btn-secondary" href="${to(d.agents.page)}">${esc(d.agents.action)}</a></article>
+<section class="sec sec-top" id="start">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="t-h2">${esc(d.start.title)}</h2></div>
+    <ol class="steps sec-body">
+      ${d.start.steps.map(([t, b, cmd], n) => `<li class="card step"><span class="n">${n + 1}</span><h3 class="t-h4">${esc(t)}</h3><p class="t-small">${esc(b)}${n === d.start.steps.length - 1 ? ` <a class="more-link" href="#agents">${esc(d.start.more)}</a>` : ''}</p><div class="code cmd"><span id="start-${n + 1}">${codeText(cmd)}</span>${copyButton(c, 'copy', `start-${n + 1}`, cmd, icon('copy', 14), true, c.common.copiedLine.replace('{line}', cmd))}</div></li>`).join('\n      ')}
+    </ol>
+  </div>
+</section>
+<section class="sec" id="agents">
+  <div class="wrap">
+    ${sectionHead('message-square', d.agents.title, esc(d.agents.lede))}
+    <div class="agents sec-body">
+      <ul class="agent-chips" aria-label="${esc(d.agents.chipsLabel)}">${d.agents.names.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
+      <p class="t-body">${esc(d.agents.other)}</p>
+      <div class="code cmd"><span id="agent-env">${codeText(d.agents.env)}</span>${copyButton(c, 'copy', 'agent-env', d.agents.env, icon('copy', 14), true, c.common.copiedLine.replace('{line}', d.agents.env))}</div>
+      <a class="btn btn-secondary" href="${to(d.agents.page)}">${icon('file-text', 18)}${esc(d.agents.action)}</a>
+    </div>
   </div>
 </section>
 <section class="sec sunken" id="guides">

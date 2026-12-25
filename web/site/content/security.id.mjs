@@ -42,5 +42,6 @@ export const limits = {
     'Penjaga agen memeriksa perintah yang dijalankan agen. Penjaga itu bukan sandbox.',
     'Pencocokan teks bisa melewatkan path yang disusun dari variabel; jendela persetujuan tetap menunjukkan perintahnya utuh.',
   ],
-  report: { title: 'Menemukan celah?', body: 'Laporkan secara pribadi, seperti yang dijelaskan SECURITY.md. Mohon jangan membuka issue publik.', action: 'Baca SECURITY.md' },
 };
+
+export const report = { title: 'Menemukan celah?', body: 'Laporkan secara pribadi, seperti yang dijelaskan SECURITY.md, jangan lewat issue publik.', action: 'Baca SECURITY.md' };

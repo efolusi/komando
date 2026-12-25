@@ -75,6 +75,8 @@ export const codeText = (s) => String(s).split(/(\s+)/).map((part) => !part || /
 // The <code> elements of a copy string that holds markup: their text goes through codeText.
 const unesc = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
 export const codeTags = (html) => String(html).replace(/<code>([^<]*)<\/code>/g, (_, t) => `<code>${codeText(unesc(t))}</code>`);
+/** The site's section header with an icon: the disc, the title (h2) and one line under it. */
+export const sectionHead = (glyph, title, line) => `<div class="sec-head sec-head-icon" data-reveal><div class="disc">${icon(glyph, 22)}</div><h2 class="t-h2">${esc(title)}</h2><p class="t-lead">${line}</p></div>`;
 // `code` in a plain string becomes <code>
 export const inline = (s) => String(s).split(/`([^`]+)`/).map((part, i) => i % 2 ? `<code>${codeText(part)}</code>` : esc(part)).join('');
 
