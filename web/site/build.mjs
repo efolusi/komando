@@ -34,8 +34,8 @@ function stage(c) {
     : `<div class="tchip tc${i + 1}"><b>${name}</b>${kind}</div>`;
   return `<div class="stage" data-stage>
       <div class="world flow">${art('hero', c.drawings.hero)}</div>
-      <div class="bubble"><div class="who"><span>${icon('message-square', 14)}</span>${esc(s.bubble.author)}</div><p>${esc(s.bubble.text)}</p><code>${esc(s.command)}</code></div>
-      <div class="win" role="img" aria-label="${esc(w.label)}"><div class="bar"><i><b></b><b></b><b></b></i><span>${esc(w.panel)}</span></div><div class="in"><p class="wt"><span>${icon('shield-check', 18)}</span>${esc(w.title)}</p><div class="f">${esc(w.askedBy)}<br>${esc(w.status)}</div><code>${esc(s.command)}</code><div class="bt"><span class="deny">${esc(w.deny)}</span><span class="allow"><span class="fp">${icon('fingerprint', 16)}${icon('circle-check', 16, 'fp-ok')}</span>${esc(w.allow)}<span class="ptr">${icon('pointer', 20)}</span></span></div></div></div>
+      <div class="bubble"><div class="who"><span>${icon('message-square', 14)}</span>${esc(s.bubble.author)}</div><p>${esc(s.bubble.text)}</p><code>${codeText(s.command)}</code></div>
+      <div class="win" role="img" aria-label="${esc(w.label)}"><div class="bar"><i><b></b><b></b><b></b></i><span>${esc(w.panel)}</span></div><div class="in"><p class="wt"><span>${icon('shield-check', 18)}</span>${esc(w.title)}</p><div class="f">${esc(w.askedBy)}<br>${esc(w.status)}</div><code>${codeText(s.command)}</code><div class="bt"><span class="deny">${esc(w.deny)}</span><span class="allow"><span class="fp">${icon('fingerprint', 16)}${icon('circle-check', 16, 'fp-ok')}</span>${esc(w.allow)}<span class="ptr">${icon('pointer', 20)}</span></span></div></div></div>
       ${s.chips.map(chip).join('\n      ')}
       <div class="audit"><span>${icon('file-text', 14)}</span>${esc(s.audit)}</div>
     </div>
@@ -94,7 +94,7 @@ function homeBody(c, root) {
       <article class="card cli-card">
         <div class="row-sb"><div class="disc">${icon('terminal', 22)}</div><span class="badge badge-ready">${icon('circle-check', 12)}${esc(c.common.ready)}</span></div>
         <div><h3 class="t-h3">${esc(s.cli.title)}</h3><p class="t-body mt8">${esc(s.cli.body)}</p></div>
-        <pre class="code">${s.cli.lines.map((l) => `<span class="copper">$ </span>${esc(l)}`).join('\n')}</pre>
+        <pre class="code">${s.cli.lines.map((l) => `<span class="copper">$ </span>${codeText(l)}`).join('\n')}</pre>
         <ul>${s.cli.points.map((t) => `<li>${icon('check', 18)}<span>${esc(t)}</span></li>`).join('')}</ul>
         <div class="actions mt-auto"><a class="btn btn-primary" href="${to('download/')}">${icon('download', 18)}${esc(s.cli.primary)}</a><a class="btn btn-secondary" href="${to('docs/')}">${esc(s.cli.secondary)}</a></div>
       </article>
@@ -121,7 +121,7 @@ function homeBody(c, root) {
   <div class="wrap">
     <div class="sec-head" data-reveal><h2 class="t-h2">${esc(c.callers.title)}</h2><p class="t-lead">${esc(c.callers.lede)}</p></div>
     <div class="grid sec-body rows24">
-      ${c.callers.cards.map(([i, t, b, pre]) => `<article class="card caller lift"><div class="disc">${icon(i, 22)}</div><h3 class="t-h3">${esc(t)}</h3><p class="t-body">${esc(b)}</p><pre>${esc(pre)}</pre></article>`).join('\n      ')}
+      ${c.callers.cards.map(([i, t, b, pre]) => `<article class="card caller lift"><div class="disc">${icon(i, 22)}</div><h3 class="t-h3">${esc(t)}</h3><p class="t-body">${esc(b)}</p><pre>${codeText(pre)}</pre></article>`).join('\n      ')}
     </div>
   </div>
 </section>`;
