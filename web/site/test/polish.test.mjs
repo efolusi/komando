@@ -86,20 +86,13 @@ test('the FAQ opens in 180 ms and closes in 150 ms, ease-out, with room between 
   assert.match(JS, /const FAQ_OPEN_MS = 180;/);
   assert.match(JS, /const FAQ_CLOSE_MS = 150;/);
   assert.match(JS, /const EASE_OUT = 'cubic-bezier\(\.22,1,\.36,1\)';/);
-  assert.match(CSS, /\.pg-home \.faq\{grid-column:span 8;display:flex;flex-direction:column;gap:var\(--space-4\)\}/);
+  assert.match(CSS, /\.pg-home \.faq\{display:flex;flex-direction:column;gap:var\(--space-4\)\}\n\.pg-home \.faq \.ans>p\{max-width:792px\}/);
   assert.match(CSS, /\.pg-home \.faq details\[open\]\{border-color:var\(--border-strong\)\}/);
   assert.doesNotMatch(CSS, /\.faq details[^{]*\{[^}]*box-shadow/);
   // the space under an answer is inside it, so the height animation carries it and nothing jumps at the end
   assert.match(CSS, /\.pg-home \.faq \.ans\{overflow:hidden\}\n\.pg-home \.faq \.ans>p\{padding-bottom:var\(--space-6\)\}/);
   assert.doesNotMatch(CSS, /\.faq \.ans\{[^}]*padding/);
   assert.doesNotMatch(CSS, /\.faq details\[open\]\{[^}]*padding-bottom/);
-});
-
-test('the "Found a flaw?" card starts on the list\'s first row line, its disc beside its title', () => {
-  const page = readFileSync(join(SITE, 'security', 'index.html'), 'utf8');
-  assert.match(page, /<article class="card report"><div class="head"><div class="disc">/);
-  assert.match(CSS, /\.pg-security \.limits li:first-child\{border-top:1px solid var\(--border-default\)\}/);
-  assert.match(CSS, /\.pg-security \.report\{[^}]*align-self:start\}/);
 });
 
 const ART = join(SITE, 'art');

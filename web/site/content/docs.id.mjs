@@ -22,16 +22,21 @@ export const hero = {
 export const start = {
   title: 'Lima menit pertama Anda',
   steps: [
-    ['Lihat apa yang dikerjakan komando', 'Di terminal, komando membuka menu dengan enam grup.', 'komando'],
-    ['Tambahkan server', 'komando bertanya satu hal per baris, lalu menunjukkan perintah yang dibuatnya.', 'komando host ssh add web1 ubuntu@203.0.113.10 --protected'],
-    ['Uji dan lihat-lihat', 'Bisakah komando menjangkaunya, dan server apa ini?', 'komando test web1'],
+    ['Lihat apa yang dikerjakan Komando', 'Di terminal, Komando membuka menu dengan enam grup.', 'komando'],
+    ['Tambahkan server', 'Komando bertanya satu hal per baris, lalu menunjukkan perintahnya.', 'komando host ssh add web1 ubuntu@203.0.113.10 --protected'],
+    ['Uji dan lihat-lihat', 'Bisakah Komando menjangkaunya, dan server apa ini?', 'komando test web1'],
     ['Berikan ke agen AI Anda', 'Mulai ulang agennya, lalu tanyakan: kenapa web1 lambat?', 'komando agent skill install'],
   ],
+  more: 'Lihat di bawah',
 };
 
 export const agents = {
   title: 'Untuk agen AI',
-  body: 'Skill-nya mengajari Claude Code, Codex, Cursor, dan Gemini CLI memakai komando. Untuk agen lain, setel KOMANDO_AGENT=1 di lingkungan tempat agen itu menjalankan perintah.',
+  lede: 'Skill-nya mengajari agen-agen ini memakai Komando.',
+  names: ['Claude Code', 'Codex', 'Cursor', 'Gemini CLI'],
+  chipsLabel: 'Agen yang diajari skill',
+  other: 'Agen lain: setel ini di lingkungan tempat agen itu menjalankan perintah.',
+  env: 'KOMANDO_AGENT=1',
   action: 'Baca AGENTS.md',
   page: 'https://github.com/sgnd/komando/blob/main/AGENTS.md',
 };
