@@ -20,6 +20,8 @@ test('the security page has "Found a flaw?" as its own section, after the limits
     const limits = html.indexOf('id="limits"'), report = html.indexOf('id="report"');
     assert.ok(limits > 0 && report > limits, `${page}: the report section is not after the limits`);
     const section = html.slice(report, html.indexOf('</section>', report));
+    assert.match(html.slice(report - 60, report), /class="sec sec-short sunken"/, `${page}: the section has one step less room`);
+    assert.match(section, /<div class="wrap head-row">/, `${page}: the button stands in the heading's row`);
     assert.match(section, new RegExp(`<div class="sec-head sec-head-icon"[^>]*><div class="disc">.*?<h2 class="t-h2">${title.replace('?', '\\?')}</h2><p class="t-lead">`));
     assert.equal((section.match(/class="btn /g) || []).length, 1, `${page}: one action`);
     assert.match(section, /href="https:\/\/github\.com\/sgnd\/komando\/blob\/main\/SECURITY\.md"/);

@@ -109,10 +109,10 @@ function security(c, p) {
     </ul>
   </div>
 </section>`,
-    `<section class="sec sunken" id="report">
-  <div class="wrap">
+    `<section class="sec sec-short sunken" id="report">
+  <div class="wrap head-row">
     ${sectionHead('life-buoy', p.report.title, esc(p.report.body))}
-    <div class="sec-body"><a class="btn btn-secondary" href="${GITHUB}/blob/main/SECURITY.md">${icon('file-text', 18)}${esc(p.report.action)}</a></div>
+    <a class="btn btn-secondary" href="${GITHUB}/blob/main/SECURITY.md">${icon('file-text', 18)}${esc(p.report.action)}</a>
   </div>
 </section>`,
   ].join('\n');
