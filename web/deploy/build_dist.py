@@ -121,8 +121,9 @@ CSP = [
 
 OTHER_HEADERS = [
     ("X-Content-Type-Options", "nosniff"),
-    # https only, for two years; no includeSubDomains: the efolusi.com zone holds other hosts
-    ("Strict-Transport-Security", "max-age=63072000"),
+    # https only: the same value the efolusi.com zone sets for every host once (one year, subdomains, no preload); the
+    # zone replaces what the Worker sends, so the site sends exactly that value and the two never disagree
+    ("Strict-Transport-Security", "max-age=31536000; includeSubDomains"),
     ("Referrer-Policy", "strict-origin-when-cross-origin"),
     ("Permissions-Policy", "camera=(), microphone=(), geolocation=()"),
     # frame-ancestors already stops framing; this says the same to a browser too old to read it
