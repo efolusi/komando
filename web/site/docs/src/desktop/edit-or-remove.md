@@ -13,7 +13,7 @@ Change a server's or connection's details, protect it, or take it out of the inv
 
 If the save fails, komando's message shows above the buttons and what you typed stays in the sheet, so you can try again.
 
-A connection's **Edit…** changes its name, groups, route and Protected. Changing its password there is coming. {coming:edit-login}
+A connection's **Edit…** changes its name, groups, route and Protected. Changing its password there is coming soon. {coming:edit-login}
 
 ## A new password for a server
 

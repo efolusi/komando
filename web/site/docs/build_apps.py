@@ -19,7 +19,7 @@ Each platform's landing page is its src/<platform>/index.md, with a status table
 
 Lists that live in this file and nowhere else:
   PAGES   every page of a platform: its section, slug, title and one-line summary, in the order of the platform's pages.
-  COMING  every part of the apps the docs describe that is not built yet, with the platforms whose "What is coming" page lists
+  COMING  every part of the apps the docs describe that is not built yet, with the platforms whose "Coming soon" page lists
           it. A page marks it with {coming:ID}. When a part ships, delete its entry, take its {coming:ID} out of the pages,
           write the steps, and build.
   STATUS  each system of each platform and its state today.
@@ -28,7 +28,7 @@ The page text is a small Markdown: ## and ### headings, paragraphs, "1." and "-"
 button names, `mono` for commands, addresses and paths, [text](target) links, and "> " for a note box. Link targets:
 "docs:PLATFORM/SLUG" or "docs:PLATFORM/SLUG#anchor" for a docs page of any platform (cli, desktop, tablet, mobile, shared),
 "site:#anchor" for the home page, "#anchor" on the same page, or a full https:// address. Directives, each on its own:
-  {coming:ID}            an inline "Coming" pill that links to the item on the platform's What is coming page
+  {coming:ID}            an inline "Coming" pill that links to the item on the platform's Coming soon page
   {shot:NAME|caption}    on its own line: a picture of the app. NAME is an entry of pictures/pictures.json. The page shows it,
                          light and dark, only when the entry is ready; check_pictures.py stops the build on a name that is
                          not in the list or a page that names a picture that is not ready.
@@ -96,7 +96,7 @@ PAGES = {
          "Allow changes, protected targets, the audit log and the Touch ID lock."),
         ("Safety", "edit-or-remove", "Edit, protect or remove",
          "Change a server or connection, protect it, or take it out of the inventory."),
-        ("About these pages", "coming", "What is coming",
+        ("About these pages", "coming", "Coming soon",
          "The parts of komando on a desktop that these pages describe and that are coming soon."),
     ],
     "tablet": [],
@@ -111,7 +111,7 @@ PAGES = {
          "Describe a problem in words and let the agent look into it, asking first."),
         ("Use it", "settings", "Settings, notifications and importing",
          "The komando machine, notifications, and bringing your inventory over."),
-        ("About these pages", "coming", "What is coming",
+        ("About these pages", "coming", "Coming soon",
          "The parts of komando on a phone that these pages describe and that are coming soon."),
     ],
 }
@@ -124,12 +124,12 @@ STATUS = {
     "mobile": ["iPhone", "Android phone"],
 }
 
-# id: (title, what it will do, what works today instead, the platforms whose What is coming page lists it).
+# id: (title, what it does, in the present tense, what works today instead, the platforms whose Coming soon page lists it).
 # One place: the pages only point here.
 COMING = {
     "app-download": (
         "A download link for the apps",
-        "This site will link to Komando for Mac and to the App Store for iPhone and iPad.",
+        "A link to Komando for Mac and to the App Store for iPhone and iPad.",
         "The command line: see Getting started.",
         ("desktop", "mobile")),
     "ask-each-time": (
@@ -655,11 +655,14 @@ def pill(lang):
     return f'<span data-slot="badge" class="ef-badge ef-badge--warning">{lang.ui("Coming soon")}</span>'
 
 
-def app_status(path, lang):
+def app_status(path, lang, parts=False):
+    """The one Coming soon box at the top of an apps page; parts: the page marks parts of its own as Coming soon."""
+    link = f'<a href="../coming/">{lang.ui("Coming soon")}</a>'
+    marked = " " + lang.ui("The parts marked Coming soon are listed on the {link} page.").replace("{link}", link) if parts else ""
     return (f'<p class="g-status">{pill(lang)} '
             f'{lang.ui("The komando apps put your servers, databases and the rest of your inventory in one window on a computer, and on your phone or tablet, with every change confirmed first. These pages describe them.")} '
             f'{lang.ui("The command line works today: see")} '
-            f'<a href="{rel(path, "docs/cli/getting-started/")}">{lang.ui("Getting started")}</a>.</p>')
+            f'<a href="{rel(path, "docs/cli/getting-started/")}">{lang.ui("Getting started")}</a>.{marked}</p>')
 
 
 def status_table(platform, lang):
@@ -675,9 +678,7 @@ def status_table(platform, lang):
 
 def coming_body(platform, pages_by_id, page):
     lang = page.lang
-    out = [f"<p>{lang.ui('These parts of komando are coming soon.')} "
-           f"{lang.ui('These pages mark each one with a {pill} pill where it will be.').replace('{pill}', pill(lang))} "
-           f"{lang.ui('Until then, each page says what to do today.')}</p>"]
+    out = [f"<p>{lang.ui('Each page marks them with a {pill} pill and says what to do today.').replace('{pill}', pill(lang))}</p>"]
     for cid, entry in COMING.items():
         if platform not in entry[3]:
             continue
@@ -754,14 +755,10 @@ def build_platform(platform, lang, english_ids):
         body, headings = bodies[slug]
         page = pages[slug]
         title, summary = lang.title(platform, slug), lang.summary(platform, slug)
-        badge = ""
-        if page.coming and slug != "coming":
-            badge = (f'<p class="g-status">{pill(lang)} {lang.ui("Parts of this page are coming soon; they are marked.")} '
-                     f'<a href="../coming/">{lang.ui("What is coming")}</a></p>')
         doc = (head(f"{title} · {lang.platform(platform)} · {docs_title} · {PRODUCT}", summary, page.path, lang)
                + f'<main id="top" class="g-main"><div class="g-wrap g-grid">{sidebar(platform, slug, lang)}'
                + f'<article class="g-article">{breadcrumb(trail_head(platform, page.path, lang) + [(title, None)], lang)}'
-               + f'<h1 class="ef-page-title">{html.escape(title)}</h1><p class="g-lead">{html.escape(summary)}</p>{app_status(page.path, lang)}{badge}{toc(headings, lang)}'
+               + f'<h1 class="ef-page-title">{html.escape(title)}</h1><p class="g-lead">{html.escape(summary)}</p>{app_status(page.path, lang, bool(page.coming) and slug != "coming")}{toc(headings, lang)}'
                + f'<div class="g-body">{body}</div>{prev_next(platform, slug, lang)}'
                + f'<p class="g-path g-small g-muted">{lang.ui("Help link for this page")}: <code>{code_html("/" + lang.base + page.path)}</code></p>'
                + '</article></div></main>\n' + foot(page.path, lang))

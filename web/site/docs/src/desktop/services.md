@@ -1,4 +1,4 @@
-> The Services screen is coming soon. Until then, use the command line at the end of this page. {coming:held-screens}
+> The Services screen is coming soon. Today, use the command line at the end of this page. {coming:held-screens}
 
 A service is a program a server keeps running in the background, such as a web server (`nginx`) or a database. The **Services** tab lists them, says which are running, and lets you restart one.
 
