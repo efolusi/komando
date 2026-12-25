@@ -21,8 +21,8 @@ test('the header tools keep Meridian\'s focus ring: no outline or ring is remove
   assert.doesNotMatch(own, /outline\s*:\s*none|box-shadow\s*:\s*none/);
 });
 
-test('the header\'s language, theme and GitHub buttons are boxed 44 px targets at every width', () => {
-  assert.match(SITE_CSS, /\.head-lang,\.head-theme,\.head-gh\{height:44px;min-width:44px;border-radius:10px;border:1px solid var\(--border-strong\)/);
+test('the header\'s language, theme, GitHub and menu buttons are boxed 44 px targets at every width', () => {
+  assert.match(SITE_CSS, /\.head-lang,\.head-theme,\.head-gh,\.menu-btn\{height:44px;min-width:44px;border-radius:10px;border:1px solid var\(--border-strong\)/);
   assert.doesNotMatch(SITE_CSS, /\.head-(lang|theme)\{[^}]*(width|height):40px/);
 });
 
