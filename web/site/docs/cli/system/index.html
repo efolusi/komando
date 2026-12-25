@@ -53,11 +53,11 @@ komando snippet exec logs web1 --var unit=nginx</code></pre>
 <ul class="g-list g-list--ul"><li><code>systemctl</code> runs as the server&#39;s own program, so there is no <code><span class="nb">--wait</span></code>: read <code><span class="nb">svc-status</span></code> afterwards to see that the service is active.</li><li>A change through <code>host ssh exec</code> is a change like any other: a protected server asks first. <code><span class="nb">--dry-run</span></code> shows the line without running it.</li><li>Stopping, disabling or masking the SSH server (<code>ssh</code>, <code>sshd</code>, <code><span class="nb">ssh.socket</span></code>) stops with <code>POLICY_BLOCKED</code> until a person adds <code><span class="nb">--allow-dangerous</span></code>: it locks you out.</li></ul>
 <p>After you write or change a unit file, reload systemd so it reads it:</p>
 <pre class="d-code" data-lang="bash" tabindex="0" role="region" aria-label="Code"><code>komando host ssh exec web1 --sudo -- systemctl daemon-reload</code></pre>
-<p>A user&#39;s own units (<code><span class="nb">~/</span><wbr><span class="nb">.</span><wbr><span class="nb">config/</span><wbr><span class="nb">systemd/</span><wbr>user</code>) take <code>systemctl <span class="nb">--user</span></code>, as the login user and without sudo:</p>
+<p>A user&#39;s own units (<code><span class="nb">~/</span><wbr><span class="nb">.config/</span><wbr><span class="nb">systemd/</span><wbr>user</code>) take <code>systemctl <span class="nb">--user</span></code>, as the login user and without sudo:</p>
 <pre class="d-code" data-lang="bash" tabindex="0" role="region" aria-label="Code"><code>komando host ssh exec web1 -- systemctl --user restart syncthing</code></pre>
 <p>A user&#39;s manager runs only while they are logged in, unless lingering is on. A person with sudo turns lingering on once: <code>loginctl <span class="nb">enable-linger</span> USER</code> on the server.</p>
 <h2 id="logs">Logs</h2>
-<p>Two snippets read logs: the systemd journal of a service (<code>logs</code>) and the log of a Docker container (<code><span class="nb">docker-logs</span></code>). Both give the last lines, 200 unless <code><span class="nb">--var</span> <span class="nb">limit=N</span></code> says otherwise.</p>
+<p>Two snippets read logs: the systemd journal of a service (<code>logs</code>) and the log of a Docker container (<code><span class="nb">docker-logs</span></code>). Both give the last lines, 200 unless <code><span class="nb">--var</span> <span class="nb">limit=</span><wbr>N</code> says otherwise.</p>
 <pre class="d-code" data-lang="bash" tabindex="0" role="region" aria-label="Code"><code>komando snippet exec logs web1 --var unit=nginx
 komando snippet exec docker-logs web1 --var container=api --var limit=50</code></pre>
 <p>Every other read of a log goes through <code>host ssh exec</code>, with the options of the tool itself:</p>
@@ -66,7 +66,7 @@ komando host ssh exec @web --sudo -- tail -n 50 /var/log/nginx/error.log
 komando host ssh exec web1 -- docker logs --since 10m --timestamps api</code></pre>
 <p><code>host ssh exec <span class="nb">--sudo</span> <span class="nb">--</span> tail</code> opens the file as root and follows a link. The removed command refused a log file that another user on the server had replaced with a link (for example to <code><span class="nb">/</span><wbr><span class="nb">etc/</span><wbr>shadow</code>); komando no longer checks this, so do not read as root a file that a user other than root can replace.</p>
 <p>To watch a log as it grows, open a shell with <code>komando host ssh shell web1</code> and run <code>journalctl <span class="nb">-f</span></code> or <code>tail <span class="nb">-F</span></code> there.</p>
-<p>A container&#39;s log: <code>komando snippet exec <span class="nb">docker-logs</span> TARGET <span class="nb">--var</span> <span class="nb">container=NAME</span></code>.</p>
+<p>A container&#39;s log: <code>komando snippet exec <span class="nb">docker-logs</span> TARGET <span class="nb">--var</span> <span class="nb">container=</span><wbr>NAME</code>.</p>
 <p>Without <code><span class="nb">--sudo</span></code>, the journal shows only your own entries, and komando warns you. A server without a journal gives <code>NO_SYSTEMD</code> or <code>NO_JOURNAL</code> (exit 3).</p>
 <h2 id="docker">Docker</h2>
 <p>komando has no docker command. Five snippets read docker, and <code>host ssh exec</code> runs everything else, under the same destructive-command rules as any other command on a server.</p>
