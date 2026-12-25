@@ -33,7 +33,7 @@ python3 -I web/deploy/test_build_dist.py && python3 -I web/deploy/test_redirects
 (cd scripts/docsgen && gofmt -l . && go vet main.go main_test.go && go test main.go main_test.go)
 ```
 
-A Meridian upgrade is a version bump in `package.json` and in the version `test/meridian.test.mjs` asserts, then the same commands.
+A Meridian upgrade is a version bump in `package.json` and in the version that `test/meridian.test.mjs` and `test/build.test.mjs` assert, then the same commands.
 
 ## Drawings
 
@@ -232,7 +232,8 @@ English is at `/`, Indonesian at `/id/`. Same slugs, so a switch between languag
 - **Go:** `scripts/docsgen` uses only the standard library, so it has no `go.mod` or `go.sum`. Go modules have no
   release age setting; a module added later is pinned by `go.sum`, and its age is checked by hand.
 - **Wrangler:** `npx` in the deploy workflow does not read `pnpm-workspace.yaml`. The workflow names an exact
-  version; check its age by hand when you change it.
+  version; check its age by hand when you change it. `npx` also resolves Wrangler's own dependencies at run
+  time, with no age limit and no lockfile.
 
 ## Git and deploy
 

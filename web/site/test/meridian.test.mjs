@@ -27,7 +27,7 @@ const pages = pagesIn('.');
 
 test('Meridian is pinned to 2.18.0, a package waits 14 days and only our own are exempt', () => {
   assert.equal(JSON.parse(read('package.json')).dependencies['@efolusi/meridian'], '2.18.0');
-  assert.match(read('pnpm-workspace.yaml'), /^minimumReleaseAge: 20160\nminimumReleaseAgeExclude:\n {2}- '@efolusi\/\*'\n$/m);
+  assert.match(read('pnpm-workspace.yaml'), /(?:^|\n)minimumReleaseAge: 20160\nminimumReleaseAgeExclude:\n {2}- '@efolusi\/\*'\n$/);
 });
 
 test('every generator and every committed page sets data-shape="pill" on the html element', () => {
