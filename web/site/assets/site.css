@@ -684,7 +684,6 @@ svg.art .k-shackle-in{stroke-width:2}
 /* the first row has a rule on top, as the layers list above has */
 .pg-security .limits li:first-child{border-top:1px solid var(--border-default)}
 @media (max-width:760px){
-  .pg-docs .steps{grid-template-columns:minmax(0,1fr)}
   .pg-security .safe-art{height:248px}
   .pg-security .safe-art .illo{inset:16px}
 }
@@ -748,6 +747,8 @@ svg.art .k-shackle-in{stroke-width:2}
 .pg-docs .step .n{width:32px;height:32px;border-radius:50%;background:var(--text-primary);color:var(--surface-page);display:flex;align-items:center;justify-content:center;font:700 var(--text-md)/1 var(--font-display);margin-bottom:8px}
 .pg-docs .step .cmd{margin-top:auto}
 .pg-docs .step .t-small{margin-bottom:8px}
+/* on a phone the cards stand in one column, in order (after the rule above, so it wins) */
+@media (max-width:760px){.pg-docs .steps{grid-template-columns:minmax(0,1fr)}}
 /* for AI agents: the agents as named text chips, the line for any other agent, the guide */
 .pg-docs .agents{max-width:792px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
 .pg-docs .agents .cmd{align-self:stretch}
