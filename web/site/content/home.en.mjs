@@ -167,9 +167,9 @@ export const callers = {
   title: 'Who runs the command decides who is asked',
   lede: 'The same command, three callers. komando tells them apart and never lets an agent answer for you.',
   cards: [
-    ['user', 'You, at a terminal', 'komando asks first. The default answer is No.', 'web1 (protected): about to run `komando host ssh exec web1 -- systemctl restart nginx`, which can change it. Continue? [y/N]'],
-    ['code', 'A script or a CI job', 'Nothing is asked. It stops with exit 6 and a code. A CI job is never a person.', 'exit 6   PROTECTED_TARGET'],
-    ['message-square', 'Your AI agent', 'Never asked in its own terminal. With --yes, a window opens on your screen.', 'Run a command on web1\n[ Deny ]  [ Allow once ]'],
+    ['user', 'You, at a terminal', 'Komando asks first. The default answer is No.', 'web1 (protected): about to run `komando host ssh exec web1 -- systemctl restart nginx`, which can change it. Continue? [y/N]'],
+    ['code', 'A script or a CI job', 'Nothing is asked. It stops with exit 6 and a code. A CI job is never a person.', '$ komando host ssh exec web1 -- systemctl restart nginx\nStopped: web1 is a protected server (production), so komando asks before changing it; nothing was changed\nHint: Run it again in a terminal to answer the question, or add --yes in a script if you are sure. Try --dry-run first to see what it would do.\n(code PROTECTED_TARGET, exit 6)'],
+    ['message-square', 'Your AI agent', 'Never asked in its own terminal. With --yes, a window opens on your screen.', 'Run a command on web1\nStatus: Protected\nCommand: systemctl restart nginx\n[ Deny ]  [ Allow once ]'],
   ],
 };
 
