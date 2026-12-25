@@ -639,6 +639,9 @@ func codeHTML(s string) string {
 	return b.String()
 }
 
+// flagRe finds a flag in running text: two dashes and a name, after a space, a bracket or the start.
+var flagRe = regexp.MustCompile(`(^|[\s(\[])(--[a-z][a-z0-9-]*)`)
+
 // codePieceMax is the longest nb span: 24 characters of code fit a 320 px screen.
 const codePieceMax = 24
 
@@ -972,6 +975,8 @@ func (r *renderer) inline(text string) string {
 		return fmt.Sprintf("\x00%d\x00", len(codes)-1)
 	})
 	text = esc(text)
+	// a flag in running text (--dry-run) is one unbreakable piece, as in code
+	text = flagRe.ReplaceAllString(text, `$1<span class="nb">$2</span>`)
 	text = linkRe.ReplaceAllStringFunc(text, func(m string) string {
 		s := linkRe.FindStringSubmatch(m)
 		return fmt.Sprintf(`<a href="%s">%s</a>`, esc(r.href(html.UnescapeString(s[2]))), s[1])

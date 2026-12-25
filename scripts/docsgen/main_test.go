@@ -387,3 +387,14 @@ func TestCodeHTMLBreaksOnlyWhereTheRuleSays(t *testing.T) {
 		}
 	}
 }
+
+// A flag in running text stays whole: it gets the nb span, as a piece of code does.
+func TestInlineKeepsAFlagWhole(t *testing.T) {
+	r := &renderer{}
+	got := r.inline("raise --max-bytes or use (--dry-run) first")
+	for _, want := range []string{`raise <span class="nb">--max-bytes</span> or`, `(<span class="nb">--dry-run</span>)`} {
+		if !strings.Contains(got, want) {
+			t.Errorf("got %s, want it to hold %s", got, want)
+		}
+	}
+}

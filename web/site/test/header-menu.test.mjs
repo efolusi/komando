@@ -21,10 +21,10 @@ test('the bar has the mark and the name in lower case, five page links, then lan
     const bar = barOf(header);
     assert.match(bar, /<a class="logo" href="[^"]+" aria-label="[^"]+"><span class="mark"><svg[^>]*aria-hidden="true">.*?<\/svg><\/span>komando<\/a>/s, lang);
     assert.equal((bar.match(/data-nav="/g) || []).length, 5, `${lang}: five page links`);
-    assert.match(bar, /class="btn btn-m btn-secondary hide-s" href="https:\/\/github\.com\/sgnd\/komando"/, lang);
+    assert.match(bar, /class="head-gh hide-s" href="https:\/\/github\.com\/sgnd\/komando" aria-label="GitHub" title="GitHub"/, lang);
     assert.match(bar, /class="btn btn-m btn-primary hide-s" href="\{\{root\}\}(id\/)?download\/"/, lang);
     const tools = bar.slice(bar.indexOf('<div class="head-actions">'));
-    const order = ['class="head-lang" href="{{switch}}"', 'class="head-theme" data-slot="theme-toggle"', 'class="btn btn-m btn-secondary hide-s"', 'class="btn btn-m btn-primary hide-s"', 'class="menu-btn"']
+    const order = ['class="head-lang" href="{{switch}}"', 'class="head-theme" data-slot="theme-toggle"', 'class="head-gh hide-s"', 'class="btn btn-m btn-primary hide-s"', 'class="menu-btn"']
       .map((s) => tools.indexOf(s));
     assert.ok(order.every((at, i) => at > 0 && (i === 0 || at > order[i - 1])), `${lang}: language, theme, GitHub, Download, menu: ${order}`);
     assert.ok(bar.indexOf('<nav class="nav"') < bar.indexOf('<div class="head-actions">'), `${lang}: the menu stands before the tools`);

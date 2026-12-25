@@ -159,18 +159,18 @@ async function open(b, url, width, reduce) {
 // Every --flag in the text of a page (outside a <pre> box, which scrolls) stands on one line: its first and last
 // character share a line top.
 const FLAGS = `(() => {
+  // each text node on its own: a flag never spans two nodes (codeText keeps it in one piece), and joining nodes would
+  // read the text of two table cells as one word
   const bad = [];
   const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  let text = '', nodes = [];
   for (let n; (n = walk.nextNode());) {
     if (n.parentElement.closest('pre, script, style, .sr-only, [hidden], [aria-hidden=true], button')) continue;
     if (!n.parentElement.getClientRects().length) continue;
-    nodes.push([n, text.length]); text += n.data;
-  }
-  const at = (k) => { let i = nodes.length - 1; while (i > 0 && nodes[i][1] > k) i--; const [n, start] = nodes[i]; const r = document.createRange(); r.setStart(n, k - start); r.setEnd(n, k - start + 1); return [...r.getClientRects()].find((x) => x.width > 0); };
-  for (const m of text.matchAll(/(?<![\\w-])--[a-z][a-z0-9-]*/g)) {
-    const a = at(m.index), z = at(m.index + m[0].length - 1);
-    if (a && z && Math.abs(a.top - z.top) > a.height / 2) bad.push(m[0] + ' in "' + text.slice(Math.max(0, m.index - 30), m.index + m[0].length + 10).replace(/\\s+/g, ' ') + '"');
+    for (const m of n.data.matchAll(/(?<![\\w-])--[a-z][a-z0-9-]*/g)) {
+      const box = (k) => { const r = document.createRange(); r.setStart(n, k); r.setEnd(n, k + 1); return [...r.getClientRects()].find((x) => x.width > 0); };
+      const a = box(m.index), z = box(m.index + m[0].length - 1);
+      if (a && z && Math.abs(a.top - z.top) > a.height / 2) bad.push(m[0] + ' in "' + n.data.slice(Math.max(0, m.index - 30), m.index + m[0].length + 10).replace(/\\s+/g, ' ') + '"');
+    }
   }
   return bad;
 })()`;

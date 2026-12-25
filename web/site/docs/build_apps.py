@@ -386,6 +386,8 @@ def inline(text, page):
 
     text = re.sub(r"`([^`]+)`", keep_code, text)
     text = html.escape(text, quote=False)
+    # a flag in running text (--dry-run) is one unbreakable piece, as in code
+    text = re.sub(r"(^|[\s(\[])(--[a-z][a-z0-9-]*)", r'\1<span class="nb">\2</span>', text)
 
     def link(m):
         label, target = m.group(1), m.group(2)
