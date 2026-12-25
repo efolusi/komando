@@ -21,6 +21,16 @@ test('the header tools keep Meridian\'s focus ring: no outline or ring is remove
   assert.doesNotMatch(own, /outline\s*:\s*none|box-shadow\s*:\s*none/);
 });
 
-test('on a phone the language link and the theme button are 44 px targets', () => {
-  assert.match(SITE_CSS, /\.head-lang,\.head-theme\{width:44px;height:44px\}/);
+test('the header\'s language, theme and GitHub buttons are boxed 44 px targets at every width', () => {
+  assert.match(SITE_CSS, /\.head-lang,\.head-theme,\.head-gh\{height:44px;min-width:44px;border-radius:10px;border:1px solid var\(--border-strong\)/);
+  assert.doesNotMatch(SITE_CSS, /\.head-(lang|theme)\{[^}]*(width|height):40px/);
+});
+
+test('the theme button\'s tooltip names what a click does, as its name does', () => {
+  for (const page of [readFileSync(join(SITE, 'index.html'), 'utf8'), readFileSync(join(SITE, 'id', 'index.html'), 'utf8')]) {
+    const b = /<button type="button" class="head-theme"[^>]*>/.exec(page)[0];
+    const name = /aria-label="([^"]+)"/.exec(b)[1];
+    assert.equal(/title="([^"]+)"/.exec(b)[1], name);
+  }
+  assert.match(readFileSync(join(SITE, 'assets', 'site.js'), 'utf8'), /function setupThemeTitle\(doc, win\)/);
 });

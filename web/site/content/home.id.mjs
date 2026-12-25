@@ -21,7 +21,7 @@ export const shell = {
   navLabel: 'Utama',
   menu: 'Menu',
   download: 'Unduh',
-  switch: { hrefLang: 'en', label: 'English', ariaLabel: 'Read this page in English' },
+  switch: { hrefLang: 'en', code: 'EN', label: 'English' },
   nav: [
     { id: 'product', label: 'Produk', page: '' },
     { id: 'pricing', label: 'Harga', page: 'pricing/' },

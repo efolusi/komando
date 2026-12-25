@@ -598,7 +598,9 @@ def sidebar(platform, slug, lang):
     parts = [f'<p class="g-label g-side__group">{lang.ui("Platform")}</p><ul class="g-switch">']
     for pf in NAV["platforms"]:
         link = rel(path, "docs/" + pf + "/")
-        parts.append(f'<li><a href="{link}"{cur(pf == platform and slug is None)}>{html.escape(lang.platform(pf))}</a></li>')
+        # the platform's home is the page you are on; on its other pages the platform is the group you are in
+        mark = cur(True) if pf == platform and slug is None else (' aria-current="true"' if pf == platform else "")
+        parts.append(f'<li><a href="{link}"{mark}>{html.escape(lang.platform(pf))}</a></li>')
     parts.append("</ul>")
     section = None
     for sec, s, _, _ in PAGES[platform]:
