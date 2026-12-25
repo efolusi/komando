@@ -44,8 +44,8 @@ test('no product page calls a price or a plan a sample, an example or a placehol
 
 // the product-ready words, English and Indonesian, and close variants
 const ROADMAP = /\b(planned|in testing|being tested|no date|not yet|early access|preview release|beta|experimental|under development|work in progress|not built( yet)?|not in the app yet|no download( link)?( yet)?|not available yet|not offered for [a-z]+ yet|not live yet|not released yet|when it is released|in this version of komando|direncanakan|sedang diuji|belum ada (tanggal|unduhan|link unduh|halaman)|belum dibuat|belum ada di aplikasi|belum tersedia|belum ada di komando versi ini|belum dirilis|bila sudah dirilis|eksperimental|pratinjau rilis|dalam pengembangan)\b/gi;
-// "Komando apps" in the middle of a sentence: the brand is written komando
-const BRAND = /(?<=[a-z0-9,;:)] )(Komando apps?\b|aplikasi Komando\b)/g;
+// The apps under a lower-case name: a product name a person reads starts with a capital. Code and URLs are left out.
+const BRAND = /(?<![\w./\\@:#$=~-])(komando apps?\b|aplikasi komando\b)/g;
 // what keeps its words, by page (English path; the Indonesian twin has the same) and the text around the word
 // What keeps its words: the page (English path; its Indonesian twin is the same path under id/), the exact phrase the
 // word stands in, and why. A phrase is matched literally, so a new sentence with the same word on the same page fails.
@@ -74,17 +74,12 @@ const KEEP = [
   ['docs/shared/secrets/', 'that is not built yet', UPSTREAM],
   ['docs/shared/secrets/', 'itu belum dibuat', UPSTREAM],
   ['docs/shared/secrets/', 'such as the Komando Mac app (not released yet)', UPSTREAM],
-  ['docs/shared/secrets/', 'seperti aplikasi Komando untuk Mac', UPSTREAM],
   ['docs/cli/cloud/', 'sign-in are not available yet', UPSTREAM],
   ['docs/cli/cloud/', 'Google Cloud dan Azure belum tersedia', UPSTREAM],
   ['docs/shared/security-standards/', 'Not yet: OpenSSH 10.4 s hybrid signature is experimental', UPSTREAM],
   ['docs/shared/security-standards/', 'Not yet: an ML-DSA signature next to Ed25519 is planned', UPSTREAM],
   ['docs/shared/security-standards/', 'OpenSSH 10.4 masih eksperimental', UPSTREAM],
   ['docs/shared/security-standards/', 'di samping Ed25519 sudah direncanakan', UPSTREAM],
-  ['docs/shared/install/', 'The Komando apps: the Mac and iPhone apps built so far', UPSTREAM],
-  ['docs/shared/install/', 'On a computer that a Komando app uses', UPSTREAM],
-  ['docs/shared/install/', 'The Komando app does the same', UPSTREAM],
-  ['docs/shared/install/', 'Di komputer yang dipakai aplikasi Komando', UPSTREAM],
   ['docs/shared/safety/', 'from the Komando Mac app (not released yet)', UPSTREAM],
   ['docs/shared/safety/', 'or the Komando app on your phone when it is released', UPSTREAM],
   ['docs/shared/safety/', 'dari aplikasi Komando untuk Mac (belum dirilis)', UPSTREAM],
@@ -96,8 +91,17 @@ const kept = (rel, word, around) => KEEP.some(([page, phrase]) => rel.startsWith
 test('a kept phrase lets only itself through: a new roadmap sentence on the same page still fails', () => {
   assert.equal(kept('docs/cli/windows/', 'Not yet', 'What works on Windows Works Not yet test , exec'), true);
   assert.equal(kept('docs/cli/windows/', 'Belum', 'Belum: logs over WinRM'), false);
-  assert.equal(kept('docs/shared/safety/', 'Komando app', 'The Komando app is in testing.'), false);
+  assert.equal(kept('docs/shared/safety/', 'in testing', 'The Komando app is in testing.'), false);
   assert.equal(kept('docs/cli/vpn/', 'planned', 'else inside komando (experimental) and planned'), false);
+});
+
+// the words a person reads: text() without code
+const unmarked = (html) => text(html.replace(/<(pre|code|kbd|samp)\b[\s\S]*?<\/\1>/g, ' ')).replace(/\s+/g, ' ');
+
+test('the name check finds a lower-case app name and leaves code and a URL alone', () => {
+  assert.ok(unmarked('<p>The komando apps are free.</p>').match(BRAND));
+  assert.ok(unmarked('<p>Buka aplikasi komando.</p>').match(BRAND));
+  assert.equal(unmarked('<p>The Komando apps: <code>komando apps</code> at https://example.com/komando app</p>').match(BRAND), null);
 });
 
 test('no page, the docs included, calls a part of komando planned, in testing, undated or unfinished', () => {
@@ -106,8 +110,8 @@ test('no page, the docs included, calls a part of komando planned, in testing, u
   const found = [];
   for (const path of pages) {
     const rel = relative(SITE, path).replace(/^id\//, '');
-    const words = `${text(readFileSync(path, 'utf8'))}`.replace(/\s+/g, ' ');
-    for (const re of [ROADMAP, BRAND]) {
+    const html = readFileSync(path, 'utf8');
+    for (const [re, words] of [[ROADMAP, text(html).replace(/\s+/g, ' ')], [BRAND, unmarked(html)]]) {
       for (const m of words.matchAll(re)) {
         const around = words.slice(Math.max(0, m.index - 80), m.index + m[0].length + 80);
         if (kept(rel, m[0], around)) continue;
