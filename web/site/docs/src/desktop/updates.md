@@ -28,7 +28,7 @@ When an update needs a reboot, a card at the top says "web-1 needs a reboot to f
 
 komando never reboots a server on its own.
 
-Security updates will also show on Home. {coming:home-updates}
+Security updates also show on Home. {coming:home-updates}
 
 ## When it can't
 

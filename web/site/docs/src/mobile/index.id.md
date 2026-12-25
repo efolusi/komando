@@ -6,4 +6,4 @@ Ponsel punya lima tempat: **Home**, **Targets**, **Activity**, **Agent**, dan **
 
 Terminal, editor SQL, Files, Protect, dan apa pun yang melewati batas keamanan komando sendiri tetap di Mac. Perubahan pada server yang dilindungi menulis "change it from Komando on your Mac".
 
-Files di ponsel {coming:phone-files} dan snippet di ponsel {coming:phone-snippets}.
+Files {coming:phone-files} dan snippet {coming:phone-snippets} juga hadir di ponsel.

@@ -48,9 +48,10 @@ const ROADMAP = /\b(planned|in testing|being tested|no date|not yet|early access
 // "Today" ("Sekarang"): no "is coming", "Until then" or a page that "will say". A command's own docs may say
 // "until then" of a step of that command, so the CLI pages are left out of these.
 const APPS = /^docs\/(desktop|tablet|mobile)\/|^docs\/shared\/cloud-plan\//;
-const APPS_ROADMAP = /\b(is coming(?! soon)|are coming(?! soon)|comes with the|has no button yet|until then|where it will be|what is coming|will say what|meant to add|sampai saat itu|akan (segera )?hadir|belum punya tombol|di tempatnya nanti|yang akan datang|akan menyebut|rencananya)\b/gi;
-// "Komando apps" in the middle of a sentence: the brand is written komando
-const BRAND = /(?<=[a-z0-9,;:)] )(Komando apps?\b|aplikasi Komando\b)/g;
+const APPS_ROADMAP = /\b(is coming(?! soon)|are coming(?! soon)|comes with the|has no button yet|until then|where it will be|what is coming|will say what|meant to add|will have one when|will also show|will link to|sampai saat itu|akan (segera )?hadir|belum punya tombol|di tempatnya nanti|yang akan datang|akan menyebut|rencananya|akan punya satu bila|juga akan tampil|akan menautkan)\b/gi;
+// "Komando apps" in English in the middle of a sentence: written komando. The Indonesian name of the apps is
+// "aplikasi Komando", with a capital K, as a product name a person reads ("aplikasi komando" is the fault)
+const BRAND = /(?<=[a-z0-9,;:)] )Komando apps?\b|\b[Aa]plikasi komando\b/g;
 // what keeps its words, by page (English path; the Indonesian twin has the same) and the text around the word
 // What keeps its words: the page (English path; its Indonesian twin is the same path under id/), the exact phrase the
 // word stands in, and why. A phrase is matched literally, so a new sentence with the same word on the same page fails.
@@ -79,7 +80,6 @@ const KEEP = [
   ['docs/shared/secrets/', 'that is not built yet', UPSTREAM],
   ['docs/shared/secrets/', 'itu belum dibuat', UPSTREAM],
   ['docs/shared/secrets/', 'such as the Komando Mac app (not released yet)', UPSTREAM],
-  ['docs/shared/secrets/', 'seperti aplikasi Komando untuk Mac', UPSTREAM],
   ['docs/cli/cloud/', 'sign-in are not available yet', UPSTREAM],
   ['docs/cli/cloud/', 'Google Cloud dan Azure belum tersedia', UPSTREAM],
   ['docs/shared/security-standards/', 'Not yet: OpenSSH 10.4 s hybrid signature is experimental', UPSTREAM],
@@ -89,7 +89,6 @@ const KEEP = [
   ['docs/shared/install/', 'The Komando apps: the Mac and iPhone apps built so far', UPSTREAM],
   ['docs/shared/install/', 'On a computer that a Komando app uses', UPSTREAM],
   ['docs/shared/install/', 'The Komando app does the same', UPSTREAM],
-  ['docs/shared/install/', 'Di komputer yang dipakai aplikasi Komando', UPSTREAM],
   ['docs/shared/safety/', 'from the Komando Mac app (not released yet)', UPSTREAM],
   ['docs/shared/safety/', 'or the Komando app on your phone when it is released', UPSTREAM],
 ];
@@ -98,9 +97,10 @@ const kept = (rel, word, around) => KEEP.some(([page, phrase]) => rel.startsWith
 
 test('the roadmap words catch the app docs phrases and leave Coming soon alone', () => {
   for (const s of ['Changing it is coming.', 'is coming to Home', 'has no button yet', 'Until then, run it', 'Files are coming.',
-    'Sampai saat itu, pakai', 'akan hadir', 'akan segera hadir', 'belum punya tombol', 'Yang akan datang', 'belum dirilis'])
+    'Sampai saat itu, pakai', 'akan hadir', 'akan segera hadir', 'belum punya tombol', 'Yang akan datang', 'belum dirilis',
+    'will have one when their changes are in the app', 'will also show on Home', 'This site will link to', 'akan punya satu bila', 'juga akan tampil di Home', 'akan menautkan ke'])
     assert.ok(s.match(APPS_ROADMAP) || s.match(ROADMAP), s);
-  for (const s of ['Restart is coming soon.', 'Coming soon', 'Segera hadir', 'Today, run it', 'Sekarang, pakai'])
+  for (const s of ['Restart is coming soon.', 'Coming soon', 'Segera hadir', 'Today, run it', 'Saat ini, pakai', 'the exact line it will run', 'apa yang akan ditambahkannya'])
     assert.ok(!s.match(APPS_ROADMAP) && !s.match(ROADMAP), s);
 });
 

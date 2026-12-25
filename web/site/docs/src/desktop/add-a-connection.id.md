@@ -45,7 +45,7 @@ Buka **Storage**, **Clusters**, **Registries**, atau **Queues** di sidebar, lalu
 - **Registry**: **Repositories**.
 - **Queue** (Kafka, RabbitMQ, NATS JetStream, Amazon SQS, Google Pub/Sub): tampilkan topic atau queue, pilih satu, lalu klik **Peek** untuk membaca pesan terbaru tanpa menghapusnya. Di RabbitMQ, SQS, dan Pub/Sub, melihat bisa terhitung sebagai pengiriman; kalimat di samping Peek menjelaskan caranya.
 
-Tombol untuk upload ke bucket, restart deployment, atau mengirim pesan segera hadir. {coming:connection-changes} Sekarang, pakai ⌘K, lalu **Run a Command…**, misalnya `storage list assets`.
+Tombol untuk upload ke bucket, restart deployment, atau mengirim pesan segera hadir. {coming:connection-changes} Saat ini, pakai ⌘K, lalu **Run a Command…**, misalnya `storage list assets`.
 
 Database dan cache punya tab sendiri: lihat [Database](docs:desktop/databases) dan [Cache](docs:desktop/caches).
 

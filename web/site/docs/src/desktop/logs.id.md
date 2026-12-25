@@ -15,7 +15,7 @@ Setiap baris menampilkan waktu, program yang menulisnya, dan teksnya. Peringatan
 
 ## Ikuti baris baru
 
-Mengikuti segera hadir. Sekarang, klik **Refresh** (⌘R) untuk membaca ulang, atau ikuti log lewat command line (lihat di bawah).
+Mengikuti segera hadir. Saat ini, klik **Refresh** (⌘R) untuk membaca ulang, atau ikuti log lewat command line (lihat di bawah).
 
 ## "Cut short"
 

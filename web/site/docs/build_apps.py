@@ -124,12 +124,12 @@ STATUS = {
     "mobile": ["iPhone", "Android phone"],
 }
 
-# id: (title, what it will do, what works today instead, the platforms whose Coming soon page lists it).
+# id: (title, what it does, in the present tense, what works today instead, the platforms whose Coming soon page lists it).
 # One place: the pages only point here.
 COMING = {
     "app-download": (
         "A download link for the apps",
-        "This site will link to Komando for Mac and to the App Store for iPhone and iPad.",
+        "A link to Komando for Mac and to the App Store for iPhone and iPad.",
         "The command line: see Getting started.",
         ("desktop", "mobile")),
     "ask-each-time": (
@@ -657,8 +657,8 @@ def pill(lang):
 
 def app_status(path, lang, parts=False):
     """The one Coming soon box at the top of an apps page; parts: the page marks parts of its own as Coming soon."""
-    marked = (f' {lang.ui("The parts marked Coming soon are listed on")} '
-              f'<a href="../coming/">{lang.ui("Coming soon")}</a>.') if parts else ""
+    link = f'<a href="../coming/">{lang.ui("Coming soon")}</a>'
+    marked = " " + lang.ui("The parts marked Coming soon are listed on the {link} page.").replace("{link}", link) if parts else ""
     return (f'<p class="g-status">{pill(lang)} '
             f'{lang.ui("The komando apps put your servers, databases and the rest of your inventory in one window on a computer, and on your phone or tablet, with every change confirmed first. These pages describe them.")} '
             f'{lang.ui("The command line works today: see")} '
@@ -678,8 +678,7 @@ def status_table(platform, lang):
 
 def coming_body(platform, pages_by_id, page):
     lang = page.lang
-    out = [f"<p>{lang.ui('These parts of komando are coming soon.')} "
-           f"{lang.ui('Each page marks them with a {pill} pill and says what to do today.').replace('{pill}', pill(lang))}</p>"]
+    out = [f"<p>{lang.ui('Each page marks them with a {pill} pill and says what to do today.').replace('{pill}', pill(lang))}</p>"]
     for cid, entry in COMING.items():
         if platform not in entry[3]:
             continue
