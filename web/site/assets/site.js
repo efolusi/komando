@@ -617,6 +617,16 @@ function setupPrefetch(doc, win) {
 
 // The docs' page list is folded in the HTML (a phone shows it folded from the first frame); from 1024 px the CSS shows it
 // whole, and where the browser has no ::details-content this opens it.
+// The theme button's tooltip names what a click does, as its accessible name does: Meridian's script sets the title
+// to the theme shown, so it follows the name here.
+function setupThemeTitle(doc, win) {
+  const b = doc.querySelector('.head-theme');
+  if (!b || !('MutationObserver' in win)) return;
+  const sync = () => { const name = b.getAttribute('aria-label'); if (name && b.getAttribute('title') !== name) b.setAttribute('title', name); };
+  sync();
+  new win.MutationObserver(sync).observe(b, { attributes: true, attributeFilter: ['aria-label', 'title'] });
+}
+
 function setupSideFold(doc, win) {
   const fold = doc.querySelector('.g-side__fold');
   const css = win.CSS;
@@ -635,6 +645,7 @@ export function init(doc = globalThis.document, win = globalThis.window) {
   setupCodeBlocks(doc, win);
   setupTables(doc, win);
   setupSideFold(doc, win);
+  setupThemeTitle(doc, win);
   setupPrefetch(doc, win);
 }
 

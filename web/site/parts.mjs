@@ -145,7 +145,7 @@ export function header(c, root, switchHref, current = null) {
 <header class="site-header"><div class="wrap">
 <a class="logo" href="${href('', root, lang) || './'}" aria-label="${esc(c.shell.brandLabel)}"><span class="mark">${markBox(32)}</span>komando</a>
 <nav class="nav" aria-label="${esc(c.shell.navLabel)}">${nav()}</nav>
-<div class="head-actions"><a class="head-lang" href="${switchHref}" hreflang="${s.hrefLang}" lang="${s.hrefLang}" aria-label="${esc(s.ariaLabel)}">${icon('globe', 16)}<span>${esc(s.label)}</span></a>${themeButton(lang)}<a class="btn btn-m btn-secondary hide-s" href="${GITHUB}">${icon('github', 16)}GitHub</a><a class="btn btn-m btn-primary hide-s" href="${dl}">${icon('download', 16)}${esc(c.shell.download)}</a><button class="menu-btn" type="button" aria-label="${esc(c.shell.menu)}" aria-expanded="false" aria-controls="mnav">${icon('menu', 20, 'i-menu')}${icon('x', 20, 'i-close')}</button></div>
+<div class="head-actions"><a class="head-lang" href="${switchHref}" hreflang="${s.hrefLang}" lang="${s.hrefLang}" aria-label="${esc(`${s.label} (${s.code})`)}" title="${esc(s.label)}">${icon('globe', 16)}<span>${esc(s.code)}</span></a>${themeButton(lang)}<a class="head-gh hide-s" href="${GITHUB}" aria-label="GitHub" title="GitHub">${icon('github', 18)}</a><a class="btn btn-m btn-primary hide-s" href="${dl}">${icon('download', 16)}${esc(c.shell.download)}</a><button class="menu-btn" type="button" aria-label="${esc(c.shell.menu)}" aria-expanded="false" aria-controls="mnav">${icon('menu', 20, 'i-menu')}${icon('x', 20, 'i-close')}</button></div>
 </div>
 <div class="mnav" id="mnav" hidden><div class="wrap"><nav aria-label="${esc(c.shell.navLabel)}">${nav()}</nav><div class="mnav-actions"><a class="btn btn-primary" href="${dl}">${icon('download', 16)}${esc(c.shell.download)}</a><a class="btn btn-secondary" href="${GITHUB}">${icon('github', 16)}GitHub</a></div></div></div>
 </header>`;
@@ -155,7 +155,7 @@ export function header(c, root, switchHref, current = null) {
 // it and the CSS shows the icon of data-theme-shown.
 function themeButton(lang) {
   const t = THEME_LABELS[lang];
-  return `<button type="button" class="head-theme" data-slot="theme-toggle" data-theme-shown="light" aria-label="${esc(`${t.next} ${t.dark.toLowerCase()}`)}" title="${esc(t.light)}"><span data-theme-icon="light">${icon('sun', 18)}</span><span data-theme-icon="dark">${icon('moon', 18)}</span></button>`;
+  return `<button type="button" class="head-theme" data-slot="theme-toggle" data-theme-shown="light" aria-label="${esc(`${t.next} ${t.dark.toLowerCase()}`)}" title="${esc(`${t.next} ${t.dark.toLowerCase()}`)}"><span data-theme-icon="light">${icon('sun', 18)}</span><span data-theme-icon="dark">${icon('moon', 18)}</span></button>`;
 }
 
 /** The footer of the design: the brand, the link columns, the rights line and the GitHub button. */

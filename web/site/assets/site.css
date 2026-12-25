@@ -76,11 +76,11 @@ svg.i{flex-shrink:0;display:block}
 .nav a{height:40px;display:flex;align-items:center;gap:6px;padding:0 12px;border-radius:10px;font:500 var(--text-md)/1 var(--font-sans);color:var(--text-secondary);text-decoration:none;transition:color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
 .nav a[aria-current]{color:var(--text-primary);background:var(--surface-sunken)}
 .head-actions{display:flex;gap:8px;align-items:center;margin-inline-start:auto}
-/* the language link: the globe and the language's own name; below 1200 px the globe alone, named by its label */
-.head-lang,.foot-lang{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:10px;font:500 var(--text-md)/1 var(--font-sans);color:var(--text-secondary);text-decoration:none}
-.head-lang{white-space:nowrap}
-@media (max-width:1199px){.head-lang{width:40px;padding:0;justify-content:center}.head-lang span{display:none}}
-.head-theme{width:40px;height:40px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface-card);color:var(--text-primary);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.foot-lang{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:10px;font:500 var(--text-md)/1 var(--font-sans);color:var(--text-secondary);text-decoration:none}
+/* the header's tools, as on the other sites: three boxed 44 px buttons (the language with a globe and the code of
+   the language it switches to, the theme, GitHub), then Download */
+.head-lang,.head-theme,.head-gh{height:44px;min-width:44px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface-card);color:var(--text-primary);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;text-decoration:none}
+.head-lang{gap:6px;padding:0 12px;font:600 var(--text-md)/1 var(--font-sans);white-space:nowrap}
 .head-theme [data-theme-icon]{display:none}
 .head-theme[data-theme-shown="light"] [data-theme-icon="light"],.head-theme[data-theme-shown="dark"] [data-theme-icon="dark"]{display:block}
 .menu-btn{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--border-default);align-items:center;justify-content:center;cursor:pointer;padding:0}
@@ -111,8 +111,7 @@ svg.i{flex-shrink:0;display:block}
 @media (hover:hover){
   .nav a:hover{color:var(--text-primary);background:var(--surface-sunken)}
   .foot-col a:hover,.foot-lang:hover{color:var(--text-primary);text-decoration:underline;text-underline-offset:4px}
-  .head-lang:hover{color:var(--text-primary);background:var(--surface-sunken)}
-  .head-theme:hover{border-color:var(--text-muted)}
+  .head-lang:hover,.head-theme:hover,.head-gh:hover{border-color:var(--text-muted)}
 }
 /* the page links fold into the menu below 1000 px: with the language link and the theme button the Indonesian bar
    needs about 980 px (test/header-gaps.test.mjs checks 1000 px and 999 px) */
@@ -129,10 +128,10 @@ svg.i{flex-shrink:0;display:block}
   .foot-col a{min-height:44px;display:flex;align-items:center}
   .foot-bottom{flex-direction:column;align-items:flex-start}
   .foot-lang{height:44px}
-  .head-lang,.head-theme{width:44px;height:44px}
 }
-/* under 360 px the bar holds the mark and three 44 px tools only with smaller gaps (at 320 it was 334 px wide) */
-@media (max-width:359px){.site-header .wrap{gap:8px}.head-actions{gap:4px}}
+/* under 360 px the bar holds the mark and three 44 px tools only with smaller gaps and the language as its code
+   alone (at 320 it was 334 px wide) */
+@media (max-width:359px){.site-header .wrap{gap:8px}.head-actions{gap:4px}.head-lang{padding:0}.head-lang svg{display:none}}
 
 /* ---------------------------------------------------------------- marketing pages: base (body.pg) */
 

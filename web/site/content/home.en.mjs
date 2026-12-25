@@ -20,7 +20,8 @@ export const shell = {
   menu: 'Menu',
   download: 'Download',
   // label is the name in full, in the language it goes to
-  switch: { hrefLang: 'id', label: 'Bahasa Indonesia', ariaLabel: 'Baca halaman ini dalam bahasa Indonesia' },
+  // the header's language button shows the code of the language it switches to; its name and tooltip say it in full
+  switch: { hrefLang: 'id', code: 'ID', label: 'Bahasa Indonesia' },
   nav: [
     { id: 'product', label: 'Product', page: '' },
     { id: 'pricing', label: 'Pricing', page: 'pricing/' },

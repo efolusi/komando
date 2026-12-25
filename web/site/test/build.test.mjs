@@ -124,8 +124,9 @@ test('the Indonesian page keeps its root: assets and links resolve from /id/', (
 });
 
 test('the header carries the language link, named in the language it goes to; the footer names no language', () => {
-  assert.match(home, /<a class="head-lang" href="id\/" hreflang="id" lang="id" aria-label="Baca halaman ini dalam bahasa Indonesia"><svg[^>]*>.*?<\/svg><span>Bahasa Indonesia<\/span><\/a>/s);
-  assert.match(idHome, /<a class="head-lang" href="\.\.\/" hreflang="en" lang="en" aria-label="Read this page in English"><svg[^>]*>.*?<\/svg><span>English<\/span><\/a>/s);
+  assert.match(home, /<a class="head-lang" href="id\/" hreflang="id" lang="id" aria-label="Bahasa Indonesia \(ID\)" title="Bahasa Indonesia"><svg[^>]*>.*?<\/svg><span>ID<\/span><\/a>/s);
+  assert.match(idHome, /<a class="head-lang" href="\.\.\/" hreflang="en" lang="en" aria-label="English \(EN\)" title="English"><svg[^>]*>.*?<\/svg><span>EN<\/span><\/a>/s);
+  for (const page of [home, idHome]) assert.match(page, /<a class="head-gh hide-s" href="https:\/\/github\.com\/sgnd\/komando" aria-label="GitHub" title="GitHub"><svg/);
   for (const page of [home, idHome]) {
     const footer = page.slice(page.indexOf('<footer'), page.indexOf('</footer>'));
     assert.doesNotMatch(footer, /hreflang|>(?:Bahasa Indonesia|English)<|data-slot="theme-toggle"/, 'the footer has no language switch and no theme button');
