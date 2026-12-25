@@ -1,9 +1,12 @@
-// Commands, flags and addresses on the pages in headless Chrome: a line of code breaks only at a space, after a "/" or
-// at a "|" (or after a "." in a word of more than 20 characters, a long host name), never inside a word or a flag (the install line once broke as ".../sgnd/k" + "omando/main/install.sh", and
-// --dry-run as "--" + "dry-run"), and no unbreakable piece sticks out of its block, at 1440 and 390, in both languages:
-// the home page (its typed session after a step button too), download, security, the docs home and docs pages built by
-// scripts/docsgen and docs/build_apps.py. Code that keeps its lines (white-space: pre, nowrap) scrolls in its own box
-// and is not measured here.
+// Commands, flags and addresses: a line of code breaks only where the builders' rule allows it (codeText in parts.mjs,
+// code_html in docs/build_apps.py, codeHTML in scripts/docsgen): at a space, after a / or |, after a , = & or : with
+// two characters before it, after a "." that ends a host label, and between the no-wrap chunks (at most 24 characters)
+// of a long piece; never inside a word or a flag. The install line once broke as ".../sgnd/k" + "omando/main/install.sh",
+// and --dry-run as "--" + "dry-run". Without Chrome: the rule against a table written by hand (the Python builder too),
+// and every built page against a 320 px column. In headless Chrome, at 1440, 390 and 320, in both languages: no break
+// the rule does not allow and no piece sticking out of its block, on the home page (its typed session after a step
+// button too), download, security, the docs home and docs pages from both builders. Code that keeps its lines
+// (white-space: pre, nowrap) scrolls in its own box and is not measured here.
 // It needs Chrome: set CHROME to its path, or it looks in the usual places.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -152,7 +155,7 @@ async function open(b, url, width, reduce) {
   await b.evaluate(`document.fonts.ready.then(() => true)`);
 }
 
-test('code breaks only at a space, a "/", a "|" or the "." of a long word, and no piece sticks out, at 1440 and 390', { skip: chrome ? false : 'no Chrome on this machine (set CHROME)', timeout: 300000 }, async () => {
+test('code breaks only where the builders\' rule allows, and no piece sticks out, at 1440, 390 and 320', { skip: chrome ? false : 'no Chrome on this machine (set CHROME)', timeout: 300000 }, async () => {
   const server = await serve();
   const origin = `http://127.0.0.1:${server.address().port}`;
   let b;
