@@ -39,7 +39,7 @@ Saat Anda mengetik `exit`, atau server menutup sesi, pane menulis "Session ended
 
 ## Bila tidak bisa terhubung
 
-Kepala pane menulis bahwa koneksi gagal, di samping titik merah. Pesan galat dan saran dari komando tetap tampil di atas bar bertuliskan "Could not connect to web-1", dengan **Reconnect** dan **Close Pane**.
+Kepala pane menulis bahwa koneksi gagal, di samping titik merah. Pesan error dan saran dari komando tetap tampil di atas bar bertuliskan "Could not connect to web-1", dengan **Reconnect** dan **Close Pane**.
 
 - Kata sandi atau key salah: lihat [Login dengan key atau kata sandi](docs:desktop/log-in#change-how-a-server-logs-in).
 - Server ada di balik VPN yang sedang mati: nyalakan VPN itu (lihat [VPN](docs:desktop/vpn)), lalu klik **Reconnect**.
