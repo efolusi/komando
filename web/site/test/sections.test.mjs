@@ -78,7 +78,9 @@ test('the headings above cards or plans on the home page start left, never centr
 test('every command box with a Copy button puts the first line level with the button\'s middle', () => {
   const css = read('assets/site.css');
   for (const sel of ['\\.pg-download \\.cmd>span,\\.pg-docs \\.cmd>span\\{', '\\.pg-home \\.band \\.code>span\\{'])
-    assert.match(css, new RegExp(sel + '[^}]*padding-top:calc\\(\\(32px - 1\\.6em\\) / 2\\)'), sel);
+    assert.match(css, new RegExp(sel + '[^}]*padding-top:calc\\(\\(var\\(--copy-h\\) - 1\\.6em\\) / 2\\)'), sel);
+  assert.match(css, /--copy-h:32px/);
+  assert.match(css, /--copy-h:44px\}/);
 });
 
 const chrome = findChrome();

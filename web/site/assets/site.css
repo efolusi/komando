@@ -16,6 +16,7 @@
   --mark-plain:#a8623a; /* the mark without its box: brand/komando-light.svg, and komando-dark.svg in the dark theme */
   --illo-shade:#7a4e2b;--stage:#f4e9d2;
   --sec:128px;--head-gap:48px;--card-pad:32px;--gap:24px;
+  --copy-h:32px; /* a Copy button's height beside a command; 44 px on a phone */
   --press:.98; /* the press scale of the motion spec (Meridian's --motion-press) */
   /* an icon on the ink tile (a tile filled with --text-primary: the lit step, the protected chip): copper on the dark
      tile of the light theme, the ink on the cream tile of the dark theme (it was copper on cream there, 1.61:1) */
@@ -204,7 +205,7 @@ h2+.t-lead{margin-top:16px}
 .status{min-height:0}
 
 @media (max-width:760px){
-  :root{--sec:64px;--head-gap:32px;--card-pad:24px;--gap:16px}
+  :root{--sec:64px;--head-gap:32px;--card-pad:24px;--gap:16px;--copy-h:44px}
   .grid{grid-template-columns:minmax(0,1fr);row-gap:16px}
   .grid>*{grid-column:1/-1!important}
   .t-display{font-size:var(--text-5xl);line-height:1.1}
@@ -548,8 +549,10 @@ svg.art .k-shackle-in{stroke-width:2}
   .pg-home .step:has(.step-go:hover) .sd{border-color:var(--text-muted)}
 }
 @media (prefers-reduced-motion:no-preference){.pg-home .step:has(.step-go:active){transform:scale(var(--press))}}
-.pg-home .caller{grid-column:span 4;display:flex;flex-direction:column;gap:16px}
-.pg-home .caller pre{flex:1;padding:16px;border-radius:14px;background:var(--surface-code);color:var(--text-code);font:13px/1.6 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+/* the three cards share their rows (subgrid): the disc, title, text and block of a row line up, so the blocks start
+   at one height and are one height, their text at the top */
+.pg-home .caller{grid-column:span 4;grid-row:span 4;display:grid;grid-template-rows:subgrid;row-gap:16px}
+.pg-home .caller pre{padding:16px;border-radius:14px;background:var(--surface-code);color:var(--text-code);font:13px/1.6 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere}
 .pg-home .reach-art{grid-column:span 6;align-self:center}
 .pg-home .reach-art svg{width:100%;height:auto;display:block}
 .pg-home .kinds{grid-column:span 6}
@@ -600,8 +603,8 @@ svg.art .k-shackle-in{stroke-width:2}
 .pg-home .band .code{padding:16px;display:flex;gap:12px;align-items:flex-start;font-size:13px}
 /* under 360 px the Copy button goes below the command, so its longest piece (githubusercontent.) has the box's whole width */
 @media (max-width:359px){.pg-home .band .code,.pg-download .cmd,.pg-docs .cmd{flex-direction:column}}
-/* the command's first line sits level with the middle of the 32 px Copy button (as in .cmd) */
-.pg-home .band .code>span{flex:1;min-width:0;padding-top:calc((32px - 1.6em) / 2)}
+/* the command's first line sits level with the middle of the Copy button (as in .cmd) */
+.pg-home .band .code>span{flex:1;min-width:0;padding-top:calc((var(--copy-h) - 1.6em) / 2)}
 .pg-home .band .copy{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;background:var(--copper-edge);color:var(--text-code);font:500 13px/1 var(--font-sans);border:0;flex-shrink:0;cursor:pointer}
 .pg-home .band .btn-secondary{background:transparent;color:var(--cocoa-on);border-color:#6b4a35}
 @media (max-width:760px){
@@ -723,7 +726,7 @@ svg.art .k-shackle-in{stroke-width:2}
 .pg-download .dl .head{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .pg-download .dl .head div{display:flex;align-items:center;gap:12px}
 .pg-download .cmd,.pg-docs .cmd{display:flex;gap:12px;align-items:flex-start;padding:16px;font-size:13px}
-.pg-download .cmd>span,.pg-docs .cmd>span{flex:1;min-width:0;padding-top:calc((32px - 1.6em) / 2)}
+.pg-download .cmd>span,.pg-docs .cmd>span{flex:1;min-width:0;padding-top:calc((var(--copy-h) - 1.6em) / 2)}
 .pg-download .cmd .p{color:var(--copper-fill)}
 .pg-download .copy,.pg-docs .copy{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;background:var(--copper-edge);color:var(--text-code);font:500 13px/1 var(--font-sans);border:0;flex-shrink:0;cursor:pointer}
 .pg-download .check{display:flex;gap:8px;align-items:center;font-size:var(--text-md);color:var(--text-secondary)}
