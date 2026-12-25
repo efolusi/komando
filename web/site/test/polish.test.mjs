@@ -95,13 +95,6 @@ test('the FAQ opens in 180 ms and closes in 150 ms, ease-out, with room between 
   assert.doesNotMatch(CSS, /\.faq details\[open\]\{[^}]*padding-bottom/);
 });
 
-test('the "Found a flaw?" card starts on the list\'s first row line, its disc beside its title', () => {
-  const page = readFileSync(join(SITE, 'security', 'index.html'), 'utf8');
-  assert.match(page, /<article class="card report"><div class="head"><div class="disc">/);
-  assert.match(CSS, /\.pg-security \.limits li:first-child\{border-top:1px solid var\(--border-default\)\}/);
-  assert.match(CSS, /\.pg-security \.report\{[^}]*align-self:start\}/);
-});
-
 const ART = join(SITE, 'art');
 const drawings = readdirSync(ART).filter((n) => n.endsWith('.svg')).map((n) => [n, readFileSync(join(ART, n), 'utf8')]);
 

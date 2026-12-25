@@ -27,16 +27,24 @@ export const hero = {
 export const start = {
   title: 'Your first five minutes',
   steps: [
-    ['See what komando does', 'At your terminal it opens a menu with six groups.', 'komando'],
+    ['See what Komando does', 'At your terminal it opens a menu with six groups.', 'komando'],
     ['Add a server', 'It asks one question per line, then shows the command it made.', 'komando host ssh add web1 ubuntu@203.0.113.10 --protected'],
-    ['Test it and look around', 'Can komando reach it, and what is this server?', 'komando test web1'],
+    ['Test it and look around', 'Can Komando reach it, and what is this server?', 'komando test web1'],
     ['Give it to your AI agent', 'Restart the agent, then ask: why is web1 slow?', 'komando agent skill install'],
   ],
+  // step 4 points down to the agents section
+  more: 'More below',
 };
 
 export const agents = {
   title: 'For AI agents',
-  body: 'The skill teaches Claude Code, Codex, Cursor and Gemini CLI to use komando. For any other agent, set KOMANDO_AGENT=1 in the environment it runs commands in.',
+  lede: 'The skill teaches these agents to use Komando.',
+  // sgnd/komando v0.33.1: internal/capability/agent.go:10, internal/engine/caller.go:42-47
+  names: ['Claude Code', 'Codex', 'Cursor', 'Gemini CLI'],
+  chipsLabel: 'Agents the skill teaches',
+  other: 'Any other agent: set this in the environment it runs commands in.',
+  // internal/cli/guide.go:45 and internal/engine/caller.go:48 (any value counts)
+  env: 'KOMANDO_AGENT=1',
   action: 'Read AGENTS.md',
   page: 'https://github.com/sgnd/komando/blob/main/AGENTS.md',
 };

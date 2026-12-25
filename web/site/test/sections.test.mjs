@@ -1,0 +1,93 @@
+// Two sections of the site in their own place: "Found a flaw?" under the limits on the security page, and "For AI
+// agents" under the first five minutes on the docs home, each in the site's section header with an icon. The first
+// five minutes are four equal cards, two by two, each with its line of code and a Copy button. Nothing sticks out of
+// the content column. The browser part needs Chrome: set CHROME to its path, or it looks in the usual places.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { browser, findChrome, serve, sleep } from './chrome.mjs';
+import * as docsEn from '../content/docs.en.mjs';
+import * as docsId from '../content/docs.id.mjs';
+
+const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const read = (p) => readFileSync(join(SITE, p), 'utf8');
+
+test('the security page has "Found a flaw?" as its own section, after the limits, with one button', () => {
+  for (const [page, title] of [['security/index.html', 'Found a flaw?'], ['id/security/index.html', 'Menemukan celah?']]) {
+    const html = read(page);
+    const limits = html.indexOf('id="limits"'), report = html.indexOf('id="report"');
+    assert.ok(limits > 0 && report > limits, `${page}: the report section is not after the limits`);
+    const section = html.slice(report, html.indexOf('</section>', report));
+    assert.match(section, new RegExp(`<div class="sec-head sec-head-icon"[^>]*><div class="disc">.*?<h2 class="t-h2">${title.replace('?', '\\?')}</h2><p class="t-lead">`));
+    assert.equal((section.match(/class="btn /g) || []).length, 1, `${page}: one action`);
+    assert.match(section, /href="https:\/\/github\.com\/sgnd\/komando\/blob\/main\/SECURITY\.md"/);
+    assert.doesNotMatch(html, /class="card report"/, `${page}: the old card is still there`);
+  }
+});
+
+test('the docs home has four step cards with Copy, then "For AI agents" as its own section', () => {
+  for (const [page, d] of [['docs/index.html', docsEn], ['id/docs/index.html', docsId]]) {
+    const html = read(page);
+    const steps = html.slice(html.indexOf('<ol class="steps'), html.indexOf('</ol>', html.indexOf('<ol class="steps')));
+    assert.equal((steps.match(/<li class="card step">/g) || []).length, 4, page);
+    assert.equal((steps.match(/data-copy-text="/g) || []).length, 4, `${page}: each step has a Copy button`);
+    assert.match(steps, /<a href="#agents">/, `${page}: step 4 points down to the agents section`);
+    const at = html.indexOf('id="agents"');
+    assert.ok(at > html.indexOf('id="start"'), `${page}: the agents section is not after the steps`);
+    const agents = html.slice(at, html.indexOf('</section>', at));
+    assert.match(agents, /<div class="sec-head sec-head-icon"/);
+    for (const name of d.agents.names) assert.ok(agents.includes(`<li>${name}</li>`), `${page}: no chip for ${name}`);
+    assert.doesNotMatch(agents, /<img|<svg[^>]*class="logo/, `${page}: no logos of other companies`);
+    assert.match(agents, /data-copy-text="KOMANDO_AGENT=1"/);
+    assert.equal((agents.match(/class="btn /g) || []).length, 1);
+  }
+  // sgnd/komando v0.33.1: the skill knows these four (internal/engine/caller.go:42-47), and KOMANDO_AGENT is read
+  // with any value (internal/engine/caller.go:48)
+  assert.deepEqual(docsEn.agents.names, ['Claude Code', 'Codex', 'Cursor', 'Gemini CLI']);
+  assert.equal(docsEn.agents.env, 'KOMANDO_AGENT=1');
+});
+
+const chrome = findChrome();
+const COLUMN = `(() => {
+  const wrap = document.querySelector('main .wrap, .wrap').getBoundingClientRect();
+  const out = [];
+  for (const sel of ['#report', '#limits', '#start', '#agents']) {
+    const s = document.querySelector(sel);
+    if (!s) continue;
+    const w = s.querySelector('.wrap').getBoundingClientRect();
+    for (const e of s.querySelectorAll('*')) {
+      const r = e.getBoundingClientRect();
+      if (r.width && (r.right > w.right + 1 || r.left < w.left - 1)) out.push(sel + ' ' + (e.className || e.tagName) + ' ' + Math.round(r.left) + '..' + Math.round(r.right) + ' of ' + Math.round(w.left) + '..' + Math.round(w.right));
+    }
+  }
+  const cards = [...document.querySelectorAll('.step')].map((e) => e.getBoundingClientRect());
+  return { out: out.slice(0, 6), cards: cards.map((r) => [Math.round(r.top), Math.round(r.height), Math.round(r.left)]) };
+})()`;
+
+test('nothing in the two sections leaves the content column, and the step cards are two by two of one height', { skip: chrome ? false : 'no Chrome on this machine (set CHROME)', timeout: 120000 }, async () => {
+  const server = await serve();
+  const origin = `http://127.0.0.1:${server.address().port}`;
+  let b;
+  try {
+    b = await browser(chrome);
+    const problems = [];
+    for (const page of ['/security/', '/id/security/', '/docs/', '/id/docs/']) for (const width of [1440, 1280, 820, 390, 320]) {
+      await b.send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 600 });
+      await b.send('Page.navigate', { url: origin + page });
+      for (let i = 0; i < 100; i++) { await sleep(50); if (await b.evaluate(`document.readyState === 'complete'`)) break; }
+      await b.evaluate(`document.fonts.ready.then(() => true)`);
+      const { out, cards } = await b.evaluate(COLUMN);
+      for (const x of out) problems.push(`${page} ${width}: ${x}`);
+      if (cards.length) {
+        const rows = new Set(cards.map((c) => c[0])).size;
+        const want = width > 760 ? 2 : 4;
+        if (rows !== want) problems.push(`${page} ${width}: the steps stand in ${rows} rows, not ${want}`);
+        if (width > 760) for (const r of [0, 2]) if (Math.abs(cards[r][1] - cards[r + 1][1]) > 1) problems.push(`${page} ${width}: cards ${r + 1} and ${r + 2} differ in height`);
+        for (let i = 1; i < cards.length; i++) if (width <= 760 && cards[i][0] <= cards[i - 1][0]) problems.push(`${page} ${width}: the steps are out of order`);
+      }
+    }
+    assert.deepEqual(problems, []);
+  } finally { if (b) await b.close(); server.closeAllConnections(); server.close(); }
+});

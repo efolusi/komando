@@ -79,6 +79,8 @@ export const common = {
   copied: 'Copied',
   copiedStatus: 'Install command copied.',
   commandCopied: 'Command copied: komando host ssh exec web1 --yes -- systemctl restart nginx.',
+  // a docs home line's Copy: what the status region says, with the line copied
+  copiedLine: 'Copied: {line}.',
   blockedStatus: 'The browser blocked the clipboard. The command is selected: press Cmd-C or Ctrl-C.',
   copyInstall: 'Copy the install command',
   ready: 'Available now',

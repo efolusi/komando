@@ -171,6 +171,9 @@ body.pg{background:var(--surface-page);color:var(--text-primary);font:400 var(--
 .sec-head.center{margin-inline:auto;text-align:center}
 .sec-head .t-lead{margin-top:16px}
 .sec-body{margin-top:var(--head-gap)}
+/* the section header with an icon (sectionHead in parts.mjs): the disc beside the title, the line under the title */
+.sec-head-icon{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:16px;align-items:center}
+.sec-head-icon .t-lead{grid-column:2}
 .grid.rows24{row-gap:24px}
 .grid.rows32{row-gap:32px}
 .mid{align-items:center}
@@ -592,7 +595,7 @@ svg.art .k-shackle-in{stroke-width:2}
 .pg-home .band .rt{grid-column:8 / span 5;display:flex;flex-direction:column;gap:16px}
 .pg-home .band .code{padding:16px;display:flex;gap:12px;align-items:flex-start;font-size:13px}
 /* under 360 px the Copy button goes below the command, so its longest piece (githubusercontent.) has the box's whole width */
-@media (max-width:359px){.pg-home .band .code,.pg-download .cmd{flex-direction:column}}
+@media (max-width:359px){.pg-home .band .code,.pg-download .cmd,.pg-docs .cmd{flex-direction:column}}
 .pg-home .band .code>span{flex:1;min-width:0}
 .pg-home .band .copy{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;background:var(--copper-edge);color:var(--text-code);font:500 13px/1 var(--font-sans);border:0;flex-shrink:0;cursor:pointer}
 .pg-home .band .btn-secondary{background:transparent;color:var(--cocoa-on);border-color:#6b4a35}
@@ -680,17 +683,13 @@ svg.art .k-shackle-in{stroke-width:2}
 .pg-security .safe-art{grid-column:span 6;position:relative;align-self:start;height:432px;border-radius:var(--radius-xl);background:var(--surface-card);border:1px solid var(--border-default);box-shadow:var(--shadow-md)}
 .pg-security .safe-art .illo{position:absolute;inset:40px}
 .pg-security .safe-art svg{width:100%;height:100%;display:block}
-.pg-security .limits{grid-column:span 8}
+.pg-security .limits{max-width:792px}
 .pg-security .limits li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;font-size:var(--text-lg);line-height:1.5;color:var(--text-secondary);padding-block:12px;border-bottom:1px solid var(--border-default)}
 .pg-security .limits li svg{color:var(--accent-subtle-fg);margin-top:3px}
-/* the first row has a rule on top, as the layers list above has, so the list visibly starts on the line where the
-   "Found a flaw?" card starts (without it the card looked lower than the list) */
+/* the first row has a rule on top, as the layers list above has */
 .pg-security .limits li:first-child{border-top:1px solid var(--border-default)}
-.pg-security .report{grid-column:span 4;display:flex;flex-direction:column;gap:16px;align-self:start}
-/* the disc beside the title, as the compare and download cards have it: the card's first line sits level with the
-   list's first row and the card ends near where the list ends */
-.pg-security .report .head{display:flex;align-items:center;gap:16px}
 @media (max-width:760px){
+  .pg-docs .steps{grid-template-columns:minmax(0,1fr)}
   .pg-security .safe-art{height:248px}
   .pg-security .safe-art .illo{inset:16px}
 }
@@ -722,10 +721,10 @@ svg.art .k-shackle-in{stroke-width:2}
 .pg-download .dl{grid-column:span 6;display:flex;flex-direction:column;gap:16px}
 .pg-download .dl .head{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .pg-download .dl .head div{display:flex;align-items:center;gap:12px}
-.pg-download .cmd{display:flex;gap:12px;align-items:flex-start;padding:16px;font-size:13px}
-.pg-download .cmd>span{flex:1;min-width:0}
+.pg-download .cmd,.pg-docs .cmd{display:flex;gap:12px;align-items:flex-start;padding:16px;font-size:13px}
+.pg-download .cmd>span,.pg-docs .cmd>span{flex:1;min-width:0}
 .pg-download .cmd .p{color:var(--copper-fill)}
-.pg-download .copy{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;background:var(--copper-edge);color:var(--text-code);font:500 13px/1 var(--font-sans);border:0;flex-shrink:0;cursor:pointer}
+.pg-download .copy,.pg-docs .copy{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;background:var(--copper-edge);color:var(--text-code);font:500 13px/1 var(--font-sans);border:0;flex-shrink:0;cursor:pointer}
 .pg-download .check{display:flex;gap:8px;align-items:center;font-size:var(--text-md);color:var(--text-secondary)}
 .pg-download .check svg{color:var(--ok)}
 .pg-download .steps{grid-column:span 12;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;list-style:none}
@@ -747,12 +746,18 @@ svg.art .k-shackle-in{stroke-width:2}
 /* no browser clear button (a blue cross): Escape clears the field */
 .pg-docs .search input::-webkit-search-cancel-button,.pg-docs .search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
 .pg-docs .search kbd{font:600 12px/1 var(--font-mono);color:var(--text-muted);border:1px solid var(--border-default);border-radius:6px;padding:6px 8px}
-.pg-docs .start{grid-column:span 7}
-.pg-docs .start ol{list-style:none;display:grid;gap:16px;margin-top:24px}
-.pg-docs .start li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:16px}
-.pg-docs .start .n{width:32px;height:32px;border-radius:50%;background:var(--text-primary);color:var(--surface-page);display:flex;align-items:center;justify-content:center;font:700 var(--text-md)/1 var(--font-display)}
-.pg-docs .start code{display:block;margin-top:8px;padding:12px 16px;border-radius:10px;background:var(--surface-code);color:var(--text-code);font:13px/1.6 var(--font-mono);overflow-wrap:anywhere}
-.pg-docs .agent{grid-column:span 5;align-self:start;display:flex;flex-direction:column;gap:16px}
+/* the first five minutes: four equal cards, two by two (one column on a phone, in order); each card's line of code
+   sits at its bottom, so the four lines of a row line up */
+.pg-docs .steps{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.pg-docs .step{display:flex;flex-direction:column;gap:8px}
+.pg-docs .step .n{width:32px;height:32px;border-radius:50%;background:var(--text-primary);color:var(--surface-page);display:flex;align-items:center;justify-content:center;font:700 var(--text-md)/1 var(--font-display);margin-bottom:8px}
+.pg-docs .step .cmd{margin-top:auto}
+.pg-docs .step .t-small{margin-bottom:8px}
+/* for AI agents: the agents as named text chips, the line for any other agent, the guide */
+.pg-docs .agents{max-width:792px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.pg-docs .agents .cmd{align-self:stretch}
+.pg-docs .agent-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.pg-docs .agent-chips li{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--border-default);background:var(--surface-card);font:500 var(--text-md)/1 var(--font-sans);color:var(--text-primary)}
 .pg-docs .topic{grid-column:span 3;display:flex;flex-direction:column;gap:12px;min-height:184px}
 .pg-docs .topic .t-h3{font-size:var(--text-xl)}
 .pg-docs .topic .go{margin-top:auto;display:flex;align-items:center;gap:6px;font:600 var(--text-md)/1 var(--font-sans);color:var(--text-link)}

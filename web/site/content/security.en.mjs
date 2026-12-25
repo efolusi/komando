@@ -42,5 +42,6 @@ export const limits = {
     'The agent guard checks the commands an agent runs. It is not a sandbox.',
     'A match on text can miss a path built from variables; the approval window still shows the command whole.',
   ],
-  report: { title: 'Found a flaw?', body: 'Report it privately, as SECURITY.md describes. Please do not open a public issue.', action: 'Read SECURITY.md' },
 };
+
+export const report = { title: 'Found a flaw?', body: 'Report it privately, as SECURITY.md describes, never in a public issue.', action: 'Read SECURITY.md' };

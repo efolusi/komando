@@ -77,6 +77,7 @@ export const common = {
   copied: 'Tersalin',
   copiedStatus: 'Perintah instal tersalin.',
   commandCopied: 'Perintah tersalin: komando host ssh exec web1 --yes -- systemctl restart nginx.',
+  copiedLine: 'Tersalin: {line}.',
   blockedStatus: 'Browser memblokir clipboard. Perintahnya sudah terpilih: tekan Cmd-C atau Ctrl-C.',
   copyInstall: 'Salin perintah instal',
   ready: 'Tersedia sekarang',

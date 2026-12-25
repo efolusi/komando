@@ -13,7 +13,7 @@ import * as compareEn from './content/compare.en.mjs';
 import * as compareId from './content/compare.id.mjs';
 import * as downloadEn from './content/download.en.mjs';
 import * as downloadId from './content/download.id.mjs';
-import { GITHUB, INSTALL, art, codeTags, codeText, esc, href, icon, inline, mark, renderPage } from './parts.mjs';
+import { GITHUB, INSTALL, art, codeTags, codeText, esc, href, icon, inline, mark, renderPage, sectionHead } from './parts.mjs';
 
 const HOME = { en: homeEn, id: homeId };
 
@@ -104,12 +104,15 @@ function security(c, p) {
     `<section class="sec" id="limits">
   <div class="wrap">
     <div class="sec-head" data-reveal><h2 class="t-h2">${esc(p.limits.title)}</h2><p class="t-lead">${esc(p.limits.lede)}</p></div>
-    <div class="grid sec-body rows24">
-      <ul class="limits" data-reveal="stagger">
-        ${p.limits.items.map((t) => `<li>${icon('triangle-alert', 20)}<span>${esc(t)}</span></li>`).join('\n        ')}
-      </ul>
-      <article class="card report"><div class="head"><div class="disc">${icon('life-buoy', 22)}</div><h3 class="t-h3">${esc(p.limits.report.title)}</h3></div><p class="t-body">${esc(p.limits.report.body)}</p><a class="btn btn-secondary" href="${GITHUB}/blob/main/SECURITY.md">${esc(p.limits.report.action)}</a></article>
-    </div>
+    <ul class="limits sec-body" data-reveal="stagger">
+      ${p.limits.items.map((t) => `<li>${icon('triangle-alert', 20)}<span>${esc(t)}</span></li>`).join('\n      ')}
+    </ul>
+  </div>
+</section>`,
+    `<section class="sec sunken" id="report">
+  <div class="wrap">
+    ${sectionHead('life-buoy', p.report.title, esc(p.report.body))}
+    <div class="sec-body"><a class="btn btn-secondary" href="${GITHUB}/blob/main/SECURITY.md">${icon('file-text', 18)}${esc(p.report.action)}</a></div>
   </div>
 </section>`,
   ].join('\n');
