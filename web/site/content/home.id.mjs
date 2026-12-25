@@ -162,9 +162,9 @@ export const callers = {
   title: 'Siapa yang menjalankan perintah menentukan siapa yang ditanya',
   lede: 'Perintah yang sama, tiga pemanggil. komando membedakan ketiganya dan tidak pernah membiarkan agen menjawab untuk Anda.',
   cards: [
-    ['user', 'Anda, di terminal', 'komando bertanya dulu. Jawaban bawaannya Tidak.', 'web1 (protected): about to run `komando host ssh exec web1 -- systemctl restart nginx`, which can change it. Continue? [y/N]'],
-    ['code', 'Skrip atau job CI', 'Tidak ada pertanyaan. Perintah berhenti dengan kode keluar 6 dan sebuah kode kesalahan. Job CI tidak pernah dianggap orang.', 'exit 6   PROTECTED_TARGET'],
-    ['message-square', 'Agen AI Anda', 'Tidak pernah ditanya di terminalnya sendiri. Dengan --yes, sebuah jendela terbuka di layar Anda.', 'Jalankan perintah di web1\n[ Tolak ]  [ Izinkan sekali ]'],
+    ['user', 'Anda, di terminal', 'Komando bertanya dulu. Jawaban bawaannya Tidak.', 'web1 (protected): about to run `komando host ssh exec web1 -- systemctl restart nginx`, which can change it. Continue? [y/N]'],
+    ['code', 'Skrip atau job CI', 'Tidak ada pertanyaan. Berhenti dengan exit 6 dan sebuah kode. Job CI bukan orang.', '$ komando host ssh exec web1 -- systemctl restart nginx\nStopped: web1 is a protected server (production), so komando asks before changing it; nothing was changed\nHint: Run it again in a terminal to answer the question, or add --yes in a script if you are sure. Try --dry-run first to see what it would do.\n(code PROTECTED_TARGET, exit 6)'],
+    ['message-square', 'Agen AI Anda', 'Tidak ditanya di terminalnya. Dengan --yes, jendela terbuka di layar Anda.', 'Jalankan perintah di web1\nStatus: Dilindungi\nPerintah: systemctl restart nginx\n[ Tolak ]  [ Izinkan sekali ]'],
   ],
 };
 
