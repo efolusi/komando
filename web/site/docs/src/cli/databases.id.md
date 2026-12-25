@@ -629,7 +629,7 @@ komando database bigquery query warehouse --write --allow-dangerous "call bq.job
 
 ## Pemecahan masalah
 
-| Kesalahan | Exit | Artinya | Yang perlu dilakukan |
+| Kode error | Exit | Artinya | Yang perlu dilakukan |
 |-------|------|---------|----------------------|
 | `DB_AUTH` | 4 | nama user atau kata sandi salah | periksa dengan `komando database KIND show CONN`; perbaiki dengan `komando database postgres edit CONN --credential ...` |
 | `DB_NOT_FOUND` | 3 | database tidak ada | periksa path di URL conn |
@@ -648,7 +648,7 @@ komando database bigquery query warehouse --write --allow-dangerous "call bq.job
 | `RESTORE_SPACE_MISSING` | 3 | ruang kosong di folder run komando terlalu sedikit untuk salinan backup yang diperiksa; database tidak disentuh | kosongkan byte yang disebut hint di folder itu, lalu restore lagi |
 | `NEEDS_TERMINAL` | 2 | `database KIND shell` dijalankan tanpa terminal | pakai `database KIND query` |
 
-`database KIND backup` dan `restore` melaporkan kesalahan koneksi yang sama dengan `query`. Setiap kode ada di [Kode kesalahan](error-codes.md).
+`database KIND backup` dan `restore` melaporkan kesalahan koneksi yang sama dengan `query`. Setiap kode ada di [Kode error](error-codes.md).
 
 ## Referensi
 

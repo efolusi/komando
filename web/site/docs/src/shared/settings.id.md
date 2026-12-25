@@ -242,7 +242,7 @@ Vault disegel di disk (AES-256-GCM). Bila kuncinya ada di keychain atau di balik
 
 ## Pemecahan masalah
 
-| Kesalahan | Artinya | Yang perlu dilakukan |
+| Kode error | Artinya | Yang perlu dilakukan |
 |-------|---------|----------------------|
 | `SAFETY_SETTING` (exit 6) | perubahan mematikan salah satu pemeriksaan komando | di terminal, komando bertanya dulu; agen AI atau script menambahkan `--yes` setelah seseorang setuju |
 | `STORE_OLD_COPY` (exit 6) | salinan `store.db` yang lebih lama dikembalikan, `store.db` hilang sementara keychain mengingat hitungan perubahannya, atau keychain tidak bisa menyatakan apakah ia mengingatnya | bila di-restore dengan sengaja, jalankan `komando doctor --accept-old-copy` di terminal Anda sendiri; kalau tidak, cari tahu siapa yang mengembalikannya |

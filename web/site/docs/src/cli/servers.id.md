@@ -472,7 +472,7 @@ Key lain berhenti dengan `HOSTKEY_MISMATCH` (exit 4) dan tidak ada yang di-pin; 
 
 ## Pemecahan masalah
 
-| Kode kesalahan | Artinya | Yang perlu dilakukan |
+| Kode error | Artinya | Yang perlu dilakukan |
 |------------|---------|----------------------|
 | `AUTH_FAILED` | server menolak login, atau mengajukan pertanyaan (kode dua faktor) tanpa orang di terminal | periksa user dan kata sandi; untuk kode, jalankan `komando test SERVER` sekali |
 | `KEY_PASSPHRASE_REQUIRED` | key terenkripsi dan tidak ada ssh-agent yang menyimpannya | `ssh-add PATH`, atau simpan passphrase-nya dan pakai `--passphrase-credential` |

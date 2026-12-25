@@ -3,7 +3,7 @@ Komando adalah aplikasi gratis untuk Mac, iPhone, dan iPad. Komando bekerja deng
 ## Istilah yang akan Anda temui
 
 - **komando** (k kecil) adalah command line yang mengerjakan tugasnya. **Komando** (K besar) adalah aplikasi yang menjalankannya untuk Anda.
-- **Server**, juga disebut **host**, adalah komputer yang Anda masuki lewat SSH. SSH adalah cara aman untuk masuk ke server.
+- **Server**, juga disebut **host**, adalah komputer tempat Anda login lewat SSH. SSH adalah cara aman untuk login ke server.
 - **Target** adalah apa saja yang bisa dijangkau komando: server, database, cache, storage bucket, cluster, registry, message queue, atau VPN. **Inventaris** adalah daftar semuanya.
 - **Key** adalah file yang membuktikan identitas Anda ke server, sebagai ganti kata sandi.
 - **Protected** menandai target yang setiap perubahannya menanyai Anda dulu, misalnya production.

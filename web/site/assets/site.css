@@ -80,11 +80,13 @@ svg.i{flex-shrink:0;display:block}
 .foot-lang{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:10px;font:500 var(--text-md)/1 var(--font-sans);color:var(--text-secondary);text-decoration:none}
 /* the header's tools, as on the other sites: three boxed 44 px buttons (the language with a globe and the code of
    the language it switches to, the theme, GitHub), then Download */
-.head-lang,.head-theme,.head-gh{height:44px;min-width:44px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface-card);color:var(--text-primary);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;text-decoration:none}
+.head-lang,.head-theme,.head-gh,.menu-btn{height:44px;min-width:44px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface-card);color:var(--text-primary);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;text-decoration:none}
 .head-lang{gap:6px;padding:0 12px;font:600 var(--text-md)/1 var(--font-sans);white-space:nowrap}
 .head-theme [data-theme-icon]{display:none}
 .head-theme[data-theme-shown="light"] [data-theme-icon="light"],.head-theme[data-theme-shown="dark"] [data-theme-icon="dark"]{display:block}
-.menu-btn{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--border-default);align-items:center;justify-content:center;cursor:pointer;padding:0}
+.menu-btn{display:none}
+/* Download, beside the three 44 px tools, is 44 px at every width too */
+.head-actions .btn-m{height:44px}
 .menu-btn .i-close,.menu-btn[aria-expanded="true"] .i-menu{display:none}
 .menu-btn[aria-expanded="true"] .i-close{display:block}
 .mnav{position:absolute;left:0;right:0;top:100%;z-index:20;background:var(--surface-page);border-bottom:1px solid var(--mnav-edge);padding:8px 0 24px;box-shadow:var(--mnav-shade)}
@@ -112,7 +114,7 @@ svg.i{flex-shrink:0;display:block}
 @media (hover:hover){
   .nav a:hover{color:var(--text-primary);background:var(--surface-sunken)}
   .foot-col a:hover,.foot-lang:hover{color:var(--text-primary);text-decoration:underline;text-underline-offset:4px}
-  .head-lang:hover,.head-theme:hover,.head-gh:hover{border-color:var(--text-muted)}
+  .head-lang:hover,.head-theme:hover,.head-gh:hover,.menu-btn:hover{border-color:var(--text-muted)}
 }
 /* the page links fold into the menu below 1000 px: with the language link and the theme button the Indonesian bar
    needs about 980 px (test/header-gaps.test.mjs checks 1000 px and 999 px) */

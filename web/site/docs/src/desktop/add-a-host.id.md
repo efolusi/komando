@@ -1,4 +1,4 @@
-Server, atau host, adalah komputer yang Anda masuki lewat SSH. Tambahkan setiap server ke inventaris komando sekali saja, lalu Komando bisa membuka terminal, membaca log dan service-nya, dan menjaganya tetap ter-update.
+Server, atau host, adalah komputer tempat Anda login lewat SSH. Tambahkan setiap server ke inventaris komando sekali saja, lalu Komando bisa membuka terminal, membaca log dan service-nya, dan menjaganya tetap ter-update.
 
 ## Tambah server
 

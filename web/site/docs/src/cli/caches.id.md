@@ -170,7 +170,7 @@ komando cache memcached raw prod-memcached -- stats slabs
 
 ## Pemecahan masalah
 
-| Kesalahan | Artinya | Yang perlu dilakukan |
+| Kode error | Artinya | Yang perlu dilakukan |
 |-------|---------|----------------------|
 | `CACHE_CONNECT` | komando tidak bisa menjangkau cache, atau tidak bisa memeriksa sertifikatnya | `komando test prod-redis`; untuk CA privat tambahkan `?ca=credential:NAME`, atau jangkau `--via` sebuah server |
 | `CACHE_AUTH` | cache menolak login | periksa user di URL dan rujukan kata sandi (`komando cache redis show prod-redis`) |
@@ -181,7 +181,7 @@ komando cache memcached raw prod-memcached -- stats slabs
 | `PROTECTED_TARGET` | perubahan pada cache yang dilindungi tanpa `--yes` (exit 6) | jalankan di terminal, atau tambahkan flag setelah seseorang setuju |
 | `USAGE` | argumen hilang atau salah (exit 2) | hint menunjukkan contoh lengkap |
 
-Setiap kode ada di [Kode kesalahan](error-codes.md).
+Setiap kode ada di [Kode error](error-codes.md).
 
 ## Referensi
 

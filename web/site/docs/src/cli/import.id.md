@@ -264,7 +264,7 @@ Perintah itu membuka store dengan kunci Anda, memeriksa bahwa kunci membuka seti
 
 ## Pemecahan masalah
 
-| Kesalahan | Artinya | Yang perlu dilakukan |
+| Kode error | Artinya | Yang perlu dilakukan |
 |-------|---------|----------------------|
 | `IMPORT_INCOMPLETE` (exit 1) | sebagian besar masuk, beberapa ditolak (lihat `skipped`) | perbaiki entri itu di file dan impor lagi; yang sudah masuk dilewati |
 | `USAGE` (exit 2) | sumber yang tidak dikenal, atau `komando` atau `csv` tanpa file | petunjuk mencantumkan sumber dan sebuah contoh |

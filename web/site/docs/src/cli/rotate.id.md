@@ -79,7 +79,7 @@ Pada conn yang dilindungi, `database postgres user edit` dan `database postgres 
 
 ## Pemecahan masalah
 
-| Kesalahan | Artinya | Yang perlu dilakukan |
+| Kode error | Artinya | Yang perlu dilakukan |
 |-------|---------|----------------------|
 | `POLICY_BLOCKED` (exit 6) | `credential key uninstall` pada key yang dipakai komando untuk login | deploy key lain dengan `--set-default` dulu |
 | `KEY_IN_USE` (exit 8) | `credential key remove` pada key yang masih dipakai server | arahkan server ke key lain dulu |

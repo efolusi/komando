@@ -639,8 +639,8 @@ func codeHTML(s string) string {
 	return b.String()
 }
 
-// flagRe finds a flag in running text: two dashes and a name, after a space, a bracket or the start.
-var flagRe = regexp.MustCompile(`(^|[\s(\[])(--[a-z][a-z0-9-]*)`)
+// flagRe finds a flag in running text: two dashes and a name, after a space, a bracket, a "/" (-p/--parents) or the start.
+var flagRe = regexp.MustCompile(`(^|[\s(\[/])(--[a-z][a-z0-9-]*)`)
 
 // codePieceMax is the longest nb span: 24 characters of code fit a 320 px screen.
 const codePieceMax = 24

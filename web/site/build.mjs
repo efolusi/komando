@@ -252,7 +252,7 @@ export function docsPages(lang) {
       const t = /<title>([^<]+)<\/title>/.exec(html)[1].split(' · ');
       // the description as text: its entities read back, so esc() writes them once
       const description = (/<meta name="description" content="([^"]*)">/.exec(html)?.[1] ?? '')
-        .replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+        .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d))).replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
       // a platform's landing is titled "<Platform> · Docs · Komando"
       const [title, platform] = t.length > 3 ? [t.slice(0, -3).join(' · '), t.at(-3)] : [t[0], t[0]];
       out.push({ title, group: platform, groupKey: group, description, url: `${BASE[lang]}docs/${group}/${slug}` });

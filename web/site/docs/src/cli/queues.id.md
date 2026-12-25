@@ -383,7 +383,7 @@ komando queue kafka remove prod-kafka          # komando melupakannya; topic-nya
 
 ## Pemecahan masalah
 
-| Kesalahan | Artinya dan yang perlu dilakukan |
+| Kode error | Artinya dan yang perlu dilakukan |
 |---|---|
 | `QUEUE_CONNECT` | broker tidak bisa dijangkau, atau menginginkan TLS (`?tls=true`) atau login (`?sasl=`); dengan `--via`, alamat yang diiklankan wajib bisa dijangkau dari sana |
 | `QUEUE_AUTH` | periksa user, mekanisme `sasl=`, dan kata sandi (`komando queue PROVIDER show NAME`); SQS: profil atau key AWS; Pub/Sub: key service account, atau `gcloud auth application-default login` |
