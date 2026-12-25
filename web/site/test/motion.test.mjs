@@ -26,7 +26,8 @@ test('the session Copy says which command it copied and selects only that comman
     assert.match(button, /data-copy="session-copy"/, lang);
     assert.match(button, /data-status-copied="[^"]*komando host ssh exec web1 --yes -- systemctl restart nginx\."/, lang);
     assert.doesNotMatch(button, /Install command|perintah instal/i, lang);
-    assert.match(page, /<span class="cmd" id="session-copy">komando host ssh exec web1 --yes -- systemctl restart nginx<\/span>/, lang);
+    const words = page.replace(/<span class="nb">([^<]*)<\/span>/g, '$1').replace(/<wbr>/g, '');
+    assert.match(words, /<span class="cmd" id="session-copy">komando host ssh exec web1 --yes -- systemctl restart nginx<\/span>/, lang);
   }
 });
 
