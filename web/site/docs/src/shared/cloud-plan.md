@@ -14,7 +14,7 @@ The apps are coming soon, free with no trial:
 - Terminal tabs, database clients and port forwarding.
 - One-click fixes, the agent and the menu bar.
 
-## What the plan is meant to add
+## What the plan adds
 
 - Sync between your devices.
 - Teams.
@@ -23,4 +23,4 @@ The apps are coming soon, free with no trial:
 
 ## Price
 
-The plan is coming soon. This page will say what it costs.
+Coming soon.

@@ -77,6 +77,7 @@ export const common = {
   copied: 'Tersalin',
   copiedStatus: 'Perintah instal tersalin.',
   commandCopied: 'Perintah tersalin: komando host ssh exec web1 --yes -- systemctl restart nginx.',
+  copiedLine: 'Tersalin: {line}.',
   blockedStatus: 'Browser memblokir clipboard. Perintahnya sudah terpilih: tekan Cmd-C atau Ctrl-C.',
   copyInstall: 'Salin perintah instal',
   ready: 'Tersedia sekarang',
@@ -154,7 +155,7 @@ export const session = {
     ['message-square', 'Agen mencoba', 'web1 dilindungi, jadi Komando menghentikan restart, keluar dengan kode 6, dan menjelaskan langkah berikutnya.'],
     ['user', 'Agen bertanya kepada Anda', 'Di obrolan. Agen menambahkan --yes hanya setelah Anda setuju.'],
     ['fingerprint', 'Anda mengizinkannya sekali', 'Jendela Komando sendiri di layar Anda, lalu di Mac Touch ID. Tolak, dan tidak ada yang berjalan.'],
-    ['file-text', 'Semuanya tercatat', 'Siapa yang meminta, siapa yang mengizinkan, apa yang berjalan. komando audit check menemukan catatan yang diubah.'],
+    ['file-text', 'Semuanya tercatat', 'Siapa yang meminta, siapa yang mengizinkan, apa yang berjalan. `komando audit check` menemukan catatan yang diubah.'],
   ],
 };
 
@@ -163,8 +164,8 @@ export const callers = {
   lede: 'Perintah yang sama, tiga pemanggil. Komando membedakan ketiganya dan tidak pernah membiarkan agen menjawab untuk Anda.',
   cards: [
     ['user', 'Anda, di terminal', 'Komando bertanya dulu. Jawaban bawaannya Tidak.', 'web1 (protected): about to run `komando host ssh exec web1 -- systemctl restart nginx`, which can change it. Continue? [y/N]'],
-    ['code', 'Skrip atau job CI', 'Tidak ada pertanyaan. Perintah berhenti dengan kode keluar 6 dan sebuah kode kesalahan. Job CI tidak pernah dianggap orang.', 'exit 6   PROTECTED_TARGET'],
-    ['message-square', 'Agen AI Anda', 'Tidak pernah ditanya di terminalnya sendiri. Dengan --yes, sebuah jendela terbuka di layar Anda.', 'Jalankan perintah di web1\n[ Tolak ]  [ Izinkan sekali ]'],
+    ['code', 'Skrip atau job CI', 'Tidak ada pertanyaan. Berhenti dengan kode keluar 6 dan kode error. Job CI bukan orang.', '  "ok": false,\n  "error": {\n    "code": "PROTECTED_TARGET",\n    …'],
+    ['message-square', 'Agen AI Anda', 'Tidak ditanya di terminalnya. Dengan --yes, jendela terbuka di layar Anda.', 'Jalankan perintah di web1\nDiminta oleh Claude Code\nPerintah: systemctl restart nginx\n[ Tolak ]  [ Izinkan sekali ]'],
   ],
 };
 

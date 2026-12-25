@@ -2,7 +2,7 @@ Komando dibuat supaya Anda tidak bisa mengubah server tanpa sengaja. Membaca sel
 
 ## Allow changes
 
-Halaman yang bisa mengubah sesuatu (tab Query database dan agen) punya satu kotak: ☐ **Allow changes**. Services, Updates, Containers, dan Keys milik cache akan punya satu bila perubahannya sudah ada di aplikasi. {coming:held-screens}
+Halaman yang bisa mengubah sesuatu (tab Query database dan agen) punya satu kotak: ☐ **Allow changes**. Services, Updates, Containers, dan Keys milik cache juga mendapatkannya. {coming:held-screens}
 
 - Selama kotak itu mati, tombol yang mengubah sesuatu diredupkan, dengan "Tick Allow changes first". Database menolak perubahan apa pun, bahkan yang Anda ketik sendiri.
 - Saat dicentang, halaman menjelaskan apa yang terjadi selanjutnya, misalnya "Allow changes is on: every change asks before it runs."

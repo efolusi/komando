@@ -25,7 +25,7 @@ Some kinds have no ready-made form. Komando then builds one from what Komando sa
 
 The connection is saved anyway, and a red banner shows Komando's message and a hint.
 
-- A wrong password: open **Vault**, right-click `credential:staging-db-pass`, choose **Replace Value…** and save the right one. Changing it inside **Edit…** is coming. {coming:edit-login}
+- A wrong password: open **Vault**, right-click `credential:staging-db-pass`, choose **Replace Value…** and save the right one. Changing it inside **Edit…** is coming soon. {coming:edit-login}
 - A wrong host, port, user or database: right-click the connection on its page (**Databases**, **Caches** and so on), choose **Edit…**, and fix it there.
 
 Then open the connection and click **Test** (⇧⌘T).
@@ -45,7 +45,7 @@ Open **Storage**, **Clusters**, **Registries** or **Queues** in the sidebar, the
 - **Registry**: **Repositories**.
 - **Queue** (Kafka, RabbitMQ, NATS JetStream, Amazon SQS, Google Pub/Sub): list the topics or queues, pick one, and click **Peek** to read the newest messages without removing them. On RabbitMQ, SQS and Pub/Sub a look can count as a delivery; the sentence beside Peek says how.
 
-Uploading to a bucket, restarting a deployment or sending a message has no button yet. {coming:connection-changes} Use ⌘K, then **Run a Command…**, for example `storage list assets`.
+Buttons to upload to a bucket, restart a deployment or send a message are coming soon. {coming:connection-changes} Today, use ⌘K, then **Run a Command…**, for example `storage list assets`.
 
 Databases and caches have their own tabs: see [Databases](docs:desktop/databases) and [Caches](docs:desktop/caches).
 

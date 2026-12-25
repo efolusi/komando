@@ -79,6 +79,8 @@ export const common = {
   copied: 'Copied',
   copiedStatus: 'Install command copied.',
   commandCopied: 'Command copied: komando host ssh exec web1 --yes -- systemctl restart nginx.',
+  // a docs home line's Copy: what the status region says, with the line copied
+  copiedLine: 'Copied: {line}.',
   blockedStatus: 'The browser blocked the clipboard. The command is selected: press Cmd-C or Ctrl-C.',
   copyInstall: 'Copy the install command',
   ready: 'Available now',
@@ -149,7 +151,7 @@ export const suite = {
 // A real run, in the order the command line answers (common.go:355, approval_hint.go:47, caches.md:169).
 export const session = {
   title: 'One change on a protected server, start to end',
-  lede: 'The agent\'s terminal with komando\'s own messages. The window, and on a Mac the Touch ID check, happen on your screen, not in the agent\'s.',
+  lede: 'The agent\'s terminal with Komando\'s own messages. The window, and on a Mac the Touch ID check, happen on your screen, not in the agent\'s.',
   tab: 'Claude Code',
   asks: 'Claude Code asks you in the chat. You say yes.',
   screen: 'On your screen: Allow once, then on a Mac Touch ID.',
@@ -158,8 +160,8 @@ export const session = {
   steps: [
     ['message-square', 'The agent tries', 'web1 is protected, so Komando stops the restart, exits 6 and says what to do next.'],
     ['user', 'The agent asks you', 'In the chat. It adds --yes only after you agree.'],
-    ['fingerprint', 'You allow it once', 'komando\'s own window on your screen, then on a Mac Touch ID. Deny, and nothing runs.'],
-    ['file-text', 'It is recorded', 'Who asked, who allowed, what ran. komando audit check finds an edited record.'],
+    ['fingerprint', 'You allow it once', 'Komando\'s own window on your screen, then on a Mac Touch ID. Deny, and nothing runs.'],
+    ['file-text', 'It is recorded', 'Who asked, who allowed, what ran. `komando audit check` finds an edited record.'],
   ],
 };
 
@@ -168,8 +170,8 @@ export const callers = {
   lede: 'The same command, three callers. Komando tells them apart and never lets an agent answer for you.',
   cards: [
     ['user', 'You, at a terminal', 'Komando asks first. The default answer is No.', 'web1 (protected): about to run `komando host ssh exec web1 -- systemctl restart nginx`, which can change it. Continue? [y/N]'],
-    ['code', 'A script or a CI job', 'Nothing is asked. It stops with exit 6 and a code. A CI job is never a person.', 'exit 6   PROTECTED_TARGET'],
-    ['message-square', 'Your AI agent', 'Never asked in its own terminal. With --yes, a window opens on your screen.', 'Run a command on web1\n[ Deny ]  [ Allow once ]'],
+    ['code', 'A script or a CI job', 'Nothing is asked. It stops with exit 6 and a code. A CI job is never a person.', '  "ok": false,\n  "error": {\n    "code": "PROTECTED_TARGET",\n    …'],
+    ['message-square', 'Your AI agent', 'Never asked in its own terminal. With --yes, a window opens on your screen.', 'Run a command on web1\nAsked by Claude Code\nCommand: systemctl restart nginx\n[ Deny ]  [ Allow once ]'],
   ],
 };
 

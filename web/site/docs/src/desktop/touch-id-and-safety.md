@@ -2,7 +2,7 @@ Komando is built so that you cannot change a server by accident. Reading is alwa
 
 ## Allow changes
 
-Pages that can change something (the database Query tab and the agent) have one box: ☐ **Allow changes**. Services, Updates, Containers and a cache's Keys will have one when their changes are in the app. {coming:held-screens}
+Pages that can change something (the database Query tab and the agent) have one box: ☐ **Allow changes**. Services, Updates, Containers and a cache's Keys get one too. {coming:held-screens}
 
 - While it is off, the buttons that change things are dimmed, with "Tick Allow changes first". A database refuses any change, even one you type by hand.
 - Ticked, the page says what happens next, such as "Allow changes is on: every change asks before it runs."

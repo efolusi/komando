@@ -15,7 +15,7 @@ Each line shows the time, the program that wrote it, and its text. Warnings show
 
 ## Follow new lines
 
-Following is coming soon. Until then, click **Refresh** (⌘R) to read again, or follow the log on the command line (see below).
+Following is coming soon. Today, click **Refresh** (⌘R) to read again, or follow the log on the command line (see below).
 
 ## "Cut short"
 

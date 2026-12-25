@@ -25,7 +25,7 @@ Beberapa jenis tidak punya formulir siap pakai. Komando lalu membuat formulir da
 
 Koneksi tetap disimpan, dan banner merah menampilkan pesan Komando dan petunjuk.
 
-- Kata sandi salah: buka **Vault**, klik kanan `credential:staging-db-pass`, pilih **Replace Value…** lalu simpan yang benar. Mengubahnya di dalam **Edit…** akan segera hadir. {coming:edit-login}
+- Kata sandi salah: buka **Vault**, klik kanan `credential:staging-db-pass`, pilih **Replace Value…** lalu simpan yang benar. Mengubahnya di dalam **Edit…** segera hadir. {coming:edit-login}
 - Host, port, user, atau database salah: klik kanan koneksi di halamannya (**Databases**, **Caches**, dan seterusnya), pilih **Edit…**, lalu perbaiki di sana.
 
 Lalu buka koneksi itu dan klik **Test** (⇧⌘T).
@@ -45,7 +45,7 @@ Buka **Storage**, **Clusters**, **Registries**, atau **Queues** di sidebar, lalu
 - **Registry**: **Repositories**.
 - **Queue** (Kafka, RabbitMQ, NATS JetStream, Amazon SQS, Google Pub/Sub): tampilkan topic atau queue, pilih satu, lalu klik **Peek** untuk membaca pesan terbaru tanpa menghapusnya. Di RabbitMQ, SQS, dan Pub/Sub, melihat bisa terhitung sebagai pengiriman; kalimat di samping Peek menjelaskan caranya.
 
-Upload ke bucket, restart deployment, atau mengirim pesan belum punya tombol. {coming:connection-changes} Pakai ⌘K, lalu **Run a Command…**, misalnya `storage list assets`.
+Tombol untuk upload ke bucket, restart deployment, atau mengirim pesan segera hadir. {coming:connection-changes} Saat ini, pakai ⌘K, lalu **Run a Command…**, misalnya `storage list assets`.
 
 Database dan cache punya tab sendiri: lihat [Database](docs:desktop/databases) dan [Cache](docs:desktop/caches).
 

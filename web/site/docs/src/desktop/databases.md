@@ -53,7 +53,7 @@ A MongoDB database speaks documents, not SQL. Its Query tab takes a JSON command
 
 - An error shows in a red banner above the results, in Komando's words with a hint.
 - The password is missing: the database's row says "Password missing", with **Add Password**. See [Vault](docs:desktop/vault#a-missing-password).
-- A **Backups** tab, with Back Up Now and Restore, is coming. {coming:db-backups}
+- A **Backups** tab, with Back Up Now and Restore, is coming soon. {coming:db-backups}
 
 ## On the command line
 

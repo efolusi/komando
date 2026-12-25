@@ -44,6 +44,11 @@ test('no product page calls a price or a plan a sample, an example or a placehol
 
 // the product-ready words, English and Indonesian, and close variants
 const ROADMAP = /\b(planned|in testing|being tested|no date|not yet|early access|preview release|beta|experimental|under development|work in progress|not built( yet)?|not in the app yet|no download( link)?( yet)?|not available yet|not offered for [a-z]+ yet|not live yet|not released yet|when it is released|in this version of komando|direncanakan|sedang diuji|belum ada (tanggal|unduhan|link unduh|halaman)|belum dibuat|belum ada di aplikasi|belum tersedia|belum ada di komando versi ini|belum dirilis|bila sudah dirilis|eksperimental|pratinjau rilis|dalam pengembangan)\b/gi;
+// On the pages about the apps and the plan, which are all Coming soon, a part is "Coming soon" and what works now is
+// "Today" ("Sekarang"): no "is coming", "Until then" or a page that "will say". A command's own docs may say
+// "until then" of a step of that command, so the CLI pages are left out of these.
+const APPS = /^docs\/(desktop|tablet|mobile)\/|^docs\/shared\/cloud-plan\//;
+const APPS_ROADMAP = /\b(is coming(?! soon)|are coming(?! soon)|comes with the|has no button yet|until then|where it will be|what is coming|will say what|meant to add|will have one when|will also show|will link to|sampai saat itu|akan (segera )?hadir|belum punya tombol|di tempatnya nanti|yang akan datang|akan menyebut|rencananya|akan punya satu bila|juga akan tampil|akan menautkan)\b/gi;
 // The apps under a lower-case name: a product name a person reads starts with a capital. Code and URLs are left out.
 const BRAND = /(?<![\w./\\@:#$=~-])(komando apps?\b|aplikasi komando\b)/g;
 // what keeps its words, by page (English path; the Indonesian twin has the same) and the text around the word
@@ -82,11 +87,40 @@ const KEEP = [
   ['docs/shared/security-standards/', 'di samping Ed25519 sudah direncanakan', UPSTREAM],
   ['docs/shared/safety/', 'from the Komando Mac app (not released yet)', UPSTREAM],
   ['docs/shared/safety/', 'or the Komando app on your phone when it is released', UPSTREAM],
-  ['docs/shared/safety/', 'dari aplikasi Komando untuk Mac (belum dirilis)', UPSTREAM],
-  ['docs/shared/safety/', 'atau aplikasi Komando di ponsel Anda bila sudah dirilis', UPSTREAM],
 ];
 // a hit is kept when its page has a phrase that holds the word and stands in the text around it
 const kept = (rel, word, around) => KEEP.some(([page, phrase]) => rel.startsWith(page) && phrase.includes(word) && around.includes(phrase));
+
+test('the roadmap words catch the app docs phrases and leave Coming soon alone', () => {
+  for (const s of ['Changing it is coming.', 'is coming to Home', 'has no button yet', 'Until then, run it', 'Files are coming.',
+    'Sampai saat itu, pakai', 'akan hadir', 'akan segera hadir', 'belum punya tombol', 'Yang akan datang', 'belum dirilis',
+    'will have one when their changes are in the app', 'will also show on Home', 'This site will link to', 'akan punya satu bila', 'juga akan tampil di Home', 'akan menautkan ke'])
+    assert.ok(s.match(APPS_ROADMAP) || s.match(ROADMAP), s);
+  for (const s of ['Restart is coming soon.', 'Coming soon', 'Segera hadir', 'Today, run it', 'Saat ini, pakai', 'the exact line it will run', 'apa yang akan ditambahkannya'])
+    assert.ok(!s.match(APPS_ROADMAP) && !s.match(ROADMAP), s);
+});
+
+test('every page of the apps docs has one Coming soon box at the top', () => {
+  const pages = walk(SITE, [], new Set(['node_modules', 'assets', 'content', '_shell', 'test', 'i18n', 'glyphs', 'brand', 'src', 'cli', 'shared']))
+    .filter((p) => /\/docs\/(desktop|tablet|mobile)\/.+\/index\.html$/.test(p));
+  assert.ok(pages.length >= 40, `only ${pages.length} apps docs pages found: the walk is broken`);
+  for (const path of pages) {
+    const boxes = (readFileSync(path, 'utf8').match(/class="g-status"/g) || []).length;
+    assert.equal(boxes, 1, `${relative(SITE, path)} has ${boxes} Coming soon boxes`);
+  }
+});
+
+test('while an app is Coming soon, its docs landing says so once and its page cards carry no chip', () => {
+  for (const path of ['docs/desktop/index.html', 'docs/tablet/index.html', 'docs/mobile/index.html', 'id/docs/desktop/index.html', 'id/docs/tablet/index.html', 'id/docs/mobile/index.html']) {
+    const html = readFileSync(join(SITE, path), 'utf8');
+    assert.equal((html.match(/class="g-status"/g) || []).length, 1, `${path}: one box at the top`);
+    const cards = [...html.matchAll(/<a class="g-card"[\s\S]*?<\/a>/g)].map((m) => m[0]);
+    assert.ok(cards.length >= 1, `${path}: no page cards found`);
+    for (const card of cards) assert.doesNotMatch(card, /ef-badge/, `${path}: a page card carries a chip while the app is Coming soon`);
+  }
+  // the rule lives in docs/build_apps.py: a card's chip shows only for a platform whose app has shipped
+  assert.match(readFileSync(join(SITE, 'docs', 'build_apps.py'), 'utf8'), /\nRELEASED = set\(\)\n[\s\S]*if platform in RELEASED and pages\[slug\]\.coming/);
+});
 
 test('a kept phrase lets only itself through: a new roadmap sentence on the same page still fails', () => {
   assert.equal(kept('docs/cli/windows/', 'Not yet', 'What works on Windows Works Not yet test , exec'), true);
@@ -111,7 +145,9 @@ test('no page, the docs included, calls a part of komando planned, in testing, u
   for (const path of pages) {
     const rel = relative(SITE, path).replace(/^id\//, '');
     const html = readFileSync(path, 'utf8');
-    for (const [re, words] of [[ROADMAP, text(html).replace(/\s+/g, ' ')], [BRAND, unmarked(html)]]) {
+    const words = text(html).replace(/\s+/g, ' ');
+    const checks = [[ROADMAP, words], ...(APPS.test(rel) ? [[APPS_ROADMAP, words]] : []), [BRAND, unmarked(html)]];
+    for (const [re, words] of checks) {
       for (const m of words.matchAll(re)) {
         const around = words.slice(Math.max(0, m.index - 80), m.index + m[0].length + 80);
         if (kept(rel, m[0], around)) continue;

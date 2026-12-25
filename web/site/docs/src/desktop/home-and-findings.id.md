@@ -33,7 +33,7 @@ Klik **View all** di Needs attention. Halaman Findings, di bawah **Safety** di s
 
 ## Security update
 
-Kartu untuk server yang menunggu security update akan hadir di Home. {coming:home-updates} Untuk sekarang, buka tab [Updates](docs:desktop/updates) milik server.
+Kartu di Home untuk server yang menunggu security update segera hadir. {coming:home-updates} Saat ini, buka tab [Updates](docs:desktop/updates) milik server.
 
 ## Setelah update dari Komando yang lebih lama
 

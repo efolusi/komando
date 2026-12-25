@@ -13,7 +13,7 @@ Chips filter the list: **All**, **Running**, **Stopped**, and **Restarting** wit
 
 ## Restart, stop or start a container
 
-Restart, Stop and Start are coming soon. Until then, run them on the command line (see below). {coming:held-screens}
+Restart, Stop and Start are coming soon. Today, run them on the command line (see below). {coming:held-screens}
 
 ## Images and free space
 
