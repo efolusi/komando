@@ -49,9 +49,10 @@ const ROADMAP = /\b(planned|in testing|being tested|no date|not yet|early access
 // "until then" of a step of that command, so the CLI pages are left out of these.
 const APPS = /^docs\/(desktop|tablet|mobile)\/|^docs\/shared\/cloud-plan\//;
 const APPS_ROADMAP = /\b(is coming(?! soon)|are coming(?! soon)|comes with the|has no button yet|until then|where it will be|what is coming|will say what|meant to add|will have one when|will also show|will link to|sampai saat itu|akan (segera )?hadir|belum punya tombol|di tempatnya nanti|yang akan datang|akan menyebut|rencananya|akan punya satu bila|juga akan tampil|akan menautkan)\b/gi;
-// "Komando apps" in English in the middle of a sentence: written komando. The Indonesian name of the apps is
-// "aplikasi Komando", with a capital K, as a product name a person reads ("aplikasi komando" is the fault)
-const BRAND = /(?<=[a-z0-9,;:)] )Komando apps?\b|\b[Aa]plikasi komando\b/g;
+// The name of the apps is Komando, with a capital K, as a product name a person reads: in Indonesian "aplikasi
+// komando" is the fault. In English the home page says "the Komando apps"; the rest of the site follows in the
+// product-name change, which then adds the English check here.
+const BRAND = /\b[Aa]plikasi komando\b/g;
 // what keeps its words, by page (English path; the Indonesian twin has the same) and the text around the word
 // What keeps its words: the page (English path; its Indonesian twin is the same path under id/), the exact phrase the
 // word stands in, and why. A phrase is matched literally, so a new sentence with the same word on the same page fails.

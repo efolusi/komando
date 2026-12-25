@@ -38,7 +38,8 @@ test('the home page names the product Komando in its prose; commands, code and a
   for (const page of ['index.html', 'id/index.html']) {
     const html = readFileSync(join(SITE, page), 'utf8');
     const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
-    const prose = main.replace(/<pre[\s\S]*?<\/pre>|<code[\s\S]*?<\/code>|<[^>]+>|https?:\/\/\S+|\/sgnd\/komando\S*/g, ' ')
+    // a code piece's spans and break points join back into one word first, so an address reads whole
+    const prose = main.replace(/<\/?span[^>]*>|<wbr>/g, '').replace(/<pre[\s\S]*?<\/pre>|<code[\s\S]*?<\/code>|<[^>]+>|https?:\/\/\S+|\/sgnd\/komando\S*/g, ' ')
       .replace(/komando (needs your OK|minta persetujuan Anda)/g, ' ');
     const low = [...prose.matchAll(/.{0,30}\bkomando\b.{0,30}/g)].map((m) => m[0]);
     assert.deepEqual(low, [], `${page}: prose with a lower-case komando`);
