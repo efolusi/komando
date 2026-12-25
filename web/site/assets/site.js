@@ -158,6 +158,8 @@ function setupTyping(doc, win) {
   caret.setAttribute('aria-hidden', 'true');
   let started = false;
   let stopped = false;
+  // each command's own pieces (a line breaks only at a space or after a /), put back once it is typed
+  const pieces = new WeakMap();
   // A step button: the session shows the lines up to that step at once, the step lights, and the typing stops for good.
   const jump = (n) => {
     started = true;
@@ -166,7 +168,7 @@ function setupTyping(doc, win) {
     const hide = hiddenLines(lineSteps, n);
     lines.forEach((l, i) => {
       const cmd = l.querySelector('.cmd');
-      if (cmd && cmd.dataset.text) cmd.textContent = cmd.dataset.text;
+      if (cmd && pieces.has(cmd)) cmd.replaceChildren(...pieces.get(cmd));
       l.classList.toggle('wait', hide[i]);
       if (l.classList.contains('div')) l.classList.add('show');
     });
@@ -210,6 +212,7 @@ function setupTyping(doc, win) {
       if (l.classList.contains('div')) { l.classList.add('show'); if (!rush) await wait(200); continue; }
       if (!cmd) { if (!rush) await wait(80); continue; }
       const text = cmd.textContent;
+      pieces.set(cmd, [...cmd.childNodes]);
       cmd.dataset.text = text;
       const step = Math.min(28, 1000 / text.length); // the whole session types in about 4.5 s: every motion rests within 5 s
       cmd.textContent = '';
@@ -219,7 +222,7 @@ function setupTyping(doc, win) {
         await wait(step);
       }
       if (stopped) return;
-      cmd.textContent = text;
+      cmd.replaceChildren(...pieces.get(cmd));
       if (!rush) await wait(80);
     }
     caret.classList.add('done');

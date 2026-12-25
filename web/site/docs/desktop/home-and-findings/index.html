@@ -42,7 +42,7 @@
 <ul class="g-list g-list--ul"><li><b>Fix</b>: komando changes the setting for you. It asks first, "Run the fix?", and shows what changes and the exact command, each word as it will run, with any hidden character spelled out. Click <b>Run the Fix</b>.</li><li><b>Protect Host</b> or <b>Protect Connection</b>: marks the target protected, so every change on it asks first. It asks "Protect staging-db?" first.</li><li><b>Remove Connection</b>, <b>Remove Host</b> or <b>Remove Group</b>: takes out what the finding names, such as a connection that copies another one. It asks first.</li><li><b>Add Password</b>: opens a sheet to save the missing password. See <a href="../vault/#a-missing-password">Vault</a>.</li><li><b>View</b>: opens the target's tab.</li><li><b>How to Fix</b>: for something komando cannot change for you, because it needs a file, a value or a decision only you have. It shows komando's own words and the command to run, with <b>Copy Command</b>, which copies one line and says "Copied". It changes nothing. Click <b>Close</b> when you are done.</li></ul>
 <p>A finding gets a one-click button only when its command changes komando's own setup on this Mac and needs no safety flag. A command that runs on a server, such as restarting a service, always shows under <b>How to Fix</b>, for you to run yourself.</p>
 <p>After a fix, a banner says "Done. web-1 is fixed; the finding clears on the next check."</p>
-<p><b>Cancel</b> on any question changes nothing. On a protected target the question also says komando will run it with <code>--yes</code>.</p>
+<p><b>Cancel</b> on any question changes nothing. On a protected target the question also says komando will run it with <code><span class="nb">--yes</span></code>.</p>
 <h2 id="every-finding">Every finding</h2>
 <p>Click <b>View all</b> in Needs attention. The Findings page, under <b>Safety</b> in the sidebar, lists every finding, then <b>Passed</b> with the checks that are fine. <b>Refresh</b> runs the checks now.</p>
 <h2 id="security-updates">Security updates</h2>
@@ -53,8 +53,8 @@
 <h3 id="before-you-update">Before you update</h3>
 <p>End them yourself first, so nothing is left running in the background:</p>
 <p>``<code>bash komando vpn KIND stop NAME </code>``</p>
-<p>``<code>bash komando host ssh tunnel stop --all </code>``</p>
-<p>``<code>bash komando test SERVER --end </code>``</p>
+<p>``<code>bash komando host ssh tunnel stop <span class="nb">--all</span> </code>``</p>
+<p>``<code>bash komando test SERVER <span class="nb">--end</span> </code>``</p>
 <p>Run the first line once for each VPN that <code>komando status</code> lists, with its kind in place of <code>KIND</code> (<code>komando vpn wireguard stop office</code>), and the last line once for each server you logged in to with <code>komando test</code>. Then update:</p>
 <p>``<code>bash komando update </code>``</p>
 <p>After the update, start your forwards and VPN connections again where you need them.</p>
@@ -62,7 +62,7 @@
 <p>The old connections may still run in the background. A new VPN connection to the same network can then fail. Restart your Mac, or quit the old <code>komando</code> and <code>openconnect</code> processes in Activity Monitor, then connect again.</p>
 <p>This happens only once, when you update across 0.15.0. Later updates keep running connections.</p>
 <h2 id="on-the-command-line">On the command line</h2>
-<p><code>komando doctor</code> runs the same checks.</p></div><nav class="g-pager" aria-label="Previous and next page"><a class="g-pn g-pn--prev" href="../add-a-connection/"><span class="g-label g-muted">Previous</span>Add a database, cache or anything else</a><a class="g-pn g-pn--next" href="../the-window/"><span class="g-label g-muted">Next</span>Find your way around the window</a></nav><p class="g-path g-small g-muted">Help link for this page: <code>/docs/desktop/home-and-findings/</code></p></article></div></main>
+<p><code>komando doctor</code> runs the same checks.</p></div><nav class="g-pager" aria-label="Previous and next page"><a class="g-pn g-pn--prev" href="../add-a-connection/"><span class="g-label g-muted">Previous</span>Add a database, cache or anything else</a><a class="g-pn g-pn--next" href="../the-window/"><span class="g-label g-muted">Next</span>Find your way around the window</a></nav><p class="g-path g-small g-muted">Help link for this page: <code><span class="nb">/</span><wbr><span class="nb">docs/</span><wbr><span class="nb">desktop/</span><wbr><span class="nb">home-and-findings/</span></code></p></article></div></main>
 <footer class="site-footer"><div class="wrap">
 <div class="foot-top">
 <div class="foot-brand"><a class="logo" href="../../../" aria-label="komando home"><span class="mark mark-plain"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M9.48 13.63L26.48 28.63C27.45 29.48 28 30.71 28 32C28 33.29 27.45 34.52 26.48 35.37L9.48 50.37C7.61 52.02 4.77 51.84 3.13 49.98C1.48 48.11 1.66 45.27 3.52 43.63L16.7 32L3.52 20.37C1.66 18.73 1.48 15.89 3.13 14.02C4.77 12.16 7.61 11.98 9.48 13.63ZM26.48 13.63L43.48 28.63C44.45 29.48 45 30.71 45 32C45 33.29 44.45 34.52 43.48 35.37L26.48 50.37C24.61 52.02 21.77 51.84 20.13 49.98C18.48 48.11 18.66 45.27 20.52 43.63L33.7 32L20.52 20.37C18.66 18.73 18.48 15.89 20.13 14.02C21.77 12.16 24.61 11.98 26.48 13.63ZM43.48 13.63L60.48 28.63C61.45 29.48 62 30.71 62 32C62 33.29 61.45 34.52 60.48 35.37L43.48 50.37C41.61 52.02 38.77 51.84 37.13 49.98C35.48 48.11 35.66 45.27 37.52 43.63L50.7 32L37.52 20.37C35.66 18.73 35.48 15.89 37.13 14.02C38.77 12.16 41.61 11.98 43.48 13.63Z"/></svg></span>komando</a><p>The DevOps workspace for you and your AI agent. Every server, database and cluster behind one safe gate.</p></div>

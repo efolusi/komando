@@ -13,7 +13,7 @@ import * as compareEn from './content/compare.en.mjs';
 import * as compareId from './content/compare.id.mjs';
 import * as downloadEn from './content/download.en.mjs';
 import * as downloadId from './content/download.id.mjs';
-import { GITHUB, INSTALL, art, esc, href, icon, inline, mark, renderPage } from './parts.mjs';
+import { GITHUB, INSTALL, art, codeTags, codeText, esc, href, icon, inline, mark, renderPage } from './parts.mjs';
 
 const HOME = { en: homeEn, id: homeId };
 
@@ -75,7 +75,7 @@ function pricing(c, p, to) {
   <div class="wrap">
     <div class="sec-head" data-reveal><h2 class="t-h2">${esc(p.questions.title)}</h2></div>
     <div class="qa sec-body">
-      ${p.questions.items.map(([q, a]) => `<div><h3 class="t-h4">${esc(q)}</h3><p class="t-body">${a}</p></div>`).join('\n      ')}
+      ${p.questions.items.map(([q, a]) => `<div><h3 class="t-h4">${esc(q)}</h3><p class="t-body">${codeTags(a)}</p></div>`).join('\n      ')}
     </div>
   </div>
 </section>`,
@@ -87,7 +87,7 @@ function security(c, p) {
     pageHero(p, 'safe', c.drawings.safe),
     `<section class="sec sec-top">
   <div class="wrap grid rows24">
-    ${p.facts.map(([i, t, b]) => `<article class="card fact lift"><div class="disc">${icon(i, 22)}</div><h2 class="t-h3">${esc(t)}</h2><p class="t-body">${b}</p></article>`).join('\n    ')}
+    ${p.facts.map(([i, t, b]) => `<article class="card fact lift"><div class="disc">${icon(i, 22)}</div><h2 class="t-h3">${esc(t)}</h2><p class="t-body">${codeTags(b)}</p></article>`).join('\n    ')}
   </div>
 </section>`,
     `<section class="sec sunken" id="checks">
@@ -95,7 +95,7 @@ function security(c, p) {
     <div class="sec-head" data-reveal><h2 class="t-h2">${esc(p.checks.title)}</h2><p class="t-lead">${esc(p.checks.lede)}</p></div>
     <div class="grid sec-body rows32">
       <ol class="layers">
-        ${p.checks.items.map(([t, b], n) => `<li class="layer"><span class="num">${n + 1}</span><div><h3 class="t-h4">${esc(t)}</h3><p class="t-body">${esc(b)}</p></div></li>`).join('\n        ')}
+        ${p.checks.items.map(([t, b], n) => `<li class="layer"><span class="num">${n + 1}</span><div><h3 class="t-h4">${esc(t)}</h3><p class="t-body">${inline(b)}</p></div></li>`).join('\n        ')}
       </ol>
       <div class="safe-art" data-reveal><div class="illo">${art('record', c.drawings.record)}</div></div>
     </div>
@@ -159,13 +159,13 @@ function download(c, p) {
   <div class="wrap grid rows24">
     <article class="card dl"><div class="head"><div><span class="disc">${icon('terminal', 22)}</span><h2 class="t-h3">${esc(p.unix.title)}</h2></div><span class="badge badge-ready" data-release>${r}</span></div>
       <p class="t-body">${esc(p.unix.body)}</p>
-      <div class="code cmd"><span><span class="p">$ </span><span id="dl-install">${esc(INSTALL)}</span></span>${copyButton(c, 'copy', 'dl-install', INSTALL, icon('copy', 14), true)}</div>
+      <div class="code cmd"><span><span class="p">$ </span><span id="dl-install">${codeText(INSTALL)}</span></span>${copyButton(c, 'copy', 'dl-install', INSTALL, icon('copy', 14), true)}</div>
       <p class="check">${icon('circle-check', 16)}${p.unix.checkHtml}</p></article>
     <article class="card dl"><div class="head"><div><span class="disc">${icon('monitor', 22)}</span><h2 class="t-h3">${esc(p.windows.title)}</h2></div><span class="badge badge-ready" data-release>${r}</span></div>
       <p class="t-body">${p.windows.bodyHtml}</p>
       <div class="actions mt-auto"><a class="btn btn-primary" href="${GITHUB}/releases/tag/${r}">${icon('download', 18)}${esc(p.windows.action)}</a></div></article>
     <ol class="steps" aria-label="${esc(p.steps.title)}">
-      ${p.steps.items.map(([t, b], n) => `<li><span class="n">${n + 1}</span><h3 class="t-h4">${esc(t)}</h3><p class="t-small">${b}</p></li>`).join('\n      ')}
+      ${p.steps.items.map(([t, b], n) => `<li><span class="n">${n + 1}</span><h3 class="t-h4">${esc(t)}</h3><p class="t-small">${codeTags(b)}</p></li>`).join('\n      ')}
     </ol>
   </div>
 </section>`,
