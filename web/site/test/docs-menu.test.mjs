@@ -130,6 +130,13 @@ test('the platform you are in is marked on its pages, with its own look apart fr
   assert.doesNotMatch(side('docs/shared/safety/index.html'), /aria-current/, 'a shared page belongs to no platform');
 });
 
+test('a docs table wider than its box shows a fade at its right edge until it is scrolled to the end', () => {
+  const JS = readFileSync(join(SITE, 'assets', 'site.js'), 'utf8');
+  assert.match(JS, /function setupTables\(doc, win\)/);
+  assert.match(JS, /setupTables\(doc, win\);/);
+  assert.match(CSS, /\.d-tablebox\.is-wide:not\(\.at-end\)::after \{ content: ""; position: absolute;/);
+});
+
 test('"On this page" in its column leaves room for a row and the focus ring at every edge', () => {
   const col = rule('.g-article > .g-toc', '(min-width: 1280px)');
   const vars = {};

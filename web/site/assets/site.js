@@ -507,6 +507,29 @@ function setupCodeBlocks(doc, win) {
   if ('ResizeObserver' in win) new win.ResizeObserver(all).observe(doc.body);
 }
 
+// Docs tables: a table wider than its box (it scrolls inside .d-table) fades at its right edge until it is scrolled to
+// its end, as a wide code block does, so a reader sees there is more to the right.
+function setupTables(doc, win) {
+  const edges = [];
+  for (const table of doc.querySelectorAll('.d-table')) {
+    const box = doc.createElement('div');
+    box.className = 'd-tablebox';
+    table.before(box);
+    box.append(table);
+    const edge = () => {
+      const wide = table.scrollWidth > table.clientWidth + 1;
+      box.classList.toggle('is-wide', wide);
+      box.classList.toggle('at-end', !wide || table.scrollLeft + table.clientWidth >= table.scrollWidth - 2);
+    };
+    table.addEventListener('scroll', edge, { passive: true });
+    edges.push(edge);
+  }
+  if (!edges.length) return;
+  const all = () => edges.forEach((e) => e());
+  all();
+  if ('ResizeObserver' in win) new win.ResizeObserver(all).observe(doc.body);
+}
+
 // On this page: the link of the section being read carries aria-current="location" (the last section whose heading has
 // passed the top fifth of the screen; the first before any has).
 export function setupToc(doc, win) {
@@ -610,6 +633,7 @@ export function init(doc = globalThis.document, win = globalThis.window) {
   setupSearch(doc, win);
   setupToc(doc, win);
   setupCodeBlocks(doc, win);
+  setupTables(doc, win);
   setupSideFold(doc, win);
   setupPrefetch(doc, win);
 }

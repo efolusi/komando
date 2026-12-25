@@ -217,6 +217,10 @@
 /* a wide table scrolls inside its own box, so the page never scrolls sideways on a phone; the head row is sunken, as the
    site's tables have it */
 .d-table { overflow-x: auto; border: 1px solid var(--border-default); border-radius: var(--radius-lg); background: var(--surface-card); }
+/* site.js puts each table in a box: a table wider than its box fades at the right edge until it is scrolled to the end */
+.d-tablebox { position: relative; }
+.d-tablebox.is-wide:not(.at-end)::after { content: ""; position: absolute; top: 1px; right: 1px; bottom: 1px; width: 48px; pointer-events: none;
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0; background: linear-gradient(to right, transparent, var(--surface-card)); }
 .d-table table { width: 100%; border-collapse: collapse; font-size: var(--text-md); line-height: 1.5; }
 .d-table th, .d-table td { text-align: left; vertical-align: top; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--border-default); }
 /* only the head row is sunken; no line under the last row */

@@ -131,6 +131,8 @@ svg.i{flex-shrink:0;display:block}
   .foot-lang{height:44px}
   .head-lang,.head-theme{width:44px;height:44px}
 }
+/* under 360 px the bar holds the mark and three 44 px tools only with smaller gaps (at 320 it was 334 px wide) */
+@media (max-width:359px){.site-header .wrap{gap:8px}.head-actions{gap:4px}}
 
 /* ---------------------------------------------------------------- marketing pages: base (body.pg) */
 
