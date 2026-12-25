@@ -28,6 +28,18 @@ jobs:
       - run: python3 -I web/deploy/test_check_download.py
       # The draft pages stay off, and a switched-on page names a download that exists.
       - run: python3 -I web/deploy/check_download.py
+      # The docs generator has no go.mod, so its files are named (web/site/README.md). No module, nothing to cache.
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: 1.27.4
+          cache: false
+      - run: |
+          unformatted=$(gofmt -l .)
+          echo "$unformatted"
+          test -z "$unformatted"
+          go vet main.go main_test.go
+          go test main.go main_test.go
+        working-directory: scripts/docsgen
       - uses: pnpm/action-setup@7088e561eb65bb68695d245aa206f005ef30921d # v4.1.0
         with:
           version: 11.24.0
