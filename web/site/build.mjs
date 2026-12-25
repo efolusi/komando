@@ -107,7 +107,7 @@ function homeBody(c, root) {
 
   const session = `<section class="sec sunken" id="session">
   <div class="wrap">
-    <div class="sec-head center" data-reveal><h2 class="t-h2">${esc(ss.title)}</h2><p class="t-lead">${esc(ss.lede)}</p></div>
+    <div class="sec-head" data-reveal><h2 class="t-h2">${esc(ss.title)}</h2><p class="t-lead">${esc(ss.lede)}</p></div>
     <div class="grid sec-body">
       ${sessionTerm(c)}
       <ol class="rail" aria-label="${esc(ss.stepsLabel)}">
@@ -158,11 +158,11 @@ function homeBody(c, root) {
 
   const plans = `<section class="sec" id="plans">
   <div class="wrap">
-    <div class="sec-head center" data-reveal><h2 class="t-h2">${esc(p.title)}</h2><p class="t-lead">${esc(p.lede)}</p></div>
+    <div class="sec-head" data-reveal><h2 class="t-h2">${esc(p.title)}</h2><p class="t-lead">${esc(p.lede)}</p></div>
     <div class="grid sec-body rows24">
       ${p.plans.map((pl) => `<article class="card plan lift${pl.pop ? ' pop' : ''}"><div class="row-sb0"><h3 class="t-h3">${esc(pl.name)}</h3><span class="badge ${pl.ready ? 'badge-ready' : 'badge-soon'}">${esc(pl.ready ? c.common.ready : c.common.soon)}</span></div><div class="price">${esc(pl.price)}${pl.per ? `<small>${esc(pl.per)}</small>` : ''}</div><p class="t-small">${esc(pl.note)}</p><ul>${pl.points.map((t) => `<li>${icon('check', 16)}${esc(t)}</li>`).join('')}</ul><a class="btn ${pl.ready ? 'btn-primary' : 'btn-secondary'}" href="${to(pl.page)}">${esc(pl.action)}</a></article>`).join('\n      ')}
     </div>
-    <p class="t-small center mt24"><a class="tap more-link" href="${to('pricing/')}">${esc(p.compare)}</a></p>
+    <p class="t-small mt24"><a class="tap more-link" href="${to('pricing/')}">${esc(p.compare)}</a></p>
   </div>
 </section>`;
 

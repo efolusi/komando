@@ -168,7 +168,6 @@ body.pg{background:var(--surface-page);color:var(--text-primary);font:400 var(--
 .ruled{border-top:1px solid var(--border-default)}
 .sunken{background:var(--surface-sunken);border-block:1px solid var(--border-default)}
 .sec-head{max-width:792px}
-.sec-head.center{margin-inline:auto;text-align:center}
 .sec-head .t-lead{margin-top:16px}
 .sec-body{margin-top:var(--head-gap)}
 /* the section header with an icon (sectionHead in parts.mjs): the disc beside the title, the line under the title */
@@ -271,7 +270,6 @@ h2+.t-lead{margin-top:16px}
 .mt8{margin-top:8px}
 .mt24{margin-top:24px}
 .mt-auto{margin-top:auto}
-p.center{text-align:center}
 .lnk-ic{color:var(--text-link);display:flex}
 .more-link{color:var(--text-link);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .ul{text-decoration:underline;text-underline-offset:3px}
@@ -495,10 +493,9 @@ svg.art .k-shackle-in{stroke-width:2}
 .pg-home .facts div{display:flex;align-items:center;gap:8px;font-size:var(--text-md);color:var(--text-secondary)}
 .pg-home .facts svg{color:var(--text-link)}
 .pg-home .works{padding-block:48px;border-block:1px solid var(--border-default)}
-.pg-home .works .t-label{text-align:center}
 .pg-home .logos{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:24px;color:var(--text-muted)}
 .pg-home .logos svg{width:28px;height:28px}
-.pg-home .works .more{text-align:center;margin-top:24px}
+.pg-home .works .more{margin-top:24px}
 .pg-home .cli-card{grid-column:span 6;display:flex;flex-direction:column;gap:24px}
 .pg-home .cli-card .code{padding:16px 20px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .pg-home .cli-card ul{list-style:none;display:grid;gap:12px}
@@ -613,9 +610,7 @@ svg.art .k-shackle-in{stroke-width:2}
   .pg-home .win .bar{display:none}
   .pg-home .facts{justify-content:flex-start;flex-direction:column;gap:12px}
   .pg-home .works{padding-block:40px}
-  .pg-home .works .t-label{text-align:start}
   .pg-home .logos{flex-wrap:wrap;justify-content:flex-start;gap:24px}
-  .pg-home .works .more{text-align:start}
   .pg-home .suite-item{grid-template-columns:48px minmax(0,1fr);padding:16px}
   .pg-home .suite-item .badge{grid-column:2;justify-self:start}
   .pg-home .rail:before{display:none}

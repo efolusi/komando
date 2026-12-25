@@ -60,6 +60,19 @@ test('the home page\'s questions stand under their heading, not beside it', () =
   }
 });
 
+test('the headings above cards or plans on the home page start left, never centred', () => {
+  const css = read('assets/site.css');
+  assert.doesNotMatch(css, /\.sec-head\.center|\.works \.t-label\{text-align:center|\.works \.more\{[^}]*text-align:center/);
+  for (const page of ['index.html', 'id/index.html']) {
+    const html = read(page);
+    for (const id of ['session', 'plans']) {
+      const at = html.indexOf(`id="${id}"`);
+      assert.match(html.slice(at, at + 200), /<div class="sec-head" data-reveal>/, `${page} #${id}`);
+    }
+    assert.doesNotMatch(html, /class="t-small center/, `${page}: the plans' link is centred`);
+  }
+});
+
 const chrome = findChrome();
 const COLUMN = `(() => {
   const wrap = document.querySelector('main .wrap, .wrap').getBoundingClientRect();
@@ -76,6 +89,35 @@ const COLUMN = `(() => {
   const cards = [...document.querySelectorAll('.step')].map((e) => e.getBoundingClientRect());
   return { out: out.slice(0, 6), cards: cards.map((r) => [Math.round(r.top), Math.round(r.height), Math.round(r.left)]) };
 })()`;
+
+const LEFT = `(() => {
+  const out = [];
+  for (const [sel, h] of [['.works', '.t-label'], ['#session', 'h2'], ['#plans', 'h2'], ['#callers', 'h2'], ['#plans', '.more-link']]) {
+    const s = document.querySelector(sel); if (!s) { out.push(sel + ' missing'); continue; }
+    const col = s.querySelector('.wrap').getBoundingClientRect().left;
+    const e = s.querySelector(h);
+    const left = e.getBoundingClientRect().left;
+    if (getComputedStyle(e).textAlign === 'center' || Math.abs(left - col) > 1) out.push(sel + ' ' + h + ' starts at ' + Math.round(left) + ', the column at ' + Math.round(col));
+  }
+  return out;
+})()`;
+
+test('on the home page the headings above cards or plans start at the content column\'s left edge', { skip: chrome ? false : 'no Chrome on this machine (set CHROME)', timeout: 60000 }, async () => {
+  const server = await serve();
+  const origin = `http://127.0.0.1:${server.address().port}`;
+  let b;
+  try {
+    b = await browser(chrome);
+    const problems = [];
+    for (const page of ['/', '/id/']) for (const width of [1440, 820]) {
+      await b.send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
+      await b.send('Page.navigate', { url: origin + page });
+      for (let i = 0; i < 100; i++) { await sleep(50); if (await b.evaluate(`document.readyState === 'complete'`)) break; }
+      for (const x of await b.evaluate(LEFT)) problems.push(`${page} ${width}: ${x}`);
+    }
+    assert.deepEqual(problems, []);
+  } finally { if (b) await b.close(); server.closeAllConnections(); server.close(); }
+});
 
 test('nothing in the two sections leaves the content column, and the step cards are two by two of one height', { skip: chrome ? false : 'no Chrome on this machine (set CHROME)', timeout: 120000 }, async () => {
   const server = await serve();
