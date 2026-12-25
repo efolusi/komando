@@ -26,10 +26,10 @@ export const checks = {
   title: 'Empat pemeriksaan sebelum ada yang berubah',
   lede: 'Berlaku untuk Anda, skrip Anda, dan agen Anda, masing-masing dengan caranya sendiri.',
   items: [
-    ['Hanya membaca kecuali Anda bilang lain', 'Query database dan perintah cache hanya membaca sampai Anda menambahkan --write. --dry-run tidak mengubah apa pun.'],
-    ['Perintah berbahaya dihentikan', 'rm -rf /, reboot, atau DROP TABLE menunggu sampai seseorang mengizinkannya, dan Anda mengetik nama yang akan dihapus.'],
+    ['Hanya membaca kecuali Anda bilang lain', 'Query database dan perintah cache hanya membaca sampai Anda menambahkan `--write`. `--dry-run` tidak mengubah apa pun.'],
+    ['Perintah berbahaya dihentikan', '`rm -rf /`, `reboot`, atau `DROP TABLE` menunggu sampai seseorang mengizinkannya, dan Anda mengetik nama yang akan dihapus.'],
     ['Target yang dilindungi bertanya dulu', 'Setiap perubahan di server atau koneksi yang dilindungi perlu persetujuan. Satu target yang dilindungi menghentikan seluruh perintah sebelum apa pun berjalan.'],
-    ['Seseorang mengizinkannya sekali', '--yes dari agen membuka jendela komando di layar Anda. Anda mengklik Izinkan sekali, lalu di Mac mengonfirmasi dengan Touch ID.'],
+    ['Seseorang mengizinkannya sekali', '`--yes` dari agen membuka jendela komando di layar Anda. Anda mengklik Izinkan sekali, lalu di Mac mengonfirmasi dengan Touch ID.'],
   ],
 };
 

@@ -307,6 +307,69 @@ def docs_href(page, target):
     return href + (f"#{anchor}" if anchor else "")
 
 
+CODE_PLAIN = set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_")
+CODE_PIECE_MAX = 24   # the longest nb span: 24 characters of code fit a 320 px screen
+
+
+def code_break_after(w, i):
+    """Whether a line may end after w[i] (see code_html)."""
+    if i + 1 >= len(w) or w[i + 1] == w[i]:
+        return False
+    c, n = w[i], w[i + 1]
+    if c in "/|":
+        return True
+    if c in ",=&":
+        return i >= 2
+    if c == ":":
+        return i >= 2 and n != "/"
+    if c != "." or len(w) <= 20 or not ("a" <= n <= "z" or "A" <= n <= "Z"):
+        return False
+    label = CODE_PLAIN | {"-"}
+    before = 0
+    while i - 1 - before >= 0 and w[i - 1 - before] in label:
+        before += 1
+    after = 0
+    while i + 1 + after < len(w) and w[i + 1 + after] in label:
+        after += 1
+    end = i + 1 + after
+    return before >= 3 and after >= 2 and end < len(w) and w[end] in "./"
+
+
+def code_html(s):
+    """The HTML inside a <code> element: a command, flag or address wraps only at a space,
+    after a / or |, or after a , = & or : (not a :/) that has two characters before it, never
+    inside a word or a flag such as --dry-run. In a word of more than 20 characters a "." may end a line too, when it ends
+    a host label: at least 3 label characters before it, a label of at least 2 that starts with a letter after it, and a
+    "." or "/" after that label, so a version (v0.33.1, vX.Y.Z) and a file ending (install.sh) never split. Each piece
+    between those points that holds more than ASCII letters, digits and "_" and has at most 24 characters is one
+    unbreakable span (class nb, white-space: nowrap in assets/site.css); a longer one is cut into spans of at most 24
+    (after its last "-" or "_" that fits, else at 24), joined by <wbr>, so it breaks only at those joins. A <wbr> marks each break point.
+    The same rule as codeText in parts.mjs and codeHTML in scripts/docsgen."""
+    def piece(p):
+        if set(p) <= CODE_PLAIN:
+            return html.escape(p)
+        spans, k = [], 0
+        while k < len(p):
+            end = min(k + CODE_PIECE_MAX, len(p))
+            if end < len(p):
+                end = next((j for j in range(end, k, -1) if p[j - 1] in "-_"), end)
+            spans.append(f'<span class="nb">{html.escape(p[k:end])}</span>')
+            k = end
+        return "<wbr>".join(spans)
+
+    def word(w):
+        out, start = [], 0
+        for i in range(len(w)):
+            if code_break_after(w, i):
+                out += [piece(w[start:i + 1]), "<wbr>"]
+                start = i + 1
+        if start < len(w):
+            out.append(piece(w[start:]))
+        return "".join(out)
+
+    return "".join(word(p) if p and not p.isspace() else p for p in re.split(r"(\s+)", s))
+
+
 def inline(text, page):
     """Escape, then **bold**, `mono`, links and {coming:ID}."""
     codes = []
@@ -349,7 +412,7 @@ def inline(text, page):
         return f'<a data-slot="badge" class="ef-badge ef-badge--warning" href="{href}" title="{title}">{lang.ui("Coming soon")}</a>'
 
     text = re.sub(r"\{coming:([a-z0-9-]+)\}", coming, text)
-    text = re.sub(r"\x00(\d+)\x00", lambda m: f"<code>{html.escape(codes[int(m.group(1))])}</code>", text)
+    text = re.sub(r"\x00(\d+)\x00", lambda m: f"<code>{code_html(codes[int(m.group(1))])}</code>", text)
     return text
 
 
@@ -698,7 +761,7 @@ def build_platform(platform, lang, english_ids):
                + f'<article class="g-article">{breadcrumb(trail_head(platform, page.path, lang) + [(title, None)], lang)}'
                + f'<h1 class="ef-page-title">{html.escape(title)}</h1><p class="g-lead">{html.escape(summary)}</p>{app_status(page.path, lang, bool(page.coming) and slug != "coming")}{toc(headings, lang)}'
                + f'<div class="g-body">{body}</div>{prev_next(platform, slug, lang)}'
-               + f'<p class="g-path g-small g-muted">{lang.ui("Help link for this page")}: <code>/{lang.base}{page.path}</code></p>'
+               + f'<p class="g-path g-small g-muted">{lang.ui("Help link for this page")}: <code>{code_html("/" + lang.base + page.path)}</code></p>'
                + '</article></div></main>\n' + foot(page.path, lang))
         os.makedirs(os.path.join(lang.out(platform), slug), exist_ok=True)
         with open(os.path.join(lang.out(platform), slug, "index.html"), "w", encoding="utf-8") as f:
@@ -737,7 +800,7 @@ def build_platform(platform, lang, english_ids):
            + f'<p class="g-lead">{lead_html}</p>{app_status(land.path, lang)}'
            + f'<div class="g-body g-intro">{status_table(platform, lang)}{land_body}{where}{legend}</div>'
            + "".join(cards)
-           + f'<p class="g-path g-small g-muted">{lang.ui("Help link for this page")}: <code>/{lang.base}{land.path}</code></p></article></div></main>\n'
+           + f'<p class="g-path g-small g-muted">{lang.ui("Help link for this page")}: <code>{code_html("/" + lang.base + land.path)}</code></p></article></div></main>\n'
            + foot(land.path, lang))
     os.makedirs(lang.out(platform), exist_ok=True)
     with open(os.path.join(lang.out(platform), "index.html"), "w", encoding="utf-8") as f:
