@@ -416,11 +416,12 @@ svg.art .k-shackle-in{stroke-width:2}
 .pg-home .term .caret.done{animation:none}
 @keyframes blink{50%{opacity:0}}
 .pg-home .term .ln.div.show{animation:fade 200ms linear both}
-.pg-home .rail::after{content:"";position:absolute;left:39px;top:48px;bottom:48px;width:2px;background:var(--copper-fill);transform:scaleY(var(--fill,0));transform-origin:top;transition:transform 250ms var(--ease-standard)}
+.pg-home .step:not(:last-child)::after{background:var(--copper-fill);transform:scaleY(0);transform-origin:top;transition:transform 250ms var(--ease-standard)}
+.pg-home .step:has(~ .step.on)::after{transform:scaleY(1)}
 .pg-home .step{transition:background-color var(--dur-base) var(--ease-enter),box-shadow var(--dur-base) var(--ease-enter),transform var(--dur-fast) var(--ease-enter)}
 .pg-home .step .sd{transition:background-color var(--dur-base) var(--ease-enter),border-color var(--dur-base),color var(--dur-base)}
-@media (max-width:760px){.pg-home .rail::after{display:none}}
-@media (prefers-reduced-motion:reduce){.pg-home .rail::after{display:none}}
+@media (max-width:760px){.pg-home .step::after{display:none}}
+@media (prefers-reduced-motion:reduce){.pg-home .step::after{display:none}}
 @keyframes fade{from{opacity:0}}
 
 /* ---------------------------------------------------------------- docs search */
@@ -532,13 +533,16 @@ svg.art .k-shackle-in{stroke-width:2}
 .pg-home .term .div i{height:1px;background:var(--copper-edge);width:16px}
 .pg-home .term .div i:last-child{flex:1}
 .pg-home .term .div svg{color:var(--accent)}
-.pg-home .rail{grid-column:span 5;display:flex;flex-direction:column;gap:8px;position:relative}
-.pg-home .rail:before{content:"";position:absolute;left:39px;top:48px;bottom:48px;width:2px;background:var(--border-strong)}
-/* the rail and its copper fill (::before, ::after) lie behind the steps: each step is a layer above them, so the line
-   runs behind the icon boxes, never over them */
+.pg-home .rail{--rail-gap:8px;--step-pad:16px;--disc:48px;grid-column:span 5;display:flex;flex-direction:column;gap:var(--rail-gap);position:relative}
+/* the line between the steps, grey (::before) with its copper fill (::after) on top: one piece per step but the last,
+   from the bottom edge of its icon box to the top edge of the next step's box. Both ends come from the boxes (a box is
+   --disc tall, --step-pad below its step's top; the next box's top is --rail-gap and --step-pad below this step), so a
+   taller step never leaves a stub. The pieces lie above the steps' cards and below nothing: they meet the boxes edge
+   to edge and never cross them. */
 .pg-home .rail{isolation:isolate}
-.pg-home .rail:before,.pg-home .rail:after{z-index:0}
-.pg-home .step{z-index:1;position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:16px;border-radius:18px}
+.pg-home .step:not(:last-child)::before,.pg-home .step:not(:last-child)::after{content:"";position:absolute;z-index:1;left:calc(var(--step-pad) + var(--disc) / 2 - 1px);top:calc(var(--step-pad) + var(--disc));height:calc(100% + var(--rail-gap) - var(--disc));width:2px;pointer-events:none}
+.pg-home .step:not(:last-child)::before{background:var(--border-strong)}
+.pg-home .step{position:relative;display:grid;grid-template-columns:var(--disc) minmax(0,1fr);gap:16px;padding:var(--step-pad);border-radius:18px}
 .pg-home .step.on{background:var(--surface-card);box-shadow:var(--shadow-md)}
 .pg-home .step .sd{width:48px;height:48px;border-radius:14px;border:1px solid var(--border-strong);background:var(--surface-card);color:var(--text-link);display:flex;align-items:center;justify-content:center}
 .pg-home .step.on .sd{background:var(--text-primary);border-color:var(--text-primary);color:var(--ink-tile-icon)}
@@ -629,7 +633,7 @@ svg.art .k-shackle-in{stroke-width:2}
   .pg-home .logos{flex-wrap:wrap;justify-content:flex-start;gap:24px}
   .pg-home .suite-item{grid-template-columns:48px minmax(0,1fr);padding:16px}
   .pg-home .suite-item .badge{grid-column:2;justify-self:start}
-  .pg-home .rail:before{display:none}
+  .pg-home .step::before{display:none}
   .pg-home .step{padding:0}
   .pg-home .step.on{background:none;box-shadow:none}
   .pg-home .term pre{padding:16px;font-size:12px}
