@@ -41,7 +41,7 @@
 <p>After you save, Komando says "web-1 is in the inventory." and tests the connection: "Testing the connection…", then "Connected" with how long the server took to answer.</p>
 <p>Then click <b>Open web-1</b> to open the server as a tab, or <b>Close</b>.</p>
 <h3 id="check-the-host-key">Check the host key</h3>
-<p>A host key is how a server proves it is the same server each time. After the test, the form shows "Host key Komando saved for web-1": the key's type (such as ED25519) and its whole fingerprint, with a button to copy it.</p>
+<p>A host key is how a server proves it is the same server each time. After the test, the form shows "Host key komando saved for web-1": the key's type (such as ED25519) and its whole fingerprint, with a button to copy it.</p>
 <p>Compare it with the fingerprint the server's owner gave you.</p>
 <ul class="g-list g-list--ul"><li>It matches: you are done.</li><li>It differs: someone may be between you and the server. Do not use web-1, and tell its owner. If you logged in with a password, the test already sent it to that server, so change that password.</li></ul>
 <p>Removing web-1 keeps the saved key. Once the owner gives you the right one, replace it in a terminal with the command the form shows: <code>komando host ssh trust <span class="nb">web-1</span> <span class="nb">--reset</span></code>.</p>
