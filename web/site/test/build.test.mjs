@@ -124,9 +124,9 @@ test('the Indonesian page keeps its root: assets and links resolve from /id/', (
 });
 
 test('the header carries the language link, named in the language it goes to; the footer names no language', () => {
-  assert.match(home, /<a class="head-lang" href="id\/" hreflang="id" lang="id" aria-label="Bahasa Indonesia \(ID\)" title="Bahasa Indonesia"><svg[^>]*>.*?<\/svg><span>ID<\/span><\/a>/s);
-  assert.match(idHome, /<a class="head-lang" href="\.\.\/" hreflang="en" lang="en" aria-label="English \(EN\)" title="English"><svg[^>]*>.*?<\/svg><span>EN<\/span><\/a>/s);
-  for (const page of [home, idHome]) assert.match(page, /<a class="head-gh hide-s" href="https:\/\/github\.com\/sgnd\/komando" aria-label="GitHub" title="GitHub"><svg/);
+  assert.match(home, /<a class="head-lang hide-s" href="id\/" hreflang="id" lang="id" aria-label="Bahasa Indonesia \(ID\)" data-tip="Bahasa Indonesia"><svg[^>]*>.*?<\/svg><span>ID<\/span><\/a>/s);
+  assert.match(idHome, /<a class="head-lang hide-s" href="\.\.\/" hreflang="en" lang="en" aria-label="English \(EN\)" data-tip="English"><svg[^>]*>.*?<\/svg><span>EN<\/span><\/a>/s);
+  for (const page of [home, idHome]) assert.match(page, /<a class="head-gh hide-s" href="https:\/\/github\.com\/sgnd\/komando" aria-label="GitHub" data-tip="GitHub"><svg/);
   for (const page of [home, idHome]) {
     const footer = page.slice(page.indexOf('<footer'), page.indexOf('</footer>'));
     assert.doesNotMatch(footer, /hreflang|>(?:Bahasa Indonesia|English)<|data-slot="theme-toggle"/, 'the footer has no language switch and no theme button');
@@ -136,13 +136,13 @@ test('the header carries the language link, named in the language it goes to; th
 
 test('the shell leaves the switch and the root for the docs builders', () => {
   for (const s of [shell, idShell]) {
-    assert.match(s.header, /class="head-lang" href="\{\{switch\}\}"/);
+    assert.match(s.header, /class="head-lang hide-s" href="\{\{switch\}\}"/);
     assert.doesNotMatch(s.footer, /\{\{switch\}\}/);
   }
   assert.match(idShell.header, /href="\{\{root\}\}id\/docs\/" data-nav="docs"/);
   assert.match(idShell.header, /href="\{\{root\}\}id\/" data-nav="product"/);
   assert.match(idShell.header, /href="\{\{root\}\}id\/download\/"><svg[^>]*>.*?<\/svg>Unduh<\/a>/s);
-  assert.match(idShell.header, /<a class="skip" href="#top">Langsung ke konten<\/a>/);
+  assert.match(idShell.header, /<a class="skip" href="#top">Lewati ke konten<\/a>/);
 });
 
 // komando's own window on the hero's stage speaks the command line's own words (internal/cli/approval_words_id.go).
@@ -323,10 +323,10 @@ test('Platform terms, Privacy notice and Status appear in the footer only when t
   assert.ok(renderShell(id, true).footer.includes('href="https://efolusi.com/id/privacy"'));
 });
 
-// The buttons of the approved design: 40 px (btn-m) in the header, 48 px in the hero, both hero actions one size; every
+// The buttons of the approved design: btn-m in the header (44 px there, the header standard), 48 px in the hero, both hero actions one size; every
 // Copy button carries the whole command it copies.
-test('buttons take the design sizes: header 40 px, both hero actions 48 px, Copy buttons carry their command', () => {
-  assert.match(shell.header, /class="btn btn-m btn-primary hide-s"/);
+test('buttons take the design sizes: header btn-m, both hero actions 48 px, Copy buttons carry their command', () => {
+  assert.match(shell.header, /class="btn btn-m btn-primary head-dl hide-s"/);
   const hero = /<section[^>]*id="hero"[\s\S]*?<\/section>/.exec(home)[0];
   const actions = /<div class="actions">(.*?)<\/div>/s.exec(hero)[1];
   assert.deepEqual([...actions.matchAll(/class="(btn [^"]+)"/g)].map((m) => m[1]), ['btn btn-primary', 'btn btn-secondary']);

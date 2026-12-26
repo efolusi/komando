@@ -11,13 +11,16 @@ const reduced = (win) => win.matchMedia('(prefers-reduced-motion: reduce)').matc
 // whole session is printed, so a selection made after it is not undone by the typing.
 let finishTyping = async () => {};
 
-// The menu panel of the header on a phone: the button opens and closes it, Escape closes it and gives the button focus.
+// The menu panel of the header on a phone: the button opens and closes it, Escape closes it and gives the button focus;
+// its name says what a click does ("Open menu" / "Close menu", from data-label-open and data-label-close).
 function setupMenu(doc) {
   const button = doc.querySelector('.menu-btn');
   const panel = doc.getElementById('mnav');
   if (!button || !panel) return;
   const set = (open, focus) => {
     button.setAttribute('aria-expanded', String(open));
+    const name = button.dataset[open ? 'labelClose' : 'labelOpen'];
+    if (name) button.setAttribute('aria-label', name);
     panel.hidden = !open;
     if (!open && focus) button.focus();
   };
@@ -615,18 +618,26 @@ function setupPrefetch(doc, win) {
   }
 }
 
-// The docs' page list is folded in the HTML (a phone shows it folded from the first frame); from 1024 px the CSS shows it
-// whole, and where the browser has no ::details-content this opens it.
-// The theme button's tooltip names what a click does, as its accessible name does: Meridian's script sets the title
-// to the theme shown, so it follows the name here.
+// The theme buttons' names and tooltips say what a click does, with a capital first letter ("Switch to dark theme"):
+// Meridian's script writes the name in lower case and the title as the theme shown, so this follows it. The tooltip is
+// data-tip (the CSS shows it on hover and on keyboard focus), so the title is dropped.
+export const capitalised = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
+
 function setupThemeTitle(doc, win) {
-  const b = doc.querySelector('.head-theme');
-  if (!b || !('MutationObserver' in win)) return;
-  const sync = () => { const name = b.getAttribute('aria-label'); if (name && b.getAttribute('title') !== name) b.setAttribute('title', name); };
-  sync();
-  new win.MutationObserver(sync).observe(b, { attributes: true, attributeFilter: ['aria-label', 'title'] });
+  for (const b of doc.querySelectorAll('.head-theme')) {
+    const sync = () => {
+      const name = capitalised(b.getAttribute('aria-label'));
+      if (name && b.getAttribute('aria-label') !== name) b.setAttribute('aria-label', name);
+      if (name && b.dataset.tip !== name) b.dataset.tip = name;
+      if (b.hasAttribute('title')) b.removeAttribute('title');
+    };
+    sync();
+    if ('MutationObserver' in win) new win.MutationObserver(sync).observe(b, { attributes: true, attributeFilter: ['aria-label', 'title'] });
+  }
 }
 
+// The docs' page list is folded in the HTML (a phone shows it folded from the first frame); from 1024 px the CSS shows it
+// whole, and where the browser has no ::details-content this opens it.
 function setupSideFold(doc, win) {
   const fold = doc.querySelector('.g-side__fold');
   const css = win.CSS;

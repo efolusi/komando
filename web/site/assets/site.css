@@ -67,21 +67,27 @@ svg.i{flex-shrink:0;display:block}
 .site-header{position:relative;border-bottom:1px solid var(--border-default);background:var(--surface-page)}
 /* the bar: the menu stands at the left, 32 px after the wordmark; the tools (language, theme, GitHub, Download) stand at
    the right */
-.site-header .wrap{height:72px;display:flex;align-items:center;gap:32px}
+.site-header .wrap{height:76px;display:flex;align-items:center;gap:32px}
 .logo{display:flex;align-items:center;gap:10px;font:600 22px/1 var(--font-display);letter-spacing:-.02em;color:var(--text-primary);text-decoration:none}
 /* the header carries the mark with its box (its own colours), the footer the copper mark without it */
 .logo .mark{width:32px;height:32px;display:flex;align-items:center;justify-content:center}
 .logo .mark svg{display:block}
 .logo .mark-plain{color:var(--mark-plain)}
 .nav{display:flex;gap:4px}
-.nav a{height:40px;display:flex;align-items:center;gap:6px;padding:0 12px;border-radius:10px;font:500 var(--text-md)/1 var(--font-sans);color:var(--text-secondary);text-decoration:none;transition:color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
+.nav a{height:40px;display:flex;align-items:center;gap:6px;padding:10px 14px;border-radius:10px;font:500 var(--text-md)/1 var(--font-sans);color:var(--text-secondary);text-decoration:none;transition:color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
 .nav a[aria-current]{color:var(--text-primary);background:var(--surface-sunken)}
 .head-actions{display:flex;gap:8px;align-items:center;margin-inline-start:auto}
 .foot-lang{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:10px;font:500 var(--text-md)/1 var(--font-sans);color:var(--text-secondary);text-decoration:none}
-/* the header's tools, as on the other sites: three boxed 44 px buttons (the language with a globe and the code of
-   the language it switches to, the theme, GitHub), then Download */
-.head-lang,.head-theme,.head-gh,.menu-btn{height:44px;min-width:44px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface-card);color:var(--text-primary);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;text-decoration:none}
-.head-lang{gap:6px;padding:0 12px;font:600 var(--text-md)/1 var(--font-sans);white-space:nowrap}
+/* the header's tools (Meridian's header standard, form A): three boxed 44 px buttons (the language with a globe and the
+   code of the language it switches to, the theme, GitHub as an icon alone), then the filled Download; icons 20 px */
+.head-lang,.head-theme,.head-gh,.menu-btn{position:relative;height:44px;min-width:44px;border-radius:var(--radius-md);border:1px solid var(--border-strong);background:var(--surface-card);color:var(--text-primary);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;text-decoration:none}
+.head-lang{gap:6px;padding:0 10px;font:600 var(--text-sm)/1 var(--font-sans);white-space:nowrap}
+.head-theme,.head-gh{width:44px}
+.head-dl{padding:0 18px;border-radius:var(--radius-md)}
+/* the tooltip of a tool: its data-tip, on hover and on keyboard focus (a title shows on hover only) */
+[data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:40;padding:6px 10px;border-radius:var(--radius-sm,6px);background:var(--text-primary);color:var(--surface-page);font:500 var(--text-sm)/1.2 var(--font-sans);white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden}
+[data-tip]:focus-visible::after{opacity:1;visibility:visible}
+@media (hover:hover){[data-tip]:hover::after{opacity:1;visibility:visible}}
 .head-theme [data-theme-icon]{display:none}
 .head-theme[data-theme-shown="light"] [data-theme-icon="light"],.head-theme[data-theme-shown="dark"] [data-theme-icon="dark"]{display:block}
 .menu-btn{display:none}
@@ -93,8 +99,10 @@ svg.i{flex-shrink:0;display:block}
 .mnav nav{display:flex;flex-direction:column}
 .mnav nav a{min-height:48px;display:flex;align-items:center;font:500 var(--text-lg)/1 var(--font-sans);color:var(--text-secondary);border-bottom:1px solid var(--border-default);text-decoration:none}
 .mnav nav a[aria-current]{color:var(--text-primary)}
-.mnav-actions{display:flex;flex-direction:column;gap:12px;margin-top:24px}
-.mnav-actions .btn{width:100%}
+.mnav-dl{width:100%;height:48px;margin-top:24px}
+/* the panel's last row: language, theme and GitHub, the same boxes as in the bar */
+.mnav-tools{display:flex;gap:8px;margin-top:16px}
+.mnav-tools [data-tip]::after{top:auto;bottom:calc(100% + 8px)}
 .site-header .mnav .wrap{height:auto;display:block}
 @media (min-width:1000px){.mnav{display:none}}
 /* the menu panel opens with a short drop, 250 ms ease-enter; it closes at once (better-motion: a menu opened often) */
@@ -132,9 +140,6 @@ svg.i{flex-shrink:0;display:block}
   .foot-bottom{flex-direction:column;align-items:flex-start}
   .foot-lang{height:44px}
 }
-/* under 360 px the bar holds the mark and three 44 px tools only with smaller gaps and the language as its code
-   alone (at 320 it was 334 px wide) */
-@media (max-width:359px){.site-header .wrap{gap:8px}.head-actions{gap:4px}.head-lang{padding:0}.head-lang svg{display:none}}
 
 /* ---------------------------------------------------------------- marketing pages: base (body.pg) */
 
