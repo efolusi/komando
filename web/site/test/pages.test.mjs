@@ -268,16 +268,19 @@ test('the home pages and the docs home have no breadcrumb', () => {
   }
 });
 
-// The language switch stands in the header, first of the tools at the right, as on the other Efolusi sites: the other
-// language, named in the language it goes to (its full name, its own lang), on every page; the footer has none.
-test('the header switch of every page is the other language, named in its own language', () => {
+// The language switch stands in the header, first of the tools at the right, as on the other Efolusi sites: the code
+// of the other language on the button, its full name in its own language as the button's name and tooltip, on every
+// page; the footer has none.
+test('the header switch of every page is the other language, its code shown, its name in its own language', () => {
   const names = { en: 'English', id: 'Bahasa Indonesia' };
+  const codes = { en: 'EN', id: 'ID' };
   for (const p of pages) {
     const to = p.id ? 'en' : 'id';
     const header = p.html.slice(p.html.indexOf('<header'), p.html.indexOf('</header>'));
     const m = new RegExp(`<a class="head-lang" [^>]*hreflang="${to}" lang="${to}"[^>]*>(?:<svg[^>]*>.*?</svg>)?<span>([^<]*)</span></a>`, 's').exec(header);
     assert.ok(m, p.rel);
-    assert.equal(m[1], names[to], `${p.rel}: header switch text`);
+    assert.equal(m[1], codes[to], `${p.rel}: header switch text`);
+    assert.match(m[0], new RegExp(`aria-label="${names[to]} \\(${codes[to]}\\)" title="${names[to]}"`), `${p.rel}: header switch name`);
     const footer = p.html.slice(p.html.indexOf('<footer'), p.html.indexOf('</footer>'));
     assert.doesNotMatch(footer, /hreflang=/, `${p.rel}: a language switch in the footer`);
   }

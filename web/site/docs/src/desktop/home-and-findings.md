@@ -35,42 +35,6 @@ Click **View all** in Needs attention. The Findings page, under **Safety** in th
 
 A card on Home for servers with security updates waiting is coming soon. {coming:home-updates} Today, open a server's [Updates](docs:desktop/updates) tab.
 
-## After an update from an older Komando
-
-Since Komando 0.15.0, a forward, a VPN connection and a server login are also known by when they started. The ones a Komando older than 0.15.0 started count as ended after you update across that version.
-
-Once, after the update, Home shows a note at the top: "komando was updated. Forwards, VPN connections and server logins started before the update have ended. Start them again where you need them." Close it with ✕. On iPhone and iPad the note names the Komando computer.
-
-### Before you update
-
-End them yourself first, so nothing is left running in the background:
-
-```bash
-komando vpn KIND stop NAME
-```
-
-```bash
-komando host ssh tunnel stop --all
-```
-
-```bash
-komando test SERVER --end
-```
-
-Run the first line once for each VPN that `komando status` lists, with its kind in place of `KIND` (`komando vpn wireguard stop office`), and the last line once for each server you logged in to with `komando test`. Then update:
-
-```bash
-komando update
-```
-
-After the update, start your forwards and VPN connections again where you need them.
-
-### If you already updated
-
-The old connections may still run in the background. A new VPN connection to the same network can then fail. Restart your Mac, or quit the old `komando` and `openconnect` processes in Activity Monitor, then connect again.
-
-This happens only once, when you update across 0.15.0. Later updates keep running connections.
-
 ## On the command line
 
 `komando doctor` runs the same checks.

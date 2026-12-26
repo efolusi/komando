@@ -1,6 +1,7 @@
 # Komando site
 
-The website of Komando at <https://komando.efolusi.com>: the home page and the docs, grouped by platform (CLI, Desktop, Tablet, Mobile).
+The website of Komando at <https://komando.efolusi.com>, in English and Indonesian: the home, pricing, security, compare and download pages, and the docs, grouped by platform (CLI, Desktop, Tablet, Mobile, and Shared by all).
+The command line is free and open source; the Komando apps are coming soon.
 It is static HTML served by the Cloudflare Worker `komando` (`wrangler.jsonc`).
 
 - `web/site/`: the pages. How they are built and where each fact comes from: `web/site/README.md`.
@@ -8,7 +9,7 @@ It is static HTML served by the Cloudflare Worker `komando` (`wrangler.jsonc`).
   the pages; `check_release.py` says when the checkout or the live site names an older release (see "Release").
 - `scripts/docsgen/`: builds the command line docs from Komando's `docs/features`.
 
-The Komando command line is at <https://github.com/sgnd/komando>.
+The Komando command line, with its install line, is at <https://github.com/sgnd/komando>.
 
 ## Develop
 
@@ -84,3 +85,8 @@ checks the live site. Its message names the fix:
 A lookup of the newest release that fails (no network, a rate limit) only warns, so a GitHub outage blocks nothing.
 To go back to an older site, revert on `main` and tag again; the deploy refuses a commit that names an older Komando
 release than the newest one.
+
+## Licence
+
+The [Efolusi Reference License](LICENSE): you may read the source and run the site on your own machine to see how
+Meridian is wired. The Komando command line has its own licence, AGPL-3.0.

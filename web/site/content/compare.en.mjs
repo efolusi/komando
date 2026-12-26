@@ -35,7 +35,7 @@ export const jobs = {
   head: ['Job', 'By hand', 'With Komando'],
   rows: [
     ['Run a command on a server', '`ssh ubuntu@203.0.113.10 uptime`', '`komando host ssh exec web1 -- uptime`'],
-    ['Query a database', '`psql -h … -U … -c "select count(*) from users"` with the password in an environment variable', '`komando database postgres query prod-db "select count(*) from users"`; reads only unless you add --write'],
+    ['Query a database', '`psql -h … -U … -c "select count(*) from users"` with the password in an environment variable', '`komando database postgres query prod-db "select count(*) from users"`; reads only unless you add `--write`'],
     ['Read a cache key', '`redis-cli -h … -a … GET session:42`', '`komando cache redis raw prod-redis -- GET session:42`'],
     ['List pods', '`kubectl --context prod get pods -A`', '`komando cluster kubernetes raw prod-k8s -- get pods -A`'],
     ['List a bucket', 'A cloud CLI with keys in a credentials file', '`komando storage s3 object list backups`'],

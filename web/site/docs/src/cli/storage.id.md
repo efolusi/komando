@@ -277,7 +277,7 @@ komando storage s3 remove backups             # komando melupakannya; file-nya t
 
 ## Pemecahan masalah
 
-| Kesalahan | Artinya | Yang perlu dilakukan |
+| Kode error | Artinya | Yang perlu dilakukan |
 |-------|---------|----------------------|
 | `STORAGE_AUTH` | storage menolak login, atau tidak ada (Google Cloud) | periksa key dengan `komando storage s3 show backups`, atau login dengan gcloud |
 | `STORAGE_CONNECT` | Komando tidak bisa menjangkau bucket atau file server | `komando test backups`; jangkau `--via` server atau VPN |
@@ -294,4 +294,4 @@ komando storage s3 remove backups             # komando melupakannya; file-nya t
 | `HOSTKEY_MISMATCH` | identitas server SFTP berubah | jangan ubah apa pun; laporkan, mungkin itu serangan |
 | `POLICY_BLOCKED` | `rm` tanpa `--allow-dangerous` (exit 6) | jalankan di terminal, atau tambahkan flag setelah seseorang setuju |
 
-Setiap kode ada di [Kode kesalahan](error-codes.md).
+Setiap kode ada di [Kode error](error-codes.md).

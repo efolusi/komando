@@ -239,7 +239,7 @@ komando snippet exec docker-prune-preview web1       # apa yang akan hilang, dan
 
 ## Pemecahan masalah
 
-| Kode kesalahan | Artinya | Yang perlu dilakukan |
+| Kode error | Artinya | Yang perlu dilakukan |
 |------------|---------|----------------------|
 | `UNIT_NOT_FOUND` | tidak ada service dengan nama itu (exit 3) | periksa nama dengan `komando host ssh exec TARGET -- systemctl list-units` |
 | `NO_SYSTEMD` | server berjalan tanpa systemd (exit 3) | baca lognya dengan `komando host ssh exec TARGET -- tail -n 200 PATH` atau snippet `docker-logs` |

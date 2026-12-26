@@ -20,7 +20,7 @@ export const unix = {
 
 export const windows = {
   title: 'Windows',
-  bodyHtml: 'Unduh <span class="mono ink">komando_windows_amd64.zip</span> dari halaman Rilis dan taruh komando.exe di folder yang ada di PATH.',
+  bodyHtml: 'Unduh <span class="mono ink">komando_windows_amd64.zip</span> (atau <span class="mono ink">komando_windows_arm64.zip</span> di komputer ARM) dari halaman Rilis dan taruh komando.exe di folder yang ada di PATH.',
   action: 'Buka halaman Rilis',
 };
 

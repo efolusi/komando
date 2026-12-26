@@ -1,10 +1,10 @@
-Setiap server di Komando masuk dengan satu cara: dengan SSH agent Anda, dengan key yang disimpan Komando, atau dengan kata sandi yang disimpan Komando. Anda memilihnya di **Log in with** saat menambahkan server.
+Setiap server di Komando login dengan satu cara: dengan SSH agent Anda, dengan key yang disimpan Komando, atau dengan kata sandi yang disimpan Komando. Anda memilihnya di **Log in with** saat menambahkan server.
 
-## Tiga cara masuk
+## Tiga cara login
 
-**SSH Agent.** Komando memakai SSH agent Anda dan key di `~/.ssh`, seperti perintah `ssh`. Pilih ini jika Anda sudah masuk ke server dari aplikasi Terminal tanpa mengetik kata sandi. Tidak ada yang disimpan di Komando.
+**SSH Agent.** Komando memakai SSH agent Anda dan key di `~/.ssh`, seperti perintah `ssh`. Pilih ini jika Anda sudah login ke server dari aplikasi Terminal tanpa mengetik kata sandi. Tidak ada yang disimpan di Komando.
 
-**Saved Key.** Komando masuk dengan key yang disimpan di brankasnya sendiri. Pilih key di **Choose a key…**. Bagian publik key harus ada di server; [pasang di sana](#put-a-key-on-a-server) dulu jika belum.
+**Saved Key.** Komando login dengan key yang disimpan di brankasnya sendiri. Pilih key di **Choose a key…**. Bagian publik key harus ada di server; [pasang di sana](#put-a-key-on-a-server) dulu jika belum.
 
 **Password.** Ketik kata sandi server. Kata sandi disimpan terenkripsi di brankas Komando sebagai `credential:web-1-pass`, dan Anda tidak akan melihatnya lagi. Komando memakainya setiap kali terhubung.
 
@@ -71,22 +71,16 @@ Jika saat itu server menunjukkan key lain, Komando berhenti dan tidak mempercaya
 2. Periksa key di konsol server sekali lagi, atau tanyakan pengelola server. Server mungkin menawarkan jenis key yang berbeda dari yang Anda bandingkan.
 3. Buka terminal lagi. Jika masih menampilkan "Identity changed", mulai dari langkah 1 di atas dengan key yang ditampilkannya sekarang.
 
-#### Dengan Komando yang lebih lama dari 0.15.0
-
-Komando versi lama tidak bisa diikat ke key yang Anda periksa. Sheet menyebutkannya di bawah perintah, misalnya "komando v0.14.1 is older than 0.15.0, so Komando can't make sure it trusts the key you checked."
-
-Anda tetap bisa mempercayai key itu. Di tab terminal, Komando menampilkan key lama dan baru lagi: bandingkan key baru dengan key yang Anda periksa sebelum menjawab. Lebih baik lagi: update Komando dulu (lihat [Instal Komando](docs:desktop/first-ten-minutes#2-install-komando)).
-
 #### Server yang belum pernah ditemui Komando
 
 Saat host key disetel ke strict, Komando juga menolak server yang belum pernah dihubunginya. Terminal menampilkan "Identity not checked". **Trust Key…** membuka sheet yang sama dengan satu key, **It shows**. Periksa dengan cara yang sama, centang kotaknya, lalu klik **Trust Key…**.
 
 Di iPhone dan iPad tidak ada Trust Key. Percayai key di Mac Anda, atau di terminal dengan `komando host ssh trust NAME --fingerprint SHA256:…`.
 
-## Ubah cara server masuk
+## Ubah cara server login
 
 1. Klik kanan server di **Servers**, atau pakai ⋯-nya, lalu pilih **Edit Host…**.
-2. Di **Log in with**, cara masuk yang berlaku sekarang sudah terpilih: **SSH Agent**, **Saved key**, atau **Password**. File key yang disetel di terminal tampil sebagai "Key file: … (set in the terminal)" tanpa tab terpilih; pilih tab hanya jika ingin mengubahnya.
+2. Di **Log in with**, cara login yang berlaku sekarang sudah terpilih: **SSH Agent**, **Saved key**, atau **Password**. File key yang disetel di terminal tampil sebagai "Key file: … (set in the terminal)" tanpa tab terpilih; pilih tab hanya jika ingin mengubahnya.
 3. Pilih tab lain untuk beralih, atau ketik kata sandi baru:
    - **Password** menampilkan "Password saved (credential:web-1-pass)" dan kolom **Set a new password** yang kosong. Biarkan kosong untuk mempertahankan kata sandi tersimpan.
    - Kata sandi baru tidak pernah menimpa yang tersimpan. Kata sandi baru disimpan dengan nama baru, misalnya `credential:web-1-pass-2`, dan yang lama tetap di brankas Komando. Jika server lain memakai yang lama, teks bantuan menyebut server-server itu. Hapus yang lama di **Vault** jika tidak ada yang memakainya.
@@ -100,8 +94,8 @@ Selain itu:
 - **Kata sandi yang hilang.** Jika kata sandi server tidak ada di brankas Komando, barisnya dan Home menyebutkannya, dengan **Add Password**. Lihat [Vault](docs:desktop/vault#a-missing-password).
 - **Kata sandi yang dipakai beberapa server.** Untuk mengubahnya di semua server sekaligus, buka **Vault**, klik kanan `credential:web-pass` lalu pilih **Replace Value…**. Ketik kata sandi baru lalu klik **Save Secret**. Komando bertanya "Replace secret:web-pass?" dulu. Klik **Replace Value**.
 
-Setelah perubahan apa pun, buka server lalu klik **Test** (⇧⌘T) di Overview-nya. **About this server** menyebutkan cara server masuk ("Works without a password" atau "Asks for a password") dan "Connected" jika berhasil.
+Setelah perubahan apa pun, buka server lalu klik **Test** (⇧⌘T) di Overview-nya. **About this server** menyebutkan cara server login ("Works without a password" atau "Asks for a password") dan "Connected" jika berhasil.
 
 ## Di command line
 
-`komando host ssh add NAME USER@ADDRESS` menambahkan server, `komando host ssh edit` mengubah cara server masuk, dan `komando host ssh trust NAME --fingerprint SHA256:…` mempercayai identitasnya hanya jika server menunjukkan key itu (Komando 0.15.0 dan yang lebih baru).
+`komando host ssh add NAME USER@ADDRESS` menambahkan server, `komando host ssh edit` mengubah cara server login, dan `komando host ssh trust NAME --fingerprint SHA256:…` mempercayai identitasnya hanya jika server menunjukkan key itu.

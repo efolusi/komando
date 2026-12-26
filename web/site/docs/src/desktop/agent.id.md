@@ -36,7 +36,6 @@ Kartu bergulir ke layar saat muncul. Jika Anda sudah menggulir ke atas untuk mem
 
 - Agen tidak pernah mengklaim hasil yang tidak ditunjukkan oleh perintah.
 - Agen tidak bisa membaca kata sandi Anda: Komando menyembunyikan nilainya dari agen. Agen bisa melihat namanya, misalnya `credential:prod-db-pass`, dan server atau database mana yang memakai masing-masing.
-- Dengan Komando yang lebih lama dari 0.14.1, menyetujui perubahan pada koneksi, misalnya alamat baru, bisa mengirim kata sandi tersimpan koneksi itu ke alamat baru. Baca alamat di kartu sebelum Anda klik **Allow Once**. Komando 0.14.1 dan yang lebih baru menolak langkah itu untuk agen (lihat di bawah).
 - Agen tidak pernah mengubah atau menghapus kata sandi tersimpan melewati pengaman Komando. Saat diminta, agen menjelaskan mengapa ia tidak mau. Ubah kata sandi sendiri di halaman [Vault](docs:desktop/vault#add-or-replace-a-secret), atau di terminal.
 - Setiap perubahan yang dibuatnya, dan setiap perintah yang diblokir Komando, masuk ke [audit log](docs:desktop/touch-id-and-safety#the-audit-log), ditandai dengan nama agen. Pembacaan biasa, seperti menampilkan daftar service, tidak dicatat di sana.
 - Agen tidak bisa melewati penolakan Komando sendiri. Saat Komando menolak suatu langkah untuk agen AI, agen berhenti di situ.
@@ -52,7 +51,7 @@ Command line itu lalu menulis **Not run** dan dibuka dengan satu kalimat sederha
 
 Tidak ada kartu **Allow Once** untuk langkah ini, dan agen tidak mencoba lagi atau mencari jalan lain. Jika Anda ingin langkah itu dilakukan, lakukan sendiri: klik kanan koneksinya, pilih **Edit…** dan ubah di sana, atau jalankan perintahnya di terminal.
 
-Ini butuh Komando 0.14.1 atau yang lebih baru. iPhone dan iPad menampilkan baris yang sama.
+iPhone dan iPad menampilkan baris yang sama.
 
 {shot:agent-refused|Command line yang menulis Not run: satu kalimat sederhana, lalu kata-kata Komando sendiri.}
 

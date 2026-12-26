@@ -166,7 +166,7 @@ komando host ssh exec web1 -- dig +short MX example.com   # MX, TXT, CNAME, NS .
 
 ## Pemecahan masalah
 
-| Kode kesalahan | Artinya | Yang perlu dilakukan |
+| Kode error | Artinya | Yang perlu dilakukan |
 |------------|---------|----------------------|
 | `SNIPPET_NOT_FOUND` | tidak ada snippet dengan nama itu (exit 3) | lihat daftarnya dengan `komando snippet list`; sebagian pemeriksaan adalah perintah (tabel di atas) |
 | `UNKNOWN_VAR` | `--var` menyebut isian yang tidak dimiliki snippet | periksa isiannya dengan `komando snippet list` |

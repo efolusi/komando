@@ -162,7 +162,7 @@ Agen tidak pernah meminta kata sandi di chat: hint menyebut perintah yang dijala
 
 ## Pemecahan masalah
 
-| Kesalahan | Artinya | Yang perlu dilakukan |
+| Kode error | Artinya | Yang perlu dilakukan |
 |-------|---------|----------------------|
 | `SECRET_IN_ARGS` (exit 2) | nilai ada di command line | `komando credential password add NAME`, lalu ketik setelah prompt |
 | `USAGE` (exit 2) | nilai kosong, atau tempelan beberapa baris | ketik lagi, atau berikan beberapa baris lewat stdin: `komando credential token add NAME < FILE` |

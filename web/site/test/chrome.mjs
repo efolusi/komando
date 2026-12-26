@@ -3,7 +3,7 @@
 import { spawn, execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { tmpdir, userInfo } from 'node:os';
 import { dirname, extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -37,8 +37,11 @@ export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export async function browser(chrome) {
   const profile = mkdtempSync(join(tmpdir(), 'site-chrome-'));
+  // the mock keychain and a basic password store, with the real home folder: without them Chrome on a Mac can open a
+  // keychain window on the screen during a test run
   const proc = spawn(chrome, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--no-sandbox',
-    '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+    '--use-mock-keychain', '--password-store=basic', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'],
+    { stdio: ['ignore', 'ignore', 'pipe'], env: { ...process.env, HOME: userInfo().homedir } });
   const exited = new Promise((ok) => proc.on('exit', ok));
   const close = async () => {
     proc.kill();

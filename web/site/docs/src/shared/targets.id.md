@@ -89,7 +89,7 @@ Menghapus grup dengan lebih dari 3 anggota bertanya dulu: di terminal, Komando b
 
 ## Pemecahan masalah
 
-| Kode kesalahan | Artinya | Yang perlu dilakukan |
+| Kode error | Artinya | Yang perlu dilakukan |
 |------------|---------|----------------------|
 | `TARGET_EMPTY` | target tidak cocok dengan apa pun (exit 3) | `komando list` menampilkan server, conn, grup, dan tag |
 | `NO_MATCHING_TARGETS` | target hanya memilih hal yang tidak bisa dipakai perintah ini (exit 3) | petunjuk menyebut perintah untuk apa yang dipilih |

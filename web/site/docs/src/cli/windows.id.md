@@ -193,7 +193,7 @@ Perintah yang belum tersedia berhenti dengan `NOT_SUPPORTED` sebelum apa pun ber
 
 ## Pemecahan masalah
 
-| Kode kesalahan | Artinya | Yang perlu dilakukan |
+| Kode error | Artinya | Yang perlu dilakukan |
 |------------|---------|----------------------|
 | `NOT_SUPPORTED` | perintah belum berfungsi di server Windows | jalankan PowerShell dengan `komando host ssh exec SERVER -- ...`, atau kecualikan: `TARGET,!os:windows` |
 | `MIXED_OS` | target memilih server Windows dan server lain | jalankan dua kali, dengan `TARGET,os:windows` dan `TARGET,!os:windows` |

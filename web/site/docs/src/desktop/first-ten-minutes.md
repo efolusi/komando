@@ -2,7 +2,7 @@ Komando is a free app for Mac, iPhone and iPad. It does its work by running Koma
 
 ## Words you will see
 
-- **Komando** (small k) is the command line that does the work. **Komando** (capital K) is the app that runs it for you.
+- **Komando** is the command line that does the work, and the app that runs it for you. In a terminal you type it in lower case: `komando`.
 - A **server**, also called a **host**, is a computer you log in to over SSH. SSH is the secure way to log in to a server.
 - A **target** is anything Komando can reach: a server, a database, a cache, a storage bucket, a cluster, a registry, a message queue or a VPN. The **inventory** is the list of all of them.
 - A **key** is a file that proves who you are to a server, instead of a password.

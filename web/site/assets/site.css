@@ -21,9 +21,11 @@
   /* an icon on the ink tile (a tile filled with --text-primary: the lit step, the protected chip): copper on the dark
      tile of the light theme, the ink on the cream tile of the dark theme (it was copper on cream there, 1.61:1) */
   --ink-tile-icon:var(--copper-fill);
+  /* the open phone menu's edge and shade over the page: on the dark ground the light theme's shade does not show */
+  --mnav-edge:var(--border-default);--mnav-shade:0 16px 32px rgba(30,26,20,.10);
 }
-@media (prefers-color-scheme:dark){:root:not(:where([data-theme="light"])){--cocoa:#2a1a12;--ok:#5fb86e;--ok-bg:#1c2b1f;--stage:#2a1d15;--mark-plain:#e7b496;--ink-tile-icon:var(--accent-contrast)}}
-:root[data-theme="dark"]{--cocoa:#2a1a12;--ok:#5fb86e;--ok-bg:#1c2b1f;--stage:#2a1d15;--mark-plain:#e7b496;--ink-tile-icon:var(--accent-contrast)}
+@media (prefers-color-scheme:dark){:root:not(:where([data-theme="light"])){--cocoa:#2a1a12;--mnav-edge:var(--border-strong);--mnav-shade:0 24px 48px rgba(0,0,0,.55);--ok:#5fb86e;--ok-bg:#1c2b1f;--stage:#2a1d15;--mark-plain:#e7b496;--ink-tile-icon:var(--accent-contrast)}}
+:root[data-theme="dark"]{--cocoa:#2a1a12;--mnav-edge:var(--border-strong);--mnav-shade:0 24px 48px rgba(0,0,0,.55);--ok:#5fb86e;--ok-bg:#1c2b1f;--stage:#2a1d15;--mark-plain:#e7b496;--ink-tile-icon:var(--accent-contrast)}
 
 /* ---------------------------------------------------------------- shell: header, footer, buttons, badges */
 
@@ -75,17 +77,19 @@ svg.i{flex-shrink:0;display:block}
 .nav a{height:40px;display:flex;align-items:center;gap:6px;padding:0 12px;border-radius:10px;font:500 var(--text-md)/1 var(--font-sans);color:var(--text-secondary);text-decoration:none;transition:color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
 .nav a[aria-current]{color:var(--text-primary);background:var(--surface-sunken)}
 .head-actions{display:flex;gap:8px;align-items:center;margin-inline-start:auto}
-/* the language link: the globe and the language's own name; below 1200 px the globe alone, named by its label */
-.head-lang,.foot-lang{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:10px;font:500 var(--text-md)/1 var(--font-sans);color:var(--text-secondary);text-decoration:none}
-.head-lang{white-space:nowrap}
-@media (max-width:1199px){.head-lang{width:40px;padding:0;justify-content:center}.head-lang span{display:none}}
-.head-theme{width:40px;height:40px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface-card);color:var(--text-primary);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.foot-lang{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:10px;font:500 var(--text-md)/1 var(--font-sans);color:var(--text-secondary);text-decoration:none}
+/* the header's tools, as on the other sites: three boxed 44 px buttons (the language with a globe and the code of
+   the language it switches to, the theme, GitHub), then Download */
+.head-lang,.head-theme,.head-gh,.menu-btn{height:44px;min-width:44px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface-card);color:var(--text-primary);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;text-decoration:none}
+.head-lang{gap:6px;padding:0 12px;font:600 var(--text-md)/1 var(--font-sans);white-space:nowrap}
 .head-theme [data-theme-icon]{display:none}
 .head-theme[data-theme-shown="light"] [data-theme-icon="light"],.head-theme[data-theme-shown="dark"] [data-theme-icon="dark"]{display:block}
-.menu-btn{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--border-default);align-items:center;justify-content:center;cursor:pointer;padding:0}
+.menu-btn{display:none}
+/* Download, beside the three 44 px tools, is 44 px at every width too */
+.head-actions .btn-m{height:44px}
 .menu-btn .i-close,.menu-btn[aria-expanded="true"] .i-menu{display:none}
 .menu-btn[aria-expanded="true"] .i-close{display:block}
-.mnav{position:absolute;left:0;right:0;top:100%;z-index:20;background:var(--surface-page);border-bottom:1px solid var(--border-default);padding:8px 0 24px;box-shadow:0 16px 32px rgba(30,26,20,.10)}
+.mnav{position:absolute;left:0;right:0;top:100%;z-index:20;background:var(--surface-page);border-bottom:1px solid var(--mnav-edge);padding:8px 0 24px;box-shadow:var(--mnav-shade)}
 .mnav nav{display:flex;flex-direction:column}
 .mnav nav a{min-height:48px;display:flex;align-items:center;font:500 var(--text-lg)/1 var(--font-sans);color:var(--text-secondary);border-bottom:1px solid var(--border-default);text-decoration:none}
 .mnav nav a[aria-current]{color:var(--text-primary)}
@@ -110,8 +114,7 @@ svg.i{flex-shrink:0;display:block}
 @media (hover:hover){
   .nav a:hover{color:var(--text-primary);background:var(--surface-sunken)}
   .foot-col a:hover,.foot-lang:hover{color:var(--text-primary);text-decoration:underline;text-underline-offset:4px}
-  .head-lang:hover{color:var(--text-primary);background:var(--surface-sunken)}
-  .head-theme:hover{border-color:var(--text-muted)}
+  .head-lang:hover,.head-theme:hover,.head-gh:hover,.menu-btn:hover{border-color:var(--text-muted)}
 }
 /* the page links fold into the menu below 1000 px: with the language link and the theme button the Indonesian bar
    needs about 980 px (test/header-gaps.test.mjs checks 1000 px and 999 px) */
@@ -128,8 +131,10 @@ svg.i{flex-shrink:0;display:block}
   .foot-col a{min-height:44px;display:flex;align-items:center}
   .foot-bottom{flex-direction:column;align-items:flex-start}
   .foot-lang{height:44px}
-  .head-lang,.head-theme{width:44px;height:44px}
 }
+/* under 360 px the bar holds the mark and three 44 px tools only with smaller gaps and the language as its code
+   alone (at 320 it was 334 px wide) */
+@media (max-width:359px){.site-header .wrap{gap:8px}.head-actions{gap:4px}.head-lang{padding:0}.head-lang svg{display:none}}
 
 /* ---------------------------------------------------------------- marketing pages: base (body.pg) */
 
@@ -478,7 +483,7 @@ svg.art .k-shackle-in{stroke-width:2}
 .pg-home .win .bar i{display:flex;gap:6px}
 .pg-home .win .bar i b{width:10px;height:10px;border-radius:50%;background:var(--border-strong)}
 .pg-home .win .bar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--text-muted)}
-.pg-home .win .in{padding:16px;display:flex;flex-direction:column;gap:12px}
+.pg-home .win .in{padding:16px 16px 24px;display:flex;flex-direction:column;gap:12px}
 .pg-home .win .wt{display:flex;align-items:center;gap:12px;font:600 var(--text-xl)/1.25 var(--font-display)}
 .pg-home .win .wt span{width:32px;height:32px;border-radius:10px;background:var(--accent-subtle);color:var(--text-link);display:flex;align-items:center;justify-content:center}
 .pg-home .win .f{font-size:var(--text-md);line-height:1.5;color:var(--text-secondary)}
@@ -553,6 +558,8 @@ svg.art .k-shackle-in{stroke-width:2}
    at one height and are one height, their text at the top */
 .pg-home .caller{grid-column:span 4;grid-row:span 4;display:grid;grid-template-rows:subgrid;row-gap:16px}
 .pg-home .caller pre{padding:16px;border-radius:14px;background:var(--surface-code);color:var(--text-code);font:13px/1.6 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+/* an indented block (the script card's JSON) keeps its lines and indent and scrolls in its own box */
+.pg-home .caller pre.keep{white-space:pre;overflow-wrap:normal;overflow-x:auto}
 .pg-home .reach-art{grid-column:span 6;align-self:center}
 .pg-home .reach-art svg{width:100%;height:auto;display:block}
 .pg-home .kinds{grid-column:span 6}

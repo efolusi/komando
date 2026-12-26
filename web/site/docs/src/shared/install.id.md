@@ -300,7 +300,7 @@ Untuk fish dan PowerShell, lihat `komando completion --help`.
 
 ## Pemecahan masalah
 
-| Kesalahan | Artinya | Yang perlu dilakukan |
+| Kode error | Artinya | Yang perlu dilakukan |
 |-------|---------|----------------------|
 | `NOT_WRITABLE` (exit 8) | folder Komando milik root | jalankan perintah `sudo` yang diberikan petunjuk |
 | `VERSION_NOT_FOUND` (exit 3) | tidak ada rilis seperti itu, atau tidak ada untuk komputer ini | lihat [daftar rilis](https://github.com/sgnd/komando/releases) |

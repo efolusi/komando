@@ -9,7 +9,7 @@ Tab **Logs** membaca apa yang dicatat server selama berjalan: system journal-nya
    - **Log file…**: sebuah file. Ketik path lengkapnya, misalnya `/var/log/nginx/error.log`, lalu tekan Return.
 3. Di menu kedua, pilih jumlahnya: **Last 100 lines**, **Last 200 lines** (bawaan), **Last 1,000 lines**, atau rentang waktu: **Last 15 minutes**, **Last hour**, atau **Last 24 hours**. File log tidak punya waktu, jadi pilih jumlah baris untuknya.
 
-Setiap baris menampilkan waktu, program yang menulisnya, dan teksnya. Peringatan tampil kuning dan galat tampil merah. Baris terbaru ada di bawah.
+Setiap baris menampilkan waktu, program yang menulisnya, dan teksnya. Peringatan tampil kuning dan error tampil merah. Baris terbaru ada di bawah.
 
 {shot:server-logs|Tab Logs di web-1: system journal, 200 baris terakhir.}
 

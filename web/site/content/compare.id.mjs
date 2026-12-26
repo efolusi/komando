@@ -34,7 +34,7 @@ export const jobs = {
   head: ['Pekerjaan', 'Manual', 'Dengan Komando'],
   rows: [
     ['Menjalankan perintah di server', '`ssh ubuntu@203.0.113.10 uptime`', '`komando host ssh exec web1 -- uptime`'],
-    ['Query database', '`psql -h … -U … -c "select count(*) from users"` dengan kata sandi di variabel lingkungan', '`komando database postgres query prod-db "select count(*) from users"`; hanya membaca kecuali Anda menambahkan --write'],
+    ['Query database', '`psql -h … -U … -c "select count(*) from users"` dengan kata sandi di variabel lingkungan', '`komando database postgres query prod-db "select count(*) from users"`; hanya membaca kecuali Anda menambahkan `--write`'],
     ['Membaca key cache', '`redis-cli -h … -a … GET session:42`', '`komando cache redis raw prod-redis -- GET session:42`'],
     ['Melihat daftar pod', '`kubectl --context prod get pods -A`', '`komando cluster kubernetes raw prod-k8s -- get pods -A`'],
     ['Melihat isi bucket', 'CLI cloud dengan key di file kredensial', '`komando storage s3 object list backups`'],

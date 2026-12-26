@@ -20,7 +20,8 @@ export const shell = {
   menu: 'Menu',
   download: 'Download',
   // label is the name in full, in the language it goes to
-  switch: { hrefLang: 'id', label: 'Bahasa Indonesia', ariaLabel: 'Baca halaman ini dalam bahasa Indonesia' },
+  // the header's language button shows the code of the language it switches to; its name and tooltip say it in full
+  switch: { hrefLang: 'id', code: 'ID', label: 'Bahasa Indonesia' },
   nav: [
     { id: 'product', label: 'Product', page: '' },
     { id: 'pricing', label: 'Pricing', page: 'pricing/' },
@@ -91,7 +92,7 @@ export const common = {
 export const drawings = {
   hero: 'Your AI agent asks to restart nginx on web1; Komando stops it at the gate until you click Allow once on your own screen, then records who asked and who allowed.',
   suite: 'One Komando engine in the middle, linked to the command line on a laptop, which works today, and drawn dashed to the apps on a desktop screen, a phone and a sync server, which are coming soon.',
-  reach: 'Komando in the middle of eight tiles, one for each kind of target it reaches: servers, databases, caches, queues, storage, clusters, registries and VPNs.',
+  reach: 'Komando in the middle of eight tiles: servers, databases, caches, queues, storage, clusters, registries and VPNs.',
   safe: 'A laptop linked to a card of names in front of a locked safe: the agent sees only the names, never the stored values.',
   record: 'Five records in a row, each pinned to the one before it: a chain in which an edited record breaks its link.',
   install: 'A laptop linked to a parcel with a shield on it: the installer checks the release signature before Komando goes on the computer.',
@@ -159,7 +160,7 @@ export const session = {
   step: 'Step',
   steps: [
     ['message-square', 'The agent tries', 'web1 is protected, so Komando stops the restart, exits 6 and says what to do next.'],
-    ['user', 'The agent asks you', 'In the chat. It adds --yes only after you agree.'],
+    ['user', 'The agent asks you', 'In the chat. It adds `--yes` only after you agree.'],
     ['fingerprint', 'You allow it once', 'Komando\'s own window on your screen, then on a Mac Touch ID. Deny, and nothing runs.'],
     ['file-text', 'It is recorded', 'Who asked, who allowed, what ran. `komando audit check` finds an edited record.'],
   ],
@@ -170,20 +171,20 @@ export const callers = {
   lede: 'The same command, three callers. Komando tells them apart and never lets an agent answer for you.',
   cards: [
     ['user', 'You, at a terminal', 'Komando asks first. The default answer is No.', 'web1 (protected): about to run `komando host ssh exec web1 -- systemctl restart nginx`, which can change it. Continue? [y/N]'],
-    ['code', 'A script or a CI job', 'Nothing is asked. It stops with exit 6 and a code. A CI job is never a person.', '  "ok": false,\n  "error": {\n    "code": "PROTECTED_TARGET",\n    …'],
-    ['message-square', 'Your AI agent', 'Never asked in its own terminal. With --yes, a window opens on your screen.', 'Run a command on web1\nAsked by Claude Code\nCommand: systemctl restart nginx\n[ Deny ]  [ Allow once ]'],
+    ['code', 'A script or a CI job', 'Nothing is asked. It stops with exit 6 and a code. A CI job is never a person.', '  "ok": false,\n  "error": {\n    "code":\u00a0"PROTECTED_TARGET",\n    …'],
+    ['message-square', 'Your AI agent', 'Never asked in its own terminal. With `--yes`, a window opens on your screen.', 'Run a command on web1\nAsked by Claude Code\nCommand: systemctl restart nginx\n[\u00a0Deny\u00a0]  [\u00a0Allow\u00a0once\u00a0]'],
   ],
 };
 
 export const kinds = {
-  title: 'Eight kinds of target, one way to name them',
+  title: 'Every target, one way to name it',
   lede: 'Add a target once. You, your scripts and your agent reach it by its name.',
   rows: [
     ['server', 'Servers', [], 'SSH, with sessions that outlive a lost connection'],
     ['database', 'Databases', ['postgresql', 'mysql', 'mongodb', 'clickhouse', 'snowflake'], 'Oracle, SQL Server, BigQuery'],
     ['zap', 'Caches', ['redis'], 'Redis, Memcached'],
     ['layers', 'Queues', ['apachekafka', 'rabbitmq', 'natsdotio'], 'SQS, Pub/Sub'],
-    ['hard-drive', 'Storage', [], 'S3, GCS, Azure Blob, SFTP, SMB, FTP'],
+    ['hard-drive', 'Storage', [], 'S3, GCS, Azure Blob, WebDAV, FTPS, SFTP, SMB, FTP'],
     ['network', 'Clusters', ['kubernetes', 'docker'], 'Kubernetes, Docker Swarm'],
     ['package', 'Registries', [], 'Any OCI registry'],
     ['lock', 'VPNs', ['wireguard', 'openvpn', 'tailscale'], 'AnyConnect, GlobalProtect, IPsec'],

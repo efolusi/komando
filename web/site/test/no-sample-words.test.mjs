@@ -50,7 +50,17 @@ const ROADMAP = /\b(planned|in testing|being tested|no date|not yet|early access
 const APPS = /^docs\/(desktop|tablet|mobile)\/|^docs\/shared\/cloud-plan\//;
 const APPS_ROADMAP = /\b(is coming(?! soon)|are coming(?! soon)|comes with the|has no button yet|until then|where it will be|what is coming|will say what|meant to add|will have one when|will also show|will link to|sampai saat itu|akan (segera )?hadir|belum punya tombol|di tempatnya nanti|yang akan datang|akan menyebut|rencananya|akan punya satu bila|juga akan tampil|akan menautkan)\b/gi;
 // The apps under a lower-case name: a product name a person reads starts with a capital. Code and URLs are left out.
-const BRAND = /(?<![\w./\\@:#$=~-])(komando apps?\b|aplikasi komando\b)/g;
+const BRAND = /(?<![\w./\\@:#$=~-])(komando apps?\b|[Aa]plikasi komando\b)/g;
+
+// The items of the Coming soon pages say what a part does, in the present tense, like the rest of the site
+test('the Coming soon items say what a part does, not what it will do', () => {
+  const py = readFileSync(join(SITE, 'docs', 'build_apps.py'), 'utf8');
+  const coming = py.slice(py.indexOf('COMING = {'), py.indexOf('\n}\n', py.indexOf('COMING = {')));
+  const id = JSON.parse(readFileSync(join(SITE, 'i18n', 'apps.id.json'), 'utf8')).coming;
+  assert.ok(coming.length > 500 && Object.keys(id).length >= 10, 'the COMING lists were not found');
+  assert.doesNotMatch(coming, /\bwill\b/i, 'docs/build_apps.py COMING says "will"');
+  for (const [key, e] of Object.entries(id)) assert.doesNotMatch(`${e.what} ${e.waits}`, /\bakan\b/i, `apps.id.json coming.${key} says "akan"`);
+});
 // what keeps its words, by page (English path; the Indonesian twin has the same) and the text around the word
 // What keeps its words: the page (English path; its Indonesian twin is the same path under id/), the exact phrase the
 // word stands in, and why. A phrase is matched literally, so a new sentence with the same word on the same page fails.
@@ -159,14 +169,16 @@ test('no page, the docs included, calls a part of komando planned, in testing, u
 });
 
 // Indonesian pages use one word per thing, the word the audience says (the Efolusi word list): file, folder, browser,
-// backup, restore, offline, notifikasi, database, plugin, invoice. The words below are the forms they replace. Code
+// backup, restore, offline, notifikasi, database, plugin, invoice, error. The words below are the forms they replace. Code
 // (`code`, <pre>) is left out: a command keeps its own name. "pemberitahuan" stays only for a notice (a privacy notice,
 // a security advisory of a package repository, komando's update notice), never for a notification.
 // each stem with any affix (berkasnya, dicadangkan, pencadangan, memulihkan, pulihkannya ...); "memulihkan" drops the
 // p, so its stem is "mulihkan". "pemulihan" is not caught: a recovery phrase is "frasa pemulihan".
 // faktur and pengaya only at the start of a word: "manufaktur" and "pengayaan" are other words
-const ID_FAULTS = /\b\w*(berkas|cadang|pulihkan|mulihkan|peramban|luring)\w*\b|\bfaktur\w*|\bpengaya(?!an)\w*|\bbasis data\b|\bbaris perintah\w*|\bmap\b/gi;
+const ID_FAULTS = /\b\w*(berkas|cadang|pulihkan|mulihkan|peramban|luring|galat)\w*\b|\bfaktur\w*|\bpengaya(?!an)\w*|\bbasis data\b|\bbaris perintah\w*|\bmap\b/gi;
 const NOTICE = /pemberitahuan(?! (privasi|keamanan|update))/gi;
+// a server or komando logs in ("login", the name of the page "Login dengan key atau kata sandi"), it does not "masuk"
+const LOGIN = /\b(Masuk dengan key|cara (server|Komando|komando|seluruh grup) masuk|(server|Komando|komando) masuk dengan|masuk ke server|masuki lewat SSH)\b/gi;
 // "map" as a data type keeps its name: a Redis hash or map, ClickHouse's Map type
 const ID_KEPT = /hash atau map|Array, Map, Tuple/g;
 const prose = (html) => text(html.replace(/<pre[\s\S]*?<\/pre>/g, ' ').replace(/<code[\s\S]*?<\/code>/g, ' ')).replace(/\s+/g, ' ');
@@ -178,7 +190,7 @@ test('the Indonesian pages say file, folder, backup, restore and the other words
   for (const path of pages) {
     const html = readFileSync(path, 'utf8');
     const words = `${prose(html)} ${meta(html)}`.replace(ID_KEPT, ' ');
-    for (const re of [ID_FAULTS, NOTICE]) {
+    for (const re of [ID_FAULTS, NOTICE, LOGIN]) {
       for (const m of words.matchAll(re)) found.push(`${relative(SITE, path)}: "${m[0]}" in "…${words.slice(Math.max(0, m.index - 60), m.index + 60)}…"`);
     }
   }
@@ -187,9 +199,13 @@ test('the Indonesian pages say file, folder, backup, restore and the other words
 
 test('the Indonesian word check catches each replaced form and leaves code and a notice alone', () => {
   for (const s of ['Satu berkas', 'buka map itu', 'di peramban', 'dari cadangan', 'pulihkan lagi', 'basis data', 'pengaya', 'faktur', 'luring', 'memulihkan folder',
-    'berkasnya', 'cadangannya', 'dicadangkan', 'mencadangkan', 'pencadangan', 'pulihkannya', 'dipulihkannya', 'memulihkannya', 'fakturnya', 'baris perintah', 'Baris perintahnya'])
+    'berkasnya', 'cadangannya', 'dicadangkan', 'mencadangkan', 'pencadangan', 'pulihkannya', 'dipulihkannya', 'memulihkannya', 'fakturnya', 'galat', 'galatnya', 'kegalatan', 'baris perintah', 'Baris perintahnya'])
     assert.ok(s.match(ID_FAULTS), s);
   assert.ok('pemberitahuan push'.match(NOTICE));
+  for (const s of ['Masuk dengan key atau kata sandi', 'Ubah cara server masuk', 'komando masuk dengan key', 'Anda sudah masuk ke server', 'cara aman untuk masuk ke server', 'komputer yang Anda masuki lewat SSH'])
+    assert.ok(s.match(LOGIN), s);
+  for (const s of ['Login dengan key atau kata sandi', 'Server tetap masuk inventaris', 'masuk ke brankas komando', 'masuk ke audit log', 'jaringan privat yang Anda masuki untuk menjangkau server'])
+    assert.ok(!s.match(LOGIN), s);
   for (const s of ['Pemberitahuan privasi', 'pemberitahuan keamanan', 'pemberitahuan update', 'frasa pemulihan', 'restore dari backup', 'mapping', 'sitemap', 'manufaktur', 'pengayaan', 'command line-nya', 'satu baris'])
     assert.ok(!s.match(ID_FAULTS) && !s.match(NOTICE), s);
   assert.ok(!prose('<p>run <code>komando map</code></p>').match(ID_FAULTS));

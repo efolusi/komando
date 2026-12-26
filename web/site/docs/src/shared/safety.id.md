@@ -449,7 +449,7 @@ Batasan lainnya:
 
 Di terminal, Komando bertanya dulu; agen AI atau script menambahkan `--yes` (atau `--allow-dangerous`) setelah seseorang setuju. Kode di bawah adalah yang diterima agen atau script.
 
-| Kesalahan | Exit | Artinya | Yang perlu dilakukan |
+| Kode error | Exit | Artinya | Yang perlu dilakukan |
 |-------|------|---------|----------------------|
 | `ENCODED_SECRET_INVALID` | 2 | Script atau perintah memuat private key. | Simpan key di vault dan berikan dengan `komando credential run`. Untuk mencari key, beri tanda kutip hanya `'PRIVATE KEY-----'`, bukan seluruh baris BEGIN. |
 | `POLICY_BLOCKED` | 6 | Perintah tampak merusak. | Periksa perintahnya. Di terminal Komando meminta Anda mengetik nama apa yang akan hilang; script menambahkan `--allow-dangerous` setelah seseorang setuju. |

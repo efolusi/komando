@@ -75,7 +75,7 @@ Setiap jawaban JSON punya `meta.contract`, dan `komando schema` memilikinya seba
 |---|---|
 | Field envelope, `meta`, dan `error` | setiap jawaban JSON |
 | Nama field di dalam `data` | setiap jawaban JSON |
-| Kode kesalahan dan exit code | `error.code`, exit code proses, `komando schema` |
+| Kode error dan exit code | `error.code`, exit code proses, `komando schema` |
 | ID perintah | `command` di setiap jawaban, `commands[].path` di `komando schema` |
 | Flag global (`--dry-run`, `-o`, `--allow-dangerous`, …) | `global_flags` di `komando schema` |
 | Nama field `komando schema` sendiri | `komando schema` |
@@ -113,7 +113,7 @@ Perintah add tiap provider (`database postgres add`, `cache redis add`, `queue k
 
 ## Pemecahan masalah
 
-Tabel di bawah berisi kesalahan yang paling sering ditemui. Setiap kode yang diberikan Komando, dengan exit code-nya, pesan yang ditampilkannya, dan langkah berikutnya yang lazim, ada di [Kode kesalahan](error-codes.md), dan di `komando schema` pada `error_codes`:
+Tabel di bawah berisi kesalahan yang paling sering ditemui. Setiap kode yang diberikan Komando, dengan exit code-nya, pesan yang ditampilkannya, dan langkah berikutnya yang lazim, ada di [Kode error](error-codes.md), dan di `komando schema` pada `error_codes`:
 
 ```bash
 komando schema -o json | python3 -c 'import json,sys; [print(c["code"], c["exit"], c.get("example","")) for c in json.load(sys.stdin)["data"]["error_codes"]]'
@@ -121,7 +121,7 @@ komando schema -o json | python3 -c 'import json,sys; [print(c["code"], c["exit"
 
 Untuk penghentian demi keamanan (exit 6): di terminal, Komando bertanya dulu; agen AI atau script menambahkan `--yes` (atau `--allow-dangerous`) setelah seseorang setuju. Lihat [Keamanan](safety.md#when-you-are-at-the-terminal).
 
-| Kesalahan | Biasanya berarti | Coba |
+| Kode error | Biasanya berarti | Coba |
 |-------|------------------|------|
 | `AUTH_FAILED` | user, key, atau kata sandi salah; atau server meminta kode dua faktor dan tidak ada orang di terminal untuk menjawabnya (pesan mengutip pertanyaannya) | `komando host ssh show NAME`; kata sandi yang berubah: `komando credential password add NAME`; login dua faktor: `komando test NAME` sekali di terminal (Komando menanyakan kodenya dan menyimpan login, 8 jam; agen AI meminta pengguna menjalankannya) |
 | `NO_AUTH` | server tidak punya key, identity, atau kata sandi, ssh-agent tidak menyimpan key, dan tidak ada orang di terminal untuk mengetik kata sandi (pesan menyebut bila `~/.ssh/id_ed25519` terenkripsi dan belum dimuat) | `ssh-add` (atau `ssh-add ~/.ssh/id_ed25519`), atau simpan kata sandi: `komando credential password add NAME`, lalu `komando host ssh edit NAME --credential NAME` (atau `--key KEY`); jalankan ssh-agent dulu bila `SSH_AUTH_SOCK` belum diatur |

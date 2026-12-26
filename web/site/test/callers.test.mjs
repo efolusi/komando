@@ -11,6 +11,9 @@ import { fileURLToPath } from 'node:url';
 import * as en from '../content/home.en.mjs';
 import * as id from '../content/home.id.mjs';
 
+// The blocks hold the CLI's words; a no-break space (\u00a0) inside a drawn button keeps it on one line at
+// 1024 px, where the cards are narrow. The script card's JSON is indented, so it keeps its lines and scrolls in its
+// own box (class "keep", tabindex="0").
 // sgnd/komando v0.33.1, by file and line:
 // internal/cli/confirm_tty.go:70, the question at a terminal;
 // a script: its stdout is not a terminal, so komando prints JSON (internal/cli/root.go:96-98 and 729-737). The card
@@ -26,12 +29,12 @@ const TERMINAL = 'web1 (protected): about to run `komando host ssh exec web1 -- 
 const SCRIPT = [
   '  "ok": false,',
   '  "error": {',
-  '    "code": "PROTECTED_TARGET",',
+  '    "code":\u00a0"PROTECTED_TARGET",',
   '    …',
 ].join('\n');
 const WINDOW = {
-  en: 'Run a command on web1\nAsked by Claude Code\nCommand: systemctl restart nginx\n[ Deny ]  [ Allow once ]',
-  id: 'Jalankan perintah di web1\nDiminta oleh Claude Code\nPerintah: systemctl restart nginx\n[ Tolak ]  [ Izinkan sekali ]',
+  en: 'Run a command on web1\nAsked by Claude Code\nCommand: systemctl restart nginx\n[\u00a0Deny\u00a0]  [\u00a0Allow\u00a0once\u00a0]',
+  id: 'Jalankan perintah di web1\nDiminta oleh Claude Code\nPerintah: systemctl restart nginx\n[\u00a0Tolak\u00a0]  [\u00a0Izinkan\u00a0sekali\u00a0]',
 };
 
 test('the home page names the product Komando in its prose; commands, code and addresses stay komando', () => {
@@ -93,6 +96,35 @@ test('in a row of three the caller cards and their blocks are the same height, e
       if (width === 1440) for (const [i, x] of cards.entries()) if (x.lines !== 2) problems.push(`${tag}: card ${i + 1}'s text runs to ${x.lines} lines, not 2`);
     }
     assert.ok(measured >= 2, `the cards stood in one row at ${measured} of six views: nothing was measured`);
+    assert.deepEqual(problems, []);
+  } finally { if (b) await b.close(); server.closeAllConnections(); server.close(); }
+});
+
+// The script card's JSON keeps its layout at every width: one drawn line per line of the excerpt, the indent kept.
+// The line boxes are counted from the text itself, so a wrapped line or an empty line above it shows as one more.
+const SCRIPT_LINES = `(() => {
+  const pre = document.querySelectorAll('.pg-home .caller pre')[1];
+  const range = document.createRange(); range.selectNodeContents(pre);
+  const tops = new Set([...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top)));
+  return { lines: tops.size, text: pre.textContent };
+})()`;
+
+test('the script card\'s JSON excerpt keeps one drawn line per line and its indent, from a phone to a wide screen', { skip: chrome ? false : 'no Chrome on this machine (set CHROME)', timeout: 60000 }, async () => {
+  const server = await serve();
+  const origin = `http://127.0.0.1:${server.address().port}`;
+  let b;
+  try {
+    b = await browser(chrome);
+    const problems = [];
+    for (const page of ['/', '/id/']) for (const width of [1440, 1280, 1024, 768, 390]) {
+      await b.send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 600 });
+      await b.send('Page.navigate', { url: origin + page });
+      for (let i = 0; i < 100; i++) { await sleep(50); if (await b.evaluate(`document.readyState === 'complete'`)) break; }
+      await b.evaluate(`document.fonts.ready.then(() => true)`);
+      const s = await b.evaluate(SCRIPT_LINES);
+      if (s.text !== SCRIPT) problems.push(`${page} ${width}: the block reads ${JSON.stringify(s.text)}`);
+      if (s.lines !== SCRIPT.split('\n').length) problems.push(`${page} ${width}: ${s.lines} drawn lines, not ${SCRIPT.split('\n').length}`);
+    }
     assert.deepEqual(problems, []);
   } finally { if (b) await b.close(); server.closeAllConnections(); server.close(); }
 });

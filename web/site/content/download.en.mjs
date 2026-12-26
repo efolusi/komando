@@ -21,7 +21,7 @@ export const unix = {
 
 export const windows = {
   title: 'Windows',
-  bodyHtml: 'Download <span class="mono ink">komando_windows_amd64.zip</span> from Releases and put komando.exe in a folder on your PATH.',
+  bodyHtml: 'Download <span class="mono ink">komando_windows_amd64.zip</span> (or <span class="mono ink">komando_windows_arm64.zip</span> on an ARM computer) from Releases and put komando.exe in a folder on your PATH.',
   action: 'Open Releases',
 };
 

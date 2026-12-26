@@ -56,4 +56,4 @@ Situs belum menyimpan login: isinya alamat dan rute.
 | `SITE_URL_INVALID` (2) | Alamat memuat nama user atau kata sandi, tidak punya host, port yang salah, atau host yang tidak bisa dibaca. |
 | `HOST_IN_USE`, `VPN_IN_USE` (8) | Sebuah situs masih menjangkau halamannya lewat server atau VPN itu. |
 
-Semua kode kesalahan: [Kode kesalahan](error-codes.md).
+Semua kode error: [Kode error](error-codes.md).

@@ -36,7 +36,6 @@ The card scrolls into view when it arrives. If you have scrolled up to read, a c
 
 - It never claims a result a command did not show.
 - It cannot read your passwords: Komando hides their values from it. It can see their names, such as `credential:prod-db-pass`, and which server or database uses each one.
-- With a Komando older than 0.14.1, approving a change to a connection, such as a new address, can send that connection's saved password to the new address. Read the address on the card before you click **Allow Once**. Komando 0.14.1 and newer refuse that step for the agent (see below).
 - It never changes or removes a saved password past Komando's safety stop. When it is asked to, it says why it will not. Change a password yourself on the [Vault](docs:desktop/vault#add-or-replace-a-secret) page, or in a terminal.
 - Every change it makes, and every command Komando blocks, goes to the [audit log](docs:desktop/touch-id-and-safety#the-audit-log), marked with the agent's name. Plain reads, such as listing services, are not recorded there.
 - It does not get past Komando's own refusals. When Komando refuses a step for an AI agent, the agent stops there.
@@ -52,7 +51,7 @@ The command's row then says **Not run** and opens with one plain sentence, for e
 
 There is no **Allow Once** card for these, and the agent does not try again or look for another way. If you want the step done, do it yourself: right-click the connection, choose **Edit…** and change it there, or run the command in a terminal.
 
-This needs Komando 0.14.1 or newer. The iPhone and iPad show the same row.
+The iPhone and iPad show the same row.
 
 {shot:agent-refused|A command's row that says Not run: a plain sentence, then Komando's own words.}
 
