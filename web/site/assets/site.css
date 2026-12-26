@@ -64,7 +64,8 @@ svg.i{flex-shrink:0;display:block}
 .badge-soon{border:1px solid var(--accent);color:var(--accent-subtle-fg);background:var(--accent-subtle)}
 .badge-ready{color:var(--ok);background:var(--ok-bg)}
 
-.site-header{position:relative;border-bottom:1px solid var(--border-default);background:var(--surface-page)}
+/* the header stays at the top on scroll, on an even, opaque --surface-page ground (no alpha, no blur: the header standard) */
+.site-header{position:sticky;top:0;z-index:25;border-bottom:1px solid var(--border-default);background:var(--surface-page)}
 /* the bar: the menu stands at the left, 32 px after the wordmark; the tools (language, theme, GitHub, Download) stand at
    the right */
 .site-header .wrap{height:76px;display:flex;align-items:center;gap:32px}

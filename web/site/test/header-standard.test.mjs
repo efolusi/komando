@@ -3,7 +3,8 @@
 // and no Download link among them; (2) the four tools in order with their visible texts, accessible names and tooltips
 // (the tooltip also on keyboard focus); (3) theme and GitHub equal within 1 px, every tool 44 px high within 1 px, the
 // gaps between the tools equal within 1 px; (4) the phone menu in its order, every target at least 44 px;
-// (5) the edge of language, theme and GitHub is --border-control, at least 3:1 against the page.
+// (5) the edge of language, theme and GitHub is --border-control, at least 3:1 against the page; (6) with a dark block
+// scrolled under it, the sticky header's ground is even and opaque: five screenshot pixels across it equal --surface-page.
 // It needs Chrome: set CHROME to its path, or it looks in the usual places.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -28,6 +29,33 @@ const STD = {
 // WCAG contrast of two computed rgb() colours
 const lum = (c) => { const [r, g, bl] = c.match(/[\d.]+/g).slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * bl; };
 const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+
+// The header's ground: scroll so a dark block (the hero's terminal, else any .code) sits under the header, take a
+// screenshot, and read five pixels across the header at its vertical middle between the tools (x at 2, 25, 50, 75 and
+// 98 % of the width, y 4 px under the top edge). All five must match --surface-page within 3 per channel; a translucent or
+// blurred ground would let the dark block through.
+async function groundCheck(b, at, width, problems) {
+  const setup = await b.evaluate(`(() => {
+    const block = document.querySelector('#hero .code, .pg-home .win, .code, pre');
+    if (!block) return null;
+    const h = document.querySelector('.site-header').getBoundingClientRect().height;
+    window.scrollTo(0, block.getBoundingClientRect().top + scrollY - h / 2);
+    const p = document.createElement('i'); p.style.color = getComputedStyle(document.documentElement).getPropertyValue('--surface-page').trim();
+    document.body.append(p); const page = getComputedStyle(p).color; p.remove();
+    return { page, w: innerWidth, under: getComputedStyle(block).backgroundColor };
+  })()`);
+  if (!setup) { problems.push(`${at} ${width}: no dark block to scroll under the header`); return; }
+  await sleep(200);
+  const { data } = await b.send('Page.captureScreenshot', { format: 'png' });
+  const xs = [0.02, 0.25, 0.5, 0.75, 0.98].map((f) => Math.round(setup.w * f));
+  const px = await b.evaluate(`(async () => { const img = new Image(); img.src = 'data:image/png;base64,${data}'; await img.decode();
+    const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+    return ${JSON.stringify(xs)}.map((x) => [...g.getImageData(x, 4, 1, 1).data].slice(0, 3)); })()`);
+  const want = setup.page.match(/\d+/g).slice(0, 3).map(Number);
+  const off = px.filter((p) => p.some((v, i) => Math.abs(v - want[i]) > 3));
+  if (off.length) problems.push(`${at} ${width}: the header ground is not an even --surface-page ${want} over a dark block: ${JSON.stringify(px)}`);
+  await b.evaluate(`window.scrollTo(0, 0)`);
+}
 
 async function open(b, url, width, theme) {
   await b.send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 600 });
@@ -86,6 +114,7 @@ test('the header follows the standard at 1440 and 390, in both languages, light 
           const ratio = contrast(color, edges.page);
           if (ratio < 3) problems.push(`${at}: the ${cls} edge is ${ratio.toFixed(2)}:1 against the page`);
         }
+        await groundCheck(b, at, '1440', problems);
         // the tooltips show on keyboard focus
         for (const cls of ['head-lang', 'head-theme', 'head-gh']) {
           let shown = null;
@@ -102,6 +131,7 @@ test('the header follows the standard at 1440 and 390, in both languages, light 
         await open(b, origin + s.page, 390, theme);
         const bar = await b.evaluate(`[...document.querySelectorAll('.site-header > .wrap > *, .site-header .head-actions > *')].filter((e) => e.getClientRects().length && !e.matches('.head-actions')).map((e) => e.className.split(' ')[0])`);
         if (JSON.stringify(bar) !== JSON.stringify(['logo', 'menu-btn'])) problems.push(`${at} 390: the bar shows ${bar}`);
+        await groundCheck(b, at, '390', problems);
         const closed = await b.evaluate(`document.querySelector('.menu-btn').getAttribute('aria-label')`);
         if (closed !== s.menu[0]) problems.push(`${at} 390: the closed menu button is named "${closed}"`);
         await b.evaluate(`document.querySelector('.menu-btn').click()`);
