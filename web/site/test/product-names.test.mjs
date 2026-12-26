@@ -56,7 +56,51 @@ test('the rule finds a name in prose and leaves code and commands', () => {
   assert.deepEqual(lowerNames('<div class="code cmd"><span id="start-1">komando</span><button class="copy">Copy</button></div><p>Then Komando asks.</p>'), []);
 });
 
+// Left out for now, until sgnd/komando#1004 lands: the English pages that scripts/docsgen builds from sgnd/komando's
+// docs/features, whose words are fixed there. Exact paths, no pattern, so no site-owned page can hide here; the docs
+// home's search entries for these pages quote them and are left out too. Every other page, and every Indonesian
+// page, is checked. The last test fails when a path here is gone or has no lower-case name left: then take it out.
+const FROM_CLI_DOCS = [
+  'docs/cli/answers/index.html', 'docs/cli/caches/index.html', 'docs/cli/cloud/index.html', 'docs/cli/cluster/index.html',
+  'docs/cli/commands/index.html', 'docs/cli/databases/index.html', 'docs/cli/error-codes/index.html', 'docs/cli/files/index.html',
+  'docs/cli/health/index.html', 'docs/cli/import/index.html', 'docs/cli/index.html', 'docs/cli/output/index.html',
+  'docs/cli/queues/index.html', 'docs/cli/registry/index.html', 'docs/cli/rotate/index.html', 'docs/cli/servers/index.html',
+  'docs/cli/storage/index.html', 'docs/cli/system/index.html', 'docs/cli/tunnels/index.html', 'docs/cli/vpn/index.html',
+  'docs/cli/windows/index.html',
+  'docs/shared/glossary/index.html', 'docs/shared/install/index.html', 'docs/shared/safety/index.html',
+  'docs/shared/secrets/index.html', 'docs/shared/security-standards/index.html', 'docs/shared/settings/index.html',
+  'docs/shared/targets/index.html',
+];
+const ENTRY = /<li role="option"[^>]*data-href="\.\.\/([^"]*)"[^>]*>[\s\S]*?<\/li>/g;
+const fromCliDocs = (href) => FROM_CLI_DOCS.includes(`${href}index.html`);
+
+function pageNames(rel, html) {
+  if (FROM_CLI_DOCS.includes(rel)) return [];
+  return lowerNames(rel === 'docs/index.html' ? html.replace(ENTRY, (m, href) => (fromCliDocs(href) ? ' ' : m)) : html);
+}
+
+test('only the listed pages built from the CLI feature docs are left out', () => {
+  const p = '<p>Then komando asks.</p>';
+  for (const rel of ['index.html', 'security/index.html', 'docs/shared/cloud-plan/index.html', 'docs/cli/sites/index.html', 'docs/desktop/agent/index.html', 'id/docs/cli/servers/index.html', 'id/docs/shared/safety/index.html'])
+    assert.equal(pageNames(rel, p).length, 1, `${rel} is site-owned, not listed or Indonesian, and must be checked`);
+  for (const rel of ['docs/cli/servers/index.html', 'docs/cli/index.html', 'docs/shared/safety/index.html'])
+    assert.equal(pageNames(rel, p).length, 0, rel);
+  const entry = (href) => `<li role="option" id="dp-2" data-href="../${href}" hidden><span class="o-d">Then komando asks.</span></li>`;
+  assert.equal(pageNames('docs/index.html', entry('docs/cli/answers/') + entry('docs/shared/install/')).length, 0);
+  assert.equal(pageNames('docs/index.html', entry('docs/shared/cloud-plan/')).length, 1, 'a search entry of a site-owned page is checked');
+  assert.equal(pageNames('docs/index.html', entry('docs/cli/answers/') + p).length, 1, 'the rest of the docs home is checked');
+});
+
+test('every listed CLI feature docs page still exists and still has a lower-case name, so the list only shrinks', () => {
+  const built = new Set(pages(SITE).map((p) => relative(SITE, p)));
+  const stale = FROM_CLI_DOCS.filter((rel) => !built.has(rel) || lowerNames(readFileSync(join(SITE, rel), 'utf8')).length === 0);
+  assert.deepEqual(stale, [], 'gone or fixed: take these paths out of FROM_CLI_DOCS');
+  const home = readFileSync(join(SITE, 'docs/index.html'), 'utf8');
+  const quoted = [...home.matchAll(ENTRY)].filter((m) => fromCliDocs(m[1])).flatMap((m) => lowerNames(m[0]));
+  assert.ok(quoted.length > 0, 'the docs home search entries of the listed pages hold no lower-case name: check FROM_CLI_DOCS');
+});
+
 test('every product name in the prose of the built pages starts with a capital', () => {
-  const found = pages(SITE).flatMap((p) => lowerNames(readFileSync(p, 'utf8')).map((s) => `${relative(SITE, p)}: ${s}`));
+  const found = pages(SITE).flatMap((p) => pageNames(relative(SITE, p), readFileSync(p, 'utf8')).map((s) => `${relative(SITE, p)}: ${s}`));
   assert.equal(found.length, 0, `${found.length} lower-case product names, the first 40:\n${found.slice(0, 40).join('\n')}`);
 });
