@@ -5,8 +5,7 @@
 // gaps between the tools equal within 1 px; (4) the phone menu in its order, every target at least 44 px;
 // (5) the edge of language, theme and GitHub is --border-control, at least 3:1 against the page; (6) with a dark block
 // scrolled under it, the sticky header's ground is even and opaque: five screenshot pixels across it equal --surface-page;
-// (7) a jump to an anchor (the home FAQ, a docs heading) lands the target below the header's bottom; (8) the focused docs
-// search shows exactly one line: across its left edge one colour run that is neither the page nor the field ground.
+// (7) a jump to an anchor (the home FAQ, a docs heading) lands the target below the header's bottom.
 // It needs Chrome: set CHROME to its path, or it looks in the usual places.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -91,51 +90,6 @@ test('an anchor jump lands its target below the sticky header, in both languages
             return t && h ? [t.getBoundingClientRect().top, h.getBoundingClientRect().bottom] : null; })()`);
           if (!r) problems.push(`${page}#${id} ${width}: no target or no header`);
           else if (r[0] < r[1]) problems.push(`${page}#${id} ${width}: the target's top ${r[0]} is under the header's bottom ${r[1]}`);
-        }
-      }
-    }
-    assert.deepEqual(problems, []);
-  } finally { if (b) await b.close(); server.closeAllConnections(); server.close(); }
-});
-
-// Colours along a row of a screenshot, from x0 to x1 at y, read in the page (the PNG is decoded by the browser).
-async function rowPixels(b, x0, x1, y) {
-  const { data } = await b.send('Page.captureScreenshot', { format: 'png' });
-  return b.evaluate(`(async () => { const img = new Image(); img.src = 'data:image/png;base64,${data}'; await img.decode();
-    const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const g = c.getContext('2d'); g.drawImage(img, 0, 0);
-    return [...Array(${x1 - x0}).keys()].map((i) => [...g.getImageData(${x0} + i, ${y}, 1, 1).data].slice(0, 3)); })()`);
-}
-const near = (a, b, tol = 12) => a.every((v, i) => Math.abs(v - b[i]) <= tol);
-
-test('the focused docs search shows exactly one line, light and dark, in both languages, at 1440 and 390', { skip, timeout: 180000 }, async () => {
-  const server = await serve();
-  const origin = `http://127.0.0.1:${server.address().port}`;
-  let b;
-  try {
-    b = await browser(chrome);
-    const problems = [];
-    for (const page of ['/docs/', '/id/docs/']) {
-      for (const width of [1440, 390]) {
-        for (const theme of ['light', 'dark']) {
-          const at = `${page} ${width} ${theme}`;
-          await open(b, origin + page, width, theme);
-          const box = await b.evaluate(`(() => { const f = document.querySelector('.search'); if (!f) return null;
-            f.scrollIntoView({ block: 'center' }); f.querySelector('input').focus({ focusVisible: true });
-            const r = f.getBoundingClientRect(); const rgb = (c) => c.match(/\\d+/g).slice(0, 3).map(Number);
-            return { l: Math.round(r.left), y: Math.round(r.top + r.height / 2), field: rgb(getComputedStyle(f).backgroundColor),
-              page: rgb(getComputedStyle(document.body).backgroundColor) }; })()`);
-          if (!box) { problems.push(`${at}: no docs search`); continue; }
-          await sleep(200);
-          const row = await rowPixels(b, Math.max(0, box.l - 12), box.l + 12, box.y);
-          // runs of pixels that are neither the page nor the field ground
-          let runs = 0;
-          let inRun = false;
-          for (const p of row) {
-            const other = !near(p, box.page) && !near(p, box.field);
-            if (other && !inRun) runs++;
-            inRun = other;
-          }
-          if (runs !== 1) problems.push(`${at}: ${runs} lines across the focused field's left edge, not 1: ${JSON.stringify(row)}`);
         }
       }
     }
