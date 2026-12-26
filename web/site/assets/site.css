@@ -434,7 +434,9 @@ svg.art .k-shackle-in{stroke-width:2}
 @keyframes fade{from{opacity:0}}
 
 /* ---------------------------------------------------------------- docs search */
-.pg-docs .search:focus-within{outline:2px solid var(--focus-ring-color);outline-offset:2px}
+/* a focused field shows exactly one line: the ring; its own border turns transparent (buttons and links keep ring and gap) */
+.pg-docs .search:focus-within{outline:2px solid var(--focus-ring-color);outline-offset:2px;border-color:transparent}
+:where(input,textarea,select):focus-visible{border-color:transparent}
 .pg-docs .search input{align-self:stretch}
 .pg-docs .search{transition:border-color var(--dur-fast),box-shadow var(--dur-base) var(--ease-enter)}
 
