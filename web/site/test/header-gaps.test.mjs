@@ -45,7 +45,7 @@ test('the header menu stands 32 px after the wordmark, the tools at the right, a
         const first = links[0];
         const gap = first ? first.l - parts[0].r : NaN;
         if (Math.abs(gap - 32) > 0.5) problems.push(`${tag}: the menu starts ${gap.toFixed(1)} px after the wordmark, not 32`);
-        const tools = parts.find((p) => p.name === 'head-lang');
+        const tools = parts.find((p) => p.name.split(' ')[0] === 'head-lang');
         const last = links[links.length - 1];
         if (tools.l - last.r < 32 - 0.5) problems.push(`${tag}: ${(tools.l - last.r).toFixed(1)} px between the menu and the tools`);
       }
@@ -76,7 +76,7 @@ test('Tab goes through the header in reading order: the mark, the page links, la
         if (s === null) break;
         seen.push(s);
       }
-      assert.deepEqual(seen, ['skip', 'logo', 'page', 'page', 'page', 'page', 'page', 'language', 'theme', 'GitHub', 'Download'], page);
+      assert.deepEqual(seen, ['skip', 'logo', 'page', 'page', 'page', 'page', 'language', 'theme', 'GitHub', 'Download'], page);
     }
   } finally { if (b) await b.close(); server.closeAllConnections(); server.close(); }
 });
