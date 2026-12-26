@@ -108,7 +108,7 @@ export const MARK_PATH = brand('komando.svg').match(/ d="([^"]+)"/)[1];
 export const mark = (size) => `<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true"><path fill="currentColor" d="${MARK_PATH}"/></svg>`;
 const boxPaths = (name) => [...brand(name).matchAll(/<path fill="(#[0-9A-Fa-f]{6})" d="([^"]+)"\/>/g)].map((m) => `<path fill="${m[1]}" d="${m[2]}"/>`).join('');
 const BOX = boxPaths('komando-box-light.svg');
-// komando's box is one picture on a light and a dark page; if the two files ever differ, the header must draw both
+// Komando's box is one picture on a light and a dark page; if the two files ever differ, the header must draw both
 if (!BOX || BOX !== boxPaths('komando-box-dark.svg')) throw new Error('brand/komando-box-light.svg and -dark.svg differ: draw both forms in header()');
 /** The mark with its box, in the box form's own colours. */
 export const markBox = (size) => `<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true">${BOX}</svg>`;
@@ -145,7 +145,7 @@ export function header(c, root, switchHref, current = null) {
   const dl = href('download/', root, lang);
   return `<a class="skip" href="#top">${esc(c.shell.skip)}</a>
 <header class="site-header"><div class="wrap">
-<a class="logo" href="${href('', root, lang) || './'}" aria-label="${esc(c.shell.brandLabel)}"><span class="mark">${markBox(32)}</span>komando</a>
+<a class="logo" href="${href('', root, lang) || './'}" aria-label="${esc(c.shell.brandLabel)}"><span class="mark">${markBox(32)}</span>Komando</a>
 <nav class="nav" aria-label="${esc(c.shell.navLabel)}">${nav()}</nav>
 <div class="head-actions"><a class="head-lang" href="${switchHref}" hreflang="${s.hrefLang}" lang="${s.hrefLang}" aria-label="${esc(`${s.label} (${s.code})`)}" title="${esc(s.label)}">${icon('globe', 16)}<span>${esc(s.code)}</span></a>${themeButton(lang)}<a class="head-gh hide-s" href="${GITHUB}" aria-label="GitHub" title="GitHub">${icon('github', 18)}</a><a class="btn btn-m btn-primary hide-s" href="${dl}">${icon('download', 16)}${esc(c.shell.download)}</a><button class="menu-btn" type="button" aria-label="${esc(c.shell.menu)}" aria-expanded="false" aria-controls="mnav">${icon('menu', 20, 'i-menu')}${icon('x', 20, 'i-close')}</button></div>
 </div>
@@ -168,7 +168,7 @@ export function footer(c, root, legalOn = DRAFTS_ON) {
   const legal = legalOn ? f.legal.map((l) => `<a class="foot-lang" href="${l.href}">${esc(l.label)}</a>`).join('') : '';
   return `<footer class="site-footer"><div class="wrap">
 <div class="foot-top">
-<div class="foot-brand"><a class="logo" href="${href('', root, lang) || './'}" aria-label="${esc(c.shell.brandLabel)}"><span class="mark mark-plain">${mark(28)}</span>komando</a><p>${esc(f.tagline)}</p></div>
+<div class="foot-brand"><a class="logo" href="${href('', root, lang) || './'}" aria-label="${esc(c.shell.brandLabel)}"><span class="mark mark-plain">${mark(28)}</span>Komando</a><p>${esc(f.tagline)}</p></div>
 ${cols}
 </div>
 <div class="foot-bottom"><span>${esc(f.rights.replace('{year}', YEAR))}</span><div class="foot-end">${legal}<a class="btn btn-m btn-secondary" href="${GITHUB}" aria-label="${esc(f.starLabel)}">${icon('github', 16)}${esc(f.star)}</a></div></div>

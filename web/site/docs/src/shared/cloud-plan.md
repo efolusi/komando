@@ -1,6 +1,6 @@
 # Cloud plan
 
-The komando command line is free and open source, and the komando apps for Mac, iPhone and iPad are free too. This page is about the paid plan, coming soon.
+The Komando command line is free and open source, and the Komando apps for Mac, iPhone and iPad are free too. This page is about the paid plan, coming soon.
 
 ## What is free now
 

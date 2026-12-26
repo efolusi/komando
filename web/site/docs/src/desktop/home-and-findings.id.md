@@ -1,8 +1,8 @@
-Home adalah tempat pertama di sidebar (⌘1). Home memberi tahu apa yang perlu perhatian, apa yang sedang berjalan, dan apa yang terjadi belakangan, jadi Anda tidak perlu membaca output komando.
+Home adalah tempat pertama di sidebar (⌘1). Home memberi tahu apa yang perlu perhatian, apa yang sedang berjalan, dan apa yang terjadi belakangan, jadi Anda tidak perlu membaca output Komando.
 
 ## Tiga bagian
 
-- **Needs attention**: sampai dua temuan, masing-masing satu kalimat ("web-1 allows root to log in with a password."), apa yang dilakukan tombolnya, dan tombolnya. Temuan adalah masalah yang ditemukan health check komando, yaitu doctor-nya.
+- **Needs attention**: sampai dua temuan, masing-masing satu kalimat ("web-1 allows root to log in with a password."), apa yang dilakukan tombolnya, dan tombolnya. Temuan adalah masalah yang ditemukan health check Komando, yaitu doctor-nya.
 - **Running now**: VPN dan forward yang sedang aktif. Baris untuk background job muncul bersama layar Jobs, yang segera hadir. {coming:held-screens}
 - **Recent activity**: apa yang terjadi belakangan, dengan tautan ke **Audit log**.
 
@@ -14,18 +14,18 @@ Jika tidak ada yang perlu perhatian, bagian itu menampilkan "Everything looks fi
 
 Setiap temuan punya satu tombol. Fungsinya:
 
-- **Fix**: komando mengubah pengaturan untuk Anda. komando bertanya dulu, "Run the fix?", dan menampilkan apa yang berubah dan perintah persisnya, setiap kata seperti yang akan dijalankan, dengan karakter tersembunyi ditulis jelas. Klik **Run the Fix**.
+- **Fix**: Komando mengubah pengaturan untuk Anda. Komando bertanya dulu, "Run the fix?", dan menampilkan apa yang berubah dan perintah persisnya, setiap kata seperti yang akan dijalankan, dengan karakter tersembunyi ditulis jelas. Klik **Run the Fix**.
 - **Protect Host** atau **Protect Connection**: menandai target sebagai protected, sehingga setiap perubahan di sana bertanya dulu. Tombol ini bertanya "Protect staging-db?" dulu.
 - **Remove Connection**, **Remove Host**, atau **Remove Group**: menghapus yang disebut temuan, misalnya koneksi yang menyalin koneksi lain. Bertanya dulu.
 - **Add Password**: membuka sheet untuk menyimpan kata sandi yang hilang. Lihat [Vault](docs:desktop/vault#a-missing-password).
 - **View**: membuka tab target.
-- **How to Fix**: untuk hal yang tidak bisa diubah komando untuk Anda, karena butuh file, nilai, atau keputusan yang hanya Anda punya. Menampilkan kata-kata komando sendiri dan perintah yang perlu dijalankan, dengan **Copy Command**, yang menyalin satu baris dan menampilkan "Copied". Tidak mengubah apa pun. Klik **Close** jika sudah selesai.
+- **How to Fix**: untuk hal yang tidak bisa diubah Komando untuk Anda, karena butuh file, nilai, atau keputusan yang hanya Anda punya. Menampilkan kata-kata Komando sendiri dan perintah yang perlu dijalankan, dengan **Copy Command**, yang menyalin satu baris dan menampilkan "Copied". Tidak mengubah apa pun. Klik **Close** jika sudah selesai.
 
-Temuan mendapat tombol sekali klik hanya jika perintahnya mengubah setup komando sendiri di Mac ini dan tidak butuh flag keamanan. Perintah yang berjalan di server, misalnya restart service, selalu tampil di **How to Fix**, untuk Anda jalankan sendiri.
+Temuan mendapat tombol sekali klik hanya jika perintahnya mengubah setup Komando sendiri di Mac ini dan tidak butuh flag keamanan. Perintah yang berjalan di server, misalnya restart service, selalu tampil di **How to Fix**, untuk Anda jalankan sendiri.
 
 Setelah perbaikan, banner menampilkan "Done. web-1 is fixed; the finding clears on the next check."
 
-**Cancel** pada pertanyaan apa pun tidak mengubah apa-apa. Di target yang protected, pertanyaannya juga menyebutkan bahwa komando akan menjalankannya dengan `--yes`.
+**Cancel** pada pertanyaan apa pun tidak mengubah apa-apa. Di target yang protected, pertanyaannya juga menyebutkan bahwa Komando akan menjalankannya dengan `--yes`.
 
 ## Semua temuan
 

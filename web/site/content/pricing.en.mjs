@@ -3,7 +3,7 @@
 
 export const meta = {
   title: 'Pricing · Komando',
-  description: 'The komando command line is free and open source. Pro adds sync, phone approvals and the AI assistant; Team adds shared vaults. Both are coming soon.',
+  description: 'The Komando command line is free and open source. Pro adds sync, phone approvals and the AI assistant; Team adds shared vaults. Both are coming soon.',
 };
 
 export const hero = {
@@ -21,7 +21,7 @@ export const plans = [
   { name: 'Team', price: '$15', per: 'A user a month', ready: false, action: 'Get notified', href: '#notify', icon: 'bell',
     points: ['Everything in Pro', 'Shared vaults with access levels', 'Team approvals and a two-person rule', 'Recovery kit, two of several people'] },
   { name: 'Commercial license', price: 'Talk to us', per: 'For a closed-source product', ready: null, action: 'Read the license', href: 'https://github.com/sgnd/komando/blob/main/COMMERCIAL_LICENSE.md',
-    points: ['Build komando into a product you do not open', 'For companies that cannot use AGPL software', 'Same code, same safety checks'] },
+    points: ['Build Komando into a product you do not open', 'For companies that cannot use AGPL software', 'Same code, same safety checks'] },
 ];
 
 export const table = {

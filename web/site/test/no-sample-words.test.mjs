@@ -49,10 +49,8 @@ const ROADMAP = /\b(planned|in testing|being tested|no date|not yet|early access
 // "until then" of a step of that command, so the CLI pages are left out of these.
 const APPS = /^docs\/(desktop|tablet|mobile)\/|^docs\/shared\/cloud-plan\//;
 const APPS_ROADMAP = /\b(is coming(?! soon)|are coming(?! soon)|comes with the|has no button yet|until then|where it will be|what is coming|will say what|meant to add|will have one when|will also show|will link to|sampai saat itu|akan (segera )?hadir|belum punya tombol|di tempatnya nanti|yang akan datang|akan menyebut|rencananya|akan punya satu bila|juga akan tampil|akan menautkan)\b/gi;
-// The name of the apps is Komando, with a capital K, as a product name a person reads: in Indonesian "aplikasi
-// komando" is the fault. In English the home page says "the Komando apps"; the rest of the site follows in the
-// product-name change, which then adds the English check here.
-const BRAND = /\b[Aa]plikasi komando\b/g;
+// The apps under a lower-case name: a product name a person reads starts with a capital. Code and URLs are left out.
+const BRAND = /(?<![\w./\\@:#$=~-])(komando apps?\b|[Aa]plikasi komando\b)/g;
 
 // The items of the Coming soon pages say what a part does, in the present tense, like the rest of the site
 test('the Coming soon items say what a part does, not what it will do', () => {
@@ -72,7 +70,7 @@ const KEEP = [
   ['docs/shared/settings/', 'turn on features still being tested', FACT],
   ['docs/shared/settings/', 'turn on VPN kinds still being tested', FACT],
   ['docs/cli/vpn/', 'else inside komando (experimental', FACT],
-  ['docs/cli/vpn/', 'jika tidak di dalam komando (eksperimental', FACT],
+  ['docs/cli/vpn/', 'jika tidak di dalam Komando (eksperimental', FACT],
   ['docs/cli/vpn/', 'fortinet , f5 and pulse are experimental', FACT],
   ['docs/cli/vpn/', 'fortinet , f5 , dan pulse eksperimental', FACT],
   ['docs/cli/databases/', 'unrun or only planned', FACT],
@@ -97,9 +95,6 @@ const KEEP = [
   ['docs/shared/security-standards/', 'Not yet: an ML-DSA signature next to Ed25519 is planned', UPSTREAM],
   ['docs/shared/security-standards/', 'OpenSSH 10.4 masih eksperimental', UPSTREAM],
   ['docs/shared/security-standards/', 'di samping Ed25519 sudah direncanakan', UPSTREAM],
-  ['docs/shared/install/', 'The Komando apps: the Mac and iPhone apps built so far', UPSTREAM],
-  ['docs/shared/install/', 'On a computer that a Komando app uses', UPSTREAM],
-  ['docs/shared/install/', 'The Komando app does the same', UPSTREAM],
   ['docs/shared/safety/', 'from the Komando Mac app (not released yet)', UPSTREAM],
   ['docs/shared/safety/', 'or the Komando app on your phone when it is released', UPSTREAM],
 ];
@@ -140,8 +135,17 @@ test('while an app is Coming soon, its docs landing says so once and its page ca
 test('a kept phrase lets only itself through: a new roadmap sentence on the same page still fails', () => {
   assert.equal(kept('docs/cli/windows/', 'Not yet', 'What works on Windows Works Not yet test , exec'), true);
   assert.equal(kept('docs/cli/windows/', 'Belum', 'Belum: logs over WinRM'), false);
-  assert.equal(kept('docs/shared/safety/', 'Komando app', 'The Komando app is in testing.'), false);
+  assert.equal(kept('docs/shared/safety/', 'in testing', 'The Komando app is in testing.'), false);
   assert.equal(kept('docs/cli/vpn/', 'planned', 'else inside komando (experimental) and planned'), false);
+});
+
+// the words a person reads: text() without code
+const unmarked = (html) => text(html.replace(/<(pre|code|kbd|samp)\b[\s\S]*?<\/\1>/g, ' ')).replace(/\s+/g, ' ');
+
+test('the name check finds a lower-case app name and leaves code and a URL alone', () => {
+  assert.ok(unmarked('<p>The komando apps are free.</p>').match(BRAND));
+  assert.ok(unmarked('<p>Buka aplikasi komando.</p>').match(BRAND));
+  assert.equal(unmarked('<p>The Komando apps: <code>komando apps</code> at https://example.com/komando app</p>').match(BRAND), null);
 });
 
 test('no page, the docs included, calls a part of komando planned, in testing, undated or unfinished', () => {
@@ -150,8 +154,10 @@ test('no page, the docs included, calls a part of komando planned, in testing, u
   const found = [];
   for (const path of pages) {
     const rel = relative(SITE, path).replace(/^id\//, '');
-    const words = `${text(readFileSync(path, 'utf8'))}`.replace(/\s+/g, ' ');
-    for (const re of APPS.test(rel) ? [ROADMAP, APPS_ROADMAP, BRAND] : [ROADMAP, BRAND]) {
+    const html = readFileSync(path, 'utf8');
+    const words = text(html).replace(/\s+/g, ' ');
+    const checks = [[ROADMAP, words], ...(APPS.test(rel) ? [[APPS_ROADMAP, words]] : []), [BRAND, unmarked(html)]];
+    for (const [re, words] of checks) {
       for (const m of words.matchAll(re)) {
         const around = words.slice(Math.max(0, m.index - 80), m.index + m[0].length + 80);
         if (kept(rel, m[0], around)) continue;
@@ -169,7 +175,7 @@ test('no page, the docs included, calls a part of komando planned, in testing, u
 // each stem with any affix (berkasnya, dicadangkan, pencadangan, memulihkan, pulihkannya ...); "memulihkan" drops the
 // p, so its stem is "mulihkan". "pemulihan" is not caught: a recovery phrase is "frasa pemulihan".
 // faktur and pengaya only at the start of a word: "manufaktur" and "pengayaan" are other words
-const ID_FAULTS = /\b\w*(berkas|cadang|pulihkan|mulihkan|peramban|luring|galat)\w*\b|\bfaktur\w*|\bpengaya(?!an)\w*|\bbasis data\b|\bmap\b/gi;
+const ID_FAULTS = /\b\w*(berkas|cadang|pulihkan|mulihkan|peramban|luring|galat)\w*\b|\bfaktur\w*|\bpengaya(?!an)\w*|\bbasis data\b|\bbaris perintah\w*|\bmap\b/gi;
 const NOTICE = /pemberitahuan(?! (privasi|keamanan|update))/gi;
 // a server or komando logs in ("login", the name of the page "Login dengan key atau kata sandi"), it does not "masuk"
 const LOGIN = /\b(Masuk dengan key|cara (server|Komando|komando|seluruh grup) masuk|(server|Komando|komando) masuk dengan|masuk ke server|masuki lewat SSH)\b/gi;
@@ -193,14 +199,14 @@ test('the Indonesian pages say file, folder, backup, restore and the other words
 
 test('the Indonesian word check catches each replaced form and leaves code and a notice alone', () => {
   for (const s of ['Satu berkas', 'buka map itu', 'di peramban', 'dari cadangan', 'pulihkan lagi', 'basis data', 'pengaya', 'faktur', 'luring', 'memulihkan folder',
-    'berkasnya', 'cadangannya', 'dicadangkan', 'mencadangkan', 'pencadangan', 'pulihkannya', 'dipulihkannya', 'memulihkannya', 'fakturnya', 'galat', 'galatnya', 'kegalatan'])
+    'berkasnya', 'cadangannya', 'dicadangkan', 'mencadangkan', 'pencadangan', 'pulihkannya', 'dipulihkannya', 'memulihkannya', 'fakturnya', 'galat', 'galatnya', 'kegalatan', 'baris perintah', 'Baris perintahnya'])
     assert.ok(s.match(ID_FAULTS), s);
   assert.ok('pemberitahuan push'.match(NOTICE));
   for (const s of ['Masuk dengan key atau kata sandi', 'Ubah cara server masuk', 'komando masuk dengan key', 'Anda sudah masuk ke server', 'cara aman untuk masuk ke server', 'komputer yang Anda masuki lewat SSH'])
     assert.ok(s.match(LOGIN), s);
   for (const s of ['Login dengan key atau kata sandi', 'Server tetap masuk inventaris', 'masuk ke brankas komando', 'masuk ke audit log', 'jaringan privat yang Anda masuki untuk menjangkau server'])
     assert.ok(!s.match(LOGIN), s);
-  for (const s of ['Pemberitahuan privasi', 'pemberitahuan keamanan', 'pemberitahuan update', 'frasa pemulihan', 'restore dari backup', 'mapping', 'sitemap', 'manufaktur', 'pengayaan'])
+  for (const s of ['Pemberitahuan privasi', 'pemberitahuan keamanan', 'pemberitahuan update', 'frasa pemulihan', 'restore dari backup', 'mapping', 'sitemap', 'manufaktur', 'pengayaan', 'command line-nya', 'satu baris'])
     assert.ok(!s.match(ID_FAULTS) && !s.match(NOTICE), s);
   assert.ok(!prose('<p>run <code>komando map</code></p>').match(ID_FAULTS));
 });

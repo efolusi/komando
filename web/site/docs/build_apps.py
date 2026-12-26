@@ -53,7 +53,7 @@ PLATFORMS = ["desktop", "tablet", "mobile"]                 # the ones this file
 PAGES = {
     "desktop": [
         ("Start here", "first-ten-minutes", "Your first ten minutes",
-         "Install komando, open Komando, add one server and open a terminal on it."),
+         "Install the Komando command line, open the app, add one server and open a terminal on it."),
         ("Start here", "add-a-host", "Add a server",
          "Put a server in the inventory, test it, and import the ones you already have."),
         ("Start here", "log-in", "Log in with a key or a password",
@@ -87,7 +87,7 @@ PAGES = {
         ("Data and networks", "vpn", "VPNs",
          "Add a VPN, bring it up and down, and know when it drops."),
         ("Tools", "vault", "Vault",
-         "Give komando the passwords and keys it needs, and put a key on a server."),
+         "Give Komando the passwords and keys it needs, and put a key on a server."),
         ("Tools", "snippets", "Snippets",
          "Run a saved command on one server or a whole group, and save your own."),
         ("Tools", "agent", "The agent",
@@ -97,12 +97,12 @@ PAGES = {
         ("Safety", "edit-or-remove", "Edit, protect or remove",
          "Change a server or connection, protect it, or take it out of the inventory."),
         ("About these pages", "coming", "Coming soon",
-         "The parts of komando on a desktop that these pages describe and that are coming soon."),
+         "The parts of Komando on a desktop that these pages describe and that are coming soon."),
     ],
     "tablet": [],
     "mobile": [
         ("Start here", "pair", "Pair the phone",
-         "Connect the phone to the machine where komando lives and trust its identity."),
+         "Connect the phone to the machine where Komando lives and trust its identity."),
         ("Start here", "network-checks", "The read key and Network checks",
          "What the phone's read key may do, how to turn Network checks on, and what to do when the line and the switch differ."),
         ("Use it", "home-and-targets", "Home and targets",
@@ -110,9 +110,9 @@ PAGES = {
         ("Use it", "agent", "The agent on the phone",
          "Describe a problem in words and let the agent look into it, asking first."),
         ("Use it", "settings", "Settings, notifications and importing",
-         "The komando machine, notifications, and bringing your inventory over."),
+         "The Komando machine, notifications, and bringing your inventory over."),
         ("About these pages", "coming", "Coming soon",
-         "The parts of komando on a phone that these pages describe and that are coming soon."),
+         "The parts of Komando on a phone that these pages describe and that are coming soon."),
     ],
 }
 
@@ -141,7 +141,7 @@ COMING = {
         "Ask each time, for a server or connection",
         "A fourth choice under Log in with on New Host and Edit Host, and on a connection's password: nothing "
         "is saved, and the password is asked for in a tab each time Komando connects.",
-        "komando has the mode (`--login ask`). The forms offer SSH Agent, Saved Key and Password, and a connection's "
+        "Komando has the mode (`--login ask`). The forms offer SSH Agent, Saved Key and Password, and a connection's "
         "password is saved. VPN forms already have their own Ask each time.",
         ("desktop",)),
     "edit-login": (
@@ -192,7 +192,7 @@ COMING = {
     "upgrade": (
         "The upgrade",
         "Sync between devices, teams, built-in AI without your own key, and approving from your phone.",
-        "komando and its apps are free, and everything on your own devices works without it.",
+        "Komando and its apps are free, and everything on your own devices works without it.",
         ("desktop", "mobile")),
 }
 
@@ -669,7 +669,7 @@ def app_status(path, lang, parts=False):
     link = f'<a href="../coming/">{lang.ui("Coming soon")}</a>'
     marked = " " + lang.ui("The parts marked Coming soon are listed on the {link} page.").replace("{link}", link) if parts else ""
     return (f'<p class="g-status">{pill(lang)} '
-            f'{lang.ui("The komando apps put your servers, databases and the rest of your inventory in one window on a computer, and on your phone or tablet, with every change confirmed first. These pages describe them.")} '
+            f'{lang.ui("The Komando apps put your servers, databases and the rest of your inventory in one window on a computer, and on your phone or tablet, with every change confirmed first. These pages describe them.")} '
             f'{lang.ui("The command line works today: see")} '
             f'<a href="{rel(path, "docs/cli/getting-started/")}">{lang.ui("Getting started")}</a>.{marked}</p>')
 

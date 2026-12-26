@@ -7,8 +7,8 @@ The site has 67 pages per language, 134 in all (counted 2026-12-14: home 1, docs
 | Home | `/` | `/id/` | `build.mjs` | `content/home.en.mjs`, `content/home.id.mjs` (from `i18n/home.id.md`) |
 | Docs home (the four platforms, then Shared by all) | `/docs/` | `/id/docs/` | `scripts/docsgen` | `nav.json`, `i18n/docs.id.json` |
 | CLI home | `/docs/cli/` | `/id/docs/cli/` | `scripts/docsgen` | `sections` in `scripts/docsgen/main.go` |
-| CLI pages (24) | `/docs/cli/<slug>/` | `/id/docs/cli/<slug>/` | `scripts/docsgen` | komando `docs/features/<slug>.md`, or for `getting-started`, `switch-from-termius` and `agent-skill` `docs/src/cli/<slug>.md`; Indonesian twin `docs/src/cli/<slug>.id.md` |
-| Shared pages (8) | `/docs/shared/<slug>/` | `/id/docs/shared/<slug>/` | `scripts/docsgen` | komando `docs/features/<slug>.md`, or for `cloud-plan` `docs/src/shared/cloud-plan.md`; Indonesian twin `docs/src/shared/<slug>.id.md` |
+| CLI pages (24) | `/docs/cli/<slug>/` | `/id/docs/cli/<slug>/` | `scripts/docsgen` | Komando `docs/features/<slug>.md`, or for `getting-started`, `switch-from-termius` and `agent-skill` `docs/src/cli/<slug>.md`; Indonesian twin `docs/src/cli/<slug>.id.md` |
+| Shared pages (8) | `/docs/shared/<slug>/` | `/id/docs/shared/<slug>/` | `scripts/docsgen` | Komando `docs/features/<slug>.md`, or for `cloud-plan` `docs/src/shared/cloud-plan.md`; Indonesian twin `docs/src/shared/<slug>.id.md` |
 | Desktop home | `/docs/desktop/` | `/id/docs/desktop/` | `docs/build_apps.py` | `docs/src/desktop/index.md`, `PAGES`, `STATUS` |
 | Desktop pages (22) and What is coming | `/docs/desktop/<slug>/` | `/id/docs/desktop/<slug>/` | `docs/build_apps.py` | `docs/src/desktop/<slug>.md` and `.id.md`; `coming` is made from `COMING` |
 | Tablet (one page) | `/docs/tablet/` | `/id/docs/tablet/` | `docs/build_apps.py` | `docs/src/tablet/index.md` and `.id.md`, `STATUS` |

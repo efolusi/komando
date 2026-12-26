@@ -41,7 +41,7 @@ Tab Query menampilkan editor query, dan hasil di bawahnya. Tabel di samping sege
 3. Hasilnya menyebut berapa baris yang berubah, dan status bar menulis **Committed**.
 4. Hapus centang ☐ **Allow changes** setelah selesai.
 
-Jika Anda menjalankan perubahan saat kotak itu mati, komando menghentikannya dan bertanya "This changes data", dengan **Allow Writes**. Allow Writes menjalankan ulang satu query itu dengan `--write`. Kotaknya tetap mati, jadi perubahan berikutnya bertanya lagi. Pada database yang dilindungi, perubahan bertanya "This target is protected" dengan perintah persisnya dan **Run Anyway**. **Cancel** pada kedua pertanyaan itu tidak menjalankan apa pun.
+Jika Anda menjalankan perubahan saat kotak itu mati, Komando menghentikannya dan bertanya "This changes data", dengan **Allow Writes**. Allow Writes menjalankan ulang satu query itu dengan `--write`. Kotaknya tetap mati, jadi perubahan berikutnya bertanya lagi. Pada database yang dilindungi, perubahan bertanya "This target is protected" dengan perintah persisnya dan **Run Anyway**. **Cancel** pada kedua pertanyaan itu tidak menjalankan apa pun.
 
 > Coba perubahan dengan Dry Run dulu. Anda melihat apa yang akan terjadi, dan tidak ada yang disimpan.
 
@@ -51,7 +51,7 @@ Database MongoDB bekerja dengan dokumen, bukan SQL. Tab Query-nya menerima perin
 
 ## Jika ada masalah
 
-- Error muncul di banner merah di atas hasil, dalam kata-kata komando beserta petunjuk.
+- Error muncul di banner merah di atas hasil, dalam kata-kata Komando beserta petunjuk.
 - Kata sandi tidak ada: baris database menulis "Password missing", dengan **Add Password**. Lihat [Vault](docs:desktop/vault#a-missing-password).
 - Tab **Backups**, dengan Back Up Now dan Restore, segera hadir. {coming:db-backups}
 

@@ -1,6 +1,6 @@
 # Login cloud
 
-komando berbicara ke AWS sendiri, tanpa aws CLI: komando memakai profil di `~/.aws/config`, dan seseorang memperbarui login SSO dengan satu perintah.
+Komando berbicara ke AWS sendiri, tanpa aws CLI: Komando memakai profil di `~/.aws/config`, dan seseorang memperbarui login SSO dengan satu perintah.
 
 ## Login ke AWS IAM Identity Center (SSO)
 
@@ -12,20 +12,20 @@ komando storage s3 add backups 's3://my-bucket/db?region=eu-west-1' --option aws
 komando storage s3 object list backups                                       # memakai login itu sampai habis masa berlakunya
 ```
 
-komando menampilkan sebuah kode dan membuka halaman login AWS di browser. Konfirmasikan kode yang sama di sana. Login disimpan di tempat aws CLI menyimpannya (`~/.aws/sso/cache`, hanya bisa dibaca Anda), sehingga komando, AWS SDK, dan aws CLI semuanya memakainya.
+Komando menampilkan sebuah kode dan membuka halaman login AWS di browser. Konfirmasikan kode yang sama di sana. Login disimpan di tempat aws CLI menyimpannya (`~/.aws/sso/cache`, hanya bisa dibaca Anda), sehingga Komando, AWS SDK, dan aws CLI semuanya memakainya.
 
-- Tanpa `--profile`, komando memakai `AWS_PROFILE`, kalau tidak ada maka `default`. komando tidak bertanya: profil yang lazim adalah jawabannya.
+- Tanpa `--profile`, Komando memakai `AWS_PROFILE`, kalau tidak ada maka `default`. Komando tidak bertanya: profil yang lazim adalah jawabannya.
 - `komando login aws --profile prod --dry-run` memeriksa profil dan menampilkan halaman login-nya (`sso_start_url`) dan regionnya, tanpa login ke mana pun.
 - Profil dengan key di `~/.aws/credentials` tidak butuh login. Menjalankan `komando login aws` untuknya akan menyatakan hal itu (`AWS_FAILED`).
 - Login cloud memakai huruf kecil: `komando login AWS` berhenti dengan `USAGE` dan menunjuk ke `komando login aws`.
-- komando hanya membuka alamat login `https://` di browser. Di mesin tanpa browser, buka alamat yang dicetak di perangkat mana pun.
-- Ctrl-C saat komando menunggu login akan menghentikannya (`CANCELLED`); login lama, kalau ada, tetap seperti semula.
+- Komando hanya membuka alamat login `https://` di browser. Di mesin tanpa browser, buka alamat yang dicetak di perangkat mana pun.
+- Ctrl-C saat Komando menunggu login akan menghentikannya (`CANCELLED`); login lama, kalau ada, tetap seperti semula.
 
-**Agen AI** tidak bisa login: login terjadi di browser seseorang. Agen mendapat `NEEDS_PERSON` (exit 6) dengan petunjuk *ask the user to run `komando login aws --profile prod` in their own terminal*. Setelah orangnya login, perintah agen memakai login itu. Script tanpa terminal mendapat `NEEDS_PERSON` (exit 6), seperti agen. komando tidak pernah menaruh token di command line, outputnya, atau audit log; audit hanya mencatat `login.aws` dan nama profilnya.
+**Agen AI** tidak bisa login: login terjadi di browser seseorang. Agen mendapat `NEEDS_PERSON` (exit 6) dengan petunjuk *ask the user to run `komando login aws --profile prod` in their own terminal*. Setelah orangnya login, perintah agen memakai login itu. Script tanpa terminal mendapat `NEEDS_PERSON` (exit 6), seperti agen. Komando tidak pernah menaruh token di command line, outputnya, atau audit log; audit hanya mencatat `login.aws` dan nama profilnya.
 
 ## Memakai profil AWS di sebuah conn
 
-Sebuah conn menyebut profil dengan `--option aws_profile=NAME`. komando membaca profil itu setiap kali, sehingga SSO, role yang di-assume, dan key sementara bekerja seperti yang dipakai aws CLI, dan tidak ada key yang disimpan di komando:
+Sebuah conn menyebut profil dengan `--option aws_profile=NAME`. Komando membaca profil itu setiap kali, sehingga SSO, role yang di-assume, dan key sementara bekerja seperti yang dipakai aws CLI, dan tidak ada key yang disimpan di Komando:
 
 ```bash
 komando storage s3 add backups 's3://my-bucket/db?region=eu-west-1' --option aws_profile=prod   # S3
@@ -35,7 +35,7 @@ komando storage s3 edit backups --option aws_profile=staging                    
 ```
 
 - Region berasal dari conn (`region=` untuk S3, alamatnya untuk SQS dan ECR), bukan dari profil.
-- `aws_profile=default` memakai rantai AWS yang lazim: variabel `AWS_*`, profil default, atau role mesin tempat komando berjalan.
+- `aws_profile=default` memakai rantai AWS yang lazim: variabel `AWS_*`, profil default, atau role mesin tempat Komando berjalan.
 
 Lihat [Storage](storage.md#aws-logins-sso-roles-temporary-keys), [Queue](queues.md#add-an-sqs-region), dan [Container registry](registry.md).
 
@@ -47,7 +47,7 @@ komando import aws                # satu conn storage per bucket dari setiap pro
 komando import aws ~/work/aws-config
 ```
 
-Setiap conn memakai profilnya (`aws_profile`), jadi tidak ada key yang disalin. Profil yang loginnya sudah habis, atau yang tidak punya key, dilewati dengan catatan tentang apa yang memperbaikinya: `komando login aws --profile NAME` untuk profil SSO, file credentials untuk yang lain. Setelah itu jalankan impor lagi. Lihat [Pindah ke komando dan pindah komputer](import.md).
+Setiap conn memakai profilnya (`aws_profile`), jadi tidak ada key yang disalin. Profil yang loginnya sudah habis, atau yang tidak punya key, dilewati dengan catatan tentang apa yang memperbaikinya: `komando login aws --profile NAME` untuk profil SSO, file credentials untuk yang lain. Setelah itu jalankan impor lagi. Lihat [Pindah ke Komando dan pindah komputer](import.md).
 
 Dengan sebuah FILE, conn hanya menyimpan nama tiap profil: perintah berikutnya membaca `~/.aws/config` (atau `AWS_CONFIG_FILE`), jadi taruh profilnya di sana juga, kalau tidak perintah berhenti dengan `AWS_PROFILE_NOT_FOUND`.
 
@@ -60,7 +60,7 @@ komando logout aws --profile prod   # akhiri sekarang
 komando logout aws --all            # setiap login SSO dari profil Anda
 ```
 
-`komando logout aws` melakukan apa yang dilakukan `aws sso logout`: memberi tahu AWS untuk mengakhiri token dan menghapus login di `~/.aws/sso/cache`, sehingga komando, AWS SDK, dan aws CLI semuanya butuh `komando login aws` lagi. Profil yang berbagi login (satu `sso-session`) di-logout bersamaan. Saat AWS tidak bisa dijangkau, login di komputer ini tetap berakhir (`revoked: false`); token lalu habis sendiri. Token tidak pernah ditampilkan.
+`komando logout aws` melakukan apa yang dilakukan `aws sso logout`: memberi tahu AWS untuk mengakhiri token dan menghapus login di `~/.aws/sso/cache`, sehingga Komando, AWS SDK, dan aws CLI semuanya butuh `komando login aws` lagi. Profil yang berbagi login (satu `sso-session`) di-logout bersamaan. Saat AWS tidak bisa dijangkau, login di komputer ini tetap berakhir (`revoked: false`); token lalu habis sendiri. Token tidak pernah ditampilkan.
 
 ## Google Cloud dan Azure
 
@@ -92,7 +92,7 @@ Untuk perintah agen AI, lebih banyak hal yang dikunci, karena agen mengatur vari
 
 - Sebagai file login Google hanya login gcloud (`gcloud auth application-default login`) atau key service account yang dipakai; jenis lain berhenti dengan `NEEDS_PERSON`: pengguna menyiapkan login itu di terminalnya sendiri.
 - `AWS_ENDPOINT_URL`, `AWS_ENDPOINT_URL_*`, dan `endpoint_url` milik profil tidak diikuti, begitu juga alamat container credentials (`AWS_CONTAINER_CREDENTIALS_FULL_URI`) yang bukan milik ECS atau EKS. Emulator atau VPC endpoint ditaruh di conn (`endpoint=`).
-- File yang disebut `AZURE_FEDERATED_TOKEN_FILE`, `AWS_WEB_IDENTITY_TOKEN_FILE` (atau `web_identity_token_file` di profil AWS) tidak boleh berupa private key, data milik komando sendiri, credential store, atau file yang namanya menandakan isi secret: `NEEDS_PERSON` (tidak ada flag yang mengangkatnya; pengguna menyiapkan login di terminalnya sendiri).
+- File yang disebut `AZURE_FEDERATED_TOKEN_FILE`, `AWS_WEB_IDENTITY_TOKEN_FILE` (atau `web_identity_token_file` di profil AWS) tidak boleh berupa private key, data milik Komando sendiri, credential store, atau file yang namanya menandakan isi secret: `NEEDS_PERSON` (tidak ada flag yang mengangkatnya; pengguna menyiapkan login di terminalnya sendiri).
 
 ## Batasan
 

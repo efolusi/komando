@@ -1,14 +1,14 @@
-The phone does not run komando itself. It talks to the machine where komando lives, over SSH: a server, or your Mac with Remote Login turned on.
+The phone does not run Komando itself. It talks to the machine where Komando lives, over SSH: a server, or your Mac with Remote Login turned on.
 
 ## Pair the phone
 
 1. Open the app. It says "Komando on call".
 2. The phone makes two keys, kept in its secure chip: one that "Reads, without Face ID" and one for "Changes, after Face ID". Leave **Network checks** off unless you need it (see [The read key and Network checks](docs:mobile/network-checks#the-read-key-and-network-checks)). Tap **Copy Both Lines**.
-3. Add the two lines to `~/.ssh/authorized_keys` on the machine that runs komando. Each line lets komando decide what that key may run.
+3. Add the two lines to `~/.ssh/authorized_keys` on the machine that runs Komando. Each line lets Komando decide what that key may run.
 4. Under "2. Where komando lives", type its `user@address` and tap **Connect**.
 5. The first time, the phone shows the machine's identity. Run the command it shows on that machine, compare, and tap **It Matches, Trust This Host**.
 
-The phone needs a passcode. Without one it says "Set a passcode first: Settings → Face ID & Passcode." When komando on that machine is too old for the app, the phone says so plainly.
+The phone needs a passcode. Without one it says "Set a passcode first: Settings → Face ID & Passcode." When Komando on that machine is too old for the app, the phone says so plainly.
 
 To look around first, tap **Try the Demo**. It shows sample servers and findings, nothing real.
 

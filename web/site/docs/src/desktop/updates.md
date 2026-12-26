@@ -26,13 +26,13 @@ Installing updates from the app is coming soon. There is no **Allow changes** bo
 
 When an update needs a reboot, a card at the top says "web-1 needs a reboot to finish an update." and why, such as "The new Linux kernel starts after a reboot." The **Reboot…** button is coming soon. Today, reboot the server on the command line.
 
-komando never reboots a server on its own.
+Komando never reboots a server on its own.
 
 Security updates also show on Home. {coming:home-updates}
 
 ## When it can't
 
-- Some package tools (apk, zypper, pacman) cannot say which updates are security ones through komando: the list then has no **Kind** column, and the line under the title only counts the updates.
+- Some package tools (apk, zypper, pacman) cannot say which updates are security ones through Komando: the list then has no **Kind** column, and the line under the title only counts the updates.
 
 ## The System row
 

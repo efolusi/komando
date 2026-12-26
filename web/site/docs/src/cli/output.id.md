@@ -1,6 +1,6 @@
 # Hasil dan kesalahan
 
-Cara komando menjawab, arti exit code, cara memperbaiki kesalahan yang umum, dan cara melihat apa yang masih berjalan.
+Cara Komando menjawab, arti exit code, cara memperbaiki kesalahan yang umum, dan cara melihat apa yang masih berjalan.
 
 ## Membaca hasil
 
@@ -11,13 +11,13 @@ komando status                           # VPN, login, tunnel, dan sesi exec yan
 komando doctor                           # periksa pengaturan lokal
 ```
 
-Di terminal, hasilnya berupa teks yang mudah dibaca. Saat program lain (seperti agen AI atau script) menjalankan komando lewat pipe, hasilnya satu objek JSON. Paksa salah satunya dengan `-o text` atau `-o json`, atau atur `KOMANDO_OUTPUT`. `--pretty` memberi indentasi pada JSON.
+Di terminal, hasilnya berupa teks yang mudah dibaca. Saat program lain (seperti agen AI atau script) menjalankan Komando lewat pipe, hasilnya satu objek JSON. Paksa salah satunya dengan `-o text` atau `-o json`, atau atur `KOMANDO_OUTPUT`. `--pretty` memberi indentasi pada JSON.
 
-Agen atau script yang hanya ingin membaca apa yang berjalan di server juga bisa meminta teks: `komando host ssh exec web1 --read-only -o text -- cat /etc/hosts` mencetak output server apa adanya. Exit code komando tetap miliknya sendiri (5 bila perintah keluar dengan kode bukan nol), bukan milik perintah itu. Dengan beberapa server, tiap server mendapat satu blok berjudul `=== web1 [ok, exit 0]` (atau `[failed: exit 1]`, `[skipped]` ...). Pakai JSON bila butuh exit code atau kesalahan tiap server sebagai data.
+Agen atau script yang hanya ingin membaca apa yang berjalan di server juga bisa meminta teks: `komando host ssh exec web1 --read-only -o text -- cat /etc/hosts` mencetak output server apa adanya. Exit code Komando tetap miliknya sendiri (5 bila perintah keluar dengan kode bukan nol), bukan milik perintah itu. Dengan beberapa server, tiap server mendapat satu blok berjudul `=== web1 [ok, exit 0]` (atau `[failed: exit 1]`, `[skipped]` ...). Pakai JSON bila butuh exit code atau kesalahan tiap server sebagai data.
 
 `meta.warnings` memuat catatan di samping hasil, juga di stderr: sesuatu yang salah di sampingnya (entri audit log yang gagal ditulis), atau saran sebelum perintah berjalan (exec menyebut kata-kata setelah `--` yang sampai ke program apa adanya). Catatan bukan kegagalan: `ok` dan exit code yang menyatakan apakah perintah berhasil.
 
-Teks dari server, database, dan pod lebih dulu dibuat aman untuk terminal: warna tetap ada, tetapi escape sequence yang memindahkan kursor, mengatur judul jendela, atau menulis ke clipboard, teks tersembunyi (`ESC[8m`), karakter kontrol lain, dan bidi override (`U+202E`, yang menampilkan teks dalam urutan berbeda dari urutan sebenarnya) dicetak sebagai `\e`, `\xNN`, dan `\u202e`. Carriage return tetap ada, sehingga progress bar bekerja, kecuali pada baris yang diawali nama server atau pod (`[web1] ...`): di sana ia tampil sebagai `\r`, sehingga server tidak bisa mencetak menimpa nama itu. Di JSON, `data` menyimpan byte apa adanya, di-escape dengan cara JSON: isinya adalah file, baris, atau output itu sendiri. Kata-kata yang ditulis komando tentang sebuah hasil juga dibuat aman di sana, karena siapa pun yang membaca JSON itu menampilkannya kepada seseorang: `error.message`, `error.hint`, dan `error.suggestion` (juga di objek kesalahan pada sebuah hasil, satu per server), `meta.warnings`, `meta.skipped`, `meta.would_be_blocked`, serta `name` dan `detail` dari pemeriksaan `doctor`. Karakter format yang tak terlihat (zero-width space, word joiner, tag character) juga tampil sebagai `\uNNNN` di sana. Ini untuk tampilan: teksnya berubah, jadi bandingkan kode, bukan pesan.
+Teks dari server, database, dan pod lebih dulu dibuat aman untuk terminal: warna tetap ada, tetapi escape sequence yang memindahkan kursor, mengatur judul jendela, atau menulis ke clipboard, teks tersembunyi (`ESC[8m`), karakter kontrol lain, dan bidi override (`U+202E`, yang menampilkan teks dalam urutan berbeda dari urutan sebenarnya) dicetak sebagai `\e`, `\xNN`, dan `\u202e`. Carriage return tetap ada, sehingga progress bar bekerja, kecuali pada baris yang diawali nama server atau pod (`[web1] ...`): di sana ia tampil sebagai `\r`, sehingga server tidak bisa mencetak menimpa nama itu. Di JSON, `data` menyimpan byte apa adanya, di-escape dengan cara JSON: isinya adalah file, baris, atau output itu sendiri. Kata-kata yang ditulis Komando tentang sebuah hasil juga dibuat aman di sana, karena siapa pun yang membaca JSON itu menampilkannya kepada seseorang: `error.message`, `error.hint`, dan `error.suggestion` (juga di objek kesalahan pada sebuah hasil, satu per server), `meta.warnings`, `meta.skipped`, `meta.would_be_blocked`, serta `name` dan `detail` dari pemeriksaan `doctor`. Karakter format yang tak terlihat (zero-width space, word joiner, tag character) juga tampil sebagai `\uNNNN` di sana. Ini untuk tampilan: teksnya berubah, jadi bandingkan kode, bukan pesan.
 
 ```json
 {
@@ -40,9 +40,9 @@ Teks dari server, database, dan pod lebih dulu dibuat aman untuk terminal: warna
 | `data` | hasilnya. Perintah yang berjalan di banyak server memakai `data.results[]` (satu per server) dan `data.summary`. Setiap hasil menyebut servernya di `host` (`exec`, `facts`, `test`, `copy` ...) |
 | `error` | `{code, message, hint}` bila `ok` bernilai false. `data` masih bisa ada saat server gagal (`PARTIAL_FAILURE`) |
 | `error.details` | kata tetap yang dibaca program sebagai ganti teksnya, untuk sebagian kode: `reason` dari `VPN_LOGIN_REQUIRED`, `VPN_LOGIN_FAILED`, dan `AUDIT_UNAVAILABLE` (`vault_locked`), serta `asks`, jenis pertanyaan yang diajukan server VPN ([VPN](vpn.md#a-sign-in-shown-by-the-desktop-app)). Selain itu dihilangkan |
-| `error.suggestion` | untuk salah ketik: nama yang menurut komando dimaksudkan (perintah, server, flag). Hint-nya lalu berisi seluruh baris perintah dengan nama itu di tempatnya. Kata dari tool lain (`ps`, `kubectl`, `psql`) mendapat perintah komando yang mengerjakan tugas itu. Tidak ada bila tidak relevan |
-| `error.hint` | selalu menyebut apa yang dicoba berikutnya. Kebanyakan kode punya hint sendiri; bila ada yang tidak punya, komando memasukkan hint umum untuk exit code-nya (misalnya, exit 7 menyarankan `--timeout` atau sebuah sesi: `komando host ssh exec TARGET -- COMMAND`) |
-| `null` | komando tidak bisa mencari tahu (misalnya `facts` tanpa hak untuk membaca sesuatu). Tidak pernah menggantikan `0` atau `false` |
+| `error.suggestion` | untuk salah ketik: nama yang menurut Komando dimaksudkan (perintah, server, flag). Hint-nya lalu berisi seluruh command line dengan nama itu di tempatnya. Kata dari tool lain (`ps`, `kubectl`, `psql`) mendapat perintah Komando yang mengerjakan tugas itu. Tidak ada bila tidak relevan |
+| `error.hint` | selalu menyebut apa yang dicoba berikutnya. Kebanyakan kode punya hint sendiri; bila ada yang tidak punya, Komando memasukkan hint umum untuk exit code-nya (misalnya, exit 7 menyarankan `--timeout` atau sebuah sesi: `komando host ssh exec TARGET -- COMMAND`) |
+| `null` | Komando tidak bisa mencari tahu (misalnya `facts` tanpa hak untuk membaca sesuatu). Tidak pernah menggantikan `0` atau `false` |
 | `meta` | `contract`, `version`, `duration_ms`; `dry_run` dan `would_be_blocked` pada dry run, `would_need` (setiap flag persetujuan yang dibutuhkan eksekusi sungguhan) dan `not_simulated` (langkah yang tidak bisa dicoba dry run tanpa benar-benar menjalankannya, seperti pernyataan DDL MySQL atau VACUUM milik sqlite); `skipped` bila target memilih hal yang tidak bisa dipakai perintah ini, dengan alasannya (juga saat perintah itu lalu gagal); `host_keys_pinned` bila perintah mempercayai host key SSH sebuah server untuk pertama kalinya (`host`, `address`, `key_type`, `fingerprint`), untuk dibandingkan oleh seseorang dengan milik server itu sendiri; `truncated` bila daftar berhenti di `--limit` dan masih ada lagi (`--limit 0` menampilkan semua); `body_sha256` bila perintah mengirim skrip atau isi: SHA-256 lengkapnya, yang 16 karakter heksadesimal pertamanya ditampilkan jendela persetujuan ([apa yang dicakup hash tiap perintah](safety.md#history)) |
 
 ## Exit code
@@ -63,13 +63,13 @@ Saat beberapa server gagal, exit code-nya adalah yang terburuk. Referensi lengka
 
 ## Apa yang masih berjalan, dan di mana saya?
 
-`komando status` mencantumkan VPN, login, tunnel, dan sesi exec yang masih berjalan (lihat [Melihat apa yang masih berjalan](commands.md#see-what-is-still-running)), dan baris yang dicetak komando sebelum `shell` dan perintah serupa ada di [Di mana saya?](commands.md#where-am-i-status-lines).
+`komando status` mencantumkan VPN, login, tunnel, dan sesi exec yang masih berjalan (lihat [Melihat apa yang masih berjalan](commands.md#see-what-is-still-running)), dan baris yang dicetak Komando sebelum `shell` dan perintah serupa ada di [Di mana saya?](commands.md#where-am-i-status-lines).
 
 ## Apakah script saya tetap berfungsi?
 
 Isi jawaban perintah queue, backup dan restore, serta perubahan user database tercantum di [halamannya sendiri](answers.md).
 
-Setiap jawaban JSON punya `meta.contract`, dan `komando schema` memilikinya sebagai `contract`. Nilainya 3 sejak v0.19.0. Di dalam satu contract, komando hanya menambah; komando tidak pernah mengganti nama atau menghapus:
+Setiap jawaban JSON punya `meta.contract`, dan `komando schema` memilikinya sebagai `contract`. Nilainya 3 sejak v0.19.0. Di dalam satu contract, Komando hanya menambah; Komando tidak pernah mengganti nama atau menghapus:
 
 | Bagian contract | Di mana terlihat |
 |---|---|
@@ -80,7 +80,7 @@ Setiap jawaban JSON punya `meta.contract`, dan `komando schema` memilikinya seba
 | Flag global (`--dry-run`, `-o`, `--allow-dangerous`, …) | `global_flags` di `komando schema` |
 | Nama field `komando schema` sendiri | `komando schema` |
 
-Bukan bagian dari contract: flag sebuah perintah (baca dari `komando schema` setiap kali), output teks, dan nilai di dalam sebuah field. komando sementara ini dipakai secara internal, jadi perintah atau flag yang diganti namanya tidak menyimpan nama lama, dan changelog mencantumkan setiap perubahan.
+Bukan bagian dari contract: flag sebuah perintah (baca dari `komando schema` setiap kali), output teks, dan nilai di dalam sebuah field. Komando sementara ini dipakai secara internal, jadi perintah atau flag yang diganti namanya tidak menyimpan nama lama, dan changelog mencantumkan setiap perubahan.
 
 Aturan untuk nomornya:
 
@@ -107,30 +107,30 @@ komando schema --compact host            # satu baris per perintah dari satu gru
 komando schema                           # semuanya, juga setiap exit code dan kode kesalahan (sekitar 600 KB)
 ```
 
-Setiap perintah di `komando schema` punya `kind` (`read`, `change`, atau `depends`) dan daftar `confirm` dari tabel aturan komando: lebih dulu tingkat yang selalu dimilikinya, lalu setiap tingkat yang hanya kadang dicapainya, dengan flag yang ditambahkan agen atau script dan kapan, misalnya `[{"tier":"change"},{"tier":"dangerous","flag":"--allow-dangerous","when":"with --remove-home"}]`. Tingkatnya adalah `read`, `change`, `dangerous` (`--allow-dangerous`), `safety` (`--yes`), dan `person` (tanpa flag: seseorang di terminal yang menjalankannya). Perubahan di server atau conn yang dilindungi juga butuh jawaban ya; targetnya yang menentukan, jadi tidak dicantumkan. Lihat [Apa yang butuh jawaban ya](safety.md#what-needs-a-yes).
+Setiap perintah di `komando schema` punya `kind` (`read`, `change`, atau `depends`) dan daftar `confirm` dari tabel aturan Komando: lebih dulu tingkat yang selalu dimilikinya, lalu setiap tingkat yang hanya kadang dicapainya, dengan flag yang ditambahkan agen atau script dan kapan, misalnya `[{"tier":"change"},{"tier":"dangerous","flag":"--allow-dangerous","when":"with --remove-home"}]`. Tingkatnya adalah `read`, `change`, `dangerous` (`--allow-dangerous`), `safety` (`--yes`), dan `person` (tanpa flag: seseorang di terminal yang menjalankannya). Perubahan di server atau conn yang dilindungi juga butuh jawaban ya; targetnya yang menentukan, jadi tidak dicantumkan. Lihat [Apa yang butuh jawaban ya](safety.md#what-needs-a-yes).
 
 Perintah add tiap provider (`database postgres add`, `cache redis add`, `queue kafka add`, `storage s3 add`, `cluster kubernetes add`, `registry oci add`, dan sisanya) juga mencantumkan jenis yang diterimanya, di `add_kinds`, sehingga program bisa menyusun formulir add dari sana. `komando schema database postgres add` memberi setiap jenis `id`, `display_name`, `family`, `url_schemes`, `url_example`, `default_port`, flag yang dibutuhkan (`required`, dan `one_of`: kelompok yang cukup satu flag-nya) dan flag yang boleh dipakai (`optional`). VPN tidak punya daftar seperti itu: jenisnya adalah kata di path, dan `komando schema vpn KIND add` (misalnya `komando schema vpn wireguard add`) memberi flag jenis itu, sama seperti `komando vpn KIND add --help`.
 
 ## Pemecahan masalah
 
-Tabel di bawah berisi kesalahan yang paling sering ditemui. Setiap kode yang diberikan komando, dengan exit code-nya, pesan yang ditampilkannya, dan langkah berikutnya yang lazim, ada di [Kode error](error-codes.md), dan di `komando schema` pada `error_codes`:
+Tabel di bawah berisi kesalahan yang paling sering ditemui. Setiap kode yang diberikan Komando, dengan exit code-nya, pesan yang ditampilkannya, dan langkah berikutnya yang lazim, ada di [Kode error](error-codes.md), dan di `komando schema` pada `error_codes`:
 
 ```bash
 komando schema -o json | python3 -c 'import json,sys; [print(c["code"], c["exit"], c.get("example","")) for c in json.load(sys.stdin)["data"]["error_codes"]]'
 ```
 
-Untuk penghentian demi keamanan (exit 6): di terminal, komando bertanya dulu; agen AI atau script menambahkan `--yes` (atau `--allow-dangerous`) setelah seseorang setuju. Lihat [Keamanan](safety.md#when-you-are-at-the-terminal).
+Untuk penghentian demi keamanan (exit 6): di terminal, Komando bertanya dulu; agen AI atau script menambahkan `--yes` (atau `--allow-dangerous`) setelah seseorang setuju. Lihat [Keamanan](safety.md#when-you-are-at-the-terminal).
 
 | Kode error | Biasanya berarti | Coba |
 |-------|------------------|------|
-| `AUTH_FAILED` | user, key, atau kata sandi salah; atau server meminta kode dua faktor dan tidak ada orang di terminal untuk menjawabnya (pesan mengutip pertanyaannya) | `komando host ssh show NAME`; kata sandi yang berubah: `komando credential password add NAME`; login dua faktor: `komando test NAME` sekali di terminal (komando menanyakan kodenya dan menyimpan login, 8 jam; agen AI meminta pengguna menjalankannya) |
+| `AUTH_FAILED` | user, key, atau kata sandi salah; atau server meminta kode dua faktor dan tidak ada orang di terminal untuk menjawabnya (pesan mengutip pertanyaannya) | `komando host ssh show NAME`; kata sandi yang berubah: `komando credential password add NAME`; login dua faktor: `komando test NAME` sekali di terminal (Komando menanyakan kodenya dan menyimpan login, 8 jam; agen AI meminta pengguna menjalankannya) |
 | `NO_AUTH` | server tidak punya key, identity, atau kata sandi, ssh-agent tidak menyimpan key, dan tidak ada orang di terminal untuk mengetik kata sandi (pesan menyebut bila `~/.ssh/id_ed25519` terenkripsi dan belum dimuat) | `ssh-add` (atau `ssh-add ~/.ssh/id_ed25519`), atau simpan kata sandi: `komando credential password add NAME`, lalu `komando host ssh edit NAME --credential NAME` (atau `--key KEY`); jalankan ssh-agent dulu bila `SSH_AUTH_SOCK` belum diatur |
-| `KEY_PASSPHRASE_REQUIRED` | key server (`--key` atau `--identity`) terenkripsi, tidak punya passphrase di vault, dan ssh-agent tidak menyimpannya (komando memakai salinan milik agent, seperti `ssh`) | `ssh-add PATH`, atau simpan passphrase-nya: `komando credential password add NAME`, `komando credential key add NAME PATH --passphrase-credential NAME`, lalu `komando host ssh edit HOST --key NAME --unset identity` (untuk key `--key`: `komando credential key edit NAME --passphrase-credential NAME`) |
+| `KEY_PASSPHRASE_REQUIRED` | key server (`--key` atau `--identity`) terenkripsi, tidak punya passphrase di vault, dan ssh-agent tidak menyimpannya (Komando memakai salinan milik agent, seperti `ssh`) | `ssh-add PATH`, atau simpan passphrase-nya: `komando credential password add NAME`, `komando credential key add NAME PATH --passphrase-credential NAME`, lalu `komando host ssh edit HOST --key NAME --unset identity` (untuk key `--key`: `komando credential key edit NAME --passphrase-credential NAME`) |
 | `KEY_EXISTS` | `credential key create`, `credential key add`, atau `credential key rename` ke nama key yang sudah dipakai | pilih nama lain, atau jalankan `komando credential key remove NAME` dulu |
 | `CONNECTION_REFUSED`, `CONNECT_TIMEOUT`, `DNS_ERROR` | server mati, alamat atau port salah, firewall memutus koneksi, atau tidak ada yang mendengarkan di port itu | `komando host ssh show NAME` untuk memeriksa alamat dan port; koneksi lambat: `--connect-timeout 30s`; server privat: tambahkan `--via BASTION` atau VPN |
 | `HOSTKEY_MISMATCH` | server dibangun ulang, atau ada yang menyadap; pesan menampilkan fingerprint yang di-pin dan yang ditunjukkan server sekarang | bandingkan fingerprint baru dengan konsol server atau penyedia dulu, lalu `komando host ssh trust NAME --reset` di terminal, atau `@group` untuk banyak sekaligus (hanya orang yang mengganti key; agen melaporkannya dan mendapat `NEEDS_PERSON`) |
 | `HOSTKEY_UNKNOWN` | host key diberlakukan ketat dan key server ini belum di-pin; pesan menampilkan fingerprint-nya | bandingkan dengan yang dilihat pemilik server, lalu `komando host ssh trust NAME` |
-| `HOSTKEY_REVOKED` | server menunjukkan host key yang ada di daftar key yang dicabut milik komando | anggap server itu sudah disusupi dan beri tahu pemiliknya; tidak ada yang dikirim |
+| `HOSTKEY_REVOKED` | server menunjukkan host key yang ada di daftar key yang dicabut milik Komando | anggap server itu sudah disusupi dan beri tahu pemiliknya; tidak ada yang dikirim |
 | `SECRET_UNRESOLVED` | kata sandi tersimpan atau variabel lingkungan tidak ada | `komando credential list` |
 | `SECRET_IN_USE` | `credential password remove` pada secret yang masih dipakai sesuatu | arahkan yang memakainya ke tempat lain, atau ganti namanya dengan `komando credential password rename OLD NEW` |
 | `SECRET_EXISTS` | `credential password rename` ke nama yang sudah dipakai; `vpn KIND add` yang key-nya akan masuk ke secret yang sudah ada (`NAME-key`, `NAME-psk`, `NAME-config`) dan bukan milik VPN itu sendiri | pilih nama lain, atau tambahkan `--overwrite` (`credential password rename`); untuk `vpn add`, pilih nama VPN lain atau pindahkan secret-nya dengan `komando credential password rename` |
@@ -142,11 +142,11 @@ Untuk penghentian demi keamanan (exit 6): di terminal, komando bertanya dulu; ag
 | `AZURE_LOGIN_REQUIRED` | tidak ada login Azure yang ditemukan (untuk Azure Container Registry) | atur service principal (`AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET`), jalankan di Azure dengan managed identity, atau seseorang menjalankan `az login` |
 | `GCP_LOGIN_REQUIRED` | login Google sudah habis (untuk Google Artifact Registry) | seseorang menjalankan `gcloud auth application-default login`, atau atur `GOOGLE_APPLICATION_CREDENTIALS` ke file key |
 | `POLICY_BLOCKED` | perintah tampak merusak | periksa ulang; di terminal Anda mengetik nama apa yang akan hilang, script menambahkan `--allow-dangerous` |
-| `PROTECTED_TARGET`, `PROTECTED_TARGET` | perubahan pada sesuatu yang ditandai dilindungi | di terminal, komando bertanya; script menambahkan `--yes` |
-| `SAFETY_SETTING` | perubahan yang mematikan sebuah sabuk pengaman | di terminal, komando bertanya; script menambahkan `--yes` |
+| `PROTECTED_TARGET`, `PROTECTED_TARGET` | perubahan pada sesuatu yang ditandai dilindungi | di terminal, Komando bertanya; script menambahkan `--yes` |
+| `SAFETY_SETTING` | perubahan yang mematikan sebuah sabuk pengaman | di terminal, Komando bertanya; script menambahkan `--yes` |
 | `SECRET_DESTINATION` | agen AI meminta mengirim secret ke tempat baru (`--env K=credential:NAME`, kata sandi di alamat baru) | beri tahu pengguna secret mana yang pergi ke mana; setelah mereka setuju, tambahkan `--yes` |
 | `NEEDS_PERSON` | sesuatu yang hanya bisa dilakukan seseorang: mengetik kata sandi (`credential password add`, `--ask-password`, server `--login ask`), login (`komando test NAME`), mengatur kode persetujuan. Agen AI dan script mendapatkannya sama saja | minta pengguna menjalankan perintah di terminalnya sendiri; tidak ada flag yang membuat program bisa melakukannya |
-| `DECLINED` | seseorang menjawab tidak pada pertanyaan komando | tidak ada yang diubah; jalankan lagi untuk ditanya lagi |
+| `DECLINED` | seseorang menjawab tidak pada pertanyaan Komando | tidak ada yang diubah; jalankan lagi untuk ditanya lagi |
 | `WRITE_REQUIRES_FLAG` | perintah database, cache, atau cluster yang mengubah data | `--write --dry-run`, lalu `--write` |
 | `SENSITIVE_FILE` | agen AI mencoba menyalin file rahasia (`.env`, private key) ke sini | bacalah dengan `komando host ssh exec TARGET --read-only -- cat PATH` (nilai disembunyikan); seseorang boleh mengizinkan `--reveal` |
 | `HIDDEN_VALUE` | teks berisi `[hidden]` atau `[credential:NAME]` | ubah hanya baris yang Anda perlukan; seseorang mengatur secret |
@@ -164,4 +164,4 @@ Untuk penghentian demi keamanan (exit 6): di terminal, komando bertanya dulu; ag
 
 `komando doctor` memeriksa pengaturan lokal, inventaris, dan keamanannya.
 
-Dalam `-o json`, pemeriksaan doctor yang bisa diperbaiki oleh satu perintah komando punya `fix`: kata-kata yang dijalankan, sebagai daftar (`["komando", "database", "postgres", "edit", "db2", "--protected"]`). `detail` menyatakan hal yang sama dalam prosa. Program yang menawarkan perbaikan itu membaca `fix` dan tidak pernah mengambil perintah dari `detail`. Sebuah pemeriksaan punya `fix` hanya bila satu perintah memperbaikinya apa pun keadaan lainnya, dan perintah itu tidak menanyakan apa pun: pemeriksaan dengan beberapa jalan keluar, yang butuh nilai atau passphrase dari Anda, yang hanya bisa Anda nilai sendiri (dua conn yang tampak sama), atau nama yang bisa terbaca sebagai flag, tidak punya `fix`.
+Dalam `-o json`, pemeriksaan doctor yang bisa diperbaiki oleh satu perintah Komando punya `fix`: kata-kata yang dijalankan, sebagai daftar (`["komando", "database", "postgres", "edit", "db2", "--protected"]`). `detail` menyatakan hal yang sama dalam prosa. Program yang menawarkan perbaikan itu membaca `fix` dan tidak pernah mengambil perintah dari `detail`. Sebuah pemeriksaan punya `fix` hanya bila satu perintah memperbaikinya apa pun keadaan lainnya, dan perintah itu tidak menanyakan apa pun: pemeriksaan dengan beberapa jalan keluar, yang butuh nilai atau passphrase dari Anda, yang hanya bisa Anda nilai sendiri (dua conn yang tampak sama), atau nama yang bisa terbaca sebagai flag, tidak punya `fix`.

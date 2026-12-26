@@ -3,25 +3,25 @@
 
 export const meta = {
   title: 'Harga · Komando',
-  description: 'Baris perintah komando gratis dan sumber terbuka. Pro (sinkronisasi, persetujuan dari ponsel, asisten AI) dan Tim (brankas bersama) segera hadir.',
+  description: 'Command line Komando gratis dan sumber terbuka. Pro (sinkronisasi, persetujuan dari ponsel, asisten AI) dan Tim (brankas bersama) segera hadir.',
 };
 
 export const hero = {
   label: 'Harga',
   title: 'Gratis dijalankan. Bayar saat tim Anda bertambah.',
-  lede: 'Baris perintah, setiap pemeriksaan keamanan, dan setiap target gratis. Paket menambahkan sinkronisasi, persetujuan dari ponsel, asisten AI, dan tim.',
+  lede: 'Command line, setiap pemeriksaan keamanan, dan setiap target gratis. Paket menambahkan sinkronisasi, persetujuan dari ponsel, asisten AI, dan tim.',
   noteHtml: '<b class="ink">Pro dan Tim segera hadir.</b> Minta kabar saat paketnya dibuka. Paket Gratis sudah bisa Anda pakai hari ini.',
 };
 
 export const plans = [
   { name: 'Gratis', price: '$0', per: 'Untuk satu orang, selamanya', ready: true, action: 'Unduh', href: 'download/',
-    points: ['Baris perintah di macOS, Linux, dan Windows', 'Semua jenis target', 'Brankas tersegel, persetujuan, log audit', 'Skill agen untuk Claude Code, Codex, Cursor, Gemini CLI', 'Aplikasi untuk Mac, iPhone, dan iPad saat dirilis'] },
+    points: ['Command line di macOS, Linux, dan Windows', 'Semua jenis target', 'Brankas tersegel, persetujuan, log audit', 'Skill agen untuk Claude Code, Codex, Cursor, Gemini CLI', 'Aplikasi untuk Mac, iPhone, dan iPad saat dirilis'] },
   { name: 'Pro', pop: true, price: '$9', per: 'Per bulan', ready: false, action: 'Dapatkan kabar', href: '#notify', icon: 'bell',
     points: ['Semua yang ada di Gratis', 'Sinkronisasi antarperangkat, terenkripsi ujung ke ujung', 'Setujui dari ponsel', 'Asisten AI bawaan'] },
   { name: 'Tim', price: '$15', per: 'Per pengguna per bulan', ready: false, action: 'Dapatkan kabar', href: '#notify', icon: 'bell',
     points: ['Semua yang ada di Pro', 'Brankas bersama dengan tingkat akses', 'Persetujuan tim dan aturan dua orang', 'Kit pemulihan, dua dari beberapa orang'] },
   { name: 'Lisensi komersial', price: 'Hubungi kami', per: 'Untuk produk sumber tertutup', ready: null, action: 'Baca lisensinya', href: 'https://github.com/sgnd/komando/blob/main/COMMERCIAL_LICENSE.md',
-    points: ['Pasang komando di produk yang tidak Anda buka kodenya', 'Untuk perusahaan yang tidak bisa memakai perangkat lunak AGPL', 'Kode yang sama, pemeriksaan keamanan yang sama'] },
+    points: ['Pasang Komando di produk yang tidak Anda buka kodenya', 'Untuk perusahaan yang tidak bisa memakai perangkat lunak AGPL', 'Kode yang sama, pemeriksaan keamanan yang sama'] },
 ];
 
 export const table = {
@@ -54,8 +54,8 @@ export const table = {
 export const questions = {
   title: 'Pertanyaan soal harga',
   items: [
-    ['Apakah baris perintahnya gratis untuk kerja?', 'Ya, untuk keperluan apa pun, di rumah atau di kantor, dengan lisensi AGPL-3.0.'],
-    ['Apakah fitur keamanan pernah berbayar?', 'Tidak. Setiap pemeriksaan keamanan tetap ada di baris perintah yang gratis.'],
+    ['Apakah command line-nya gratis untuk kerja?', 'Ya, untuk keperluan apa pun, di rumah atau di kantor, dengan lisensi AGPL-3.0.'],
+    ['Apakah fitur keamanan pernah berbayar?', 'Tidak. Setiap pemeriksaan keamanan tetap ada di command line yang gratis.'],
     ['Apakah aplikasinya berbayar?', 'Aplikasinya gratis untuk satu orang. Sinkronisasi, asisten, dan tim adalah bagian yang berbayar.'],
     ['Bagaimana saya tahu saat Pro dibuka?', 'Pantau rilis repositorinya di GitHub. Tidak ada yang perlu didaftarkan.'],
   ],

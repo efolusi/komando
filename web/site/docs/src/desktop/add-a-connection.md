@@ -19,11 +19,11 @@ Komando says "staging-db is in the inventory.", then "Testing the connection…"
 
 ### Kinds with a form of their own
 
-Some kinds have no ready-made form. Komando then builds one from what komando says that kind needs: the required fields first, then **More options**, folded. A kind whose login opens your browser says so before you save.
+Some kinds have no ready-made form. Komando then builds one from what Komando says that kind needs: the required fields first, then **More options**, folded. A kind whose login opens your browser says so before you save.
 
 ### If the test fails
 
-The connection is saved anyway, and a red banner shows komando's message and a hint.
+The connection is saved anyway, and a red banner shows Komando's message and a hint.
 
 - A wrong password: open **Vault**, right-click `credential:staging-db-pass`, choose **Replace Value…** and save the right one. Changing it inside **Edit…** is coming soon. {coming:edit-login}
 - A wrong host, port, user or database: right-click the connection on its page (**Databases**, **Caches** and so on), choose **Edit…**, and fix it there.
@@ -34,7 +34,7 @@ Then open the connection and click **Test** (⇧⌘T).
 
 Click **Add** (⌘N) and, under "Or import what you already have", pick a source: **.pgpass…** (PostgreSQL databases and their passwords), **my.cnf…** (MySQL and MariaDB), **.env…** (database, cache and storage addresses from a .env file; click **Choose a .env File…** first), **kubeconfig…** (one connection per cluster context), **Docker…** (registries you are logged in to), **DBeaver…**, **AWS…** (an S3 connection for each bucket), **rclone…** or **FileZilla…**.
 
-komando lists what it would add first and adds nothing until you click **Import**. Databases from DBeaver arrive without passwords: add them on [Vault](docs:desktop/vault#a-missing-password).
+Komando lists what it would add first and adds nothing until you click **Import**. Databases from DBeaver arrive without passwords: add them on [Vault](docs:desktop/vault#a-missing-password).
 
 ## Look at storage, a cluster, a registry or a queue
 

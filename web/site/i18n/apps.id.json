@@ -13,7 +13,7 @@
   "pages": {
     "desktop/first-ten-minutes": {
       "title": "Sepuluh menit pertama Anda",
-      "summary": "Instal komando, buka Komando, tambahkan satu server, lalu buka terminal di server itu."
+      "summary": "Instal command line Komando, buka aplikasinya, tambahkan satu server, lalu buka terminal di server itu."
     },
     "desktop/add-a-host": {
       "title": "Menambahkan server",
@@ -81,7 +81,7 @@
     },
     "desktop/vault": {
       "title": "Vault",
-      "summary": "Beri komando kata sandi dan key yang dibutuhkan, lalu pasang key di server."
+      "summary": "Beri Komando kata sandi dan key yang dibutuhkan, lalu pasang key di server."
     },
     "desktop/snippets": {
       "title": "Snippet",
@@ -101,11 +101,11 @@
     },
     "desktop/coming": {
       "title": "Segera hadir",
-      "summary": "Bagian komando di desktop yang dijelaskan halaman-halaman ini dan segera hadir."
+      "summary": "Bagian Komando di desktop yang dijelaskan halaman-halaman ini dan segera hadir."
     },
     "mobile/pair": {
       "title": "Pasangkan ponsel",
-      "summary": "Hubungkan ponsel ke mesin tempat komando berada dan percayai identitasnya."
+      "summary": "Hubungkan ponsel ke mesin tempat Komando berada dan percayai identitasnya."
     },
     "mobile/network-checks": {
       "title": "Read key dan Network checks",
@@ -121,11 +121,11 @@
     },
     "mobile/settings": {
       "title": "Pengaturan, notifikasi, dan impor",
-      "summary": "Mesin komando, notifikasi, dan membawa inventaris Anda."
+      "summary": "Mesin Komando, notifikasi, dan membawa inventaris Anda."
     },
     "mobile/coming": {
       "title": "Segera hadir",
-      "summary": "Bagian komando di ponsel yang dijelaskan halaman-halaman ini dan segera hadir."
+      "summary": "Bagian Komando di ponsel yang dijelaskan halaman-halaman ini dan segera hadir."
     }
   },
   "ui": {
@@ -153,7 +153,7 @@
     "Mobile": "Ponsel",
     "System": "Sistem",
     "On these pages:": "Di halaman:",
-    "The komando apps put your servers, databases and the rest of your inventory in one window on a computer, and on your phone or tablet, with every change confirmed first. These pages describe them.": "Aplikasi Komando menaruh server, database, dan isi inventaris Anda lainnya dalam satu jendela di komputer, dan di ponsel atau tablet Anda, dengan setiap perubahan dikonfirmasi dulu. Halaman-halaman ini menjelaskannya.",
+    "The Komando apps put your servers, databases and the rest of your inventory in one window on a computer, and on your phone or tablet, with every change confirmed first. These pages describe them.": "Aplikasi Komando menaruh server, database, dan isi inventaris Anda lainnya dalam satu jendela di komputer, dan di ponsel atau tablet Anda, dengan setiap perubahan dikonfirmasi dulu. Halaman-halaman ini menjelaskannya.",
     "Coming soon": "Segera hadir",
     "Parts coming soon": "Sebagian segera hadir",
     "coming soon": "segera hadir",
@@ -173,7 +173,7 @@
     "ask-each-time": {
       "title": "Tanya setiap kali, untuk server atau koneksi",
       "what": "Pilihan keempat di bawah Log in with pada New Host dan Edit Host, dan pada kata sandi koneksi: tidak ada yang disimpan, dan kata sandi ditanyakan di sebuah tab setiap kali Komando terhubung.",
-      "waits": "komando sudah punya modenya (`--login ask`). Formulirnya menawarkan SSH Agent, Saved Key, dan Password, dan kata sandi koneksi disimpan. Formulir VPN sudah punya Ask each time sendiri."
+      "waits": "Komando sudah punya modenya (`--login ask`). Formulirnya menawarkan SSH Agent, Saved Key, dan Password, dan kata sandi koneksi disimpan. Formulir VPN sudah punya Ask each time sendiri."
     },
     "edit-login": {
       "title": "Ubah kata sandi koneksi di lembar Edit-nya",
@@ -213,7 +213,7 @@
     "upgrade": {
       "title": "Upgrade",
       "what": "Sinkronisasi antar perangkat, tim, AI bawaan tanpa key milik Anda sendiri, dan persetujuan dari ponsel.",
-      "waits": "komando dan aplikasinya gratis, dan semua yang ada di perangkat Anda sendiri berfungsi tanpanya."
+      "waits": "Komando dan aplikasinya gratis, dan semua yang ada di perangkat Anda sendiri berfungsi tanpanya."
     },
     "phone-snippets": {
       "title": "Snippet di iPhone dan iPad",

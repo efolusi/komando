@@ -41,7 +41,7 @@ The Query tab has the query editor, and the results below. The tables at the sid
 3. The results say how many rows changed, and the status bar says **Committed**.
 4. Untick ☐ **Allow changes** when you are done.
 
-If you run a change with the box off, komando stops it and asks "This changes data", with **Allow Writes**. Allow Writes runs that one query again with `--write`. The box stays off, so the next change asks again. On a protected database, a change asks "This target is protected" with the exact command and **Run Anyway**. **Cancel** on either question runs nothing.
+If you run a change with the box off, Komando stops it and asks "This changes data", with **Allow Writes**. Allow Writes runs that one query again with `--write`. The box stays off, so the next change asks again. On a protected database, a change asks "This target is protected" with the exact command and **Run Anyway**. **Cancel** on either question runs nothing.
 
 > Try a change with Dry Run first. You see what it would do, and nothing is kept.
 
@@ -51,7 +51,7 @@ A MongoDB database speaks documents, not SQL. Its Query tab takes a JSON command
 
 ## If something goes wrong
 
-- An error shows in a red banner above the results, in komando's words with a hint.
+- An error shows in a red banner above the results, in Komando's words with a hint.
 - The password is missing: the database's row says "Password missing", with **Add Password**. See [Vault](docs:desktop/vault#a-missing-password).
 - A **Backups** tab, with Back Up Now and Restore, is coming soon. {coming:db-backups}
 

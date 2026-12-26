@@ -26,13 +26,13 @@ Memasang update dari aplikasi segera hadir. Tab ini tidak punya kotak **Allow ch
 
 Saat update butuh reboot, kartu di atas menulis "web-1 needs a reboot to finish an update." dan alasannya, misalnya "The new Linux kernel starts after a reboot." Tombol **Reboot…** segera hadir. Saat ini, reboot server lewat command line.
 
-komando tidak pernah me-reboot server dengan sendirinya.
+Komando tidak pernah me-reboot server dengan sendirinya.
 
 Update security juga tampil di Home. {coming:home-updates}
 
 ## Saat tidak bisa
 
-- Sebagian alat paket (apk, zypper, pacman) tidak bisa menyebut update mana yang security lewat komando: daftarnya lalu tidak punya kolom **Kind**, dan baris di bawah judul hanya menghitung update.
+- Sebagian alat paket (apk, zypper, pacman) tidak bisa menyebut update mana yang security lewat Komando: daftarnya lalu tidak punya kolom **Kind**, dan baris di bawah judul hanya menghitung update.
 
 ## Baris System
 

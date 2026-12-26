@@ -1,10 +1,10 @@
-Komando is a free app for Mac, iPhone and iPad. It does its work by running komando, a free command line, on your Mac. So you install komando first, then Komando uses it. In ten minutes you will have one server in Komando and a command prompt on it.
+Komando is a free app for Mac, iPhone and iPad. It does its work by running the Komando command line, which is free too, on your Mac. So you install the command line first, then the app uses it. In ten minutes you will have one server in the app and a command prompt on it.
 
 ## Words you will see
 
-- **komando** (small k) is the command line that does the work. **Komando** (capital K) is the app that runs it for you.
+- **Komando** is the command line that does the work, and the app that runs it for you. In a terminal you type it in lower case: `komando`.
 - A **server**, also called a **host**, is a computer you log in to over SSH. SSH is the secure way to log in to a server.
-- A **target** is anything komando can reach: a server, a database, a cache, a storage bucket, a cluster, a registry, a message queue or a VPN. The **inventory** is the list of all of them.
+- A **target** is anything Komando can reach: a server, a database, a cache, a storage bucket, a cluster, a registry, a message queue or a VPN. The **inventory** is the list of all of them.
 - A **key** is a file that proves who you are to a server, instead of a password.
 - **Protected** marks a target where every change asks you first, such as production.
 
@@ -12,23 +12,23 @@ Komando is a free app for Mac, iPhone and iPad. It does its work by running koma
 
 Komando for Mac needs macOS. The phone and tablet app is described in [Komando on a phone](docs:mobile/) and [on a tablet](docs:tablet/). {coming:app-download}
 
-## 2. Install komando
+## 2. Install the Komando command line
 
-Open Komando. If komando is not on this Mac yet, the window says "Install the komando command line".
+Open the app. If the command line is not on this Mac yet, the window says "Install the komando command line".
 
-1. Open the Terminal app, paste this line and press Return. It downloads komando's install script for release v0.33.1, and the script installs that release:
+1. Open the Terminal app, paste this line and press Return. It downloads Komando's install script for release v0.33.1, and the script installs that release:
    `curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/sgnd/komando/v0.33.1/install.sh | KOMANDO_VERSION=v0.33.1 sh`
-2. Back in Komando, click **Check Again**.
+2. Back in the app, click **Check Again**.
 
-> Check it first, if you like: download the script, read it, then run it. In Terminal, run `curl --proto '=https' --tlsv1.2 -fsSLO https://raw.githubusercontent.com/sgnd/komando/v0.33.1/install.sh`, then `shasum -a 256 install.sh`. The result should be `1cc33f33ea8397f726e091d1689e2d53f14f58ec5baf8bd2259833e056f2f073`. Read the script with `less install.sh`, then run it with `KOMANDO_VERSION=v0.33.1 sh install.sh`. The installer checks that the release is signed with the komando project's key (the check `komando update` makes) and installs nothing otherwise.
+> Check it first, if you like: download the script, read it, then run it. In Terminal, run `curl --proto '=https' --tlsv1.2 -fsSLO https://raw.githubusercontent.com/sgnd/komando/v0.33.1/install.sh`, then `shasum -a 256 install.sh`. The result should be `1cc33f33ea8397f726e091d1689e2d53f14f58ec5baf8bd2259833e056f2f073`. Read the script with `less install.sh`, then run it with `KOMANDO_VERSION=v0.33.1 sh install.sh`. The installer checks that the release is signed with the Komando project's key (the check `komando update` makes) and installs nothing otherwise.
 
-If komando is installed in a folder Komando does not look in, click **Choose komando…** and pick the komando program.
+If the command line is installed in a folder the app does not look in, click **Choose komando…** and pick the `komando` program.
 
-{shot:install|The window Komando shows when komando is not installed: the install command, Copy Command, Choose komando… and Check Again.}
+{shot:install|The window the app shows when the command line is not installed: the install command, Copy Command, Choose komando… and Check Again.}
 
 ## 3. Welcome
 
-When komando answers and you have no servers yet, Home says "Welcome to Komando" with three cards:
+When Komando answers and you have no servers yet, Home says "Welcome to Komando" with three cards:
 
 - **Add a Host**: add one server by hand. You do this next.
 - **Add something else**: add a database, cache, storage, cluster, registry, queue or VPN. See [Add a database, cache or anything else](docs:desktop/add-a-connection).
@@ -58,7 +58,7 @@ You now have a command prompt on web-1, `deploy@web-1`, in green. Type `exit` or
 
 Click **Home** in the sidebar (⌘1). It now shows three sections:
 
-- **Needs attention**: what komando's health check found wrong, one sentence each, with a button: **Fix** when komando can fix it, **How to Fix** when you have to change something yourself. See [Home and findings](docs:desktop/home-and-findings).
+- **Needs attention**: what Komando's health check found wrong, one sentence each, with a button: **Fix** when Komando can fix it, **How to Fix** when you have to change something yourself. See [Home and findings](docs:desktop/home-and-findings).
 - **Running now**: VPNs and forwards.
 - **Recent activity**: what happened lately, with a link to the audit log.
 

@@ -18,7 +18,7 @@ Folder server ditampilkan hanya-baca. Komando membacanya dengan `host ssh exec -
 
 1. Pilih satu file atau folder, atau lebih, di salah satu sisi.
 2. Klik **Copy to web-1** untuk mengirimnya dari This Mac ke server, atau **Copy to This Mac** untuk membawanya kembali. Nama tombolnya menyebut ke mana salinan pergi. Pintasannya ⌥⌘→ (kiri ke kanan) dan ⌥⌘← (kanan ke kiri). Di jendela yang sempit tombol hanya menampilkan panahnya, dan namanya ada di tooltip. Anda juga bisa menyeret pilihan ke sisi lain. Dua sisi yang sama-sama menampilkan This Mac tidak bisa saling menyalin: pakai Finder.
-3. Tiap salinan mendapat baris di bawah **Transfers**: itemnya, ke mana perginya, dan satu kata di kanan. **Done** bila selesai, **Asks first** selama komando menunggu jawaban ya dari Anda, atau alasan kegagalannya, berwarna merah.
+3. Tiap salinan mendapat baris di bawah **Transfers**: itemnya, ke mana perginya, dan satu kata di kanan. **Done** bila selesai, **Asks first** selama Komando menunggu jawaban ya dari Anda, atau alasan kegagalannya, berwarna merah.
 
 Tiap baris punya satu tombol: **Cancel** selama salinan berjalan, **Retry** setelah gagal atau dibatalkan, dan **Show** setelah selesai. **Show** membuka foldernya di Finder, atau Files di server tujuannya. **Clear Finished** mengosongkan daftar. Panah di bagian kepala melipat daftar.
 
@@ -35,7 +35,7 @@ Klik kanan sebuah item, atau pilihan, untuk membuka menunya. Menu itu bekerja pa
 - **Copy to a Group…** (satu item di This Mac): mengirimnya ke setiap server dalam sebuah grup. Pilih **Group** dan **Folder on each server**; folder juga punya **Only copy changed files**. Server yang dilindungi bertanya dulu, sekali.
 - **Copy Paths**, **Reveal in Finder** (di This Mac), dan **Copy Link for 1 Hour** (file di storage).
 - **New Folder…**: di This Mac dan di storage yang punya folder. Bucket tidak punya folder kosong, jadi tidak menawarkannya.
-- **Delete…**: di This Mac item dipindahkan ke Trash, ditanyakan dulu, dan Anda bisa mengembalikannya. Di storage Komando bertanya dulu dengan perintah komando yang persis, menulis "This can't be undone", dan tombolnya **Delete**.
+- **Delete…**: di This Mac item dipindahkan ke Trash, ditanyakan dulu, dan Anda bisa mengembalikannya. Di storage Komando bertanya dulu dengan perintah Komando yang persis, menulis "This can't be undone", dan tombolnya **Delete**.
 
 Me-rename, memindahkan, dan menghapus file server, serta membuat folder baru di server, dari Files segera hadir. {coming:held-screens}
 
@@ -45,13 +45,13 @@ Tombol ⋯ di kanan toolbar juga berisi **Go to Folder…**, **Show Hidden Files
 
 ## Bila ada yang salah
 
-- Server atau storage yang dilindungi: status bar menulis "web-1 is protected: changes ask first". Salinan yang menambah atau mengganti file, dan perubahan dari menu, bertanya dulu, dengan perintah komando yang persis dan **Run Anyway**. **Cancel** membuat barisnya bertulis "Not uploaded".
+- Server atau storage yang dilindungi: status bar menulis "web-1 is protected: changes ask first". Salinan yang menambah atau mengganti file, dan perubahan dari menu, bertanya dulu, dengan perintah Komando yang persis dan **Run Anyway**. **Cancel** membuat barisnya bertulis "Not uploaded".
 - Download ke file yang sudah ada di Mac ini bertanya "Replace app.log on this Mac?" dengan **Replace**.
 - Salinan yang gagal menulis alasannya, dengan warna merah, di barisnya sendiri. **Retry** menjalankan salinan yang sama lagi.
 
 ## Salin antara dua server
 
-Pilih server di tiap sisi lalu salin silang: komando menyalin file dari satu server ke server lain, lewat Mac ini, dan tidak menyimpan apa pun di sini. **Only copy changed files** hanya bisa dipakai bila Mac ini ada di salah satu sisi.
+Pilih server di tiap sisi lalu salin silang: Komando menyalin file dari satu server ke server lain, lewat Mac ini, dan tidak menyimpan apa pun di sini. **Only copy changed files** hanya bisa dipakai bila Mac ini ada di salah satu sisi.
 
 ## Di command line
 

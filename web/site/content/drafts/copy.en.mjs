@@ -117,7 +117,7 @@ export const support = {
     { h: 'Privacy questions' },
     'Email privacy@efolusi.com. The [privacy policy](privacy.html) says what Komando keeps and sends.',
     { h: 'Security reports' },
-    'Report a security problem through `SECURITY.md` in the komando repository on GitHub, not in a public issue.',
+    'Report a security problem through `SECURITY.md` in the Komando repository on GitHub, not in a public issue.',
     { todo: ' Link the exact `SECURITY.md` address once the repository path is final.' },
   ],
 };
@@ -131,11 +131,11 @@ export const pricing = {
     'The Komando apps for Mac, iPhone and iPad are free today. A paid upgrade is planned and not built. It would add services that need our server, such as sync between devices. This page will list the price once it is decided.',
     { h: 'Before you buy: the command line cannot sync' },
     'Sync works between the Komando apps. The command line on Linux and Windows is not a sync device, so if you only use the command line there, a paid plan gives you nothing to sync.',
-    'The free path stays. On one computer run `komando export --sealed --to move.kmdseal`, copy the file to the other computer, and run `komando import komando move.kmdseal` there. komando asks for a passphrase of 15 characters or more, and the file opens only with it.',
+    'The free path stays. On one computer run `komando export --sealed --to move.kmdseal`, copy the file to the other computer, and run `komando import komando move.kmdseal` there. Komando asks for a passphrase of 15 characters or more, and the file opens only with it.',
     { h: 'What always stays free' },
     { ul: [
       'Everything the CLI does today and adds later. The CLI has no paid features and never will.',
-      'Every Mac, iPhone and iPad screen that works on your own data, on one device or paired to your own komando host.',
+      'Every Mac, iPhone and iPad screen that works on your own data, on one device or paired to your own Komando host.',
       'Bring-your-own AI: your own key, your own endpoint, and the private on-device mode when it comes.',
       'Local safety: the approval window, the approval code, protected marks, dry runs, policy, masking, and the local audit log with `audit verify`.',
       'Moving your data yourself: import, export, export with secrets, the sealed phone export from Linux or Windows, Save a sealed copy, and a person-started LAN exchange.',

@@ -1,6 +1,6 @@
-# komando website
+# Komando website
 
-The static site for the free komando command line and the free Komando apps: the home page, the pricing, security,
+The static site for the free Komando command line and the free Komando apps: the home page, the pricing, security,
 compare and download pages, and the docs (`docs/`),
 grouped by platform (CLI, Desktop, Tablet, Mobile, and Shared by all), built on the Meridian design system, in English and
 Indonesian (`id/`, see "Languages"). The HTML is committed, so serving the site needs no build step.
@@ -15,7 +15,7 @@ Indonesian (`id/`, see "Languages"). The HTML is committed, so serving the site 
 | `_shell/en/` and `_shell/id/`: `head.html`, `header.html`, `footer.html` | `build.mjs` | the same header and footer; `{{root}}` is the way up to `web/site/`, `{{switch}}` the address of the page in the other language, `data-nav="ID"` marks a link the builder sets `aria-current` on |
 | `assets/meridian/` | `build.mjs` | copied from the pinned `@efolusi/meridian` package: `styles.css` (the tokens, the fonts and the element defaults), `components.css` (the docs pages), `not-found.css`, `tokens/`, the fonts and the licence |
 | `docs/desktop|tablet|mobile/…`, `id/docs/…` | `docs/build_apps.py` | `docs/src/<platform>/*.md` and `*.id.md`, framed by the shell partials; the Indonesian words are in `i18n/apps.id.json` |
-| `docs/cli/…`, `docs/shared/…`, `id/docs/…` | `scripts/docsgen` | komando's `docs/features` and `docs/src/cli`, `docs/src/shared`, and their `*.id.md`, framed by the shell partials; the Indonesian words are in `i18n/docs.id.json` |
+| `docs/cli/…`, `docs/shared/…`, `id/docs/…` | `scripts/docsgen` | Komando's `docs/features` and `docs/src/cli`, `docs/src/shared`, and their `*.id.md`, framed by the shell partials; the Indonesian words are in `i18n/docs.id.json` |
 | `_redirects` (in `web/dist`) | `web/deploy/build_dist.py` | `redirects.json`: see "Redirects" |
 | `assets/shots/<platform>/<name>-<theme>.png` | `web/deploy/sync_pictures.py` | the renders of the apps, listed in `pictures/pictures.json`: see "Pictures" |
 | `docs/docs.css` | by hand | the docs pages (every page under `docs/` but the docs home) in the look of the round 4 docs home: the header's 1200 px width, the display title, the label breadcrumb, the dark code boxes, cards for the page list, the contents and the previous and next links; at 1280 px and wider "On this page" is a column at the right |
@@ -71,7 +71,7 @@ From then on the footer also shows efolusi.com's Platform terms, Privacy notice 
 ## Logo
 
 The mark and the tab icons are efolusi/efolusi's `brand/logos/` (commit 2c55a3e), copied as they are; the site draws
-none of its own. The shape is the three chevrons; the colours are komando's copper.
+none of its own. The shape is the three chevrons; the colours are Komando's copper.
 
 | Form | File | Where |
 |---|---|---|
@@ -99,7 +99,7 @@ sips -s format jpeg -s formatOptions 90 /tmp/card.png --out web/site/share.jpg
 The side navigation of every docs page shows four groups in this order, in both languages, and one place for what they share (the docs home is the design's page: the first five minutes, the agents card and the feature guide; a "Shared by all" breadcrumb goes to its feature guide)
 (the design of 2026-12-05):
 
-- **CLI** (`/docs/cli/`): the sections in `sections` in `scripts/docsgen/main.go` (Start here, What komando manages, Safety and secrets, Reference). A page in no section stops the build, so a new feature page is placed on purpose. The section names are translated in `i18n/docs.id.json`.
+- **CLI** (`/docs/cli/`): the sections in `sections` in `scripts/docsgen/main.go` (Start here, What Komando manages, Safety and secrets, Reference). A page in no section stops the build, so a new feature page is placed on purpose. The section names are translated in `i18n/docs.id.json`.
 - **Desktop**, **Tablet**, **Mobile** (`/docs/desktop/`, `/docs/tablet/`, `/docs/mobile/`): the apps' pages, `PAGES` in `docs/build_apps.py`. Each landing carries a status table of its systems (`STATUS`): built and in testing with no download, or planned with no date. Tablet is one page; its sidebar links the Mobile pages, so no fact is copied.
 - **Shared by all** (`/docs/shared/`): install, targets, safety, secrets, settings, security standards, glossary, cloud plan; the list is `docs/nav.json`, one copy of each fact, linked from every group's sidebar.
 - **Platform names** are the class, never a vendor: the addresses and the group names say `desktop`, `tablet`, `mobile`; a page about one system says so in its title ("What is different on iPad"). Indonesian: Desktop, Tablet, Ponsel (the glossary has no entry for these three yet).
@@ -123,7 +123,7 @@ lives; they are the addresses people and search engines hold, not a shim.
 ## Pictures
 
 The site's pictures of the apps are real renders, never a design card, with sample data and a stand-in profile name. They
-are on the docs pages. Since design round 4 the home page shows drawings of komando's world (`art/`), not app screens. Each drawing says what it
+are on the docs pages. Since design round 4 the home page shows drawings of Komando's world (`art/`), not app screens. Each drawing says what it
 shows in one sentence for a screen reader (`drawings` in `content/home.<lang>.mjs`); the hero's drawing is part of the
 stage, which carries its own sentence. A part that is not built yet is drawn dashed and faded (`class="site-soon"` in the
 SVG) with Meridian's soon badge on the drawing.
@@ -171,16 +171,16 @@ English is at `/`, Indonesian at `/id/`. Same slugs, so a switch between languag
 
 | On the page | Source of truth |
 |---|---|
-| The release the pages name (the hero's "Production ready: CLI vX.Y.Z", the download page's badges and its Releases link) | Written in at release time, never fetched by the page: `python3 -I web/deploy/set_release.py vX.Y.Z` writes the tag into `content/home.en.mjs`, swaps it in every `data-release` element of the home and download pages and in the download page's `releases/tag/` link, writes the tag and the sha256 of that tag's `install.sh` into `docs/src/desktop/first-ten-minutes.md`, and rebuilds the Desktop docs. The install line on the home and download pages is the README's `/main/` line, as the design has it. Run it with each komando release, in a site pull request; the steps up to the live page are "Release" in the repository `README.md`, and `web/deploy/check_release.py --live` checks the live page. The install script (from sgnd/komando#183 on) checks that the release is signed with the komando project's key, as `komando update` does, and installs nothing otherwise; the page says so only once the tag it names holds that script |
+| The release the pages name (the hero's "Production ready: CLI vX.Y.Z", the download page's badges and its Releases link) | Written in at release time, never fetched by the page: `python3 -I web/deploy/set_release.py vX.Y.Z` writes the tag into `content/home.en.mjs`, swaps it in every `data-release` element of the home and download pages and in the download page's `releases/tag/` link, writes the tag and the sha256 of that tag's `install.sh` into `docs/src/desktop/first-ten-minutes.md`, and rebuilds the Desktop docs. The install line on the home and download pages is the README's `/main/` line, as the design has it. Run it with each Komando release, in a site pull request; the steps up to the live page are "Release" in the repository `README.md`, and `web/deploy/check_release.py --live` checks the live page. The install script (from sgnd/komando#183 on) checks that the release is signed with the Komando project's key, as `komando update` does, and installs nothing otherwise; the page says so only once the tag it names holds that script |
 | The release marker in every page's head, `<meta name="release" content="<full git sha>">` | Written at build time by `web/deploy/build_dist.py`, never committed: `GITHUB_SHA` in CI (on a `v*` tag it is the tag's commit) or `git rev-parse HEAD` of the checkout. `curl -s https://komando.efolusi.com/ \| grep 'name="release"'` shows which commit is live, as `GET /healthz` does for the APIs |
 | Every `komando …` command | `komando schema` (v0.18.1): every command name on the English pages checked against the command list of the CLI repo on 2026-11-29 |
-| Safety: queries read-only by default, targets you protect ask first (never "every target starts read-only") | sgnd/komando `docs/features/safety.md` at v0.33.1: line 36 (only `database KIND query`, `cache redis raw` and `cluster kubernetes raw` read unless `--write`) and lines 62 to 64 (a protected target asks before every command komando does not know only reads); held by `test/cli-claims.test.mjs` |
+| Safety: queries read-only by default, targets you protect ask first (never "every target starts read-only") | sgnd/komando `docs/features/safety.md` at v0.33.1: line 36 (only `database KIND query`, `cache redis raw` and `cluster kubernetes raw` read unless `--write`) and lines 62 to 64 (a protected target asks before every command Komando does not know only reads); held by `test/cli-claims.test.mjs` |
 | Install on Windows: the zip from the release (the download page) | sgnd/komando `install.sh` lines 34 to 36 and `README.md` (Install) at v0.33.1, and the release's assets (`gh release view v0.33.1 -R sgnd/komando --json assets`); held by `test/cli-claims.test.mjs` |
 | Touch ID is named for a Mac only (the session's lede, its divider and step 3 on the home page; the security page's fourth check; the pricing table). The design said "then Touch ID" for every system and "A key press never allows" | sgnd/komando `docs/features/safety.md:250` and `settings.md:125` to `131` at v0.33.1: on macOS Allow once counts only after Touch ID, an Apple Watch or the login password; Windows keeps a plain window that counts a real mouse or keyboard, so a key press can allow there |
 | Go version for `go install` | `go.mod` in sgnd/komando (`go 1.27.5`) |
 | Apps: free, everything local; the upgrade (sync, teams, built-in AI, phone approval) coming, not built, no price, no buy link | Decided on 2026-11-12. The apps implement it on their branches: Mac `bfe3f07` (no trial, one Upgrade sheet, no Buy link), iPhone and iPad `3a6e85c` and `aa04a63` (an Upgrade section, nothing for sale), and `docs/product.md` `afe7d6c` |
 | The apps, sync, approval from the phone, teams and the assistant carry the design's "Coming soon" badge while `content/drafts/config.json` says the Mac app is not released (2026-12-22: the product is shown as ready, so an unbuilt part is labelled) | held by `test/cli-claims.test.mjs` |
-| komando's window on the hero (komando needs your OK, Run a command on, Asked by, Status: Protected, Deny, Allow once, and the Indonesian words) | sgnd/komando `internal/cli/approval_words_id.go` at v0.33.1; held by `test/build.test.mjs` |
+| Komando's window on the hero (komando needs your OK, Run a command on, Asked by, Status: Protected, Deny, Allow once, and the Indonesian words) | sgnd/komando `internal/cli/approval_words_id.go` at v0.33.1; held by `test/build.test.mjs` |
 | Prices on the pricing page and the home page | sample prices, labelled on the page ("Sample prices, not final"); the paid plans are coming soon |
 
 ## Waiting on a decision
@@ -252,7 +252,7 @@ writes to `web/dist/`:
   themselves: a JSON-LD block in the head of every page but the not-found pages (the home pages: efolusi.com's
   company record by its `@id`, the website, the command line as a `SoftwareApplication` whose author, copyright
   holder and publisher is the person who makes it; every other page a `BreadcrumbList`; a docs article also a
-  `TechArticle` with `dateModified`, the same day as its `lastmod`), `llms.txt` (what komando is, its facts, who makes
+  `TechArticle` with `dateModified`, the same day as its `lastmod`), `llms.txt` (what Komando is, its facts, who makes
   it, every English docs page) and `llms-full.txt` (every English docs page as Markdown). The sitemap, `robots.txt`
   and both `llms` files are cached for an hour and served stale for a day while a new copy is read.
   `test/search.test.mjs` checks all of it, and that every page has its own title and description: the product pages

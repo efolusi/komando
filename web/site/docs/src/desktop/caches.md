@@ -14,7 +14,7 @@ The keys appear with their type and their TTL, the time to live before the cache
 
 Click a key. A hash shows its fields as a table; a JSON value shows in color below.
 
-- Right-click a key, or use its ⋯, for **Copy Key Name** and **Copy Value**. The status bar says "Copied …" for a moment. For a very big value komando reads only the first part, and the status bar says so.
+- Right-click a key, or use its ⋯, for **Copy Key Name** and **Copy Value**. The status bar says "Copied …" for a moment. For a very big value Komando reads only the first part, and the status bar says so.
 - The key list's ⋯ holds **Refresh**, **Copy Pattern** and **Show One Type**.
 - Click a column's header in a hash's table to sort by it, and drag a column's edge to resize it. See [Sort and size the results](docs:desktop/databases#sort-and-size-the-results).
 - Drag the line between the keys and the value to give one more room. Komando remembers it.
@@ -30,9 +30,9 @@ Click a key. A hash shows its fields as a table; a JSON value shows in color bel
    - **Set Value…** replaces a string key's value.
    - **Add Field…** adds a field to a hash.
    - **New String Key…** makes a new key.
-3. Each change shows komando's exact command before it runs. A banner then confirms it, such as "Deleted session:7f3a9c21."
+3. Each change shows Komando's exact command before it runs. A banner then confirms it, such as "Deleted session:7f3a9c21."
 
-On a protected cache, the one question before the change is all komando asks.
+On a protected cache, the one question before the change is all Komando asks.
 
 ## On the command line
 

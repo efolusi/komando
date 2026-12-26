@@ -4,7 +4,7 @@ Jangkau server dan layanan yang tidak ada di internet, lalu buka di aplikasi di 
 
 ## Menjangkau server privat lewat bastion
 
-Banyak server privat hanya bisa dijangkau lewat satu server gerbang publik, yang disebut bastion atau jump host. Beri tahu komando sekali dengan `--via`, dan setiap perintah lewat sana dengan sendirinya:
+Banyak server privat hanya bisa dijangkau lewat satu server gerbang publik, yang disebut bastion atau jump host. Beri tahu Komando sekali dengan `--via`, dan setiap perintah lewat sana dengan sendirinya:
 
 ```bash
 komando host ssh add bastion ubuntu@203.0.113.10
@@ -19,12 +19,12 @@ komando database postgres add prod-db postgres://app@10.0.0.9/app --via bastion 
 
 - Rantai mencantumkan langkah-langkahnya berurutan, dari komputer ini ke target.
 - `--via` bekerja sama untuk server dan conn (database, cache, storage). Rantai juga bisa diawali VPN: lihat [VPN](vpn.md).
-- komando membuka koneksi lewat bastion di dalam prosesnya sendiri. Tidak ada port yang terbuka di komputer ini, dan pengaturan jaringan tidak berubah.
+- Komando membuka koneksi lewat bastion di dalam prosesnya sendiri. Tidak ada port yang terbuka di komputer ini, dan pengaturan jaringan tidak berubah.
 - Server di belakang bastion yang sama berbagi satu koneksi ke bastion itu dalam satu perintah (lihat [Server](servers.md#add-a-server)).
 
 ## Membuka database privat di aplikasi sendiri
 
-Untuk memakai TablePlus, DBeaver, psql, atau aplikasi lain pada database di belakang bastion, mulai tunnel dengan nama conn-nya. komando memilih port lokal yang bebas dan mencetaknya:
+Untuk memakai TablePlus, DBeaver, psql, atau aplikasi lain pada database di belakang bastion, mulai tunnel dengan nama conn-nya. Komando memilih port lokal yang bebas dan mencetaknya:
 
 ```bash
 komando host ssh tunnel start prod-db
@@ -41,7 +41,7 @@ Jika diketik tanpa argumen di terminal, `komando host ssh tunnel start` menanyak
 komando host ssh tunnel start prod-db --port 15432     # pilih port sendiri
 ```
 
-Arahkan aplikasi ke alamat itu, dengan nama user dan kata sandi database. Kata sandinya ada di vault komando: di terminal, `komando credential password show prod-db-pass --reveal | pbcopy` menyalinnya (macOS; `xclip` di Linux) tanpa menampilkannya. komando tidak pernah menunjukkannya kepada agen AI; agen memakai `komando database KIND query`. Tunnel berjalan di latar belakang sampai dihentikan dengan `komando host ssh tunnel stop`.
+Arahkan aplikasi ke alamat itu, dengan nama user dan kata sandi database. Kata sandinya ada di vault Komando: di terminal, `komando credential password show prod-db-pass --reveal | pbcopy` menyalinnya (macOS; `xclip` di Linux) tanpa menampilkannya. Komando tidak pernah menunjukkannya kepada agen AI; agen memakai `komando database KIND query`. Tunnel berjalan di latar belakang sampai dihentikan dengan `komando host ssh tunnel stop`.
 
 ## Forward port apa pun
 
@@ -102,8 +102,8 @@ export NO_PROXY=.internal,10.0.0.0/8     # nama dan jaringan yang dijangkau lang
 | Server (SSH), database, cache, FTP, dan SFTP | tidak lewat `HTTPS_PROXY`: `ssh` dan `psql` juga tidak membacanya, dan proxy perusahaan biasanya hanya mengizinkan lalu lintas web keluar. Jangkau lewat proxy yang ditambahkan sebagai VPN, lalu `--via NAME`: proxy HTTP dengan `komando vpn proxy add NAME --proxy-address HOST:PORT`, proxy SOCKS dengan `komando vpn socks add NAME --proxy-address HOST:PORT`; atau lewat bastion |
 | VPN WireGuard, L2TP/IPsec, IPsec, dan IKEv2 | tidak lewat proxy: VPN ini memakai UDP, yang tidak bisa dibawa proxy web |
 
-- `HTTPS_PROXY`, `HTTP_PROXY`, dan `NO_PROXY` hanya berlaku saat seseorang menjalankan komando. Saat agen AI yang menjalankannya, lingkungannya milik agen, dan komando tidak mengambil proxy darinya: kalau tidak, agen bisa mengirim setiap login lewat proxy miliknya sendiri. Jika perintah agen perlu lewat proxy perusahaan, tambahkan proxy itu sebagai VPN dan pakai `--via`, atau untuk cluster taruh `proxy-url` di kubeconfig-nya.
-- komando memeriksa sertifikat terhadap CA milik komputer itu sendiri (dan `?ca=` milik conn, `--ca` milik VPN, atau CA milik kubeconfig). `SSL_CERT_FILE` dan `SSL_CERT_DIR` diabaikan, di Linux, macOS, dan Windows: proxy yang memeriksa TLS butuh CA-nya di trust store sistem, atau diberikan sebagai `?ca=` / `--ca`.
+- `HTTPS_PROXY`, `HTTP_PROXY`, dan `NO_PROXY` hanya berlaku saat seseorang menjalankan Komando. Saat agen AI yang menjalankannya, lingkungannya milik agen, dan Komando tidak mengambil proxy darinya: kalau tidak, agen bisa mengirim setiap login lewat proxy miliknya sendiri. Jika perintah agen perlu lewat proxy perusahaan, tambahkan proxy itu sebagai VPN dan pakai `--via`, atau untuk cluster taruh `proxy-url` di kubeconfig-nya.
+- Komando memeriksa sertifikat terhadap CA milik komputer itu sendiri (dan `?ca=` milik conn, `--ca` milik VPN, atau CA milik kubeconfig). `SSL_CERT_FILE` dan `SSL_CERT_DIR` diabaikan, di Linux, macOS, dan Windows: proxy yang memeriksa TLS butuh CA-nya di trust store sistem, atau diberikan sebagai `?ca=` / `--ca`.
 - `proxy-url` di kubeconfig mengalahkan `HTTPS_PROXY` untuk cluster itu, seperti di `kubectl`. Nilainya boleh `http://`, `https://`, atau `socks5://`.
 - Server atau conn yang dijangkau dengan `--via` keluar lewat jalurnya sendiri, tidak pernah lewat proxy ini.
 - Proxy HTTP sebagai VPN (jenis `proxy`) membuat tunnel untuk setiap koneksi dengan CONNECT.
@@ -130,6 +130,6 @@ export NO_PROXY=.internal,10.0.0.0/8     # nama dan jaringan yang dijangkau lang
 | `CANCELLED` | Ctrl-C menghentikan tunnel sebelum aktif; tidak ada yang tersisa berjalan | mulai lagi |
 | `TUNNEL_NOT_FOUND` | tidak ada tunnel dengan ID itu | lihat daftarnya dengan `komando host ssh tunnel list` |
 | `FAR_OWN_ADDRESS_DENIED` | aplikasi meminta `-D` untuk alamat milik server itu sendiri, atau nama yang tidak bisa di-resolve server tanpa `getent` (exit 5; ada di log tunnel dan log audit) | jangkau layanan server itu dengan `-L PORT:127.0.0.1:PORT`, atau berikan alamat |
-| `VPN_RECONNECT_REQUIRED` | tunnel lewat sesi VPN yang dimulai komando versi lama, yang tidak bisa membawanya dengan aman (exit 6); sesinya tetap berjalan | sambungkan ulang VPN saat tidak ada yang membutuhkannya: `komando vpn KIND stop NAME`, lalu `komando vpn KIND start NAME` |
+| `VPN_RECONNECT_REQUIRED` | tunnel lewat sesi VPN yang dimulai Komando versi lama, yang tidak bisa membawanya dengan aman (exit 6); sesinya tetap berjalan | sambungkan ulang VPN saat tidak ada yang membutuhkannya: `komando vpn KIND stop NAME`, lalu `komando vpn KIND start NAME` |
 | `VPN_DOWN` | VPN atau proxy di jalur tidak aktif, atau proxy menolak port | baca pesannya; `komando vpn KIND test NAME` mencoba lagi |
 | `HOST_IN_USE` | server yang ingin dihapus masih menjadi langkah di jalur `--via` server lain | ubah `--via` mereka dulu |

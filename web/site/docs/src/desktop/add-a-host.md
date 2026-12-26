@@ -1,4 +1,4 @@
-A server, or host, is a computer you log in to over SSH. Add each one to komando's inventory once, and Komando can open a terminal, read its logs and services, and keep it updated.
+A server, or host, is a computer you log in to over SSH. Add each one to Komando's inventory once, and Komando can open a terminal, read its logs and services, and keep it updated.
 
 ## Add a server
 
@@ -37,7 +37,7 @@ Removing web-1 keeps the saved key. Once the owner gives you the right one, repl
 
 ### If the test fails
 
-The test says "Saved, but the test failed:" with komando's message and a hint. The server is in the inventory anyway, so you can fix it in place:
+The test says "Saved, but the test failed:" with Komando's message and a hint. The server is in the inventory anyway, so you can fix it in place:
 
 - A wrong password: open **Edit Host…** and type the right one under **Set a new password**. See [Change how a server logs in](docs:desktop/log-in#change-how-a-server-logs-in).
 - A wrong user or address: right-click the server on **Servers**, choose **Edit Host…** and change **Address**.
@@ -50,7 +50,7 @@ Then open the server and click **Test** (⇧⌘T) on its Overview to try again.
 If you already keep servers in other tools, import them instead of typing each one.
 
 1. Click **Add** (⌘N). Under "Or import what you already have", click the source, such as **SSH Config…**. On an empty Home, **Import from ~/.ssh/config** does the same, and so does **File** › **Import from SSH Config…**.
-2. komando does a practice run that adds nothing, and lists what it would add.
+2. Komando does a practice run that adds nothing, and lists what it would add.
 3. Click **Import 3 Targets** (the button counts them). Komando says "Added 3 targets." and lists them.
 
 The other sources are .pgpass, my.cnf, .env, kubeconfig, Docker, DBeaver, AWS, rclone and FileZilla. Entries from DBeaver arrive without their passwords: their rows say "Password missing", with **Add Password**. See [Vault](docs:desktop/vault).

@@ -1,6 +1,6 @@
 # Secret
 
-Simpan kata sandi, passphrase key, atau token sekali, lalu rujuk sebagai `credential:NAME` alih-alih mengetiknya. komando menampilkan nilai yang tersimpan hanya kepada orang yang memintanya dengan `--reveal` (`credential password show`, `credential key show`), di terminal atau setelah "Allow once" di jendela komando, dan tidak pernah kepada agen AI.
+Simpan kata sandi, passphrase key, atau token sekali, lalu rujuk sebagai `credential:NAME` alih-alih mengetiknya. Komando menampilkan nilai yang tersimpan hanya kepada orang yang memintanya dengan `--reveal` (`credential password show`, `credential key show`), di terminal atau setelah "Allow once" di jendela Komando, dan tidak pernah kepada agen AI.
 
 ## Menyimpan kata sandi dan memakainya
 
@@ -23,7 +23,7 @@ Di terminal, `komando credential password add NAME` menanyakan nilainya dan meny
 Paste or type the value for web1-pass, then press Enter (it stays hidden):
 ```
 
-Tempel *setelah* prompt muncul. Teks yang diketik sebelum prompt muncul sudah tampil di layar, jadi komando tidak memakainya, dan mengatakannya: `Note: what was typed before this question showed was not used.` Jika teks itu adalah secret-nya, bersihkan layar dan ketik lagi. Nilai berisi beberapa baris (key, sertifikat) dimasukkan lewat stdin:
+Tempel *setelah* prompt muncul. Teks yang diketik sebelum prompt muncul sudah tampil di layar, jadi Komando tidak memakainya, dan mengatakannya: `Note: what was typed before this question showed was not used.` Jika teks itu adalah secret-nya, bersihkan layar dan ketik lagi. Nilai berisi beberapa baris (key, sertifikat) dimasukkan lewat stdin:
 
 ```bash
 komando credential password add web1-pass                   # bertanya, disembunyikan
@@ -35,9 +35,9 @@ komando credential token add tls-key < server.key        # nilai berisi beberapa
 - Nilai di command line (`komando credential password add NAME VALUE`) ditolak dengan `SECRET_IN_ARGS`: nilai itu akan tertinggal di riwayat shell.
 - Tempelan lebih dari satu baris di prompt berhenti dengan `USAGE` dan tidak menyimpan apa pun: kalau tidak, shell akan menjalankan baris lainnya.
 - Nilai kosong (pipe kosong, variabel kosong, Enter di prompt) berhenti dengan `USAGE` dan tidak menyimpan apa pun.
-- Dari pipe, pindah baris di akhir bukan bagian dari nilai. Spasi dipertahankan; komando memperingatkan bila nilai diawali atau diakhiri spasi.
-- `credential password add` pada nama yang sudah ada menggantikan nilainya. Bila server atau conn yang dilindungi memakainya, komando bertanya dulu kepada Anda; agen AI atau script menambahkan `--yes` setelah seseorang setuju.
-- `credential password add NAME --new` hanya menyimpan secret baru: bila NAMA sudah ada di vault, perintah berhenti dengan `SECRET_EXISTS` (exit 8) dan nilai yang tersimpan tetap. Nilainya masuk seperti tanpa `--new`. Bila beberapa perintah komando menyimpan nama yang sama dengan `--new` bersamaan, tepat satu yang menyimpannya dan yang lain berhenti dengan `SECRET_EXISTS`. Dengan `--dry-run` jawabannya sama: `SECRET_EXISTS` untuk nama yang sudah dipakai, `"action": "would_store"` untuk nama yang masih bebas.
+- Dari pipe, pindah baris di akhir bukan bagian dari nilai. Spasi dipertahankan; Komando memperingatkan bila nilai diawali atau diakhiri spasi.
+- `credential password add` pada nama yang sudah ada menggantikan nilainya. Bila server atau conn yang dilindungi memakainya, Komando bertanya dulu kepada Anda; agen AI atau script menambahkan `--yes` setelah seseorang setuju.
+- `credential password add NAME --new` hanya menyimpan secret baru: bila NAMA sudah ada di vault, perintah berhenti dengan `SECRET_EXISTS` (exit 8) dan nilai yang tersimpan tetap. Nilainya masuk seperti tanpa `--new`. Bila beberapa perintah Komando menyimpan nama yang sama dengan `--new` bersamaan, tepat satu yang menyimpannya dan yang lain berhenti dengan `SECRET_EXISTS`. Dengan `--dry-run` jawabannya sama: `SECRET_EXISTS` untuk nama yang sudah dipakai, `"action": "would_store"` untuk nama yang masih bebas.
 
 ```bash
 komando credential token add api-token --new --from-env TOKEN   # tidak pernah menggantikan yang ada
@@ -54,7 +54,7 @@ komando credential key add work ~/.ssh/id_work --passphrase-credential work-pass
 komando host ssh exec web1 --env DB_PASS=credential:prod-db-pass -- ./migrate.sh
 ```
 
-Flag credential hanya menerima nama credential yang tersimpan: rujukan ke penyimpanan lain (`env:VAR`, `op://`) di sana ditolak dengan `USAGE`, dan nilainya tidak diulang. Hal yang sama berlaku untuk satu perintah (`--env`): ia menerima nilai yang ditulis langsung atau `credential:NAME`, dan nilai yang diawali seperti rujukan ke penyimpanan lain (`env:`, `file:`, `vault:`, `aws-sm:`, `gcp-sm:`, `azure-kv:`, `op://`, `bw://`, `kdbx:`) ditolak dengan `USAGE`, karena komando tidak membacanya di sana dan program akan menerima teks itu. Password manager luar rencananya masuk sebagai provider baca-saja di bawah `credential`; itu belum dibuat (lihat [Kata sandi dari password manager](servers.md#passwords-from-your-password-manager)).
+Flag credential hanya menerima nama credential yang tersimpan: rujukan ke penyimpanan lain (`env:VAR`, `op://`) di sana ditolak dengan `USAGE`, dan nilainya tidak diulang. Hal yang sama berlaku untuk satu perintah (`--env`): ia menerima nilai yang ditulis langsung atau `credential:NAME`, dan nilai yang diawali seperti rujukan ke penyimpanan lain (`env:`, `file:`, `vault:`, `aws-sm:`, `gcp-sm:`, `azure-kv:`, `op://`, `bw://`, `kdbx:`) ditolak dengan `USAGE`, karena Komando tidak membacanya di sana dan program akan menerima teks itu. Password manager luar rencananya masuk sebagai provider baca-saja di bawah `credential`; itu belum dibuat (lihat [Kata sandi dari password manager](servers.md#passwords-from-your-password-manager)).
 
 ## Menjalankan program di komputer ini dengan secret
 
@@ -63,22 +63,22 @@ komando credential run --env PGPASSWORD=credential:prod-db-pass -- psql -h 10.0.
 komando credential run -e AWS_SECRET_ACCESS_KEY=credential:aws-ci -e AWS_REGION=eu-west-1 -- terraform plan
 ```
 
-`komando credential run` memulai program setelah `--` di komputer ini, dengan nilai `--env` di lingkungannya. komando membaca `credential:NAME` dari vault tepat sebelum program dimulai, jadi nilainya tidak pernah ada di baris perintah atau riwayat shell Anda. Program dimulai tanpa shell, dan mendapat lingkungan Anda tanpa variabel `KOMANDO_*` milik komando sendiri dan nilai yang membuka vault.
+`komando credential run` memulai program setelah `--` di komputer ini, dengan nilai `--env` di lingkungannya. Komando membaca `credential:NAME` dari vault tepat sebelum program dimulai, jadi nilainya tidak pernah ada di command line atau riwayat shell Anda. Program dimulai tanpa shell, dan mendapat lingkungan Anda tanpa variabel `KOMANDO_*` milik Komando sendiri dan nilai yang membuka vault.
 
 - Nilai vault yang dicetak program tampil sebagai `[credential:NAME]`.
-- komando keluar dengan kode keluar program. Di Linux dan macOS, program yang dihentikan sinyal N membuat komando keluar dengan 128+N (143 untuk `SIGTERM`), seperti shell.
-- `SIGTERM` atau `SIGHUP` ke komando diteruskan ke program, jadi program tidak terus berjalan dengan secret. Ctrl-C di terminal sampai ke program dengan sendirinya, satu kali. Ctrl-C kedua langsung mengakhiri komando dan mengakhiri program lebih dulu. Di Windows komando mengakhiri program.
-- Di Linux program mendapat `SIGTERM` saat komando mati, juga karena `SIGKILL`. Di macOS dan Windows, komando yang dimatikan dengan cara itu meninggalkan program tetap berjalan dengan secret.
-- komando menunggu 3 detik setelah program keluar sampai outputnya berakhir. Proses latar belakang peninggalan program yang masih memegang output diputus saat itu, dan komando keluar.
+- Komando keluar dengan kode keluar program. Di Linux dan macOS, program yang dihentikan sinyal N membuat Komando keluar dengan 128+N (143 untuk `SIGTERM`), seperti shell.
+- `SIGTERM` atau `SIGHUP` ke Komando diteruskan ke program, jadi program tidak terus berjalan dengan secret. Ctrl-C di terminal sampai ke program dengan sendirinya, satu kali. Ctrl-C kedua langsung mengakhiri Komando dan mengakhiri program lebih dulu. Di Windows Komando mengakhiri program.
+- Di Linux program mendapat `SIGTERM` saat Komando mati, juga karena `SIGKILL`. Di macOS dan Windows, Komando yang dimatikan dengan cara itu meninggalkan program tetap berjalan dengan secret.
+- Komando menunggu 3 detik setelah program keluar sampai outputnya berakhir. Proses latar belakang peninggalan program yang masih memegang output diputus saat itu, dan Komando keluar.
 - Baris output yang lebih panjang dari 256 KiB dipotong, tetapi tidak pernah di dalam nilai tersembunyi sampai 1 MiB atau pola yang disamarkan seperti `password=...`. Private key yang terbuka di titik potong disembunyikan dari baris `BEGIN` sampai baris `END` (paling banyak 16 KiB lagi).
 - Audit log mencatat path program, nama variabel, dan nama secret, tidak pernah nilainya.
 - `--dry-run` menampilkan path program dan secret mana yang masuk ke variabel mana, dan tidak membaca nilai apa pun. Dry run tidak bertanya kepada siapa pun: persetujuan yang dibutuhkan eksekusi sungguhan ada di `meta.would_need` dan `meta.would_be_blocked`.
-- Rujukan dalam bentuk apa pun (`credential:`, `env:`, `file:`, `vault:`, `op://`, ...) di argumen program ditolak: taruh di `--env`. URL `file://` bukan rujukan dan lolos. Ini penjaga terhadap kesalahan, bukan batas keamanan: komando tidak pernah menguraikan rujukan di argumen. komando menemukan `credential:` di mana saja, tetapi bentuk lain hanya di awal argumen atau setelah `=`, jadi `-penv:PW` diteruskan apa adanya.
+- Rujukan dalam bentuk apa pun (`credential:`, `env:`, `file:`, `vault:`, `op://`, ...) di argumen program ditolak: taruh di `--env`. URL `file://` bukan rujukan dan lolos. Ini penjaga terhadap kesalahan, bukan batas keamanan: Komando tidak pernah menguraikan rujukan di argumen. Komando menemukan `credential:` di mana saja, tetapi bentuk lain hanya di awal argumen atau setelah `=`, jadi `-penv:PW` diteruskan apa adanya.
 - Agen AI butuh jawaban ya dari seseorang untuk setiap secret (`SECRET_DESTINATION`): program bisa mencetak nilai dalam bentuk yang tidak dikenali penyamaran. Jendela menyebut secret-nya, path lengkap program, variabel `--env` lainnya, dan menyatakan bila program Anda mana pun bisa menggantikan program itu.
 - Dalam eksekusi agen AI dengan secret, program mendapat `HOME`, `USER`, dan `LOGNAME` dari akun Anda (`USERPROFILE` di Windows), bukan dari lingkungan agen, ditambah `LANG`, `LC_*`, `TERM`, `TMPDIR`, `TZ`, folder sistem Windows, `PATH` sistem, dan nilai `--env`-nya. Pager, editor, helper askpass, atau proxy yang diatur agen bisa meneruskan nilainya.
-- Dalam eksekusi itu, nilai `--env` biasa dari agen boleh menambah variabel tetapi tidak pernah menggantikan variabel yang diatur komando (`HOME`, `PATH`, `USER`, `LANG`, `LC_*`, ..., dalam huruf besar atau kecil), dan tidak boleh mengatur apa yang menentukan kode atau pengaturan mana yang dimuat program (`USAGE`): `LD_PRELOAD`, `DYLD_*`, `NODE_OPTIONS`, `PYTHON*`, `BASH_ENV`, pager (`*PAGER`), `EDITOR`, `VISUAL`, helper askpass, file rc (`PSQLRC`, `*RC`), proxy (`*_proxy`), `GIT_*`, `SSH_*`, `XDG_*`, file konfigurasi sebuah tool (`KUBECONFIG`, `DOCKER_CONFIG`, `*_CONFIG_FILE`, `AWS_*_FILE`, `NPM_CONFIG_*`), toolchain yang memilih binary (`CC`, `CXX`, `GOFLAGS`, `GOTOOLCHAIN`, `CARGO_*`, `RUSTC_WRAPPER`, `JAVA_HOME`, `MAVEN_OPTS`, `GRADLE_OPTS`), dan sejenisnya. Variabel seperti `PGHOST`, `AWS_REGION`, atau `TF_VAR_*` lolos. Jendela menampilkan nilai `--env` biasa.
-- Di Linux, bila akun Anda tidak ada di `/etc/passwd` (hanya LDAP atau sssd yang mengenalnya), komando tidak bisa membaca `HOME` akun Anda. Program lalu mendapat `HOME` sementara yang kosong, yang dihapus komando sesudahnya, dan komando menyatakannya di stderr.
-- Bila file program berubah antara pemeriksaan dan awal eksekusi, komando berhenti (`TOOL_MISSING`) dan program tidak berjalan. Di Linux komando memulai file yang diperiksanya, lewat file yang terbuka.
+- Dalam eksekusi itu, nilai `--env` biasa dari agen boleh menambah variabel tetapi tidak pernah menggantikan variabel yang diatur Komando (`HOME`, `PATH`, `USER`, `LANG`, `LC_*`, ..., dalam huruf besar atau kecil), dan tidak boleh mengatur apa yang menentukan kode atau pengaturan mana yang dimuat program (`USAGE`): `LD_PRELOAD`, `DYLD_*`, `NODE_OPTIONS`, `PYTHON*`, `BASH_ENV`, pager (`*PAGER`), `EDITOR`, `VISUAL`, helper askpass, file rc (`PSQLRC`, `*RC`), proxy (`*_proxy`), `GIT_*`, `SSH_*`, `XDG_*`, file konfigurasi sebuah tool (`KUBECONFIG`, `DOCKER_CONFIG`, `*_CONFIG_FILE`, `AWS_*_FILE`, `NPM_CONFIG_*`), toolchain yang memilih binary (`CC`, `CXX`, `GOFLAGS`, `GOTOOLCHAIN`, `CARGO_*`, `RUSTC_WRAPPER`, `JAVA_HOME`, `MAVEN_OPTS`, `GRADLE_OPTS`), dan sejenisnya. Variabel seperti `PGHOST`, `AWS_REGION`, atau `TF_VAR_*` lolos. Jendela menampilkan nilai `--env` biasa.
+- Di Linux, bila akun Anda tidak ada di `/etc/passwd` (hanya LDAP atau sssd yang mengenalnya), Komando tidak bisa membaca `HOME` akun Anda. Program lalu mendapat `HOME` sementara yang kosong, yang dihapus Komando sesudahnya, dan Komando menyatakannya di stderr.
+- Bila file program berubah antara pemeriksaan dan awal eksekusi, Komando berhenti (`TOOL_MISSING`) dan program tidak berjalan. Di Linux Komando memulai file yang diperiksanya, lewat file yang terbuka.
 - Risiko yang diterima: program di folder yang bisa ditulis program Anda mana pun (milik Homebrew, npm, `~/.local/bin`) tidak ditolak, karena di sanalah tool seperti `wrangler` berada. Untuk agen AI, jendela menyebut path lengkapnya dan memperingatkan bahwa program itu bisa digantikan, dan seseorang yang memutuskan.
 - Secret yang dipakai server, conn, atau VPN yang dilindungi juga bertanya kepada orang di terminal, seperti perubahan pada server yang dilindungi.
 
@@ -88,7 +88,7 @@ komando credential run -e AWS_SECRET_ACCESS_KEY=credential:aws-ci -e AWS_REGION=
 komando credential password show web1-pass      # apakah ada, apa yang memakainya, peringatan soal spasi (tanpa nilai)
 ```
 
-komando tidak punya perintah yang membandingkan nilai yang diketik dengan yang tersimpan. Orang yang ragu pada sebuah nilai mengaturnya lagi dengan `credential password add`, atau membacanya dengan `credential password show --reveal`.
+Komando tidak punya perintah yang membandingkan nilai yang diketik dengan yang tersimpan. Orang yang ragu pada sebuah nilai mengaturnya lagi dengan `credential password add`, atau membacanya dengan `credential password show --reveal`.
 
 ## Melihat nilai lagi
 
@@ -98,12 +98,12 @@ komando credential password show web1-pass --reveal | pbcopy   # atau salin
 komando credential key show deploy --reveal > deploy.key     # private key dari key yang dibuat komando
 ```
 
-- **Di terminal**, komando mencetak nilainya: Anda sendiri yang mengetik perintahnya.
-- **Dari program tanpa terminal**, seperti aplikasi Komando untuk Mac, komando lebih dulu bertanya kepada Anda di jendelanya sendiri, menyebut secret, perintah, dan program yang memulainya ("Started from: Komando"). Nilai ditampilkan hanya setelah **Allow once**; dengan `komando config approval-code` menyala, jendela juga meminta kode 6 digit. Desktop Linux atau BSD hanya mendapat jendela itu bersama kode persetujuan, dan tanpa layar perintah berhenti dengan `REVEAL_NEEDS_TERMINAL`: jalankan di terminal.
-- **komando tidak pernah menunjukkan nilai atau private key kepada agen AI**, bahkan dengan jawaban ya dari Anda: komando menolak dengan `REVEAL_NEEDS_TERMINAL` dan tidak membuka jendela. Agen memakai `credential:NAME` dalam sebuah perintah. Key lewat `ssh-gate` (aplikasi iPhone dan iPad) juga ditolak.
+- **Di terminal**, Komando mencetak nilainya: Anda sendiri yang mengetik perintahnya.
+- **Dari program tanpa terminal**, seperti aplikasi Komando untuk Mac, Komando lebih dulu bertanya kepada Anda di jendelanya sendiri, menyebut secret, perintah, dan program yang memulainya ("Started from: Komando"). Nilai ditampilkan hanya setelah **Allow once**; dengan `komando config approval-code` menyala, jendela juga meminta kode 6 digit. Desktop Linux atau BSD hanya mendapat jendela itu bersama kode persetujuan, dan tanpa layar perintah berhenti dengan `REVEAL_NEEDS_TERMINAL`: jalankan di terminal.
+- **Komando tidak pernah menunjukkan nilai atau private key kepada agen AI**, bahkan dengan jawaban ya dari Anda: Komando menolak dengan `REVEAL_NEEDS_TERMINAL` dan tidak membuka jendela. Agen memakai `credential:NAME` dalam sebuah perintah. Key lewat `ssh-gate` (aplikasi iPhone dan iPad) juga ditolak.
 - Dry run tidak menampilkan nilai dan tidak bertanya kepada siapa pun.
-- Setiap nilai yang ditampilkan masuk ke audit log, sebagai `credential.password.reveal`, `credential.token.reveal`, atau `credential.key.reveal`, dengan cara Anda mengizinkannya (`via`: `terminal` atau `window`) dan program yang memulai komando (`started_from`); setiap penolakan juga masuk ke sana, dengan nama secret atau key-nya. Nilainya tidak pernah.
-- `credential key show --reveal` hanya mencetak key yang disimpan komando di store tersegelnya (dibuat dengan `credential key create`, atau ditempel atau dikirim lewat pipe dengan `credential key add NAME`); untuk key yang ditambahkan dari file, komando menyebut file itu.
+- Setiap nilai yang ditampilkan masuk ke audit log, sebagai `credential.password.reveal`, `credential.token.reveal`, atau `credential.key.reveal`, dengan cara Anda mengizinkannya (`via`: `terminal` atau `window`) dan program yang memulai Komando (`started_from`); setiap penolakan juga masuk ke sana, dengan nama secret atau key-nya. Nilainya tidak pernah.
+- `credential key show --reveal` hanya mencetak key yang disimpan Komando di store tersegelnya (dibuat dengan `credential key create`, atau ditempel atau dikirim lewat pipe dengan `credential key add NAME`); untuk key yang ditambahkan dari file, Komando menyebut file itu.
 
 ## Mengganti nama dan menghapus
 
@@ -114,7 +114,7 @@ komando credential password remove old-pass other-old-pass                      
 ```
 
 - `credential password rename` mengarahkan setiap server, conn, key, dan VPN yang memakai `credential:OLD` ke `credential:NEW` dalam satu langkah (juga opsi URL conn seperti `?ca=credential:OLD`). Script dan file milik sendiri tidak diubah.
-- Bila BARU sudah ada, tambahkan `--overwrite`; apa yang memakai BARU lalu mendapat nilai LAMA. Bila server atau conn yang dilindungi memakai BARU, komando bertanya dulu kepada Anda (`--yes` untuk agen AI atau script).
+- Bila BARU sudah ada, tambahkan `--overwrite`; apa yang memakai BARU lalu mendapat nilai LAMA. Bila server atau conn yang dilindungi memakai BARU, Komando bertanya dulu kepada Anda (`--yes` untuk agen AI atau script).
 - `credential password remove` ditolak selama ada yang memakai sebuah nama (`SECRET_IN_USE` mencantumkan apa yang memakainya); arahkan yang memakainya ke secret lain dulu, atau ganti namanya.
 - Secret yang dihapus tidak punya salinan, jadi di terminal Anda mengetik nama secret-nya dulu (beberapa sekaligus: jumlahnya). Agen AI atau script menambahkan `--allow-dangerous` setelah seseorang setuju (kalau tidak, `POLICY_BLOCKED`).
 
@@ -131,15 +131,15 @@ komando config vault passphrase --off      # kembali ke key acak di store.key (k
 komando config vault passphrase --dry-run
 ```
 
-komando memakai keychain dengan sendirinya hanya saat store baru membuat kuncinya, dan untuk menyimpan hitungan perubahan store di samping kunci yang ada di sana. komando membiarkan keychain dengan `KOMANDO_KEYCHAIN=off` (CI, container, test), di tempat yang tidak punya tool keychain, dan di Mac yang user-nya tidak punya keychain default (`HOME` yang diubah): kunci lalu masuk ke `store.key`, dan `komando doctor` menyatakannya. komando tidak pernah membuat macOS menanyakan di mana menyimpannya. `KOMANDO_KEYCHAIN=off` milik agen AI tetap membiarkan komando membaca dan menaikkan hitungan perubahan: agen tidak bisa mematikan pemeriksaan salinan lama dengan cara itu. Agen juga tidak bisa mengarahkan komando ke keychain lain: path `KOMANDO_KEYCHAIN` miliknya (file keychain di Mac) tidak dipakai, jadi panggilannya menyimpan kunci dan hitungan di keychain login. komando membuka store yang kuncinya ada di file keychain Anda sendiri hanya untuk perintah Anda, tidak pernah untuk perintah agen; program lain milik Anda tetap bisa membaca item di file itu selama file itu tidak terkunci.
+Komando memakai keychain dengan sendirinya hanya saat store baru membuat kuncinya, dan untuk menyimpan hitungan perubahan store di samping kunci yang ada di sana. Komando membiarkan keychain dengan `KOMANDO_KEYCHAIN=off` (CI, container, test), di tempat yang tidak punya tool keychain, dan di Mac yang user-nya tidak punya keychain default (`HOME` yang diubah): kunci lalu masuk ke `store.key`, dan `komando doctor` menyatakannya. Komando tidak pernah membuat macOS menanyakan di mana menyimpannya. `KOMANDO_KEYCHAIN=off` milik agen AI tetap membiarkan Komando membaca dan menaikkan hitungan perubahan: agen tidak bisa mematikan pemeriksaan salinan lama dengan cara itu. Agen juga tidak bisa mengarahkan Komando ke keychain lain: path `KOMANDO_KEYCHAIN` miliknya (file keychain di Mac) tidak dipakai, jadi panggilannya menyimpan kunci dan hitungan di keychain login. Komando membuka store yang kuncinya ada di file keychain Anda sendiri hanya untuk perintah Anda, tidak pernah untuk perintah agen; program lain milik Anda tetap bisa membaca item di file itu selama file itu tidak terkunci.
 
-Perintah-perintah ini mengubah tempat key berada, jadi hanya orang di terminal yang menjalankannya (`NEEDS_PERSON` untuk agen AI atau script); `--dry-run` menampilkan pratinjaunya untuk siapa pun. `--off` mematikan sebuah pemeriksaan, jadi komando bertanya dulu; script menambahkan `--yes`. Detail: [Pengaturan dan file](settings.md#where-the-vaults-key-lives).
+Perintah-perintah ini mengubah tempat key berada, jadi hanya orang di terminal yang menjalankannya (`NEEDS_PERSON` untuk agen AI atau script); `--dry-run` menampilkan pratinjaunya untuk siapa pun. `--off` mematikan sebuah pemeriksaan, jadi Komando bertanya dulu; script menambahkan `--yes`. Detail: [Pengaturan dan file](settings.md#where-the-vaults-key-lives).
 
-komando mengeluarkan `KOMANDO_VAULT_PASS` dan variabel unlock password manager dari lingkungannya saat dimulai, sehingga tidak ada program yang dijalankannya mewarisinya (lihat [Variabel lingkungan](settings.md#environment-variables)).
+Komando mengeluarkan `KOMANDO_VAULT_PASS` dan variabel unlock password manager dari lingkungannya saat dimulai, sehingga tidak ada program yang dijalankannya mewarisinya (lihat [Variabel lingkungan](settings.md#environment-variables)).
 
 ## Untuk agen AI
 
-Tidak ada perintah yang menampilkan nilai tersimpan kepada agen: output menampilkan `[credential:NAME]` atau `[hidden]`. Penyembunyian itu upaya terbaik, bukan tembok (lihat [Batasan](#limits)): komando menyembunyikan nilai tersimpan sebagaimana nilai itu ditulis, juga yang di-encode base64 atau URL, dan nilai yang juga ada di server atau tabel yang bisa dibaca agen bisa muncul kembali dalam bentuk lain. Agar nilai tidak sampai ke agen, jauhkan dari server tempat agen bekerja, sebut kolom data pribadi di `mask_columns`, dan batasi hak user database.
+Tidak ada perintah yang menampilkan nilai tersimpan kepada agen: output menampilkan `[credential:NAME]` atau `[hidden]`. Penyembunyian itu upaya terbaik, bukan tembok (lihat [Batasan](#limits)): Komando menyembunyikan nilai tersimpan sebagaimana nilai itu ditulis, juga yang di-encode base64 atau URL, dan nilai yang juga ada di server atau tabel yang bisa dibaca agen bisa muncul kembali dalam bentuk lain. Agar nilai tidak sampai ke agen, jauhkan dari server tempat agen bekerja, sebut kolom data pribadi di `mask_columns`, dan batasi hak user database.
 
 | Agen ingin | Agen menjalankan | Atau mendapat |
 |---|---|---|
@@ -156,7 +156,7 @@ Agen tidak pernah meminta kata sandi di chat: hint menyebut perintah yang dijala
 ## Batasan
 
 - Menyembunyikan nilai di output server adalah upaya terbaik (lihat [Keamanan](safety.md#limits)); nilai yang tidak boleh pernah dilihat agen tempatnya di luar server dan tabel yang bisa dibacanya.
-- Nilai vault yang berupa kata umum (seperti `shared`) disembunyikan di mana pun kata itu muncul, termasuk di catatan komando sendiri. Itu sisi yang aman: nilainya tidak pernah tampil. `credential password add`, `import`, `vpn KIND add`, dan `doctor` memperingatkan nilai yang hanya berisi huruf dan lebih pendek dari 10 karakter, atau kata sandi yang umum; pakai nilai yang lebih panjang, atau tambahkan angka atau simbol.
+- Nilai vault yang berupa kata umum (seperti `shared`) disembunyikan di mana pun kata itu muncul, termasuk di catatan Komando sendiri. Itu sisi yang aman: nilainya tidak pernah tampil. `credential password add`, `import`, `vpn KIND add`, dan `doctor` memperingatkan nilai yang hanya berisi huruf dan lebih pendek dari 10 karakter, atau kata sandi yang umum; pakai nilai yang lebih panjang, atau tambahkan angka atau simbol.
 - Vault yang kuncinya ada di keychain hanya terbuka di tempat keychain itu tidak terkunci. Folder yang disalin hanya membuka secret-nya dengan passphrase (lihat [Pindah ke komputer lain](import.md#copy-the-folder-everything-with-passwords)).
 - Program yang berjalan sebagai user Anda sendiri, termasuk shell agen AI, bisa membaca key di setiap platform; lihat [Pengaturan dan file](settings.md#limits) untuk caranya dan apa yang bisa Anda lakukan.
 
@@ -174,4 +174,4 @@ Agen tidak pernah meminta kata sandi di chat: hint menyebut perintah yang dijala
 | `VAULT_DECRYPT` (exit 1) | `KOMANDO_VAULT_PASS` bukan passphrase vault ini | atur yang benar; tidak ada yang hilang. `komando doctor` menyebut mode mana yang dipakai |
 | `VAULT_KEY` (exit 1) | kunci hilang: `store.key` tidak ada, atau item keychain ada di komputer lain | restore `~/.komando/store.key` dari backup, atau jalankan `komando config vault keychain` di komputer yang keychain-nya menyimpan kunci itu |
 | `KEYCHAIN_SLOW` (exit 1) | keychain tidak menjawab tepat waktu, jadi tidak ada yang diubah | jalankan lagi sebentar lagi; `komando doctor` bila terus terjadi |
-| `KEYCHAIN_FAILED` (exit 5) | keychain tidak bisa dibaca, jadi komando tidak bisa memeriksa apakah store adalah salinan terbaru; tidak ada yang diubah | seseorang membuka kunci keychain (agen AI bertanya kepada pengguna), lalu jalankan lagi; di komputer tanpa keychain yang berfungsi, seseorang mengatur `KOMANDO_KEYCHAIN=off` |
+| `KEYCHAIN_FAILED` (exit 5) | keychain tidak bisa dibaca, jadi Komando tidak bisa memeriksa apakah store adalah salinan terbaru; tidak ada yang diubah | seseorang membuka kunci keychain (agen AI bertanya kepada pengguna), lalu jalankan lagi; di komputer tanpa keychain yang berfungsi, seseorang mengatur `KOMANDO_KEYCHAIN=off` |

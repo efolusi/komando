@@ -2,7 +2,7 @@
 
 Field `data` dari setiap jawaban, dan apa yang ditambahkan dry run.
 
-Aplikasi Mac dan script membaca jawaban ini dengan `-o json`. Setiap jawaban punya `ok`, `command`, `data`, dan `meta` ([Membaca hasil](output.md#read-a-result)); halaman ini mencantumkan field `data` untuk perintah di bawah, dan apa yang ditambahkan dry run. Di dalam satu output contract komando hanya menambah field, jadi field yang tercantum di sini tetap memakai nama dan tipenya ([Apakah script saya tetap berfungsi?](output.md#will-my-scripts-keep-working)).
+Aplikasi Mac dan script membaca jawaban ini dengan `-o json`. Setiap jawaban punya `ok`, `command`, `data`, dan `meta` ([Membaca hasil](output.md#read-a-result)); halaman ini mencantumkan field `data` untuk perintah di bawah, dan apa yang ditambahkan dry run. Di dalam satu output contract Komando hanya menambah field, jadi field yang tercantum di sini tetap memakai nama dan tipenya ([Apakah script saya tetap berfungsi?](output.md#will-my-scripts-keep-working)).
 
 Tabel perintah queue serta backup dan restore dibuat dari tipe Go oleh sebuah test, jadi tabel itu mencantumkan setiap field: **Tipe** adalah `teks`, `angka`, `ya atau tidak`, `daftar`, atau `objek`; **opsional** berarti field itu dihilangkan bila kosong; **Untuk** menyebut engine yang memilikinya (field yang dipakai beberapa engine menyebut setiap engine); **Arti** adalah komentar field itu di kode, dan kosong bila kode belum punya. Waktu ditulis sebagai teks RFC 3339. Field yang dimuat sebuah pesan atau daftar ditulis `messages[].offset`; objek bebas (`headers`, `config`) ditulis `headers.*`. Field perubahan user dan dry run ada di bagian di bawah.
 
@@ -35,7 +35,7 @@ Jawaban teks dry run backup atau restore adalah satu kalimat yang dibuat dari `t
 
 ## Backup dan restore
 
-Dry run dan jalan sungguhan `backup` dan `restore` menjawab dengan tabel di bawah. `bytes` adalah ukuran file: untuk `restore` ukuran file yang dibacanya, untuk `backup` ukuran yang ditulisnya (0 pada dry run). `tool` adalah program yang berjalan (`["komando"]` bila komando sendiri yang dump atau restore, jika tidak baris perintah tool itu di server yang disebut `runs_on`); `runs_on` adalah `local` atau nama server; `low_priority` bernilai `true` bila tool berjalan di bawah `nice` dan `ionice`.
+Dry run dan jalan sungguhan `backup` dan `restore` menjawab dengan tabel di bawah. `bytes` adalah ukuran file: untuk `restore` ukuran file yang dibacanya, untuk `backup` ukuran yang ditulisnya (0 pada dry run). `tool` adalah program yang berjalan (`["komando"]` bila Komando sendiri yang dump atau restore, jika tidak command line tool itu di server yang disebut `runs_on`); `runs_on` adalah `local` atau nama server; `low_priority` bernilai `true` bila tool berjalan di bawah `nice` dan `ionice`.
 
 ## Field setiap jawaban
 
@@ -55,7 +55,7 @@ Dry run dan jalan sungguhan `backup` dan `restore` menjawab dengan tabel di bawa
 | `account.storage` | angka | nats | byte yang disimpan di stream file |
 | `account.streams` | angka | nats |  |
 | `account_id` | teks, opsional | sqs | akun pemilik queue, dari URL-nya atau ?account= |
-| `api_endpoint` | teks | pubsub | server yang diajak bicara komando (host:port) |
+| `api_endpoint` | teks | pubsub | server yang diajak bicara Komando (host:port) |
 | `brokers` | daftar | kafka |  |
 | `brokers[].address` | teks | kafka | seperti yang diiklankannya sendiri |
 | `brokers[].controller` | ya atau tidak, opsional | kafka |  |
@@ -66,10 +66,10 @@ Dry run dan jalan sungguhan `backup` dan `restore` menjawab dengan tabel di bawa
 | `cluster_id` | teks, opsional | kafka |  |
 | `cluster_name` | teks, opsional | nats |  |
 | `conn` | teks | setiap engine | nama conn |
-| `connected` | teks | nats | server yang diajak bicara komando (host:port) |
+| `connected` | teks | nats | server yang diajak bicara Komando (host:port) |
 | `controller` | angka | kafka | id broker, -1 bila tidak diketahui |
 | `domain` | teks, opsional | nats |  |
-| `endpoint` | teks | sqs | server yang diajak bicara komando (host:port) |
+| `endpoint` | teks | sqs | server yang diajak bicara Komando (host:port) |
 | `engine` | teks | setiap engine | kafka / rabbitmq / nats / sqs / pubsub |
 | `jetstream` | ya atau tidak | nats | apakah akun punya JetStream (stream) |
 | `management` | ya atau tidak | rabbitmq | apakah management API ditanya (?management=PORT) |

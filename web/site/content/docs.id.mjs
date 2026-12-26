@@ -2,12 +2,12 @@
 
 export const meta = {
   title: 'Dokumentasi · Komando',
-  description: 'Semua yang dikerjakan komando, langkah demi langkah: lima menit pertama, panduan untuk agen AI, dan satu halaman untuk setiap jenis pekerjaan.',
+  description: 'Semua yang dikerjakan Komando, langkah demi langkah: lima menit pertama, panduan untuk agen AI, dan satu halaman untuk setiap jenis pekerjaan.',
 };
 
 export const hero = {
   label: 'Dokumentasi',
-  title: 'Semua yang dikerjakan komando, langkah demi langkah',
+  title: 'Semua yang dikerjakan Komando, langkah demi langkah',
   lede: 'Mulai dengan lima menit, lalu temukan tugas apa pun di panduan fitur. Setiap halaman menyebut perintahnya dengan tepat.',
   search: 'Cari tugas, target, atau perintah di dokumentasi',
   searchLabel: 'Cari di dokumentasi',

@@ -68,7 +68,7 @@ test('English and Indonesian have the same blocks in the same order, page by pag
 // "What always stays free" of the plan note (plans.md), word for word, minus its three internal notes.
 const FREE_FOREVER = [
   'Everything the CLI does today and adds later. The CLI has no paid features and never will.',
-  'Every Mac, iPhone and iPad screen that works on your own data, on one device or paired to your own komando host.',
+  'Every Mac, iPhone and iPad screen that works on your own data, on one device or paired to your own Komando host.',
   'Bring-your-own AI: your own key, your own endpoint, and the private on-device mode when it comes.',
   'Local safety: the approval window, the approval code, protected marks, dry runs, policy, masking, and the local audit log with `audit verify`.',
   'Moving your data yourself: import, export, export with secrets, the sealed phone export from Linux or Windows, Save a sealed copy, and a person-started LAN exchange.',
@@ -89,7 +89,7 @@ test('pricing: no price, and the free list word for word in both languages', () 
 });
 
 test('pricing: before purchase, Linux and Windows CLI users cannot sync and the free path stays, in both languages', () => {
-  const sync = { en: /command line on Linux and Windows is not a sync device/, id: /Baris perintah di Linux dan Windows bukan perangkat sinkronisasi/ };
+  const sync = { en: /command line on Linux and Windows is not a sync device/, id: /Command line di Linux dan Windows bukan perangkat sinkronisasi/ };
   for (const [lang, c] of Object.entries(COPY)) {
     const blocks = c.pricing.blocks;
     const text = JSON.stringify(blocks);

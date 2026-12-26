@@ -1,11 +1,11 @@
-Port forwarding makes something on a server reachable on this Mac. For example, a database that only listens inside your network shows up at `localhost:15432`, so your own database tool can connect to it. komando keeps the forward open in the background until you stop it.
+Port forwarding makes something on a server reachable on this Mac. For example, a database that only listens inside your network shows up at `localhost:15432`, so your own database tool can connect to it. Komando keeps the forward open in the background until you stop it.
 
 ## Start a forward
 
 1. Open **Port forwarding** in the sidebar. With nothing open it says "No forwards open".
 2. Click **New Forward** in the header.
 3. Under **Through**, pick a server, a database or a cache.
-4. For a database or a cache, it asks only for a **Local port**. Leave it empty and komando picks a free one.
+4. For a database or a cache, it asks only for a **Local port**. Leave it empty and Komando picks a free one.
 5. For a server, pick one of three tabs and type the **Rule**:
    - **Local**: a port on this Mac reaches a port on or behind the server, written `LOCAL_PORT:HOST:PORT` as the server sees it, such as `8080:localhost:80`.
    - **Remote**: a port on the server reaches a port on this Mac, written `SERVER_PORT:HOST:PORT` as this Mac sees it.
@@ -41,8 +41,8 @@ Click the row's ⋯ and choose **Stop…**. It asks first ("Stop the forward to 
 
 ## If something goes wrong
 
-- **Start** fails: a red banner says why, in words ("The forward did not start."), with komando's message.
-- "komando did not run": unlock Komando, or check komando in **Settings**, then try again.
+- **Start** fails: a red banner says why, in words ("The forward did not start."), with Komando's message.
+- "komando did not run": unlock Komando, or check Komando in **Settings**, then try again.
 - A forward that dies shows **Stopped** in red. When the window is not in front, a notification says "Forward stopped". While your Mac or Komando is locked, it does not name the forward. Turn these off in **Settings** with "Notify me when a forward or VPN stops".
 
 ## On the command line

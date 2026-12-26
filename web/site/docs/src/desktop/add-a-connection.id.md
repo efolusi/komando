@@ -19,11 +19,11 @@ Komando menampilkan "staging-db is in the inventory.", lalu "Testing the connect
 
 ### Jenis dengan formulir sendiri
 
-Beberapa jenis tidak punya formulir siap pakai. Komando lalu membuat formulir dari apa yang menurut komando dibutuhkan jenis itu: kolom wajib lebih dulu, lalu **More options**, dalam keadaan terlipat. Jenis yang login-nya membuka browser Anda menyebutkannya sebelum Anda menyimpan.
+Beberapa jenis tidak punya formulir siap pakai. Komando lalu membuat formulir dari apa yang menurut Komando dibutuhkan jenis itu: kolom wajib lebih dulu, lalu **More options**, dalam keadaan terlipat. Jenis yang login-nya membuka browser Anda menyebutkannya sebelum Anda menyimpan.
 
 ### Jika uji gagal
 
-Koneksi tetap disimpan, dan banner merah menampilkan pesan komando dan petunjuk.
+Koneksi tetap disimpan, dan banner merah menampilkan pesan Komando dan petunjuk.
 
 - Kata sandi salah: buka **Vault**, klik kanan `credential:staging-db-pass`, pilih **Replace Value…** lalu simpan yang benar. Mengubahnya di dalam **Edit…** segera hadir. {coming:edit-login}
 - Host, port, user, atau database salah: klik kanan koneksi di halamannya (**Databases**, **Caches**, dan seterusnya), pilih **Edit…**, lalu perbaiki di sana.
@@ -34,7 +34,7 @@ Lalu buka koneksi itu dan klik **Test** (⇧⌘T).
 
 Klik **Add** (⌘N) lalu, di bawah "Or import what you already have", pilih sumbernya: **.pgpass…** (database PostgreSQL dan kata sandinya), **my.cnf…** (MySQL dan MariaDB), **.env…** (alamat database, cache, dan storage dari file .env; klik **Choose a .env File…** dulu), **kubeconfig…** (satu koneksi per context cluster), **Docker…** (registry tempat Anda sudah login), **DBeaver…**, **AWS…** (satu koneksi S3 untuk setiap bucket), **rclone…**, atau **FileZilla…**.
 
-komando menampilkan dulu apa yang akan ditambahkannya dan tidak menambahkan apa pun sampai Anda klik **Import**. Database dari DBeaver masuk tanpa kata sandi: tambahkan di [Vault](docs:desktop/vault#a-missing-password).
+Komando menampilkan dulu apa yang akan ditambahkannya dan tidak menambahkan apa pun sampai Anda klik **Import**. Database dari DBeaver masuk tanpa kata sandi: tambahkan di [Vault](docs:desktop/vault#a-missing-password).
 
 ## Lihat storage, cluster, registry, atau queue
 

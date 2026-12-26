@@ -23,7 +23,7 @@ field berikut:
 | Field | Artinya |
 |-------|---------|
 | `os_support` | `status` (`supported`, `extended`, `unsupported`, atau `unknown`: `extended` berarti Ubuntu Pro ESM atau Debian LTS), `standard_support_until`, `extended_support_until`, `extended_by` (`ubuntu-pro-esm`, `debian-lts`), `past_standard_support`, `esm_enabled` (Ubuntu), `dates_checked` |
-| `updates` | `total`, `security`, `source`, `index_age_days`: update yang menunggu, dibaca dari indeks package server apa adanya (komando tidak menyegarkannya; snippet `pkg-security-refresh` yang melakukannya) |
+| `updates` | `total`, `security`, `source`, `index_age_days`: update yang menunggu, dibaca dari indeks package server apa adanya (Komando tidak menyegarkannya; snippet `pkg-security-refresh` yang melakukannya) |
 | `reboot_required`, `reboot_packages` | reboot dibutuhkan, dan untuk package mana (Debian dan Ubuntu; `kernel` bila needrestart melihat kernel yang lebih baru dari yang berjalan); di dnf/yum dari `needs-restarting -r` |
 | `services_need_restart` | service yang menjalankan kode lama, dari `needrestart` (atau `needs-restarting -s` di dnf/yum); `null` tanpa keduanya, atau tanpa sudo |
 | `sudo_nopasswd`, `login_user` | user yang dipakai login, dan apakah sudo bekerja tanpa kata sandi: pemeriksaan yang sama dengan `komando test` |
@@ -60,26 +60,26 @@ sandi (tidak pernah memintanya).
 
 ### Arti "unknown"
 
-Bila komando tidak bisa membaca sesuatu, JSON menyatakan `null`, tidak pernah `0`
+Bila Komando tidak bisa membaca sesuatu, JSON menyatakan `null`, tidak pernah `0`
 atau `false`. Ini paling penting untuk update keamanan: server yang OS-nya sudah
 lewat masa dukungan tidak mendapat update keamanan baru, jadi indeks package-nya
-tidak menunjukkan yang menunggu. komando melaporkannya sebagai unknown, dengan
+tidak menunjukkan yang menunggu. Komando melaporkannya sebagai unknown, dengan
 peringatan, bukan `0` yang menenangkan. Agen sebaiknya membaca `warnings` lebih
 dulu.
 
 ### Asal tanggal dukungan
 
-komando punya tabel kecil bawaan untuk Ubuntu LTS, Debian, RHEL dan turunannya
+Komando punya tabel kecil bawaan untuk Ubuntu LTS, Debian, RHEL dan turunannya
 (Rocky, AlmaLinux, Oracle Linux, CentOS), Alpine, dan Amazon Linux, diambil dari
 halaman rilis tiap vendor (sumbernya dicantumkan di
 `internal/cli/host_facts_support.go`). JSON menampilkan tanggal pemeriksaannya
 (`os_support.dates_checked`). Rilis yang tidak ada di tabel, seperti rilis
-Ubuntu yang berumur pendek, adalah `unknown`. Untuk Ubuntu, komando juga
+Ubuntu yang berumur pendek, adalah `unknown`. Untuk Ubuntu, Komando juga
 bertanya ke `pro status` apakah ESM menyala.
 
 ## Memeriksa kesehatan server
 
-komando datang dengan pemeriksaan siap pakai (snippet bawaan). Jalankan salah
+Komando datang dengan pemeriksaan siap pakai (snippet bawaan). Jalankan salah
 satunya di target mana pun:
 
 ```bash
@@ -148,7 +148,7 @@ komando host ssh exec web1 -- dig +short MX example.com   # MX, TXT, CNAME, NS .
   terinstal di server.
 - Batasnya adalah milik programnya sendiri: `nc -w 5` menyerah pada sebuah port
   setelah 5 detik, `curl --max-time 15` pada sebuah URL setelah 15 detik.
-- Perintah yang tidak dikenal komando sebagai perintah baca saja bukan
+- Perintah yang tidak dikenal Komando sebagai perintah baca saja bukan
   read-only: server yang dilindungi bertanya dulu.
 
 ## Batasan

@@ -141,7 +141,7 @@ def page_name(f):
 
 
 def breadcrumb(f):
-    items = [("komando", home_url(f.lang))]
+    items = [("Komando", home_url(f.lang))]
     if f.crumbs:
         for text, href in f.crumbs:
             items.append((text, urljoin(f.canonical, href) if href else f.canonical))
@@ -160,9 +160,9 @@ def graph(rel, f, date, software_description=None):
     if rel in ("index.html", "id/index.html"):
         nodes = [
             ORGANIZATION,
-            {"@type": "WebSite", "@id": WEBSITE_ID, "url": SITE_URL, "name": "komando", "inLanguage": ["en", "id"],
+            {"@type": "WebSite", "@id": WEBSITE_ID, "url": SITE_URL, "name": "Komando", "inLanguage": ["en", "id"],
              "publisher": {"@id": ORGANIZATION["@id"]}},
-            {"@type": "SoftwareApplication", "@id": SOFTWARE_ID, "name": "komando",
+            {"@type": "SoftwareApplication", "@id": SOFTWARE_ID, "name": "Komando",
              "description": software_description or f.description,
              "url": SITE_URL, "image": SITE_URL + "icon-512.png", "applicationCategory": "DeveloperApplication",
              "operatingSystem": SYSTEMS, "softwareVersion": f.release.lstrip("v"), "license": LICENSE, "sameAs": [GITHUB],
@@ -352,7 +352,7 @@ def write_llms(out):
     # the company named in the footer's rights line ("© <year> PT Efolusi Dunia Teknologi. ...")
     company = re.sub(r"^©\s*\d{4}\s*", "", home.rights.split(".")[0])
     lines = [
-        "# komando",
+        "# Komando",
         "",
         f"> {home.description}",
         "",
@@ -372,7 +372,7 @@ def write_llms(out):
     for slug in ("pricing", "security", "compare", "download"):
         f = facts((out / slug / "index.html").read_text(encoding="utf-8"))
         lines.append(f"- [{page_name(f)}]({SITE_URL}{slug}/): {f.description}")
-    full = [f"# komando docs\n\n> {home.description}\n\nEvery page of {SITE_URL}docs/ as Markdown, for release {home.release}.\n"]
+    full = [f"# Komando docs\n\n> {home.description}\n\nEvery page of {SITE_URL}docs/ as Markdown, for release {home.release}.\n"]
     count = 0
     for label, rows in docs_pages(out):
         lines += ["", f"## Docs: {label}", ""]

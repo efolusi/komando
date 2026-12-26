@@ -19,13 +19,13 @@ Click a service to see its status on the right: its state, how long it has been 
 
 The ⋯ beside the buttons holds **Reload** (the service reads its settings again without stopping), **Start at Boot** or **Don't Start at Boot**, and **Copy Name**.
 
-On a protected server, komando asks "This target is protected" before anything runs.
+On a protected server, Komando asks "This target is protected" before anything runs.
 
 > Untick ☐ Allow changes when you are done. It starts off again each time you open the tab.
 
 ## If something goes wrong
 
-- The server does not answer: a red banner with komando's message, and **Read Again**.
+- The server does not answer: a red banner with Komando's message, and **Read Again**.
 - A change fails: Komando shows the service's state and the lines it wrote to its log, so you can see why.
 
 ## On the command line

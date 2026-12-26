@@ -4,12 +4,12 @@
 
 export const meta = {
   title: 'Download · Komando',
-  description: 'Install the komando command line in one line on macOS and Linux, or from the release zip on Windows. The apps are coming soon.',
+  description: 'Install the Komando command line in one line on macOS and Linux, or from the release zip on Windows. The apps are coming soon.',
 };
 
 export const hero = {
   label: 'Download',
-  title: 'Install komando in one line',
+  title: 'Install Komando in one line',
   lede: 'One file with its own SSH, database and VPN clients. The installer stops unless the release is signed with the project\'s key.',
 };
 
@@ -29,7 +29,7 @@ export const steps = {
   title: 'Your first three steps',
   items: [
     ['Add a server', 'Run <span class="mono ink">komando host ssh add</span>. It asks one question per line and shows the command it made.'],
-    ['Test it', 'Run <span class="mono ink">komando test web1</span> to see that komando can reach it and log in.'],
+    ['Test it', 'Run <span class="mono ink">komando test web1</span> to see that Komando can reach it and log in.'],
     ['Give it to your agent', 'Run <span class="mono ink">komando agent skill install</span>, restart the agent and ask in your own words.'],
   ],
 };

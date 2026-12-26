@@ -1,10 +1,10 @@
-Komando adalah aplikasi gratis untuk Mac, iPhone, dan iPad. Komando bekerja dengan menjalankan komando, sebuah command line gratis, di Mac Anda. Jadi Anda instal komando dulu, lalu Komando memakainya. Dalam sepuluh menit, Anda akan punya satu server di Komando dan command prompt di server itu.
+Komando adalah aplikasi gratis untuk Mac, iPhone, dan iPad. Aplikasi ini bekerja dengan menjalankan command line Komando, yang juga gratis, di Mac Anda. Jadi Anda instal command line-nya dulu, lalu aplikasinya memakai command line itu. Dalam sepuluh menit, Anda akan punya satu server di aplikasi dan command prompt di server itu.
 
 ## Istilah yang akan Anda temui
 
-- **komando** (k kecil) adalah command line yang mengerjakan tugasnya. **Komando** (K besar) adalah aplikasi yang menjalankannya untuk Anda.
+- **Komando** adalah command line yang mengerjakan tugasnya, dan aplikasi yang menjalankannya untuk Anda. Di terminal Anda mengetiknya dengan huruf kecil: `komando`.
 - **Server**, juga disebut **host**, adalah komputer tempat Anda login lewat SSH. SSH adalah cara aman untuk login ke server.
-- **Target** adalah apa saja yang bisa dijangkau komando: server, database, cache, storage bucket, cluster, registry, message queue, atau VPN. **Inventaris** adalah daftar semuanya.
+- **Target** adalah apa saja yang bisa dijangkau Komando: server, database, cache, storage bucket, cluster, registry, message queue, atau VPN. **Inventaris** adalah daftar semuanya.
 - **Key** adalah file yang membuktikan identitas Anda ke server, sebagai ganti kata sandi.
 - **Protected** menandai target yang setiap perubahannya menanyai Anda dulu, misalnya production.
 
@@ -12,23 +12,23 @@ Komando adalah aplikasi gratis untuk Mac, iPhone, dan iPad. Komando bekerja deng
 
 Komando untuk Mac membutuhkan macOS. Aplikasi iPhone dan iPad dijelaskan di [Komando di ponsel](docs:mobile/) dan [di tablet](docs:tablet/). {coming:app-download}
 
-## 2. Instal komando
+## 2. Instal command line Komando
 
-Buka Komando. Jika komando belum ada di Mac ini, jendelanya menampilkan "Install the komando command line".
+Buka aplikasinya. Jika command line belum ada di Mac ini, jendelanya menampilkan "Install the komando command line".
 
-1. Buka aplikasi Terminal, tempel baris ini, lalu tekan Return. Baris ini mengunduh skrip instal komando untuk rilis v0.33.1, lalu skrip itu menginstal rilis tersebut:
+1. Buka aplikasi Terminal, tempel baris ini, lalu tekan Return. Baris ini mengunduh skrip instal Komando untuk rilis v0.33.1, lalu skrip itu menginstal rilis tersebut:
    `curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/sgnd/komando/v0.33.1/install.sh | KOMANDO_VERSION=v0.33.1 sh`
-2. Kembali ke Komando, klik **Check Again**.
+2. Kembali ke aplikasi, klik **Check Again**.
 
-> Jika mau, periksa dulu: unduh skripnya, baca, lalu jalankan. Di Terminal, jalankan `curl --proto '=https' --tlsv1.2 -fsSLO https://raw.githubusercontent.com/sgnd/komando/v0.33.1/install.sh`, lalu `shasum -a 256 install.sh`. Hasilnya harus `1cc33f33ea8397f726e091d1689e2d53f14f58ec5baf8bd2259833e056f2f073`. Baca skripnya dengan `less install.sh`, lalu jalankan dengan `KOMANDO_VERSION=v0.33.1 sh install.sh`. Installer memeriksa bahwa rilis itu ditandatangani dengan key proyek komando (pemeriksaan yang sama dengan `komando update`), dan tidak menginstal apa pun jika gagal.
+> Jika mau, periksa dulu: unduh skripnya, baca, lalu jalankan. Di Terminal, jalankan `curl --proto '=https' --tlsv1.2 -fsSLO https://raw.githubusercontent.com/sgnd/komando/v0.33.1/install.sh`, lalu `shasum -a 256 install.sh`. Hasilnya harus `1cc33f33ea8397f726e091d1689e2d53f14f58ec5baf8bd2259833e056f2f073`. Baca skripnya dengan `less install.sh`, lalu jalankan dengan `KOMANDO_VERSION=v0.33.1 sh install.sh`. Installer memeriksa bahwa rilis itu ditandatangani dengan key proyek Komando (pemeriksaan yang sama dengan `komando update`), dan tidak menginstal apa pun jika gagal.
 
-Jika komando terinstal di folder yang tidak dicari Komando, klik **Choose komando…** lalu pilih program komando.
+Jika command line terinstal di folder yang tidak dicari aplikasi, klik **Choose komando…** lalu pilih program `komando`.
 
-{shot:install|Jendela yang ditampilkan Komando saat komando belum terinstal: perintah instal, Copy Command, Choose komando…, dan Check Again.}
+{shot:install|Jendela yang ditampilkan aplikasi saat command line belum terinstal: perintah instal, Copy Command, Choose komando…, dan Check Again.}
 
 ## 3. Selamat datang
 
-Saat komando menjawab dan Anda belum punya server, Home menampilkan "Welcome to Komando" dengan tiga kartu:
+Saat Komando menjawab dan Anda belum punya server, Home menampilkan "Welcome to Komando" dengan tiga kartu:
 
 - **Add a Host**: tambahkan satu server secara manual. Ini langkah Anda berikutnya.
 - **Add something else**: tambahkan database, cache, storage, cluster, registry, queue, atau VPN. Lihat [Tambah database, cache, atau lainnya](docs:desktop/add-a-connection).
@@ -58,7 +58,7 @@ Sekarang Anda punya command prompt di web-1, `deploy@web-1`, berwarna hijau. Ket
 
 Klik **Home** di sidebar (⌘1). Sekarang Home menampilkan tiga bagian:
 
-- **Needs attention**: masalah yang ditemukan health check komando, satu kalimat per masalah, dengan tombol: **Fix** bila komando bisa memperbaikinya, **How to Fix** bila Anda harus mengubah sesuatu sendiri. Lihat [Home dan temuan](docs:desktop/home-and-findings).
+- **Needs attention**: masalah yang ditemukan health check Komando, satu kalimat per masalah, dengan tombol: **Fix** bila Komando bisa memperbaikinya, **How to Fix** bila Anda harus mengubah sesuatu sendiri. Lihat [Home dan temuan](docs:desktop/home-and-findings).
 - **Running now**: VPN dan forward.
 - **Recent activity**: apa yang terjadi belakangan, dengan tautan ke audit log.
 

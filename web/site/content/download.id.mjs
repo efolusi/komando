@@ -3,12 +3,12 @@
 
 export const meta = {
   title: 'Unduh · Komando',
-  description: 'Instal baris perintah komando dengan satu baris di macOS dan Linux, atau dari zip rilisnya di Windows. Aplikasinya segera hadir.',
+  description: 'Instal command line Komando dengan satu baris di macOS dan Linux, atau dari zip rilisnya di Windows. Aplikasinya segera hadir.',
 };
 
 export const hero = {
   label: 'Unduh',
-  title: 'Instal komando dengan satu baris',
+  title: 'Instal Komando dengan satu baris',
   lede: 'Satu file dengan klien SSH, database, dan VPN sendiri. Installer berhenti kalau rilisnya tidak ditandatangani dengan kunci proyek.',
 };
 
@@ -27,8 +27,8 @@ export const windows = {
 export const steps = {
   title: 'Tiga langkah pertama Anda',
   items: [
-    ['Tambahkan server', 'Jalankan <span class="mono ink">komando host ssh add</span>. komando menanyakan satu hal per baris dan menunjukkan perintah yang dibuatnya.'],
-    ['Uji servernya', 'Jalankan <span class="mono ink">komando test web1</span> untuk memastikan komando bisa menjangkau dan login ke server itu.'],
+    ['Tambahkan server', 'Jalankan <span class="mono ink">komando host ssh add</span>. Komando menanyakan satu hal per baris dan menunjukkan perintah yang dibuatnya.'],
+    ['Uji servernya', 'Jalankan <span class="mono ink">komando test web1</span> untuk memastikan Komando bisa menjangkau dan login ke server itu.'],
     ['Berikan ke agen Anda', 'Jalankan <span class="mono ink">komando agent skill install</span>, mulai ulang agennya, lalu bertanya dengan kata-kata Anda sendiri.'],
   ],
 };
@@ -39,7 +39,7 @@ export const apps = {
   items: [
     ['laptop', 'Mac', 'Tab terminal, file, browser melalui VPN Anda, dan seluruh inventaris Anda.'],
     ['smartphone', 'iPhone dan iPad', 'Jangkau server saat bepergian dan setujui permintaan agen Anda.'],
-    ['monitor', 'Windows dan Linux', 'Aplikasi desktop untuk dua sistem lain tempat baris perintah berjalan.'],
+    ['monitor', 'Windows dan Linux', 'Aplikasi desktop untuk dua sistem lain tempat command line berjalan.'],
   ],
   watchHtml: 'Untuk tahu kapan aplikasinya dirilis, pantau rilis repositorinya di GitHub.',
 };

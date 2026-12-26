@@ -12,27 +12,27 @@ Halaman yang bisa mengubah sesuatu (tab Query database dan agen) punya satu kota
 
 Nyalakan **Protected** untuk server dan database produksi, saat menambahkannya atau di **Edit Host…** / **Edit…**. Pada target yang dilindungi, setiap perubahan bertanya dulu "This target is protected", dengan perintah persisnya dan **Run Anyway**. **Cancel** tidak menjalankan apa pun.
 
-## Pertanyaan yang diajukan komando
+## Pertanyaan yang diajukan Komando
 
-komando menghentikan perintah berisiko dan Komando bertanya kepada Anda, dengan kata-kata biasa, satu kali:
+Komando menghentikan perintah berisiko dan Komando bertanya kepada Anda, dengan kata-kata biasa, satu kali:
 
 - "This changes data", dengan **Allow Writes**, saat query akan mengubah database sementara ☐ Allow changes mati.
 - "This target is protected", dengan **Run Anyway**.
-- "This command looks destructive", untuk perintah yang menurut aturan komando bersifat merusak, dengan **Allow Once**.
+- "This command looks destructive", untuk perintah yang menurut aturan Komando bersifat merusak, dengan **Allow Once**.
 
 Setiap pertanyaan menunjukkan perintah persisnya dan menyebut satu flag yang ditambahkan oleh jawaban ya Anda (`--write`, `--yes`, atau `--allow-dangerous`). Jawaban ya Anda hanya berlaku untuk satu perintah itu; perintah berikutnya bertanya lagi. **Cancel** selalu tidak menjalankan apa pun.
 
 ## Audit log
 
-Audit log adalah catatan komando tentang setiap perubahan yang dibuatnya dan setiap upaya yang diblokirnya.
+Audit log adalah catatan Komando tentang setiap perubahan yang dibuatnya dan setiap upaya yang diblokirnya.
 
 1. Buka **Audit log** di bawah **Safety**, atau klik **Audit log** di bawah Recent activity di Home.
-2. Yang terbaru di atas: kapan, siapa (Anda atau agen), perintahnya, targetnya, dan hasilnya (Done, Failed, atau Blocked saat komando menghentikannya).
+2. Yang terbaru di atas: kapan, siapa (Anda atau agen), perintahnya, targetnya, dan hasilnya (Done, Failed, atau Blocked saat Komando menghentikannya).
 3. Chip menyaringnya: **All**, **Changes**, **Failed**, **Agent**. Menu **Last 200** menampilkan lebih banyak.
 4. Klik sebuah baris untuk melihat perintah persisnya dan siapa yang mengizinkannya. Baris yang dijalankan agen punya **Open Conversation**. Seret garis di samping detail untuk melebarkan atau menyempitkannya.
-5. Klik kanan sebuah baris untuk **Copy Command** (satu baris yang diterima komando, berisi apa yang dijalankan), **Show Target** (membuka server atau koneksi itu), dan **Show Only This Target** (hanya menampilkan entri target itu).
+5. Klik kanan sebuah baris untuk **Copy Command** (satu baris yang diterima Komando, berisi apa yang dijalankan), **Show Target** (membuka server atau koneksi itu), dan **Show Only This Target** (hanya menampilkan entri target itu).
 
-Untuk memeriksa bahwa tidak ada yang mengubah catatannya, klik ⋯ › **Verify the Record…**. Jika ada yang diubah di luar komando, Home menampilkan temuan.
+Untuk memeriksa bahwa tidak ada yang mengubah catatannya, klik ⋯ › **Verify the Record…**. Jika ada yang diubah di luar Komando, Home menampilkan temuan.
 
 {shot:audit-log|Audit log: perubahan oleh Anda dan agen, satu Blocked.}
 
@@ -70,4 +70,4 @@ Di ponsel, setiap perubahan meminta Face ID dulu. Lihat [Komando di ponsel](docs
 
 ## Di command line
 
-komando mengajukan pertanyaan yang sama di aplikasi Terminal, dan menyebut flag yang mengizinkan perintah itu (`--yes`, `--write`, `--allow-dangerous`). `komando audit list` dan `komando audit check` menampilkan dan memeriksa log-nya.
+Komando mengajukan pertanyaan yang sama di aplikasi Terminal, dan menyebut flag yang mengizinkan perintah itu (`--yes`, `--write`, `--allow-dangerous`). `komando audit list` dan `komando audit check` menampilkan dan memeriksa log-nya.

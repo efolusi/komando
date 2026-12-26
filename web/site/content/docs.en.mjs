@@ -4,12 +4,12 @@
 
 export const meta = {
   title: 'Docs · Komando',
-  description: 'Everything komando does, step by step: the first five minutes, the guide for AI agents and one page per kind of work.',
+  description: 'Everything Komando does, step by step: the first five minutes, the guide for AI agents and one page per kind of work.',
 };
 
 export const hero = {
   label: 'Docs',
-  title: 'Everything komando does, step by step',
+  title: 'Everything Komando does, step by step',
   lede: 'Start with five minutes, then find any task in the feature guide. Every page names the exact command.',
   search: 'Search the docs by task, target or command',
   searchLabel: 'Search the docs',

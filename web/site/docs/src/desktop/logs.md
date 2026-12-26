@@ -24,7 +24,7 @@ When the server had more lines than you asked for, the status bar says so, for e
 ## If something goes wrong
 
 - Only part of the log shows: a yellow banner says "You see only what this login user may read. The log may hold more.", with **Read with sudo**. It reads that source again through `sudo` on the server.
-- komando failed: a red banner with its message and hint, and **Try Again**. When the log needs root, the banner also has **Read with sudo**.
+- Komando failed: a red banner with its message and hint, and **Try Again**. When the log needs root, the banner also has **Read with sudo**.
 
 ## On the command line
 

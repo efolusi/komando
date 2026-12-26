@@ -110,13 +110,13 @@ export const support = {
     { h: 'Dapatkan bantuan' },
     { ul: [
       'Baca [dokumentasi](../../../../id/docs/index.html): CLI, Desktop, Tablet, dan Ponsel.',
-      'Masalah dan usul untuk baris perintah: [GitHub issues](https://github.com/sgnd/komando/issues).',
+      'Masalah dan usul untuk command line: [GitHub issues](https://github.com/sgnd/komando/issues).',
     ] },
     { todo: ' Tempat melaporkan masalah aplikasi: alamat dukungan atau pelacak.' },
     { h: 'Pertanyaan privasi' },
     'Kirim email ke privacy@efolusi.com. [Kebijakan privasi](privacy.html) menjelaskan apa yang disimpan dan dikirim Komando.',
     { h: 'Laporan keamanan' },
-    'Laporkan masalah keamanan lewat `SECURITY.md` di repositori komando di GitHub, bukan di issue publik.',
+    'Laporkan masalah keamanan lewat `SECURITY.md` di repositori Komando di GitHub, bukan di issue publik.',
     { todo: ' Tautkan alamat `SECURITY.md` yang tepat setelah jalur repositori final.' },
   ],
 };
@@ -128,13 +128,13 @@ export const pricing = {
   blocks: [
     { todo: ' Teks draf. Tidak ditautkan. Harga dan nama paket belum diputuskan, jadi halaman ini tidak menyebut satu pun.' },
     'Aplikasi Komando untuk Mac, iPhone, dan iPad gratis saat ini. Peningkatan berbayar direncanakan dan belum dibuat. Peningkatan itu akan menambah layanan yang membutuhkan server kami, seperti sinkronisasi antarperangkat. Halaman ini akan memuat harganya setelah harga diputuskan.',
-    { h: 'Sebelum membeli: baris perintah tidak bisa sinkron' },
-    'Sinkronisasi bekerja antaraplikasi Komando. Baris perintah di Linux dan Windows bukan perangkat sinkronisasi, jadi jika Anda hanya memakai baris perintah di sana, paket berbayar tidak memberi Anda apa pun untuk disinkronkan.',
-    'Jalur gratis tetap ada. Di satu komputer jalankan `komando export --sealed --to move.kmdseal`, salin berkasnya ke komputer lain, lalu jalankan `komando import komando move.kmdseal` di sana. komando meminta passphrase sepanjang lima belas karakter atau lebih, dan berkas hanya terbuka dengan passphrase itu.',
+    { h: 'Sebelum membeli: command line tidak bisa sinkron' },
+    'Sinkronisasi bekerja antaraplikasi Komando. Command line di Linux dan Windows bukan perangkat sinkronisasi, jadi jika Anda hanya memakai command line di sana, paket berbayar tidak memberi Anda apa pun untuk disinkronkan.',
+    'Jalur gratis tetap ada. Di satu komputer jalankan `komando export --sealed --to move.kmdseal`, salin berkasnya ke komputer lain, lalu jalankan `komando import komando move.kmdseal` di sana. Komando meminta passphrase sepanjang lima belas karakter atau lebih, dan berkas hanya terbuka dengan passphrase itu.',
     { h: 'Yang selalu tetap gratis' },
     { ul: [
       'Semua yang dilakukan CLI hari ini dan yang ditambahkan kelak. CLI tidak punya fitur berbayar dan tidak akan pernah punya.',
-      'Setiap layar Mac, iPhone, dan iPad yang bekerja pada data Anda sendiri, di satu perangkat atau dipasangkan ke host komando Anda sendiri.',
+      'Setiap layar Mac, iPhone, dan iPad yang bekerja pada data Anda sendiri, di satu perangkat atau dipasangkan ke host Komando Anda sendiri.',
       'AI milik sendiri: kunci Anda sendiri, endpoint Anda sendiri, dan mode pribadi di perangkat saat tersedia.',
       'Keamanan lokal: jendela persetujuan, kode persetujuan, tanda terlindungi, dry run, kebijakan, penyamaran, dan log audit lokal dengan `audit verify`.',
       'Memindahkan data Anda sendiri: import, export, export dengan rahasia, ekspor ponsel tersegel dari Linux atau Windows, Save a sealed copy, dan pertukaran LAN yang dimulai oleh orang.',
