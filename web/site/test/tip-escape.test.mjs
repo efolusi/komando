@@ -18,9 +18,10 @@ function tool(hovered = false) {
     setAttribute: (k, v) => attrs.set(k, v),
     removeAttribute: (k) => attrs.delete(k),
     matches(sel) { return sel === ':hover' && this.hovered; },
-    addEventListener: (k, f) => on.set(k, f),
-    removeEventListener: (k) => on.delete(k),
-    fire: (k) => on.get(k)?.(),
+    added: 0,
+    hasAttribute: (k) => attrs.has(k),
+    addEventListener(k, f, opts) { this.added++; assert.equal(opts && opts.once, true, 'listeners are added once'); on.set(k, f); },
+    fire: (k) => { const f = on.get(k); on.delete(k); f?.(); },
   };
 }
 
@@ -43,6 +44,8 @@ test('Escape hides the focused tool\'s tooltip until it loses focus; other tools
   doc.key('Escape');
   assert.equal(gh.attrs.has('data-tip-off'), true);
   assert.equal(lang.attrs.has('data-tip-off') || theme.attrs.has('data-tip-off'), false);
+  doc.key('Escape');
+  assert.equal(gh.added, 2, 'a second Escape adds no more listeners');
   gh.fire('blur');
   assert.equal(gh.attrs.has('data-tip-off'), false, 'focus moving on brings the tooltip back');
 });

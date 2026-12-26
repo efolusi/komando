@@ -639,11 +639,11 @@ export function setupTipEscape(doc) {
   doc.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     for (const el of doc.querySelectorAll('[data-tip]')) {
-      if (el !== doc.activeElement && !el.matches(':hover')) continue;
+      if ((el !== doc.activeElement && !el.matches(':hover')) || el.hasAttribute('data-tip-off')) continue;
       el.setAttribute('data-tip-off', '');
-      const back = () => { el.removeAttribute('data-tip-off'); el.removeEventListener('blur', back); el.removeEventListener('mouseleave', back); };
-      el.addEventListener('blur', back);
-      el.addEventListener('mouseleave', back);
+      const back = () => el.removeAttribute('data-tip-off');
+      el.addEventListener('blur', back, { once: true });
+      el.addEventListener('mouseleave', back, { once: true });
     }
   });
 }

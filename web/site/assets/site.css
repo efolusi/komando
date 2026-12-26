@@ -7,10 +7,10 @@
    side margins, one column. Vertical rhythm: multiples of 8 px. Motion values are Meridian's tokens (--dur-*, --ease-*). */
 
 /* ---------------------------------------------------------------- tokens the design adds */
-/* the header sticks (76 px and its 1 px edge; 64 px under 761 px): anchor targets land a gap below it, and the docs
+/* the header sticks; --site-bar-h is the bar (76 px, 64 px under 761 px) and --site-header-h the bar and its 1 px edge: anchor targets land a gap below it, and the docs
    side list, the docs contents and the pricing table's head stick under it */
-:root{--site-header-h:77px;--anchor-gap:16px}
-@media (max-width:760px){:root{--site-header-h:65px}}
+:root{--site-bar-h:76px;--site-header-h:calc(var(--site-bar-h) + 1px);--anchor-gap:16px}
+@media (max-width:760px){:root{--site-bar-h:64px}}
 :where([id]){scroll-margin-top:calc(var(--site-header-h) + var(--anchor-gap))}
 
 :root{
@@ -71,7 +71,7 @@ svg.i{flex-shrink:0;display:block}
 .site-header{position:sticky;top:0;z-index:25;border-bottom:1px solid var(--border-default);background:var(--surface-page)}
 /* the bar: the menu stands at the left, 32 px after the wordmark; the tools (language, theme, GitHub, Download) stand at
    the right */
-.site-header .wrap{height:76px;display:flex;align-items:center;gap:32px}
+.site-header .wrap{height:var(--site-bar-h);display:flex;align-items:center;gap:32px}
 .logo{display:flex;align-items:center;gap:10px;font:600 22px/1 var(--font-display);letter-spacing:-.02em;color:var(--text-primary);text-decoration:none}
 /* the header carries the mark with its box (its own colours), the footer the copper mark without it */
 .logo .mark{width:32px;height:32px;display:flex;align-items:center;justify-content:center}
@@ -96,7 +96,13 @@ svg.i{flex-shrink:0;display:block}
 [data-tip]:focus-visible::after{opacity:1;visibility:visible}
 @media (hover:hover){[data-tip]:hover::after{opacity:1;visibility:visible}}
 [data-tip][data-tip-off]::after{opacity:0;visibility:hidden}
-.head-theme[data-theme-shown="light"] [data-theme-icon="light"],.head-theme[data-theme-shown="dark"] [data-theme-icon="dark"]{display:block}
+/* the theme control draws the icon of the theme a click switches TO, as its name says ("Switch to dark theme" with a
+   moon), as on the sibling sites: the moon on a light page, the sun on a dark one. It follows the page's theme on <html>
+   (theme-init and Meridian's script set data-theme), and the system theme when no script ran */
+.head-theme [data-theme-icon="dark"]{display:block}
+:root[data-theme="dark"] .head-theme [data-theme-icon="dark"]{display:none}
+:root[data-theme="dark"] .head-theme [data-theme-icon="light"]{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) .head-theme [data-theme-icon="dark"]{display:none}:root:not([data-theme]) .head-theme [data-theme-icon="light"]{display:block}}
 .menu-btn{display:none}
 /* Download, beside the three 44 px tools, is 44 px at every width too */
 .head-actions .btn-m{height:44px}
@@ -104,8 +110,9 @@ svg.i{flex-shrink:0;display:block}
 .menu-btn[aria-expanded="true"] .i-close{display:block}
 .mnav{position:absolute;left:0;right:0;top:100%;z-index:20;background:var(--surface-page);border-bottom:1px solid var(--mnav-edge);padding:8px 0 24px;box-shadow:var(--mnav-shade)}
 .mnav nav{display:flex;flex-direction:column}
-.mnav nav a{min-height:48px;display:flex;align-items:center;font:500 var(--text-lg)/1 var(--font-sans);color:var(--text-secondary);border-bottom:1px solid var(--border-default);text-decoration:none}
-.mnav nav a[aria-current]{color:var(--text-primary)}
+/* the phone menu's rows (the header standard): 52 px, 17 px regular in --text-primary, the current page semibold */
+.mnav nav a{min-height:52px;display:flex;align-items:center;padding:14px 4px;font:400 17px/1.4 var(--font-sans);color:var(--text-primary);border-bottom:1px solid var(--border-default);text-decoration:none}
+.mnav nav a[aria-current]{font-weight:600}
 .mnav-dl{width:100%;height:48px;margin-top:24px}
 /* the panel's last row: language, theme and GitHub, the same boxes as in the bar */
 .mnav-tools{display:flex;gap:8px;margin-top:16px}
@@ -138,7 +145,6 @@ svg.i{flex-shrink:0;display:block}
   .menu-btn{display:flex}
 }
 @media (max-width:760px){
-  .site-header .wrap{height:64px}
   .btn-m{height:44px}
   .logo{min-height:44px}
   .foot-brand{grid-column:1/-1}

@@ -36,6 +36,13 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - 
 // screenshot, and read five pixels across the header at its vertical middle between the tools (x at 2, 25, 50, 75 and
 // 98 % of the width, y 4 px under the top edge). All five must match --surface-page within 3 per channel; a translucent or
 // blurred ground would let the dark block through.
+// The rendered header (the bar and its edge) is --site-header-h high, the one source the anchors and sticky lists use.
+async function heightCheck(b, at, width, problems) {
+  const [h, v] = await b.evaluate(`(() => { const p = document.createElement('div'); p.style.height = 'var(--site-header-h)'; document.body.append(p); const v = p.getBoundingClientRect().height; p.remove();
+    return [document.querySelector('.site-header').getBoundingClientRect().height, v]; })()`);
+  if (Math.abs(h - v) > 0.5) problems.push(`${at} ${width}: the header is ${h} px high, --site-header-h is ${v} px`);
+}
+
 async function groundCheck(b, at, width, problems) {
   const setup = await b.evaluate(`(() => {
     const block = document.querySelector('#hero .code, .pg-home .win, .code, pre');
@@ -135,6 +142,16 @@ test('the header follows the standard at 1440 and 390, in both languages, light 
           if (l.text !== s.lang[0] || l.name !== s.lang[1] || l.tip !== s.lang[2]) problems.push(`${at}: language ${JSON.stringify([l.text, l.name, l.tip])}`);
           const shown = await b.evaluate(`document.documentElement.getAttribute('data-theme') || 'light'`);
           if (th.name !== s.theme[shown] || th.tip !== s.theme[shown]) problems.push(`${at}: theme ${JSON.stringify([th.name, th.tip])}`);
+          // the theme control draws the icon of the theme it switches to: the moon on a light page, the sun on a dark one
+          const drawn = await b.evaluate(`[...document.querySelectorAll('.site-header .head-actions .head-theme [data-theme-icon]')].filter((e) => e.getClientRects().length).map((e) => e.dataset.themeIcon)`);
+          const want = shown === 'dark' ? 'light' : 'dark';
+          if (JSON.stringify(drawn) !== JSON.stringify([want])) problems.push(`${at}: the theme control draws ${JSON.stringify(drawn)} on a ${shown} page, not the ${want === 'dark' ? 'moon' : 'sun'}`);
+          await b.evaluate(`document.querySelector('.site-header .head-actions .head-theme').click()`);
+          await sleep(150);
+          const after = await b.evaluate(`[document.documentElement.getAttribute('data-theme'), [...document.querySelectorAll('.site-header .head-actions .head-theme [data-theme-icon]')].filter((e) => e.getClientRects().length).map((e) => e.dataset.themeIcon), document.querySelector('.site-header .head-actions .head-theme').getAttribute('aria-label')]`);
+          if (JSON.stringify(after[1]) !== JSON.stringify([after[0] === 'dark' ? 'light' : 'dark']) || after[2] !== s.theme[after[0]]) problems.push(`${at}: after a click the page is ${after[0]}, the control draws ${JSON.stringify(after[1])} and is named "${after[2]}"`);
+          await b.evaluate(`document.querySelector('.site-header .head-actions .head-theme').click()`);
+          await sleep(150);
           if (gh.text !== '' || gh.name !== 'GitHub' || gh.tip !== 'GitHub') problems.push(`${at}: GitHub ${JSON.stringify([gh.text, gh.name, gh.tip])}`);
           if (dl.text !== s.download) problems.push(`${at}: Download says "${dl.text}"`);
           if (Math.abs(th.w - gh.w) > 1 || Math.abs(th.h - gh.h) > 1) problems.push(`${at}: theme ${th.w}x${th.h} and GitHub ${gh.w}x${gh.h} differ`);
@@ -154,6 +171,7 @@ test('the header follows the standard at 1440 and 390, in both languages, light 
           if (ratio < 3) problems.push(`${at}: the ${cls} edge is ${ratio.toFixed(2)}:1 against the page`);
         }
         await groundCheck(b, at, '1440', problems);
+        await heightCheck(b, at, '1440', problems);
         // the tooltips show on keyboard focus
         for (const cls of ['head-lang', 'head-theme', 'head-gh']) {
           let shown = null;
@@ -171,12 +189,22 @@ test('the header follows the standard at 1440 and 390, in both languages, light 
         const bar = await b.evaluate(`[...document.querySelectorAll('.site-header > .wrap > *, .site-header .head-actions > *')].filter((e) => e.getClientRects().length && !e.matches('.head-actions')).map((e) => e.className.split(' ')[0])`);
         if (JSON.stringify(bar) !== JSON.stringify(['logo', 'menu-btn'])) problems.push(`${at} 390: the bar shows ${bar}`);
         await groundCheck(b, at, '390', problems);
+        await heightCheck(b, at, '390', problems);
         const closed = await b.evaluate(`document.querySelector('.menu-btn').getAttribute('aria-label')`);
         if (closed !== s.menu[0]) problems.push(`${at} 390: the closed menu button is named "${closed}"`);
         await b.evaluate(`document.querySelector('.menu-btn').click()`);
         await sleep(300);
         const opened = await b.evaluate(`document.querySelector('.menu-btn').getAttribute('aria-label')`);
         if (opened !== s.menu[1]) problems.push(`${at} 390: the open menu button is named "${opened}"`);
+        // the phone menu's rows: at least 52 px, 17 px regular in --text-primary, the current page's row semibold
+        const rows = await b.evaluate(`(() => { const p = document.createElement('i'); p.style.color = getComputedStyle(document.documentElement).getPropertyValue('--text-primary').trim(); document.body.append(p); const want = getComputedStyle(p).color; p.remove();
+          return { want, rows: [...document.querySelectorAll('#mnav nav a')].map((a) => { const cs = getComputedStyle(a); return { t: a.textContent.trim(), h: a.getBoundingClientRect().height, size: cs.fontSize, weight: cs.fontWeight, color: cs.color, current: a.hasAttribute('aria-current') }; }) }; })()`);
+        for (const r of rows.rows) {
+          if (r.h < 52 - 0.5) problems.push(`${at} 390: the menu row ${r.t} is ${r.h} px high, not 52`);
+          if (r.size !== '17px' || r.color !== rows.want) problems.push(`${at} 390: the menu row ${r.t} is ${r.size} ${r.color}, not 17px ${rows.want}`);
+          if (r.weight !== (r.current ? '600' : '400')) problems.push(`${at} 390: the menu row ${r.t} weighs ${r.weight}${r.current ? ' (current page)' : ''}`);
+        }
+        if (!rows.rows.some((r) => r.current)) problems.push(`${at} 390: no menu row is the current page`);
         const panel = await b.evaluate(`[...document.querySelectorAll('#mnav nav a, #mnav .mnav-dl, #mnav .mnav-tools > *')].map(${TOOL})`);
         const order = panel.map((p) => (p.cls === '' ? p.text : p.cls.split(' ').pop()));
         const want = [...s.nav.map(([t]) => t), 'mnav-dl', 'head-lang', 'head-theme', 'head-gh'];
