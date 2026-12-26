@@ -8,7 +8,7 @@ The phone does not run komando itself. It talks to the machine where komando liv
 4. Under "2. Where komando lives", type its `user@address` and tap **Connect**.
 5. The first time, the phone shows the machine's identity. Run the command it shows on that machine, compare, and tap **It Matches, Trust This Host**.
 
-The phone needs a passcode. Without one it says "Set a passcode first: Settings → Face ID & Passcode." komando on that machine must be version 0.13.0 or newer; the phone says so plainly when it is older. The read key's network rule below needs komando 0.15.0.
+The phone needs a passcode. Without one it says "Set a passcode first: Settings → Face ID & Passcode." When komando on that machine is too old for the app, the phone says so plainly.
 
 To look around first, tap **Try the Demo**. It shows sample servers and findings, nothing real.
 

@@ -71,12 +71,6 @@ If the server shows another key at that moment, komando stops and trusts nothing
 2. Check the key on the server's console once more, or ask whoever runs the server. The server may offer another kind of key than the one you compared.
 3. Open the terminal again. If it still says "Identity changed", start from step 1 above with the key it shows now.
 
-#### With a komando older than 0.15.0
-
-An older komando cannot be held to the key you checked. The sheet says so under the command, for example "komando v0.14.1 is older than 0.15.0, so Komando can't make sure it trusts the key you checked."
-
-You can still trust the key. In the terminal tab, komando prints the old and the new key again: compare the new one with the key you checked before you answer. Better: update komando first (see [Install komando](docs:desktop/first-ten-minutes#2-install-komando)).
-
 #### A server komando has not met
 
 When host keys are set to strict, komando also refuses a server it has never connected to. The terminal says "Identity not checked". **Trust Key…** opens the same sheet with one key, **It shows**. Check it the same way, tick the box, and click **Trust Key…**.
@@ -104,4 +98,4 @@ After any change, open the server and click **Test** (⇧⌘T) on its Overview. 
 
 ## On the command line
 
-`komando host ssh add NAME USER@ADDRESS` adds a server, `komando host ssh edit` changes how it logs in, and `komando host ssh trust NAME --fingerprint SHA256:…` trusts its identity only if the server shows that key (komando 0.15.0 and newer).
+`komando host ssh add NAME USER@ADDRESS` adds a server, `komando host ssh edit` changes how it logs in, and `komando host ssh trust NAME --fingerprint SHA256:…` trusts its identity only if the server shows that key.

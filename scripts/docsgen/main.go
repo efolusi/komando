@@ -445,9 +445,9 @@ func writeCLIHome(l *lang, pages []*page, summary map[string]string, ref, out st
 	}
 	fmt.Fprintf(&b, `<p>%s %s %s <a href="%s">%s</a>.%s</p>`, esc(l.ui("How to use komando, the free command line for your servers, databases, caches, queues and more, for people and AI agents.")),
 		esc(l.ui("One page per feature.")), esc(l.ui("New to komando? Start with")), rel(path, "docs/cli/getting-started/"), esc(start), agentLine)
-	fmt.Fprintf(&b, `<p>%s %s <code>komando &lt;command&gt; --help</code>.</p>`,
+	fmt.Fprintf(&b, `<p>%s %s <code>%s</code>.</p>`,
 		strings.Replace(esc(l.ui("Commands, flags and file paths are in {mono}.")), "{mono}", "<code>mono</code>", 1),
-		esc(l.ui("Help for any command:")))
+		esc(l.ui("Help for any command:")), codeHTML("komando <command> --help"))
 	b.WriteString(`</div>`)
 	b.WriteString(cards(l, pagesOf(pages, "cli"), summary, path))
 	if l.code == "en" {
@@ -638,6 +638,9 @@ func codeHTML(s string) string {
 	word(w)
 	return b.String()
 }
+
+// flagRe finds a flag in running text: two dashes and a name, after a space, a bracket, a "/" (-p/--parents) or the start.
+var flagRe = regexp.MustCompile(`(^|[\s(\[/])(--[a-z][a-z0-9-]*)`)
 
 // codePieceMax is the longest nb span: 24 characters of code fit a 320 px screen.
 const codePieceMax = 24
@@ -972,6 +975,8 @@ func (r *renderer) inline(text string) string {
 		return fmt.Sprintf("\x00%d\x00", len(codes)-1)
 	})
 	text = esc(text)
+	// a flag in running text (--dry-run) is one unbreakable piece, as in code
+	text = flagRe.ReplaceAllString(text, `$1<span class="nb">$2</span>`)
 	text = linkRe.ReplaceAllStringFunc(text, func(m string) string {
 		s := linkRe.FindStringSubmatch(m)
 		return fmt.Sprintf(`<a href="%s">%s</a>`, esc(r.href(html.UnescapeString(s[2]))), s[1])
@@ -1138,7 +1143,11 @@ func sidebar(l *lang, pages []*page, path, platform string) string {
 	}
 	fmt.Fprintf(&b, `<p class="g-label g-side__group">%s</p><ul class="g-switch">`, esc(l.ui("Platform")))
 	for _, id := range nav.Platforms {
-		fmt.Fprintf(&b, `<li><a href="%s"%s>%s</a></li>`, rel(path, "docs/"+id+"/"), cur(id == platform && path == "docs/"+id+"/"), esc(platformName(l, id)))
+		mark := cur(id == platform && path == "docs/"+id+"/")
+		if mark == "" && id == platform {
+			mark = ` aria-current="true"` // a page of this platform: the platform is the group you are in
+		}
+		fmt.Fprintf(&b, `<li><a href="%s"%s>%s</a></li>`, rel(path, "docs/"+id+"/"), mark, esc(platformName(l, id)))
 	}
 	b.WriteString("</ul>")
 	list := func(ps []*page) {

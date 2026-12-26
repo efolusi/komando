@@ -21,7 +21,7 @@ export const shell = {
   navLabel: 'Utama',
   menu: 'Menu',
   download: 'Unduh',
-  switch: { hrefLang: 'en', label: 'English', ariaLabel: 'Read this page in English' },
+  switch: { hrefLang: 'en', code: 'EN', label: 'English' },
   nav: [
     { id: 'product', label: 'Produk', page: '' },
     { id: 'pricing', label: 'Harga', page: 'pricing/' },
@@ -87,7 +87,7 @@ export const common = {
 export const drawings = {
   hero: 'Agen AI Anda meminta izin memulai ulang nginx di web1; Komando menahannya di gerbang sampai Anda mengklik Izinkan sekali di layar Anda sendiri, lalu mencatat siapa yang meminta dan siapa yang mengizinkan.',
   suite: 'Satu mesin Komando di tengah, terhubung ke baris perintah di laptop, yang sudah bisa dipakai hari ini, dan dengan garis putus-putus ke aplikasi di layar desktop, ponsel, dan server sinkronisasi, yang segera hadir.',
-  reach: 'Komando di tengah delapan petak, satu untuk setiap jenis target yang dijangkaunya: server, database, cache, antrean, storage, cluster, registry, dan VPN.',
+  reach: 'Komando di tengah delapan petak: server, database, cache, antrean, storage, cluster, registry, dan VPN.',
   safe: 'Sebuah laptop yang terhubung ke kartu berisi nama di depan brankas terkunci: agen hanya melihat namanya, tidak pernah melihat nilai yang disimpan.',
   record: 'Lima catatan berderet, masing-masing tersemat ke catatan sebelumnya: sebuah rantai yang sambungannya putus bila satu catatan diubah.',
   install: 'Sebuah laptop yang terhubung ke paket berperisai: installer memeriksa tanda tangan rilis sebelum Komando masuk ke komputer.',
@@ -153,7 +153,7 @@ export const session = {
   step: 'Langkah',
   steps: [
     ['message-square', 'Agen mencoba', 'web1 dilindungi, jadi Komando menghentikan restart, keluar dengan kode 6, dan menjelaskan langkah berikutnya.'],
-    ['user', 'Agen bertanya kepada Anda', 'Di obrolan. Agen menambahkan --yes hanya setelah Anda setuju.'],
+    ['user', 'Agen bertanya kepada Anda', 'Di obrolan. Agen menambahkan `--yes` hanya setelah Anda setuju.'],
     ['fingerprint', 'Anda mengizinkannya sekali', 'Jendela Komando sendiri di layar Anda, lalu di Mac Touch ID. Tolak, dan tidak ada yang berjalan.'],
     ['file-text', 'Semuanya tercatat', 'Siapa yang meminta, siapa yang mengizinkan, apa yang berjalan. `komando audit check` menemukan catatan yang diubah.'],
   ],
@@ -164,20 +164,20 @@ export const callers = {
   lede: 'Perintah yang sama, tiga pemanggil. Komando membedakan ketiganya dan tidak pernah membiarkan agen menjawab untuk Anda.',
   cards: [
     ['user', 'Anda, di terminal', 'Komando bertanya dulu. Jawaban bawaannya Tidak.', 'web1 (protected): about to run `komando host ssh exec web1 -- systemctl restart nginx`, which can change it. Continue? [y/N]'],
-    ['code', 'Skrip atau job CI', 'Tidak ada pertanyaan. Berhenti dengan kode keluar 6 dan kode error. Job CI bukan orang.', '  "ok": false,\n  "error": {\n    "code": "PROTECTED_TARGET",\n    …'],
-    ['message-square', 'Agen AI Anda', 'Tidak ditanya di terminalnya. Dengan --yes, jendela terbuka di layar Anda.', 'Jalankan perintah di web1\nDiminta oleh Claude Code\nPerintah: systemctl restart nginx\n[ Tolak ]  [ Izinkan sekali ]'],
+    ['code', 'Skrip atau job CI', 'Tidak ada pertanyaan. Berhenti dengan kode keluar 6 dan kode error. Job CI bukan orang.', '  "ok": false,\n  "error": {\n    "code":\u00a0"PROTECTED_TARGET",\n    …'],
+    ['message-square', 'Agen AI Anda', 'Tidak ditanya di terminalnya. Dengan `--yes`, jendela terbuka di layar Anda.', 'Jalankan perintah di web1\nDiminta oleh Claude Code\nPerintah: systemctl restart nginx\n[\u00a0Tolak\u00a0]  [\u00a0Izinkan\u00a0sekali\u00a0]'],
   ],
 };
 
 export const kinds = {
-  title: 'Delapan jenis target, satu cara menamainya',
+  title: 'Setiap target, satu cara menamainya',
   lede: 'Tambahkan target sekali. Anda, skrip Anda, dan agen Anda menjangkaunya dengan namanya.',
   rows: [
     ['server', 'Server', [], 'SSH, dengan sesi yang tetap hidup saat koneksi terputus'],
     ['database', 'Database', ['postgresql', 'mysql', 'mongodb', 'clickhouse', 'snowflake'], 'Oracle, SQL Server, BigQuery'],
     ['zap', 'Cache', ['redis'], 'Redis, Memcached'],
     ['layers', 'Antrean', ['apachekafka', 'rabbitmq', 'natsdotio'], 'SQS, Pub/Sub'],
-    ['hard-drive', 'Storage', [], 'S3, GCS, Azure Blob, SFTP, SMB, FTP'],
+    ['hard-drive', 'Storage', [], 'S3, GCS, Azure Blob, WebDAV, FTPS, SFTP, SMB, FTP'],
     ['network', 'Cluster', ['kubernetes', 'docker'], 'Kubernetes, Docker Swarm'],
     ['package', 'Registry', [], 'Registry OCI apa pun'],
     ['lock', 'VPN', ['wireguard', 'openvpn', 'tailscale'], 'AnyConnect, GlobalProtect, IPsec'],

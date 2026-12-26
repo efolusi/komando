@@ -74,7 +74,7 @@ Bila server berhenti menjawab (VPN yang hilang tanpa kabar), komando mengetahuin
 
 Ini berbeda dari:
 
-| Apa yang terjadi | Kode kesalahan | Exit |
+| Apa yang terjadi | Kode error | Exit |
 |------------------|-----------|------|
 | tidak bisa tersambung sama sekali (perintah tidak pernah dimulai) | `CONN_UNREACHABLE`, `CONNECTION_REFUSED`, `AUTH_FAILED`, ... | 4 |
 | tautan putus sebelum perintah dimulai (tidak berjalan) | `CONNECTION_LOST`, pesan menyatakan "it did not run" | 4 |
@@ -328,7 +328,7 @@ Stamp adalah petunjuk untuk menggambar ulang layar, bukan pemeriksaan:
 
 ## Pemecahan masalah
 
-| Kode kesalahan | Artinya | Yang perlu dilakukan |
+| Kode error | Artinya | Yang perlu dilakukan |
 |------------|---------|----------------------|
 | `USAGE` | argumen hilang, atau kata-kata perintah tidak ada setelah `--` (exit 2) | baca contoh di kesalahan; taruh perintah setelah `--` |
 | `COMMAND_FAILED` | perintah berjalan dan gagal di sebuah server (exit 5) | baca output dan `exit_code` server itu |

@@ -203,7 +203,7 @@ Untuk satu file, pakai `komando copy` tanpa `--sync`.
 
 ## Pemecahan masalah
 
-| Kode kesalahan | Artinya | Yang perlu dilakukan |
+| Kode error | Artinya | Yang perlu dilakukan |
 |------------|---------|----------------------|
 | `HIDDEN_VALUE` | teks atau file memuat nilai yang disembunyikan komando dari agen AI (`[hidden]`, `[credential:NAME]`) | ubah hanya baris yang Anda perlukan di server dengan `komando host ssh exec`; seseorang mengatur secret |
 | `FOLDER_NOT_FOUND` | folder untuk file baru tidak ada | tambahkan `-p` (`--parents`) |

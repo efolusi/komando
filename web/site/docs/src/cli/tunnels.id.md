@@ -123,7 +123,7 @@ export NO_PROXY=.internal,10.0.0.0/8     # nama dan jaringan yang dijangkau lang
 
 ## Pemecahan masalah
 
-| Kode kesalahan | Artinya | Yang perlu dilakukan |
+| Kode error | Artinya | Yang perlu dilakukan |
 |------------|---------|----------------------|
 | `OPEN_BIND` | tunnel akan mendengarkan di alamat yang bisa dijangkau komputer lain (exit 6) | pertahankan default `127.0.0.1`, atau tambahkan `--yes` bila memang bermaksud begitu |
 | `PORT_IN_USE` | port lokal sudah dipakai (exit 8); untuk `-R`, sshd di server mungkin mematikan `AllowTcpForwarding` | pilih port lain, atau `0` untuk port yang bebas |

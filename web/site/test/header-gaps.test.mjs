@@ -72,7 +72,7 @@ test('Tab goes through the header in reading order: the mark, the page links, la
         await b.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
         const s = await b.evaluate(`(() => { const a = document.activeElement; if (!a.closest('header, .skip')) return null;
           return a.matches('.skip') ? 'skip' : a.matches('.logo') ? 'logo' : a.closest('.nav') ? 'page' : a.matches('.head-lang') ? 'language'
-            : a.matches('.head-theme') ? 'theme' : a.matches('.btn-secondary') ? 'GitHub' : a.matches('.btn-primary') ? 'Download' : a.className; })()`);
+            : a.matches('.head-theme') ? 'theme' : a.matches('.head-gh') ? 'GitHub' : a.matches('.btn-primary') ? 'Download' : a.className; })()`);
         if (s === null) break;
         seen.push(s);
       }

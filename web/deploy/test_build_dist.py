@@ -161,6 +161,15 @@ class SymlinkTests(unittest.TestCase):
                      "X-Content-Type-Options: nosniff", "Referrer-Policy: strict-origin-when-cross-origin"):
             self.assertIn(want, headers)
 
+    def test_hsts_is_the_zone_value(self):
+        # the efolusi.com zone sets max-age=31536000; includeSubDomains for every host and replaces the Worker's
+        # value, so the site sends exactly the same: one year, subdomains, no preload
+        build_dist.main()
+        lines = [l.strip() for l in (self.out / "_headers").read_text().splitlines() if "Strict-Transport-Security" in l]
+        self.assertTrue(lines)
+        for line in lines:
+            self.assertEqual(line, "Strict-Transport-Security: max-age=31536000; includeSubDomains")
+
     def test_csp_allows_the_cloudflare_beacon(self):
         # Cloudflare Web Analytics runs on the zone; a CSP without these blocks its script and its reports.
         build_dist.main()

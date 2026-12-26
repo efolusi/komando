@@ -149,7 +149,7 @@ Setiap pengaturan yang dibuang dicantumkan di hasilnya.
 
 ### File ekspor dari v0.17
 
-File ekspor yang ditulis komando v0.17 atau lebih lama, polos maupun tersegel, menamai kata sandinya dengan cara lama (`secret:NAME`). komando ini tidak bisa menautkan nama-nama itu: pemindahan store mengubah masing-masing menjadi credential dari seluruh store (kata sandi yang dipakai bersama oleh dua user menjadi satu credential untuk tiap user), dan satu file tidak memuat itu. Karena itu impor menolak file seperti itu seluruhnya dengan `REFERENCE_UNSUPPORTED`. Kesalahannya menyebut field-nya, tidak pernah nilainya, dan tidak ada yang diimpor. Setiap nama seperti itu dihitung, termasuk kata sandi server yang masuk dengan key, yang akan dibiarkan tidak terpakai oleh pemindahan itu. File v0.17 tanpa nama seperti itu diimpor seperti biasa, begitu juga nilai rilis ini yang hanya diawali `secret:` tetapi tidak memuat nama seperti itu (`secret:a b`).
+File ekspor yang ditulis komando v0.17 atau lebih lama, polos maupun tersegel, menamai kata sandinya dengan cara lama (`secret:NAME`). komando ini tidak bisa menautkan nama-nama itu: pemindahan store mengubah masing-masing menjadi credential dari seluruh store (kata sandi yang dipakai bersama oleh dua user menjadi satu credential untuk tiap user), dan satu file tidak memuat itu. Karena itu impor menolak file seperti itu seluruhnya dengan `REFERENCE_UNSUPPORTED`. Kesalahannya menyebut field-nya, tidak pernah nilainya, dan tidak ada yang diimpor. Setiap nama seperti itu dihitung, termasuk kata sandi server yang login dengan key, yang akan dibiarkan tidak terpakai oleh pemindahan itu. File v0.17 tanpa nama seperti itu diimpor seperti biasa, begitu juga nilai rilis ini yang hanya diawali `secret:` tetapi tidak memuat nama seperti itu (`secret:a b`).
 
 Untuk memasukkannya, impor dengan rilis v0.17 terakhir ke folder tersendiri, pindahkan folder itu, lalu ekspor lagi:
 
@@ -264,7 +264,7 @@ Perintah itu membuka store dengan kunci Anda, memeriksa bahwa kunci membuka seti
 
 ## Pemecahan masalah
 
-| Kesalahan | Artinya | Yang perlu dilakukan |
+| Kode error | Artinya | Yang perlu dilakukan |
 |-------|---------|----------------------|
 | `IMPORT_INCOMPLETE` (exit 1) | sebagian besar masuk, beberapa ditolak (lihat `skipped`) | perbaiki entri itu di file dan impor lagi; yang sudah masuk dilewati |
 | `USAGE` (exit 2) | sumber yang tidak dikenal, atau `komando` atau `csv` tanpa file | petunjuk mencantumkan sumber dan sebuah contoh |
