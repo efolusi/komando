@@ -680,7 +680,9 @@ svg.art .k-shackle-in{stroke-width:2}
 .pg-pricing .plan li svg{color:var(--ok);margin-top:3px}
 .pg-pricing .plan .btn{width:100%}
 .pg-pricing .plan.pop{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--shadow-md)}
-.pg-pricing .tablewrap{border:1px solid var(--border-default);border-radius:var(--radius-lg);overflow:hidden;background:var(--surface-card)}
+/* overflow:clip rounds the corners without making the box a scroll container, so the table head sticks under the
+   page's sticky header (overflow:hidden held it inside this box); the table never scrolls sideways (a phone stacks it) */
+.pg-pricing .tablewrap{border:1px solid var(--border-default);border-radius:var(--radius-lg);overflow:clip;background:var(--surface-card)}
 .pg-pricing .table td,.pg-pricing .table th{text-align:center}
 .pg-pricing .table th:first-child,.pg-pricing .table td:first-child,.pg-pricing .table tbody th{text-align:start}
 .pg-pricing .table thead th{position:sticky;top:var(--site-header-h)}
