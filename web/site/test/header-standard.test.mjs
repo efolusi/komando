@@ -2,7 +2,8 @@
 // English and Indonesian, light and dark: (1) exactly the four page links, in order, with their texts and working targets,
 // and no Download link among them; (2) the four tools in order with their visible texts, accessible names and tooltips
 // (the tooltip also on keyboard focus); (3) theme and GitHub equal within 1 px, every tool 44 px high within 1 px, the
-// gaps between the tools equal within 1 px; (4) the phone menu in its order, every target at least 44 px.
+// gaps between the tools equal within 1 px; (4) the phone menu in its order, every target at least 44 px;
+// (5) the edge of language, theme and GitHub is --border-control, at least 3:1 against the page.
 // It needs Chrome: set CHROME to its path, or it looks in the usual places.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -23,6 +24,10 @@ const STD = {
     download: 'Unduh', menu: ['Buka menu', 'Tutup menu'],
   },
 };
+
+// WCAG contrast of two computed rgb() colours
+const lum = (c) => { const [r, g, bl] = c.match(/[\d.]+/g).slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * bl; };
+const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
 
 async function open(b, url, width, theme) {
   await b.send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 600 });
@@ -70,6 +75,16 @@ test('the header follows the standard at 1440 and 390, in both languages, light 
           if (l.w < 44) problems.push(`${at}: language is ${l.w} px wide`);
           const gaps = tools.slice(1).map((t, i) => t.l - tools[i].r);
           if (Math.max(...gaps) - Math.min(...gaps) > 1) problems.push(`${at}: the gaps between the tools are ${gaps}`);
+        }
+        // the edge of the three boxes: the --border-control token, at least 3:1 against the page
+        const edges = await b.evaluate(`(() => { const rgb = (c) => { const p = document.createElement('i'); p.style.color = c; document.body.append(p); const v = getComputedStyle(p).color; p.remove(); return v; };
+          const token = rgb(getComputedStyle(document.documentElement).getPropertyValue('--border-control').trim());
+          return { token, page: getComputedStyle(document.body).backgroundColor,
+            boxes: ['head-lang', 'head-theme', 'head-gh'].map((c) => [c, getComputedStyle(document.querySelector('.site-header .head-actions .' + c)).borderTopColor]) }; })()`);
+        for (const [cls, color] of edges.boxes) {
+          if (color !== edges.token) problems.push(`${at}: the ${cls} edge is ${color}, not --border-control ${edges.token}`);
+          const ratio = contrast(color, edges.page);
+          if (ratio < 3) problems.push(`${at}: the ${cls} edge is ${ratio.toFixed(2)}:1 against the page`);
         }
         // the tooltips show on keyboard focus
         for (const cls of ['head-lang', 'head-theme', 'head-gh']) {

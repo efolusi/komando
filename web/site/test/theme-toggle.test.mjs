@@ -22,7 +22,7 @@ test('the header tools keep Meridian\'s focus ring: no outline or ring is remove
 });
 
 test('the header\'s language, theme, GitHub and menu buttons are boxed 44 px targets at every width', () => {
-  assert.match(SITE_CSS, /\.head-lang,\.head-theme,\.head-gh,\.menu-btn\{position:relative;height:44px;min-width:44px;border-radius:var\(--radius-md\);border:1px solid var\(--border-strong\)/);
+  assert.match(SITE_CSS, /\.head-lang,\.head-theme,\.head-gh,\.menu-btn\{position:relative;height:44px;min-width:44px;border-radius:var\(--radius-md\);border:1px solid var\(--border-control\)/);
   assert.doesNotMatch(SITE_CSS, /\.head-(lang|theme)\{[^}]*(width|height):40px/);
 });
 
