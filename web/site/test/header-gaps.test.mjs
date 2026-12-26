@@ -1,5 +1,7 @@
 // The header bar in headless Chrome: the menu stands 32 px after the wordmark, the tools stand at the right, and nothing in
-// the bar touches or leaves it, at 1440, 1024, 900 (the narrowest open bar), 899 and 820, in both languages, on a
+// the bar touches or leaves it, at 1440, 1024, 900 (the narrowest open bar), 899 and 820, (900 px is this site's measured
+// width: the Indonesian bar overflows at 890 px with the standard's gaps; probe 2026-12-26; the standard's floor is
+// 860 px; re-probe when the nav words or sizes change) in both languages, on a
 // marketing page and a docs page; Tab goes through the bar in reading order: the mark, the page links, language, theme,
 // GitHub, Download.
 // It needs Chrome: set CHROME to its path, or it looks in the usual places.
