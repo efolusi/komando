@@ -83,6 +83,12 @@ svg.i{flex-shrink:0;display:block}
 .head-lang,.head-theme,.head-gh,.menu-btn{height:44px;min-width:44px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface-card);color:var(--text-primary);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;text-decoration:none}
 .head-lang{gap:6px;padding:0 12px;font:600 var(--text-md)/1 var(--font-sans);white-space:nowrap}
 .head-theme [data-theme-icon]{display:none}
+/* GitHub is the icon alone in the theme button's box; its name shows as Meridian's tooltip (its tokens) under it, on
+   hover and on keyboard focus, since a title shows on hover only */
+.head-gh{position:relative}
+.head-gh::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--surface-inverse);color:var(--text-inverse);font:var(--weight-medium) var(--text-xs)/1.35 var(--font-sans);padding:var(--space-1) var(--space-2);border-radius:var(--radius-xs-plus);white-space:nowrap;pointer-events:none;z-index:var(--z-tooltip);opacity:0;visibility:hidden;transition:opacity var(--dur-fast) var(--ease-enter),visibility var(--dur-fast)}
+.head-gh:focus-visible::after{opacity:1;visibility:visible}
+@media (hover:hover){.head-gh:hover::after{opacity:1;visibility:visible}}
 .head-theme[data-theme-shown="light"] [data-theme-icon="light"],.head-theme[data-theme-shown="dark"] [data-theme-icon="dark"]{display:block}
 .menu-btn{display:none}
 /* Download, beside the three 44 px tools, is 44 px at every width too */

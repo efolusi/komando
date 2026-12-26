@@ -19,6 +19,7 @@ export const shell = {
   brandLabel: 'Beranda Komando',
   skip: 'Langsung ke konten',
   navLabel: 'Utama',
+  github: 'Kode sumber di GitHub',
   menu: 'Menu',
   download: 'Unduh',
   switch: { hrefLang: 'en', code: 'EN', label: 'English' },
