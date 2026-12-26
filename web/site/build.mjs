@@ -145,7 +145,8 @@ function homeBody(c, root) {
   <div class="wrap">
     <div class="grid zig">
       <div class="zcopy" data-reveal><h2 class="t-h2">${esc(v.title)}</h2><p class="t-lead">${esc(v.lede)}</p>
-        <ul class="pts">${v.points.map(([i, t, warn]) => `<li${warn ? ' class="warn"' : ''}><span>${icon(i, 16)}</span>${esc(t)}</li>`).join('')}</ul></div>
+        <ul class="pts">${v.points.map(([i, t, warn]) => `<li${warn ? ' class="warn"' : ''}><span>${icon(i, 16)}</span>${esc(t)}</li>`).join('')}</ul>
+        <p class="t-small mt24"><a class="tap more-link" href="${to('security/')}">${esc(v.more)}</a></p></div>
       <div class="zstage" data-reveal><div class="illo">${art('safe', c.drawings.safe)}</div><span class="chip chip-tr">${icon('eye-off', 16)}${esc(v.chip)}</span></div>
       <div class="zstage first" data-reveal><div class="illo">${art('record', c.drawings.record)}</div><span class="chip chip-bl">${icon('link', 16)}${esc(r.chip)}</span></div>
       <div class="zcopy" id="record" data-reveal><h2 class="t-h2">${esc(r.title)}</h2><p class="t-lead">${esc(r.lede)}</p>

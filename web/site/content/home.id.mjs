@@ -17,17 +17,16 @@ export const meta = {
 
 export const shell = {
   brandLabel: 'Beranda Komando',
-  skip: 'Langsung ke konten',
+  skip: 'Lewati ke konten',
   navLabel: 'Utama',
-  github: 'Kode sumber di GitHub',
-  menu: 'Menu',
+  menu: 'Buka menu',
+  menuClose: 'Tutup menu',
   download: 'Unduh',
   switch: { hrefLang: 'en', code: 'EN', label: 'English' },
   nav: [
     { id: 'product', label: 'Produk', page: '' },
     { id: 'pricing', label: 'Harga', page: 'pricing/' },
     { id: 'compare', label: 'Perbandingan', page: 'compare/' },
-    { id: 'security', label: 'Keamanan', page: 'security/' },
     { id: 'docs', label: 'Dokumentasi', page: 'docs/' },
   ],
   footer: {
@@ -194,6 +193,8 @@ export const vault = {
     ['eye-off', 'Tidak ada perintah Komando yang menunjukkan nilainya kepada agen', false],
     ['triangle-alert', 'Tidak tersegel dari program lain yang berjalan sebagai pengguna Anda', true],
   ],
+  // the Security page left the header's links (one header for every product site); it keeps this link and the footer's
+  more: 'Cara Komando menjaga keamanan Anda',
 };
 
 export const record = {

@@ -137,27 +137,42 @@ export function href(link, root, lang) {
   return `${root}${BASE[lang]}${link}`;
 }
 
-/** The header bar of the design: the mark and name, the page links, GitHub and Download; on a phone the menu panel. */
+/**
+ * The header every product site shares (Meridian's header standard, form A, 2026-12-26): the skip link, the mark and
+ * name, the four page links (Product, Pricing, Compare, Docs), then the tools in this order: the language (a globe and
+ * the code of the language it switches to), the theme, GitHub as an icon alone, and the filled Download. Every tool is
+ * 44 px and carries a tooltip (data-tip) that shows on hover and on keyboard focus. Below the fold width the bar keeps
+ * the mark and the menu button; the panel holds the four links, Download full width, then language, theme and GitHub
+ * in one row.
+ */
 export function header(c, root, switchHref, current = null) {
   const lang = c.meta.lang;
   const s = c.shell.switch;
-  const nav = (id) => c.shell.nav.map((l) => `<a href="${href(l.page, root, lang)}" data-nav="${l.id}"${l.id === current ? ' aria-current="page"' : ''}>${esc(l.label)}</a>`).join('');
+  const nav = () => c.shell.nav.map((l) => `<a href="${href(l.page, root, lang)}" data-nav="${l.id}"${l.id === current ? ' aria-current="page"' : ''}>${esc(l.label)}</a>`).join('');
   const dl = href('download/', root, lang);
+  const tools = (cls) => `<a class="head-lang${cls}" href="${switchHref}" hreflang="${s.hrefLang}" lang="${s.hrefLang}" aria-label="${esc(`${s.label} (${s.code})`)}" data-tip="${esc(s.label)}">${icon('globe', 20)}<span>${esc(s.code)}</span></a>${themeButton(lang, cls)}<a class="head-gh${cls}" href="${GITHUB}" aria-label="GitHub" data-tip="GitHub">${icon('github', 20)}</a>`;
   return `<a class="skip" href="#top">${esc(c.shell.skip)}</a>
 <header class="site-header"><div class="wrap">
 <a class="logo" href="${href('', root, lang) || './'}" aria-label="${esc(c.shell.brandLabel)}"><span class="mark">${markBox(32)}</span>Komando</a>
 <nav class="nav" aria-label="${esc(c.shell.navLabel)}">${nav()}</nav>
-<div class="head-actions"><a class="head-lang" href="${switchHref}" hreflang="${s.hrefLang}" lang="${s.hrefLang}" aria-label="${esc(`${s.label} (${s.code})`)}" title="${esc(s.label)}">${icon('globe', 16)}<span>${esc(s.code)}</span></a>${themeButton(lang)}<a class="head-gh hide-s" href="${GITHUB}" aria-label="${esc(c.shell.github)}" data-tip="${esc(c.shell.github)}">${icon('github', 18)}</a><a class="btn btn-m btn-primary hide-s" href="${dl}">${icon('download', 16)}${esc(c.shell.download)}</a><button class="menu-btn" type="button" aria-label="${esc(c.shell.menu)}" aria-expanded="false" aria-controls="mnav">${icon('menu', 20, 'i-menu')}${icon('x', 20, 'i-close')}</button></div>
+<div class="head-actions">${tools(' hide-s')}<a class="btn btn-m btn-primary head-dl hide-s" href="${dl}">${icon('download', 20)}${esc(c.shell.download)}</a><button class="menu-btn" type="button" aria-label="${esc(c.shell.menu)}" data-label-open="${esc(c.shell.menu)}" data-label-close="${esc(c.shell.menuClose)}" aria-expanded="false" aria-controls="mnav">${icon('menu', 20, 'i-menu')}${icon('x', 20, 'i-close')}</button></div>
 </div>
-<div class="mnav" id="mnav" hidden><div class="wrap"><nav aria-label="${esc(c.shell.navLabel)}">${nav()}</nav><div class="mnav-actions"><a class="btn btn-primary" href="${dl}">${icon('download', 16)}${esc(c.shell.download)}</a><a class="btn btn-secondary" href="${GITHUB}">${icon('github', 16)}GitHub</a></div></div></div>
+<div class="mnav" id="mnav" hidden><div class="wrap"><nav aria-label="${esc(c.shell.navLabel)}">${nav()}</nav><a class="btn btn-primary head-dl mnav-dl" href="${dl}">${icon('download', 20)}${esc(c.shell.download)}</a><div class="mnav-tools">${tools('')}</div></div></div>
 </header>`;
 }
 
 // Meridian's plain theme button (guidelines/theming.md, Plain HTML sites): two choices, light and dark; marketing.js wires
-// it and the CSS shows the icon of data-theme-shown.
-function themeButton(lang) {
+// it and the CSS shows the icon of data-theme-shown. Its name and tooltip say what a click does, with a capital first
+// letter ("Switch to dark theme"); site.js keeps both so after Meridian's script renames it.
+export const themeLabel = (lang, to) => {
   const t = THEME_LABELS[lang];
-  return `<button type="button" class="head-theme" data-slot="theme-toggle" data-theme-shown="light" aria-label="${esc(`${t.next} ${t.dark.toLowerCase()}`)}" title="${esc(`${t.next} ${t.dark.toLowerCase()}`)}"><span data-theme-icon="light">${icon('sun', 18)}</span><span data-theme-icon="dark">${icon('moon', 18)}</span></button>`;
+  const s = `${t.next} ${t[to].toLowerCase()}`;
+  return s[0].toUpperCase() + s.slice(1);
+};
+
+function themeButton(lang, cls = '') {
+  const name = esc(themeLabel(lang, 'dark'));
+  return `<button type="button" class="head-theme${cls}" data-slot="theme-toggle" data-theme-shown="light" aria-label="${name}" data-tip="${name}"><span data-theme-icon="light">${icon('sun', 20)}</span><span data-theme-icon="dark">${icon('moon', 20)}</span></button>`;
 }
 
 /** The footer of the design: the brand, the link columns, the rights line and the GitHub button. */

@@ -11,14 +11,19 @@ const reduced = (win) => win.matchMedia('(prefers-reduced-motion: reduce)').matc
 // whole session is printed, so a selection made after it is not undone by the typing.
 let finishTyping = async () => {};
 
-// The menu panel of the header on a phone: the button opens and closes it, Escape closes it and gives the button focus.
+// The menu panel of the header on a phone: the button opens and closes it, Escape closes it and gives the button focus;
+// its name says what a click does ("Open menu" / "Close menu", from data-label-open and data-label-close). On opening,
+// focus moves to the first link; the browser's :focus-visible shows its ring after a keyboard open only.
 function setupMenu(doc) {
   const button = doc.querySelector('.menu-btn');
   const panel = doc.getElementById('mnav');
   if (!button || !panel) return;
   const set = (open, focus) => {
     button.setAttribute('aria-expanded', String(open));
+    const name = button.dataset[open ? 'labelClose' : 'labelOpen'];
+    if (name) button.setAttribute('aria-label', name);
     panel.hidden = !open;
+    if (open) panel.querySelector('a[href]')?.focus();
     if (!open && focus) button.focus();
   };
   button.addEventListener('click', () => set(button.getAttribute('aria-expanded') !== 'true'));
@@ -610,16 +615,39 @@ function setupPrefetch(doc, win) {
   }
 }
 
+// The theme buttons' names and tooltips say what a click does, with a capital first letter ("Switch to dark theme"):
+// Meridian's script writes the name in lower case and the title as the theme shown, so this follows it. The tooltip is
+// data-tip (the CSS shows it on hover and on keyboard focus), so the title is dropped.
+export const capitalised = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
+
+function setupThemeTitle(doc, win) {
+  for (const b of doc.querySelectorAll('.head-theme')) {
+    const sync = () => {
+      const name = capitalised(b.getAttribute('aria-label'));
+      if (name && b.getAttribute('aria-label') !== name) b.setAttribute('aria-label', name);
+      if (name && b.dataset.tip !== name) b.dataset.tip = name;
+      if (b.hasAttribute('title')) b.removeAttribute('title');
+    };
+    sync();
+    if ('MutationObserver' in win) new win.MutationObserver(sync).observe(b, { attributes: true, attributeFilter: ['aria-label', 'title'] });
+  }
+}
+
 // The docs' page list is folded in the HTML (a phone shows it folded from the first frame); from 1024 px the CSS shows it
 // whole, and where the browser has no ::details-content this opens it.
-// The theme button's tooltip names what a click does, as its accessible name does: Meridian's script sets the title
-// to the theme shown, so it follows the name here.
-function setupThemeTitle(doc, win) {
-  const b = doc.querySelector('.head-theme');
-  if (!b || !('MutationObserver' in win)) return;
-  const sync = () => { const name = b.getAttribute('aria-label'); if (name && b.getAttribute('title') !== name) b.setAttribute('title', name); };
-  sync();
-  new win.MutationObserver(sync).observe(b, { attributes: true, attributeFilter: ['aria-label', 'title'] });
+// Escape dismisses a header tool's tooltip (WCAG 1.4.13): the tooltip under the focused or hovered tool hides until the
+// pointer leaves it or focus moves on.
+export function setupTipEscape(doc) {
+  doc.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    for (const el of doc.querySelectorAll('[data-tip]')) {
+      if ((el !== doc.activeElement && !el.matches(':hover')) || el.hasAttribute('data-tip-off')) continue;
+      el.setAttribute('data-tip-off', '');
+      const back = () => el.removeAttribute('data-tip-off');
+      el.addEventListener('blur', back, { once: true });
+      el.addEventListener('mouseleave', back, { once: true });
+    }
+  });
 }
 
 function setupSideFold(doc, win) {
@@ -641,6 +669,7 @@ export function init(doc = globalThis.document, win = globalThis.window) {
   setupTables(doc, win);
   setupSideFold(doc, win);
   setupThemeTitle(doc, win);
+  setupTipEscape(doc);
   setupPrefetch(doc, win);
 }
 

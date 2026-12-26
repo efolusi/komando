@@ -17,8 +17,8 @@ export const shell = {
   brandLabel: 'Komando home',
   skip: 'Skip to content',
   navLabel: 'Main',
-  github: 'GitHub',
-  menu: 'Menu',
+  menu: 'Open menu',
+  menuClose: 'Close menu',
   download: 'Download',
   // label is the name in full, in the language it goes to
   // the header's language button shows the code of the language it switches to; its name and tooltip say it in full
@@ -27,7 +27,6 @@ export const shell = {
     { id: 'product', label: 'Product', page: '' },
     { id: 'pricing', label: 'Pricing', page: 'pricing/' },
     { id: 'compare', label: 'Compare', page: 'compare/' },
-    { id: 'security', label: 'Security', page: 'security/' },
     { id: 'docs', label: 'Docs', page: 'docs/' },
   ],
   footer: {
@@ -201,6 +200,8 @@ export const vault = {
     ['eye-off', 'No Komando command shows an agent a value', false],
     ['triangle-alert', 'Not sealed against other programs that run as your user', true],
   ],
+  // the Security page left the header's links (one header for every product site); it keeps this link and the footer's
+  more: 'How Komando keeps you safe',
 };
 
 export const record = {

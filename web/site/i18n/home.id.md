@@ -9,7 +9,7 @@ The Indonesian copy of `index.html`, in its order. Each block names the English 
 
 ## Navigation
 
-- Skip to content: Langsung ke konten
+- Skip to content: Lewati ke konten
 - Product: Produk
 - Command line: Command line
 - Inventory, "One list for every service": Inventaris, "Satu daftar untuk semua layanan"

@@ -5,7 +5,8 @@
 // chips' leaders to their targets (.pg-home .stage .tchip::after), and the Coming soon badge's leader to the screen it
 // names (.art-soon::after, home and pricing). The links inside the drawings are measured in their own units by
 // art-links.test.mjs.
-// The browser part needs Chrome: set CHROME to its path, or it looks in the usual places.
+// The browser part needs Chrome: set CHROME to its path, or it looks in the usual places. BASE_URL (such as
+// https://komando.efolusi.com) measures a live site instead of the local files; it prints the numbers of every view.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { browser, findChrome, serve, sleep } from './chrome.mjs';
@@ -115,8 +116,9 @@ const THEMES = ['light', 'dark'];
 const chrome = findChrome();
 
 test('every line that joins parts starts at its first part and ends at its last, within 1 px', { skip: chrome ? false : 'no Chrome on this machine (set CHROME)', timeout: 300000 }, async () => {
-  const server = await serve();
-  const origin = `http://127.0.0.1:${server.address().port}`;
+  const base = process.env.BASE_URL ? process.env.BASE_URL.replace(/\/$/, '') : null;
+  const server = base ? null : await serve();
+  const origin = base || `http://127.0.0.1:${server.address().port}`;
   let b;
   try {
     b = await browser(chrome);
@@ -130,11 +132,12 @@ test('every line that joins parts starts at its first part and ends at its last,
       await b.evaluate(`document.documentElement.dataset.theme = '${theme}'; document.fonts.ready.then(() => true)`);
       const pairs = await b.evaluate(line.measure);
       views++;
+      if (base) for (const [what, at, want] of pairs) console.log(`${line.name}\t${page}\t${width}\t${theme}\t${what}\t${Number(at).toFixed(1)}\t${Number(want).toFixed(1)}`);
       for (const [what, at, want] of pairs) {
         if (!(Math.abs(at - want) <= 1)) problems.push(`${line.name}, ${page} ${width} ${theme}: ${what} (${Number(at).toFixed(1)} px, its part at ${Number(want).toFixed(1)} px)`);
       }
     }
     assert.ok(views >= 60, `only ${views} views were measured`);
     assert.deepEqual(problems, []);
-  } finally { if (b) await b.close(); server.closeAllConnections(); server.close(); }
+  } finally { if (b) await b.close(); if (server) { server.closeAllConnections(); server.close(); } }
 });

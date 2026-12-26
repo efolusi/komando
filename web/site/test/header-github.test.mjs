@@ -1,5 +1,5 @@
 // GitHub in the header is the icon alone, in the theme button's exact box (height, width, radius, border, icon
-// size), with equal gaps between the header tools; its name is in the page's language, and it shows as a tooltip on
+// size), with equal gaps between the header tools; its name is "GitHub" in both languages (the header standard), and it shows as a tooltip on
 // keyboard focus as well as on hover. On a phone the bar folds GitHub into the menu, where its button is at least
 // 44 px tall. English and Indonesian, light and dark, at 1280 (the bar) and 390 (the menu).
 // The browser part needs Chrome: set CHROME to its path, or it looks in the usual places.
@@ -7,7 +7,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { browser, findChrome, serve, sleep } from './chrome.mjs';
 
-const NAME = { '/': 'GitHub', '/id/': 'Kode sumber di GitHub' };
+// the header standard: "GitHub" in both languages
+const NAME = { '/': 'GitHub', '/id/': 'GitHub' };
 
 const BAR = `(() => {
   const box = (e) => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e);

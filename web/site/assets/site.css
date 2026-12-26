@@ -7,8 +7,11 @@
    side margins, one column. Vertical rhythm: multiples of 8 px. Motion values are Meridian's tokens (--dur-*, --ease-*). */
 
 /* ---------------------------------------------------------------- tokens the design adds */
-/* the header does not stick, so the docs side list sticks to the top of the screen */
-:root{--site-header-h:0px}
+/* the header sticks; --site-bar-h is the bar (76 px, 64 px under 761 px) and --site-header-h the bar and its 1 px edge: anchor targets land a gap below it, and the docs
+   side list, the docs contents and the pricing table's head stick under it */
+:root{--site-bar-h:76px;--site-header-h:calc(var(--site-bar-h) + 1px);--anchor-gap:16px}
+@media (max-width:760px){:root{--site-bar-h:64px}}
+:where([id]){scroll-margin-top:calc(var(--site-header-h) + var(--anchor-gap))}
 
 :root{
   --code-muted:#b8b0a2;--copper-fill:#e7b496;--copper-edge:#443d32;--cocoa:#3a2418;--cocoa-on:#f4e9d2;--cocoa-soft:#dba582;
@@ -64,32 +67,44 @@ svg.i{flex-shrink:0;display:block}
 .badge-soon{border:1px solid var(--accent);color:var(--accent-subtle-fg);background:var(--accent-subtle)}
 .badge-ready{color:var(--ok);background:var(--ok-bg)}
 
-.site-header{position:relative;border-bottom:1px solid var(--border-default);background:var(--surface-page)}
+/* the header stays at the top on scroll, on an even, opaque --surface-page ground (no alpha, no blur: the header standard) */
+.site-header{position:sticky;top:0;z-index:25;border-bottom:1px solid var(--border-default);background:var(--surface-page)}
 /* the bar: the menu stands at the left, 32 px after the wordmark; the tools (language, theme, GitHub, Download) stand at
    the right */
-.site-header .wrap{height:72px;display:flex;align-items:center;gap:32px}
+.site-header .wrap{height:var(--site-bar-h);display:flex;align-items:center;gap:32px}
 .logo{display:flex;align-items:center;gap:10px;font:600 22px/1 var(--font-display);letter-spacing:-.02em;color:var(--text-primary);text-decoration:none}
 /* the header carries the mark with its box (its own colours), the footer the copper mark without it */
 .logo .mark{width:32px;height:32px;display:flex;align-items:center;justify-content:center}
 .logo .mark svg{display:block}
 .logo .mark-plain{color:var(--mark-plain)}
 .nav{display:flex;gap:4px}
-.nav a{height:40px;display:flex;align-items:center;gap:6px;padding:0 12px;border-radius:10px;font:500 var(--text-md)/1 var(--font-sans);color:var(--text-secondary);text-decoration:none;transition:color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
+.nav a{height:40px;display:flex;align-items:center;gap:6px;padding:10px 14px;border-radius:var(--radius-md);font:500 var(--text-md)/1 var(--font-sans);color:var(--text-secondary);text-decoration:none;transition:color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
+/* the current page: a light rounded ground only (the header standard; no underline, no bar) */
 .nav a[aria-current]{color:var(--text-primary);background:var(--surface-sunken)}
 .head-actions{display:flex;gap:8px;align-items:center;margin-inline-start:auto}
 .foot-lang{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:10px;font:500 var(--text-md)/1 var(--font-sans);color:var(--text-secondary);text-decoration:none}
-/* the header's tools, as on the other sites: three boxed 44 px buttons (the language with a globe and the code of
-   the language it switches to, the theme, GitHub), then Download */
-.head-lang,.head-theme,.head-gh,.menu-btn{height:44px;min-width:44px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface-card);color:var(--text-primary);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;text-decoration:none}
-.head-lang{gap:6px;padding:0 12px;font:600 var(--text-md)/1 var(--font-sans);white-space:nowrap}
+/* the header's tools (Meridian's header standard, form A): three boxed 44 px buttons (the language with a globe and the
+   code of the language it switches to, the theme, GitHub as an icon alone), then the filled Download; icons 20 px; the
+   boxes' edge is --border-control (3:1 or more against the page, light and dark), the menu button boxed the same */
+.head-lang,.head-theme,.head-gh,.menu-btn{position:relative;height:44px;min-width:44px;border-radius:var(--radius-md);border:1px solid var(--border-control);background:var(--surface-card);color:var(--text-primary);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;text-decoration:none}
+.head-lang{gap:6px;padding:0 10px;font:600 var(--text-sm)/1 var(--font-sans);white-space:nowrap}
+.head-theme,.head-gh{width:44px}
+.head-dl{padding:0 18px;border-radius:var(--radius-md)}
 .head-theme [data-theme-icon]{display:none}
-/* GitHub is the icon alone in the theme button's box; its name shows as Meridian's tooltip (its tokens) under it, on
-   hover and on keyboard focus, since a title shows on hover only */
-.head-gh{position:relative}
-.head-gh::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--surface-inverse);color:var(--text-inverse);font:var(--weight-medium) var(--text-xs)/1.35 var(--font-sans);padding:var(--space-1) var(--space-2);border-radius:var(--radius-xs-plus);white-space:nowrap;pointer-events:none;z-index:var(--z-tooltip);opacity:0;visibility:hidden;transition:opacity var(--dur-fast) var(--ease-enter),visibility var(--dur-fast)}
-.head-gh:focus-visible::after{opacity:1;visibility:visible}
-@media (hover:hover){.head-gh:hover::after{opacity:1;visibility:visible}}
-.head-theme[data-theme-shown="light"] [data-theme-icon="light"],.head-theme[data-theme-shown="dark"] [data-theme-icon="dark"]{display:block}
+/* the tooltip of a header tool (language, theme, GitHub): its data-tip in Meridian's tooltip tokens, under it, on hover
+   and on keyboard focus (a title shows on hover only); Escape hides it until the pointer leaves or focus moves (site.js) */
+[data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--surface-inverse);color:var(--text-inverse);font:var(--weight-medium) var(--text-xs)/1.35 var(--font-sans);padding:var(--space-1) var(--space-2);border-radius:var(--radius-xs-plus);white-space:nowrap;pointer-events:none;z-index:var(--z-tooltip);opacity:0;visibility:hidden;transition:opacity var(--dur-fast) var(--ease-enter),visibility var(--dur-fast)}
+[data-tip]:focus-visible::after{opacity:1;visibility:visible}
+@media (hover:hover){[data-tip]:hover::after{opacity:1;visibility:visible}}
+[data-tip][data-tip-off]::after{opacity:0;visibility:hidden}
+/* the theme control draws the icon of the theme a click switches TO, as its name says ("Switch to dark theme" with a
+   moon), as on the sibling sites: the moon on a light page, the sun on a dark one. It follows the page's theme on <html>
+   (theme-init and Meridian's script set data-theme), and the system theme unless the page is set light, as the colour
+   tokens do */
+.head-theme [data-theme-icon="dark"]{display:block}
+:root[data-theme="dark"] .head-theme [data-theme-icon="dark"]{display:none}
+:root[data-theme="dark"] .head-theme [data-theme-icon="light"]{display:block}
+@media (prefers-color-scheme:dark){:root:not(:where([data-theme="light"])) .head-theme [data-theme-icon="dark"]{display:none}:root:not(:where([data-theme="light"])) .head-theme [data-theme-icon="light"]{display:block}}
 .menu-btn{display:none}
 /* Download, beside the three 44 px tools, is 44 px at every width too */
 .head-actions .btn-m{height:44px}
@@ -97,12 +112,15 @@ svg.i{flex-shrink:0;display:block}
 .menu-btn[aria-expanded="true"] .i-close{display:block}
 .mnav{position:absolute;left:0;right:0;top:100%;z-index:20;background:var(--surface-page);border-bottom:1px solid var(--mnav-edge);padding:8px 0 24px;box-shadow:var(--mnav-shade)}
 .mnav nav{display:flex;flex-direction:column}
-.mnav nav a{min-height:48px;display:flex;align-items:center;font:500 var(--text-lg)/1 var(--font-sans);color:var(--text-secondary);border-bottom:1px solid var(--border-default);text-decoration:none}
-.mnav nav a[aria-current]{color:var(--text-primary)}
-.mnav-actions{display:flex;flex-direction:column;gap:12px;margin-top:24px}
-.mnav-actions .btn{width:100%}
+/* the phone menu's rows (the header standard): 52 px, 17 px regular in --text-primary, the current page semibold */
+.mnav nav a{min-height:52px;display:flex;align-items:center;padding:14px 4px;font:400 17px/1.4 var(--font-sans);color:var(--text-primary);border-bottom:1px solid var(--border-default);text-decoration:none}
+.mnav nav a[aria-current]{font-weight:600}
+.mnav-dl{width:100%;height:48px;margin-top:24px}
+/* the panel's last row: language, theme and GitHub, the same boxes as in the bar */
+.mnav-tools{display:flex;gap:8px;margin-top:16px}
+.mnav-tools [data-tip]::after{top:auto;bottom:calc(100% + 8px)}
 .site-header .mnav .wrap{height:auto;display:block}
-@media (min-width:1000px){.mnav{display:none}}
+@media (min-width:900px){.mnav{display:none}}
 /* the menu panel opens with a short drop, 250 ms ease-enter; it closes at once (better-motion: a menu opened often) */
 @media (prefers-reduced-motion:no-preference){.mnav:not([hidden]){animation:mnav-in 250ms var(--ease-enter)}@keyframes mnav-in{from{opacity:0;transform:translateY(-8px)}}}
 
@@ -122,14 +140,14 @@ svg.i{flex-shrink:0;display:block}
   .foot-col a:hover,.foot-lang:hover{color:var(--text-primary);text-decoration:underline;text-underline-offset:4px}
   .head-lang:hover,.head-theme:hover,.head-gh:hover,.menu-btn:hover{border-color:var(--text-muted)}
 }
-/* the page links fold into the menu below 1000 px: with the language link and the theme button the Indonesian bar
-   needs about 980 px (test/header-gaps.test.mjs checks 1000 px and 999 px) */
-@media (max-width:999px){
+/* the page links fold into the menu below 900 px. 900 px is this site's measured width (the Indonesian bar overflows at
+   890 px with the standard's gaps; probe 2026-12-26); the standard's floor is 860 px; re-probe when the nav words or
+   sizes change. test/header-gaps.test.mjs checks 900 px and 899 px */
+@media (max-width:899px){
   .nav,.head-actions .hide-s{display:none}
   .menu-btn{display:flex}
 }
 @media (max-width:760px){
-  .site-header .wrap{height:64px}
   .btn-m{height:44px}
   .logo{min-height:44px}
   .foot-brand{grid-column:1/-1}
@@ -138,14 +156,11 @@ svg.i{flex-shrink:0;display:block}
   .foot-bottom{flex-direction:column;align-items:flex-start}
   .foot-lang{height:44px}
 }
-/* under 360 px the bar holds the mark and three 44 px tools only with smaller gaps and the language as its code
-   alone (at 320 it was 334 px wide) */
-@media (max-width:359px){.site-header .wrap{gap:8px}.head-actions{gap:4px}.head-lang{padding:0}.head-lang svg{display:none}}
 
 /* ---------------------------------------------------------------- marketing pages: base (body.pg) */
 
 :where(.pg),:where(.pg) *{margin:0;padding:0}
-html:has(body.pg){-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-size-adjust:100%;scroll-padding-top:16px}
+html:has(body.pg){-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-size-adjust:100%}
 html:has(body.pg),body.pg{overflow-x:clip}
 body.pg{background:var(--surface-page);color:var(--text-primary);font:400 var(--text-lg)/1.5 var(--font-sans)}
 :where(.pg) a{color:inherit;text-decoration:none}
@@ -431,7 +446,11 @@ svg.art .k-shackle-in{stroke-width:2}
 @keyframes fade{from{opacity:0}}
 
 /* ---------------------------------------------------------------- docs search */
-.pg-docs .search:focus-within{outline:2px solid var(--focus-ring-color);outline-offset:2px}
+/* a focused field shows exactly one line: the ring; its own border, its shadow (dark --shadow-sm
+   is a 1 px ring in --border-default) and every edge inside it (the / key's border) turn transparent (buttons and links keep ring and gap) */
+.pg-docs .search:focus-within{outline:2px solid var(--focus-ring-color);outline-offset:2px;border-color:transparent;box-shadow:none}
+.pg-docs .search:focus-within *{border-color:transparent;box-shadow:none}
+:where(input,textarea,select):focus-visible{border-color:transparent}
 .pg-docs .search input{align-self:stretch}
 .pg-docs .search{transition:border-color var(--dur-fast),box-shadow var(--dur-base) var(--ease-enter)}
 
@@ -550,7 +569,7 @@ svg.art .k-shackle-in{stroke-width:2}
 .pg-home .step:not(:last-child)::before{background:var(--border-strong)}
 .pg-home .step{position:relative;display:grid;grid-template-columns:var(--disc) minmax(0,1fr);gap:16px;padding:var(--step-pad);border-radius:18px}
 .pg-home .step.on{background:var(--surface-card);box-shadow:var(--shadow-md)}
-.pg-home .step .sd{width:48px;height:48px;border-radius:14px;border:1px solid var(--border-strong);background:var(--surface-card);color:var(--text-link);display:flex;align-items:center;justify-content:center}
+.pg-home .step .sd{width:var(--disc);height:var(--disc);border-radius:14px;border:1px solid var(--border-strong);background:var(--surface-card);color:var(--text-link);display:flex;align-items:center;justify-content:center}
 .pg-home .step.on .sd{background:var(--text-primary);border-color:var(--text-primary);color:var(--ink-tile-icon)}
 .pg-home .step .t-h4{margin:4px 0}
 /* each step is a button: the title is the button and its box covers the whole step,
@@ -671,10 +690,12 @@ svg.art .k-shackle-in{stroke-width:2}
 .pg-pricing .plan li svg{color:var(--ok);margin-top:3px}
 .pg-pricing .plan .btn{width:100%}
 .pg-pricing .plan.pop{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--shadow-md)}
-.pg-pricing .tablewrap{border:1px solid var(--border-default);border-radius:var(--radius-lg);overflow:hidden;background:var(--surface-card)}
+/* overflow:clip rounds the corners without making the box a scroll container, so the table head sticks under the
+   page's sticky header (overflow:hidden held it inside this box); the table never scrolls sideways (a phone stacks it) */
+.pg-pricing .tablewrap{border:1px solid var(--border-default);border-radius:var(--radius-lg);overflow:clip;background:var(--surface-card)}
 .pg-pricing .table td,.pg-pricing .table th{text-align:center}
 .pg-pricing .table th:first-child,.pg-pricing .table td:first-child,.pg-pricing .table tbody th{text-align:start}
-.pg-pricing .table thead th{position:sticky;top:0}
+.pg-pricing .table thead th{position:sticky;top:var(--site-header-h)}
 .pg-pricing .qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;row-gap:0}
 .pg-pricing .qa div{padding-block:24px;border-top:1px solid var(--border-default)}
 .pg-pricing .qa p{margin-top:8px}
