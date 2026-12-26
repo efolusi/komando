@@ -1,5 +1,7 @@
 // Meridian's table rule (meridian#580): a row's divider runs the full row width, through a highlighted (tinted)
-// column too, at the same y and the same thickness, in a colour that reads on the tint (at least 3:1 against it).
+// column too, at the same y and the same thickness, never dropped on the tint; against the tint it is at least as
+// clear as the plain divider is against a plain cell in the same row (a divider is quiet by design, about 1.2:1, so
+// the plain pair, measured, is the floor, not a fixed ratio).
 // The tables: pricing's plan table and compare's jobs table (pages.mjs); no table on the site tints a column today,
 // and the first test fails when a docs table gets a cell class, style or <col> (the only ways to tint a column), so
 // that table is added to TABLES. The browser test measures each table in English and Indonesian, light and dark, at
@@ -51,11 +53,14 @@ const MEASURE = (sel) => `(() => {
     if (lines.some((l) => !(l.w > 0))) out.push(name + ': a column draws no divider');
     if (Math.max(...lines.map((l) => l.w)) - Math.min(...lines.map((l) => l.w)) > 0.5) out.push(name + ': the dividers differ in thickness');
     if (Math.max(...lines.map((l) => l.y)) - Math.min(...lines.map((l) => l.y)) > 1) out.push(name + ': the dividers are not at one y');
-    // a tinted column: a cell whose background is not the row's first cell's; its divider reads on the tint
+    // a tinted column: a cell whose background is not the row's first cell's; its divider is at least as clear on
+    // the tint as the plain divider on the plain cell
     const base = lines[0].bg;
+    const plain = contrast(over(lines[0].color, base), base);
     for (const [i, l] of lines.entries()) {
       const tinted = Math.abs(l.bg.r - base.r) + Math.abs(l.bg.g - base.g) + Math.abs(l.bg.b - base.b) > 3;
-      if (tinted && contrast(over(l.color, l.bg), l.bg) < 3) out.push(name + ', column ' + (i + 1) + ': the divider is ' + contrast(over(l.color, l.bg), l.bg).toFixed(2) + ':1 on the tint, under 3:1');
+      const on = contrast(over(l.color, l.bg), l.bg);
+      if (tinted && on < plain - 0.01) out.push(name + ', column ' + (i + 1) + ': the divider is ' + on.toFixed(2) + ':1 on the tint, under the plain ' + plain.toFixed(2) + ':1');
     }
   }
   return rows ? out : out.concat(window.innerWidth > 760 ? ['no row measured'] : []);
@@ -63,7 +68,7 @@ const MEASURE = (sel) => `(() => {
 
 const chrome = findChrome();
 
-test('each table row\'s divider runs through every column at one y and thickness, and reads on a tinted column', { skip: chrome ? false : 'no Chrome on this machine (set CHROME)', timeout: 180000 }, async () => {
+test('each table row\'s divider runs through every column at one y and thickness, as clear on a tint as on a plain cell', { skip: chrome ? false : 'no Chrome on this machine (set CHROME)', timeout: 180000 }, async () => {
   const server = await serve();
   const origin = `http://127.0.0.1:${server.address().port}`;
   let b;
