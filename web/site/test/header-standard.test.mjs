@@ -5,7 +5,8 @@
 // gaps between the tools equal within 1 px; (4) the phone menu in its order, every target at least 44 px;
 // (5) the edge of language, theme and GitHub is --border-control, at least 3:1 against the page; (6) with a dark block
 // scrolled under it, the sticky header's ground is even and opaque: five screenshot pixels across it equal --surface-page;
-// (7) a jump to an anchor (the home FAQ, a docs heading) lands the target below the header's bottom.
+// (7) a jump to an anchor (the home FAQ, a docs heading) lands the target below the header's bottom, and the
+// docs side menu and the pricing table's head stay below it while scrolling.
 // It needs Chrome: set CHROME to its path, or it looks in the usual places.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -71,7 +72,7 @@ const TOOL = `(e) => { const r = e.getBoundingClientRect(); const tip = getCompu
   return { cls: e.className, text: e.textContent.trim(), name: e.getAttribute('aria-label') || e.textContent.trim(), tip: e.dataset.tip || null,
     tipShown: tip.visibility === 'visible' && tip.opacity !== '0', l: r.left, r: r.right, t: r.top, w: r.width, h: r.height }; }`;
 
-test('an anchor jump lands its target below the sticky header, in both languages, at 1440 and 390', { skip, timeout: 120000 }, async () => {
+test('an anchor jump lands its target below the sticky header, and sticky lists stay below it, in both languages, at 1440 and 390', { skip, timeout: 120000 }, async () => {
   const server = await serve();
   const origin = `http://127.0.0.1:${server.address().port}`;
   let b;
@@ -90,6 +91,17 @@ test('an anchor jump lands its target below the sticky header, in both languages
             return t && h ? [t.getBoundingClientRect().top, h.getBoundingClientRect().bottom] : null; })()`);
           if (!r) problems.push(`${page}#${id} ${width}: no target or no header`);
           else if (r[0] < r[1]) problems.push(`${page}#${id} ${width}: the target's top ${r[0]} is under the header's bottom ${r[1]}`);
+        }
+        // while scrolling: the docs side menu (where it sticks) and the pricing table's head stay below the header
+        for (const [page, sel, deep] of [[base + 'docs/cli/servers/', '.g-side', 1200], [base + 'pricing/', '.pg-pricing .table thead th', null]]) {
+          await open(b, origin + page, width, 'light');
+          const r = await b.evaluate(`(async () => { const e = document.querySelector(${JSON.stringify(sel)}); const h = document.querySelector('.site-header');
+            if (!e || !e.getClientRects().length || getComputedStyle(e).position !== 'sticky') return 'not sticky here';
+            const table = e.closest('table');
+            window.scrollTo(0, ${deep === null ? "table ? table.getBoundingClientRect().top + scrollY + 120 : 0" : deep});
+            await new Promise((ok) => setTimeout(ok, 200));
+            return [e.getBoundingClientRect().top, h.getBoundingClientRect().bottom]; })()`);
+          if (Array.isArray(r) && r[0] < r[1] - 0.5) problems.push(`${page} ${width}: ${sel} scrolls under the header (${r[0]} < ${r[1]})`);
         }
       }
     }
