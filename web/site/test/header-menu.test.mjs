@@ -21,7 +21,7 @@ test('the bar has the mark and the name in lower case, five page links, then lan
     const bar = barOf(header);
     assert.match(bar, /<a class="logo" href="[^"]+" aria-label="[^"]+"><span class="mark"><svg[^>]*aria-hidden="true">.*?<\/svg><\/span>Komando<\/a>/s, lang);
     assert.equal((bar.match(/data-nav="/g) || []).length, 5, `${lang}: five page links`);
-    assert.match(bar, /class="head-gh hide-s" href="https:\/\/github\.com\/sgnd\/komando" aria-label="GitHub" title="GitHub"/, lang);
+    assert.match(bar, new RegExp(`class="head-gh hide-s" href="https://github\\.com/sgnd/komando" aria-label="${lang === 'id' ? 'Kode sumber di GitHub' : 'GitHub'}" data-tip="${lang === 'id' ? 'Kode sumber di GitHub' : 'GitHub'}"`), lang);
     assert.match(bar, /class="btn btn-m btn-primary hide-s" href="\{\{root\}\}(id\/)?download\/"/, lang);
     const tools = bar.slice(bar.indexOf('<div class="head-actions">'));
     const order = ['class="head-lang" href="{{switch}}"', 'class="head-theme" data-slot="theme-toggle"', 'class="head-gh hide-s"', 'class="btn btn-m btn-primary hide-s"', 'class="menu-btn"']

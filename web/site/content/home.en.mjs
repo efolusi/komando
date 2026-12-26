@@ -17,6 +17,7 @@ export const shell = {
   brandLabel: 'Komando home',
   skip: 'Skip to content',
   navLabel: 'Main',
+  github: 'GitHub',
   menu: 'Menu',
   download: 'Download',
   // label is the name in full, in the language it goes to
