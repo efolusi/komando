@@ -99,11 +99,12 @@ svg.i{flex-shrink:0;display:block}
 [data-tip][data-tip-off]::after{opacity:0;visibility:hidden}
 /* the theme control draws the icon of the theme a click switches TO, as its name says ("Switch to dark theme" with a
    moon), as on the sibling sites: the moon on a light page, the sun on a dark one. It follows the page's theme on <html>
-   (theme-init and Meridian's script set data-theme), and the system theme when no script ran */
+   (theme-init and Meridian's script set data-theme), and the system theme unless the page is set light, as the colour
+   tokens do */
 .head-theme [data-theme-icon="dark"]{display:block}
 :root[data-theme="dark"] .head-theme [data-theme-icon="dark"]{display:none}
 :root[data-theme="dark"] .head-theme [data-theme-icon="light"]{display:block}
-@media (prefers-color-scheme:dark){:root:not([data-theme]) .head-theme [data-theme-icon="dark"]{display:none}:root:not([data-theme]) .head-theme [data-theme-icon="light"]{display:block}}
+@media (prefers-color-scheme:dark){:root:not(:where([data-theme="light"])) .head-theme [data-theme-icon="dark"]{display:none}:root:not(:where([data-theme="light"])) .head-theme [data-theme-icon="light"]{display:block}}
 .menu-btn{display:none}
 /* Download, beside the three 44 px tools, is 44 px at every width too */
 .head-actions .btn-m{height:44px}
