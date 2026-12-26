@@ -1,5 +1,5 @@
 // The header bar in headless Chrome: the menu stands 32 px after the wordmark, the tools stand at the right, and nothing in
-// the bar touches or leaves it, at 1440, 1024, 1000 (the narrowest open menu), 999 and 820, in both languages, on a
+// the bar touches or leaves it, at 1440, 1024, 900 (the narrowest open bar), 899 and 820, in both languages, on a
 // marketing page and a docs page; Tab goes through the bar in reading order: the mark, the page links, language, theme,
 // GitHub, Download.
 // It needs Chrome: set CHROME to its path, or it looks in the usual places.
@@ -27,7 +27,7 @@ test('the header menu stands 32 px after the wordmark, the tools at the right, a
   try {
     b = await browser(chrome);
     const problems = [];
-    for (const w of [1440, 1024, 1000, 999, 820]) for (const page of PAGES) {
+    for (const w of [1440, 1024, 900, 899, 820]) for (const page of PAGES) {
       await b.send('Emulation.setDeviceMetricsOverride', { width: w, height: 800, deviceScaleFactor: 1, mobile: false });
       await b.send('Page.navigate', { url: origin + page });
       for (let i = 0; i < 100; i++) { await sleep(50); if (await b.evaluate(`document.readyState === 'complete'`)) break; }
@@ -40,7 +40,8 @@ test('the header menu stands 32 px after the wordmark, the tools at the right, a
         if (gap < 2) problems.push(`${tag}: ${parts[i - 1].name} and ${parts[i].name} ${gap < 0 ? 'overlap' : 'touch'} (${gap.toFixed(1)} px)`);
       }
       const links = parts.filter((p) => p.name === '' || !/logo|head-|btn|menu-btn/.test(p.name));
-      if (w >= 1000) {
+      if (w < 900 && nav) problems.push(`${tag}: the links still show below 900 px`);
+      if (w >= 900) {
         if (!nav) problems.push(`${tag}: the menu is folded`);
         const first = links[0];
         const gap = first ? first.l - parts[0].r : NaN;

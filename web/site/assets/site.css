@@ -120,7 +120,7 @@ svg.i{flex-shrink:0;display:block}
 .mnav-tools{display:flex;gap:8px;margin-top:16px}
 .mnav-tools [data-tip]::after{top:auto;bottom:calc(100% + 8px)}
 .site-header .mnav .wrap{height:auto;display:block}
-@media (min-width:1000px){.mnav{display:none}}
+@media (min-width:900px){.mnav{display:none}}
 /* the menu panel opens with a short drop, 250 ms ease-enter; it closes at once (better-motion: a menu opened often) */
 @media (prefers-reduced-motion:no-preference){.mnav:not([hidden]){animation:mnav-in 250ms var(--ease-enter)}@keyframes mnav-in{from{opacity:0;transform:translateY(-8px)}}}
 
@@ -140,9 +140,10 @@ svg.i{flex-shrink:0;display:block}
   .foot-col a:hover,.foot-lang:hover{color:var(--text-primary);text-decoration:underline;text-underline-offset:4px}
   .head-lang:hover,.head-theme:hover,.head-gh:hover,.menu-btn:hover{border-color:var(--text-muted)}
 }
-/* the page links fold into the menu below 1000 px: with the language link and the theme button the Indonesian bar
-   needs about 980 px (test/header-gaps.test.mjs checks 1000 px and 999 px) */
-@media (max-width:999px){
+/* the page links fold into the menu below 900 px: measured with the bar forced open, English and Indonesian fit with
+   32 px between the logo, the links and the tools down to 900 px, and the Indonesian bar overflows at 890 px
+   (test/header-gaps.test.mjs checks 900 px and 899 px) */
+@media (max-width:899px){
   .nav,.head-actions .hide-s{display:none}
   .menu-btn{display:flex}
 }
