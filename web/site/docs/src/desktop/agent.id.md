@@ -48,12 +48,12 @@ Ada langkah yang tidak dilakukan Komando untuk agen AI, apa pun permintaan agen:
 - mengirim kata sandi atau key tersimpan ke tempat baru, misalnya dengan mengubah host sebuah koneksi;
 - membaca atau menulis file atau folder yang bisa menyimpan kata sandi atau key, seperti `~/.ssh`.
 
-Baris perintah itu lalu menulis **Not run** dan dibuka dengan satu kalimat sederhana, misalnya "komando did not let the agent use this file or folder, because it can hold passwords or keys; do this step yourself if you need it." Di bawahnya, "komando said:" menampilkan kata-kata Komando sendiri.
+Command line itu lalu menulis **Not run** dan dibuka dengan satu kalimat sederhana, misalnya "komando did not let the agent use this file or folder, because it can hold passwords or keys; do this step yourself if you need it." Di bawahnya, "komando said:" menampilkan kata-kata Komando sendiri.
 
 Tidak ada kartu **Allow Once** untuk langkah ini, dan agen tidak mencoba lagi atau mencari jalan lain. Jika Anda ingin langkah itu dilakukan, lakukan sendiri: klik kanan koneksinya, pilih **Edit…** dan ubah di sana, atau jalankan perintahnya di terminal.
 
 Ini butuh Komando 0.14.1 atau yang lebih baru. iPhone dan iPad menampilkan baris yang sama.
 
-{shot:agent-refused|Baris perintah yang menulis Not run: satu kalimat sederhana, lalu kata-kata Komando sendiri.}
+{shot:agent-refused|Command line yang menulis Not run: satu kalimat sederhana, lalu kata-kata Komando sendiri.}
 
 AI bawaan, tanpa key milik Anda sendiri, adalah bagian dari upgrade. {coming:upgrade}

@@ -155,7 +155,7 @@ komando cache memcached raw prod-memcached -- lru_crawler metadump all   # key-n
 komando cache memcached raw prod-memcached -- stats slabs
 ```
 
-- `cache memcached raw` mengirim satu baris perintah dan hanya membaca kecuali `--write`. `flush_all` dan perintah yang mengubah atau menghentikan server bersifat merusak.
+- `cache memcached raw` mengirim satu command line dan hanya membaca kecuali `--write`. `flush_all` dan perintah yang mengubah atau menghentikan server bersifat merusak.
 - Perintah penyimpanan (`set`, `add`, `replace`, `append`, `cas`, ...) butuh blok data, yang tidak dikirim raw: Komando tidak bisa menyimpan nilai memcached (kehilangan yang sudah diketahui akibat dihapusnya `cache set`). `SET` Redis berfungsi.
 - Baris dipecah pada spasi seperti cara memcached membacanya, dan kata perintah dikirim dalam huruf kecil.
 

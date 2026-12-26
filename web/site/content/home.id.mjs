@@ -1,7 +1,7 @@
 // The Indonesian copy of the home page and the shell. build.mjs renders it to id/index.html and _shell/id/. Same
 // fields and the same layout as home.en.mjs, in its own words; the release is the English file's, so set_release.py
 // writes it once. Product names, commands, flags and file names stay as they are. Words follow the skill
-// bahasa-indonesia (EYD V, its glossary: Unduh, brankas, Kesalahan) and the sibling pages: "baris perintah", "sumber
+// bahasa-indonesia (EYD V, its glossary: Unduh, brankas, Kesalahan) and the sibling pages: "command line", "sumber
 // terbuka". komando's own window words are its Indonesian catalogue (internal/cli/approval_words_id.go at the release).
 
 import { release } from './home.en.mjs';
@@ -54,7 +54,7 @@ export const shell = {
         { label: 'Lisensi', page: 'https://github.com/sgnd/komando/blob/main/LICENSE' },
       ] },
     ],
-    rights: '© {year} PT Efolusi Dunia Teknologi. Baris perintahnya perangkat lunak bebas dengan lisensi AGPL-3.0.',
+    rights: '© {year} PT Efolusi Dunia Teknologi. Command line-nya perangkat lunak bebas dengan lisensi AGPL-3.0.',
     legal: [
       { label: 'Ketentuan platform', href: 'https://efolusi.com/id/terms' },
       { label: 'Pemberitahuan privasi', href: 'https://efolusi.com/id/privacy' },
@@ -86,7 +86,7 @@ export const common = {
 
 export const drawings = {
   hero: 'Agen AI Anda meminta izin memulai ulang nginx di web1; Komando menahannya di gerbang sampai Anda mengklik Izinkan sekali di layar Anda sendiri, lalu mencatat siapa yang meminta dan siapa yang mengizinkan.',
-  suite: 'Satu mesin Komando di tengah, terhubung ke baris perintah di laptop, yang sudah bisa dipakai hari ini, dan dengan garis putus-putus ke aplikasi di layar desktop, ponsel, dan server sinkronisasi, yang segera hadir.',
+  suite: 'Satu mesin Komando di tengah, terhubung ke command line di laptop, yang sudah bisa dipakai hari ini, dan dengan garis putus-putus ke aplikasi di layar desktop, ponsel, dan server sinkronisasi, yang segera hadir.',
   reach: 'Komando di tengah delapan petak, satu untuk setiap jenis target yang dijangkaunya: server, database, cache, antrean, storage, cluster, registry, dan VPN.',
   safe: 'Sebuah laptop yang terhubung ke kartu berisi nama di depan brankas terkunci: agen hanya melihat namanya, tidak pernah melihat nilai yang disimpan.',
   record: 'Lima catatan berderet, masing-masing tersemat ke catatan sebelumnya: sebuah rantai yang sambungannya putus bila satu catatan diubah.',
@@ -121,9 +121,9 @@ export const works = {
 
 export const suite = {
   title: 'Satu ruang kerja DevOps, di setiap layar',
-  lede: 'Baris perintah adalah mesinnya dan sudah siap hari ini. Aplikasi, sinkronisasi, dan tim berjalan di mesin yang sama dengan aturan keamanan yang sama.',
+  lede: 'Command line adalah mesinnya dan sudah siap hari ini. Aplikasi, sinkronisasi, dan tim berjalan di mesin yang sama dengan aturan keamanan yang sama.',
   cli: {
-    title: 'Baris perintah Komando',
+    title: 'Command line Komando',
     body: 'Satu file untuk macOS, Linux, dan Windows, dengan klien SSH, database, dan VPN sendiri di dalamnya.',
     lines: ['komando test web1', 'komando database postgres query prod-db "select now()"', 'komando agent skill install'],
     points: [
@@ -205,7 +205,7 @@ export const plans = {
   title: 'Gratis untuk Anda, berbayar untuk tim',
   lede: 'Keamanan tidak pernah jadi tambahan berbayar.',
   plans: [
-    { name: 'Gratis', price: '$0', per: '', note: 'Baris perintah hari ini, aplikasinya saat dirilis.', ready: true,
+    { name: 'Gratis', price: '$0', per: '', note: 'Command line hari ini, aplikasinya saat dirilis.', ready: true,
       points: ['Setiap jenis target', 'Brankas, persetujuan, log audit', 'Skill agen untuk agen AI Anda'], action: 'Unduh', page: 'download/' },
     { name: 'Pro', pop: true, price: '$9', per: 'per bulan', note: 'Untuk satu orang di beberapa perangkat.', ready: false,
       points: ['Semua yang ada di Gratis', 'Sinkronisasi antarperangkat', 'Setujui dari ponsel, asisten AI'], action: 'Lihat Pro', page: 'pricing/' },
@@ -219,18 +219,18 @@ export const faq = {
   title: 'Pertanyaan yang pertama kali diajukan',
   lede: 'Jawabannya diambil dari README dan panduan keamanannya.',
   items: [
-    ['Apa itu Komando?', 'Komando adalah baris perintah DevOps yang gratis dan sumber terbuka, untuk pekerjaan yang Anda lakukan bersama agen AI Anda. Server, database, cache, antrean, bucket, cluster, dan VPN Anda ada di balik satu gerbang aman: kata sandi tetap di brankasnya, dan perubahan pada target yang Anda lindungi menunggu persetujuan Anda.'],
+    ['Apa itu Komando?', 'Komando adalah command line DevOps yang gratis dan sumber terbuka, untuk pekerjaan yang Anda lakukan bersama agen AI Anda. Server, database, cache, antrean, bucket, cluster, dan VPN Anda ada di balik satu gerbang aman: kata sandi tetap di brankasnya, dan perubahan pada target yang Anda lindungi menunggu persetujuan Anda.'],
     ['Bisakah agen saya melihat kata sandi saya?', 'Tidak ada perintah Komando yang menunjukkan kata sandi kepada agen, dan nilai di keluaran server disembunyikan sebaik yang bisa dilakukan Komando. Brankas tidak tersegel dari program lain yang berjalan sebagai pengguna Anda.'],
     ['Agen apa saja yang didukung?', '<code>komando agent skill install</code> mengajari Claude Code, Codex, Cursor, dan Gemini CLI memakai Komando. Untuk agen lain, setel <code>KOMANDO_AGENT=1</code> di lingkungan tempat agen itu menjalankan perintah.'],
     ['Apakah Komando mengirim data tentang saya?', 'Tidak. Komando tidak punya statistik pemakaian dan laporan crash. Paling sering sekali sehari Komando menanyakan tag rilis terbaru ke GitHub, dan <code>komando config set update_notice off</code> menghentikannya.'],
-    ['Berapa biayanya?', 'Baris perintahnya gratis dan sumber terbuka dengan lisensi AGPL-3.0. Aplikasinya akan gratis untuk satu orang. Sinkronisasi, persetujuan dari ponsel, asisten AI, dan tim adalah paket berbayar yang segera hadir.'],
-    ['Di sistem apa saja Komando berjalan?', 'Baris perintahnya berjalan di macOS, Linux, dan Windows. Di macOS dan Linux, satu baris memasangnya; di Windows, ambil zip dari halaman rilis. Aplikasi Komando untuk desktop, tablet, dan ponsel segera hadir.'],
+    ['Berapa biayanya?', 'Command line-nya gratis dan sumber terbuka dengan lisensi AGPL-3.0. Aplikasinya akan gratis untuk satu orang. Sinkronisasi, persetujuan dari ponsel, asisten AI, dan tim adalah paket berbayar yang segera hadir.'],
+    ['Di sistem apa saja Komando berjalan?', 'Command line-nya berjalan di macOS, Linux, dan Windows. Di macOS dan Linux, satu baris memasangnya; di Windows, ambil zip dari halaman rilis. Aplikasi Komando untuk desktop, tablet, dan ponsel segera hadir.'],
     ['Bagaimana kalau host key server berubah?', 'Komando menolak tersambung dan menyebutkan alasannya (<code>HOSTKEY_MISMATCH</code>). Pada sambungan pertama, Komando menunjukkan sidik jari key-nya.'],
   ],
 };
 
 export const closing = {
-  title: 'Mulai dengan baris perintah yang gratis',
+  title: 'Mulai dengan command line yang gratis',
   primary: 'Unduh Komando',
   secondary: 'Baca dokumentasi',
 };

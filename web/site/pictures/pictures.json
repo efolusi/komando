@@ -312,7 +312,7 @@
       "must_show": "the approval and refusal rows",
       "alt": {
         "en": "A command's row that was refused: a plain sentence, then Komando's own words.",
-        "id": "Baris perintah yang ditolak: satu kalimat sederhana, lalu kata-kata Komando sendiri."
+        "id": "Command line yang ditolak: satu kalimat sederhana, lalu kata-kata Komando sendiri."
       },
       "status": "pending",
       "sha256": {

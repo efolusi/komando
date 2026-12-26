@@ -35,7 +35,7 @@ Jawaban teks dry run backup atau restore adalah satu kalimat yang dibuat dari `t
 
 ## Backup dan restore
 
-Dry run dan jalan sungguhan `backup` dan `restore` menjawab dengan tabel di bawah. `bytes` adalah ukuran file: untuk `restore` ukuran file yang dibacanya, untuk `backup` ukuran yang ditulisnya (0 pada dry run). `tool` adalah program yang berjalan (`["komando"]` bila Komando sendiri yang dump atau restore, jika tidak baris perintah tool itu di server yang disebut `runs_on`); `runs_on` adalah `local` atau nama server; `low_priority` bernilai `true` bila tool berjalan di bawah `nice` dan `ionice`.
+Dry run dan jalan sungguhan `backup` dan `restore` menjawab dengan tabel di bawah. `bytes` adalah ukuran file: untuk `restore` ukuran file yang dibacanya, untuk `backup` ukuran yang ditulisnya (0 pada dry run). `tool` adalah program yang berjalan (`["komando"]` bila Komando sendiri yang dump atau restore, jika tidak command line tool itu di server yang disebut `runs_on`); `runs_on` adalah `local` atau nama server; `low_priority` bernilai `true` bila tool berjalan di bawah `nice` dan `ionice`.
 
 ## Field setiap jawaban
 

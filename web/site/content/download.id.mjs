@@ -3,7 +3,7 @@
 
 export const meta = {
   title: 'Unduh · Komando',
-  description: 'Instal baris perintah Komando dengan satu baris di macOS dan Linux, atau dari zip rilisnya di Windows. Aplikasinya segera hadir.',
+  description: 'Instal command line Komando dengan satu baris di macOS dan Linux, atau dari zip rilisnya di Windows. Aplikasinya segera hadir.',
 };
 
 export const hero = {
@@ -39,7 +39,7 @@ export const apps = {
   items: [
     ['laptop', 'Mac', 'Tab terminal, file, browser melalui VPN Anda, dan seluruh inventaris Anda.'],
     ['smartphone', 'iPhone dan iPad', 'Jangkau server saat bepergian dan setujui permintaan agen Anda.'],
-    ['monitor', 'Windows dan Linux', 'Aplikasi desktop untuk dua sistem lain tempat baris perintah berjalan.'],
+    ['monitor', 'Windows dan Linux', 'Aplikasi desktop untuk dua sistem lain tempat command line berjalan.'],
   ],
   watchHtml: 'Untuk tahu kapan aplikasinya dirilis, pantau rilis repositorinya di GitHub.',
 };

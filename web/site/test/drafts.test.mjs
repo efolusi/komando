@@ -89,7 +89,7 @@ test('pricing: no price, and the free list word for word in both languages', () 
 });
 
 test('pricing: before purchase, Linux and Windows CLI users cannot sync and the free path stays, in both languages', () => {
-  const sync = { en: /command line on Linux and Windows is not a sync device/, id: /Baris perintah di Linux dan Windows bukan perangkat sinkronisasi/ };
+  const sync = { en: /command line on Linux and Windows is not a sync device/, id: /Command line di Linux dan Windows bukan perangkat sinkronisasi/ };
   for (const [lang, c] of Object.entries(COPY)) {
     const blocks = c.pricing.blocks;
     const text = JSON.stringify(blocks);

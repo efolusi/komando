@@ -63,7 +63,7 @@ komando credential run --env PGPASSWORD=credential:prod-db-pass -- psql -h 10.0.
 komando credential run -e AWS_SECRET_ACCESS_KEY=credential:aws-ci -e AWS_REGION=eu-west-1 -- terraform plan
 ```
 
-`komando credential run` memulai program setelah `--` di komputer ini, dengan nilai `--env` di lingkungannya. Komando membaca `credential:NAME` dari vault tepat sebelum program dimulai, jadi nilainya tidak pernah ada di baris perintah atau riwayat shell Anda. Program dimulai tanpa shell, dan mendapat lingkungan Anda tanpa variabel `KOMANDO_*` milik Komando sendiri dan nilai yang membuka vault.
+`komando credential run` memulai program setelah `--` di komputer ini, dengan nilai `--env` di lingkungannya. Komando membaca `credential:NAME` dari vault tepat sebelum program dimulai, jadi nilainya tidak pernah ada di command line atau riwayat shell Anda. Program dimulai tanpa shell, dan mendapat lingkungan Anda tanpa variabel `KOMANDO_*` milik Komando sendiri dan nilai yang membuka vault.
 
 - Nilai vault yang dicetak program tampil sebagai `[credential:NAME]`.
 - Komando keluar dengan kode keluar program. Di Linux dan macOS, program yang dihentikan sinyal N membuat Komando keluar dengan 128+N (143 untuk `SIGTERM`), seperti shell.

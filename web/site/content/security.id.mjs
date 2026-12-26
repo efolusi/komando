@@ -19,7 +19,7 @@ export const facts = [
   ['badge-check', 'Pembaruan bertanda tangan', 'Setiap rilis menandatangani <code>checksums.txt</code>-nya dengan Ed25519, dan installer memeriksa tanda tangannya.'],
   ['eye-off', 'Tidak ada data tentang Anda yang dikirim', 'Tanpa statistik pemakaian, tanpa laporan crash. Paling sering sekali sehari Komando menanyakan tag rilis terbaru ke GitHub, dan Anda bisa mematikannya.'],
   ['file-text', 'Log audit berantai', 'Setiap catatan membawa hash catatan sebelumnya. <code>komando audit check</code> menemukan catatan yang diubah, ditambahkan, atau dihapus.'],
-  ['code', 'Sumber terbuka', 'Baris perintahnya berlisensi AGPL-3.0. Setiap pemeriksaan keamanan bisa dibaca, diuji, dan dibangun dari kode sumbernya.'],
+  ['code', 'Sumber terbuka', 'Command line-nya berlisensi AGPL-3.0. Setiap pemeriksaan keamanan bisa dibaca, diuji, dan dibangun dari kode sumbernya.'],
 ];
 
 export const checks = {

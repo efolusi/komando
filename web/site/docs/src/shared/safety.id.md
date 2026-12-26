@@ -74,7 +74,7 @@ Lebih lanjut tentang pertanyaannya:
 - Jawaban ya hanya berlaku untuk satu perintah itu, seperti `--yes` atau `--allow-dangerous`, dan `komando audit list` mencatatnya dengan `confirm: tty` dan apa yang Anda jawab ya.
 - Sebagian penghentian tidak punya flag dan tidak pernah ditanyakan: `HOSTKEY_MISMATCH`, `NEEDS_PERSON`, `SSH_GATE_NETWORK_REQUIRED`, `SSH_GATE_READ_ONLY`, `SSH_GATE_REFUSED`, `STORE_OLD_COPY`, dan `REVEAL_NEEDS_TERMINAL`. Hanya orang yang menjalankan perintah itu, di terminalnya sendiri.
 
-Setiap penghentian yang bisa diangkat sebuah flag punya hint yang sama, menyebut setiap flag yang dibutuhkan eksekusi sungguhan: agen AI membaca `check with --dry-run, ask the user; once they agree, run it again with --yes`, script mendapat baris perintahnya sendiri dengan flag yang sudah terisi.
+Setiap penghentian yang bisa diangkat sebuah flag punya hint yang sama, menyebut setiap flag yang dibutuhkan eksekusi sungguhan: agen AI membaca `check with --dry-run, ask the user; once they agree, run it again with --yes`, script mendapat command line-nya sendiri dengan flag yang sudah terisi.
 
 ## Apa yang butuh jawaban ya
 
