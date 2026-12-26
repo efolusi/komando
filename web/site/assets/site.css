@@ -78,7 +78,8 @@ svg.i{flex-shrink:0;display:block}
 .logo .mark svg{display:block}
 .logo .mark-plain{color:var(--mark-plain)}
 .nav{display:flex;gap:4px}
-.nav a{height:40px;display:flex;align-items:center;gap:6px;padding:10px 14px;border-radius:10px;font:500 var(--text-md)/1 var(--font-sans);color:var(--text-secondary);text-decoration:none;transition:color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
+.nav a{height:40px;display:flex;align-items:center;gap:6px;padding:10px 14px;border-radius:var(--radius-md);font:500 var(--text-md)/1 var(--font-sans);color:var(--text-secondary);text-decoration:none;transition:color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
+/* the current page: a light rounded ground only (the header standard; no underline, no bar) */
 .nav a[aria-current]{color:var(--text-primary);background:var(--surface-sunken)}
 .head-actions{display:flex;gap:8px;align-items:center;margin-inline-start:auto}
 .foot-lang{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:10px;font:500 var(--text-md)/1 var(--font-sans);color:var(--text-secondary);text-decoration:none}

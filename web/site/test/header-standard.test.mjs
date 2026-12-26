@@ -130,6 +130,13 @@ test('the header follows the standard at 1440 and 390, in both languages, light 
         await open(b, origin + s.page, 1440, theme);
         const links = await b.evaluate(`[...document.querySelectorAll('.site-header .nav a')].map((a) => [a.textContent.trim(), new URL(a.href).pathname])`);
         if (JSON.stringify(links) !== JSON.stringify(s.nav)) problems.push(`${at} 1440: the links are ${JSON.stringify(links)}`);
+        // the current page in the nav: aria-current, a light rounded ground (--surface-sunken, --radius-md), no underline
+        const cur = await b.evaluate(`(() => { const tok = (n, prop) => { const p = document.createElement('i'); p.style.display = 'block'; p.style[prop] = 'var(' + n + ')'; document.body.append(p); const v = getComputedStyle(p)[prop]; p.remove(); return v; };
+          const a = document.querySelector('.site-header .nav a[aria-current="page"]'); if (!a) return null; const cs = getComputedStyle(a);
+          return { bg: cs.backgroundColor, want: tok('--surface-sunken', 'backgroundColor'), bar: getComputedStyle(document.querySelector('.site-header')).backgroundColor,
+            radius: cs.borderTopLeftRadius, wantRadius: tok('--radius-md', 'borderTopLeftRadius'), deco: cs.textDecorationLine, under: cs.borderBottomWidth }; })()`);
+        if (!cur) problems.push(`${at} 1440: no nav link carries aria-current="page"`);
+        else if (cur.bg !== cur.want || cur.bg === cur.bar || cur.radius !== cur.wantRadius || cur.deco !== 'none' || parseFloat(cur.under) !== 0) problems.push(`${at} 1440: the current nav link is ${JSON.stringify(cur)}`);
         for (const [, path] of links) {
           const status = await b.evaluate(`fetch(${JSON.stringify(path)}).then((r) => r.status)`);
           if (status !== 200) problems.push(`${at}: ${path} answers ${status}`);
@@ -190,6 +197,29 @@ test('the header follows the standard at 1440 and 390, in both languages, light 
         if (JSON.stringify(bar) !== JSON.stringify(['logo', 'menu-btn'])) problems.push(`${at} 390: the bar shows ${bar}`);
         await groundCheck(b, at, '390', problems);
         await heightCheck(b, at, '390', problems);
+        // a keyboard open: focus on the first link with its ring; the bar stays at the top; the panel is as tall as its content
+        await b.evaluate(`document.querySelector('.menu-btn').focus()`);
+        await b.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+        await b.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+        await sleep(350);
+        const opened1 = await b.evaluate(`(() => { const p = document.getElementById('mnav'); const first = p.querySelector('a[href]'); const a = document.activeElement; const bar = document.querySelector('.site-header').getBoundingClientRect();
+          const kids = [...p.querySelector('.wrap').children].map((e) => e.getBoundingClientRect()); const pr = p.getBoundingClientRect(); const cs = getComputedStyle(p);
+          const content = Math.max(...kids.map((r) => r.bottom)) - pr.top + parseFloat(cs.paddingBottom) + parseFloat(cs.borderBottomWidth);
+          return { first: a === first, ring: a.matches(':focus-visible'), barTop: bar.top, logo: document.querySelector('.site-header .logo').getBoundingClientRect().height > 0, h: pr.height, content }; })()`);
+        if (!opened1.first) problems.push(`${at} 390: after a keyboard open the first link has no focus`);
+        if (!opened1.ring) problems.push(`${at} 390: after a keyboard open the first link shows no focus ring`);
+        if (Math.abs(opened1.barTop) > 0.5 || !opened1.logo) problems.push(`${at} 390: the bar leaves the top when the menu opens (${opened1.barTop})`);
+        if (Math.abs(opened1.h - opened1.content) > 1) problems.push(`${at} 390: the panel is ${opened1.h} px high, its content ${opened1.content} px`);
+        await b.evaluate(`document.querySelector('.menu-btn').click()`);
+        await sleep(200);
+        // a pointer open: focus on the first link without a ring
+        const btn = await b.evaluate(`(() => { const r = document.querySelector('.menu-btn').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`);
+        for (const type of ['mousePressed', 'mouseReleased']) await b.send('Input.dispatchMouseEvent', { type, x: btn[0], y: btn[1], button: 'left', clickCount: 1 });
+        await sleep(350);
+        const opened2 = await b.evaluate(`(() => { const a = document.activeElement; return { first: a === document.querySelector('#mnav a[href]'), ring: a.matches(':focus-visible') }; })()`);
+        if (!opened2.first || opened2.ring) problems.push(`${at} 390: after a pointer open ${JSON.stringify(opened2)} (want the first link focused, no ring)`);
+        for (const type of ['mousePressed', 'mouseReleased']) await b.send('Input.dispatchMouseEvent', { type, x: btn[0], y: btn[1], button: 'left', clickCount: 1 });
+        await sleep(200);
         const closed = await b.evaluate(`document.querySelector('.menu-btn').getAttribute('aria-label')`);
         if (closed !== s.menu[0]) problems.push(`${at} 390: the closed menu button is named "${closed}"`);
         await b.evaluate(`document.querySelector('.menu-btn').click()`);

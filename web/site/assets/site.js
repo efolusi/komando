@@ -12,7 +12,8 @@ const reduced = (win) => win.matchMedia('(prefers-reduced-motion: reduce)').matc
 let finishTyping = async () => {};
 
 // The menu panel of the header on a phone: the button opens and closes it, Escape closes it and gives the button focus;
-// its name says what a click does ("Open menu" / "Close menu", from data-label-open and data-label-close).
+// its name says what a click does ("Open menu" / "Close menu", from data-label-open and data-label-close). On opening,
+// focus moves to the first link; the browser's :focus-visible shows its ring after a keyboard open only.
 function setupMenu(doc) {
   const button = doc.querySelector('.menu-btn');
   const panel = doc.getElementById('mnav');
@@ -22,6 +23,7 @@ function setupMenu(doc) {
     const name = button.dataset[open ? 'labelClose' : 'labelOpen'];
     if (name) button.setAttribute('aria-label', name);
     panel.hidden = !open;
+    if (open) panel.querySelector('a[href]')?.focus();
     if (!open && focus) button.focus();
   };
   button.addEventListener('click', () => set(button.getAttribute('aria-expanded') !== 'true'));
