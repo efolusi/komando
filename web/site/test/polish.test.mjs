@@ -42,10 +42,12 @@ test('on the copper fill of a hovered card the icon line is the ink, at least 3:
   assert.ok(contrast(copper, ink) >= 3, `ink on copper ${contrast(copper, ink).toFixed(2)}`);
 });
 
-test('the steps rail and its copper fill lie behind the step boxes', () => {
+test('the steps rail and its copper fill run between the step boxes, their ends taken from the boxes', () => {
   assert.match(CSS, /\.pg-home \.rail\{isolation:isolate\}/);
-  assert.match(CSS, /\.pg-home \.rail:before,\.pg-home \.rail:after\{z-index:0\}/);
-  assert.match(CSS, /\.pg-home \.step\{z-index:1;position:relative;/);
+  // one piece per step but the last, from its box's bottom edge to the next box's top edge; no fixed offset from the rail
+  assert.match(CSS, /\.pg-home \.step:not\(:last-child\)::before,\.pg-home \.step:not\(:last-child\)::after\{[^}]*top:calc\(var\(--step-pad\) \+ var\(--disc\)\);height:calc\(100% \+ var\(--rail-gap\) - var\(--disc\)\)/);
+  assert.match(CSS, /\.pg-home \.step:has\(~ \.step\.on\)::after\{transform:scaleY\(1\)\}/);
+  assert.doesNotMatch(CSS, /\.rail:{1,2}(before|after)\{/, 'the rail itself draws no line');
 });
 
 test('no landmark takes focus on a click, and keyboard focus is Meridian\'s base ring on :focus-visible only', () => {

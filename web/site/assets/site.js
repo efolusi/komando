@@ -117,7 +117,7 @@ function setupReveal(doc, win) {
 
 // The session: once its top has come 40% up the screen, each command types at 28 ms a character (at most 1.2 s a line), its output shows
 // 80 ms after, the dividers fade in; the caret blinks while typing and stays when done. The rail follows: the step of
-// the line lights and the copper line grows to it. Copy works at any moment (its text is in the button).
+// the line lights and the copper line grows to it (site.css draws it up to the step that is on). Copy works at any moment (its text is in the button).
 // The step of each session line: a line that names a step starts it, the lines after it belong to it, and the session
 // opens at step 1. Lines of a later step than the one shown stay hidden (their place kept, so nothing below moves).
 export function stepsOf(lines) {
@@ -147,11 +147,6 @@ function setupTyping(doc, win) {
       const go = s.querySelector('.step-go');
       if (go) { if (i === n - 1) go.setAttribute('aria-current', 'step'); else go.removeAttribute('aria-current'); }
     });
-    if (!rail || !steps[n - 1]) return;
-    const r = rail.getBoundingClientRect();
-    const disc = steps[n - 1].querySelector('.sd').getBoundingClientRect();
-    const span = r.height - 96;
-    rail.style.setProperty('--fill', String(Math.max(0, Math.min(1, (disc.top + disc.height / 2 - r.top - 48) / span))));
   };
   const caret = doc.createElement('span');
   caret.className = 'caret';
