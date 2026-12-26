@@ -633,6 +633,21 @@ function setupThemeTitle(doc, win) {
 
 // The docs' page list is folded in the HTML (a phone shows it folded from the first frame); from 1024 px the CSS shows it
 // whole, and where the browser has no ::details-content this opens it.
+// Escape dismisses a header tool's tooltip (WCAG 1.4.13): the tooltip under the focused or hovered tool hides until the
+// pointer leaves it or focus moves on.
+export function setupTipEscape(doc) {
+  doc.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    for (const el of doc.querySelectorAll('[data-tip]')) {
+      if (el !== doc.activeElement && !el.matches(':hover')) continue;
+      el.setAttribute('data-tip-off', '');
+      const back = () => { el.removeAttribute('data-tip-off'); el.removeEventListener('blur', back); el.removeEventListener('mouseleave', back); };
+      el.addEventListener('blur', back);
+      el.addEventListener('mouseleave', back);
+    }
+  });
+}
+
 function setupSideFold(doc, win) {
   const fold = doc.querySelector('.g-side__fold');
   const css = win.CSS;
@@ -652,6 +667,7 @@ export function init(doc = globalThis.document, win = globalThis.window) {
   setupTables(doc, win);
   setupSideFold(doc, win);
   setupThemeTitle(doc, win);
+  setupTipEscape(doc);
   setupPrefetch(doc, win);
 }
 

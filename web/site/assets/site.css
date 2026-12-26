@@ -89,17 +89,13 @@ svg.i{flex-shrink:0;display:block}
 .head-lang{gap:6px;padding:0 10px;font:600 var(--text-sm)/1 var(--font-sans);white-space:nowrap}
 .head-theme,.head-gh{width:44px}
 .head-dl{padding:0 18px;border-radius:var(--radius-md)}
-/* the tooltip of a tool: its data-tip, on hover and on keyboard focus (a title shows on hover only) */
-[data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:40;padding:6px 10px;border-radius:var(--radius-sm,6px);background:var(--text-primary);color:var(--surface-page);font:500 var(--text-sm)/1.2 var(--font-sans);white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden}
+.head-theme [data-theme-icon]{display:none}
+/* the tooltip of a header tool (language, theme, GitHub): its data-tip in Meridian's tooltip tokens, under it, on hover
+   and on keyboard focus (a title shows on hover only); Escape hides it until the pointer leaves or focus moves (site.js) */
+[data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--surface-inverse);color:var(--text-inverse);font:var(--weight-medium) var(--text-xs)/1.35 var(--font-sans);padding:var(--space-1) var(--space-2);border-radius:var(--radius-xs-plus);white-space:nowrap;pointer-events:none;z-index:var(--z-tooltip);opacity:0;visibility:hidden;transition:opacity var(--dur-fast) var(--ease-enter),visibility var(--dur-fast)}
 [data-tip]:focus-visible::after{opacity:1;visibility:visible}
 @media (hover:hover){[data-tip]:hover::after{opacity:1;visibility:visible}}
-.head-theme [data-theme-icon]{display:none}
-/* GitHub is the icon alone in the theme button's box; its name shows as Meridian's tooltip (its tokens) under it, on
-   hover and on keyboard focus, since a title shows on hover only */
-.head-gh{position:relative}
-.head-gh::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--surface-inverse);color:var(--text-inverse);font:var(--weight-medium) var(--text-xs)/1.35 var(--font-sans);padding:var(--space-1) var(--space-2);border-radius:var(--radius-xs-plus);white-space:nowrap;pointer-events:none;z-index:var(--z-tooltip);opacity:0;visibility:hidden;transition:opacity var(--dur-fast) var(--ease-enter),visibility var(--dur-fast)}
-.head-gh:focus-visible::after{opacity:1;visibility:visible}
-@media (hover:hover){.head-gh:hover::after{opacity:1;visibility:visible}}
+[data-tip][data-tip-off]::after{opacity:0;visibility:hidden}
 .head-theme[data-theme-shown="light"] [data-theme-icon="light"],.head-theme[data-theme-shown="dark"] [data-theme-icon="dark"]{display:block}
 .menu-btn{display:none}
 /* Download, beside the three 44 px tools, is 44 px at every width too */
@@ -562,7 +558,7 @@ svg.art .k-shackle-in{stroke-width:2}
 .pg-home .step:not(:last-child)::before{background:var(--border-strong)}
 .pg-home .step{position:relative;display:grid;grid-template-columns:var(--disc) minmax(0,1fr);gap:16px;padding:var(--step-pad);border-radius:18px}
 .pg-home .step.on{background:var(--surface-card);box-shadow:var(--shadow-md)}
-.pg-home .step .sd{width:48px;height:48px;border-radius:14px;border:1px solid var(--border-strong);background:var(--surface-card);color:var(--text-link);display:flex;align-items:center;justify-content:center}
+.pg-home .step .sd{width:var(--disc);height:var(--disc);border-radius:14px;border:1px solid var(--border-strong);background:var(--surface-card);color:var(--text-link);display:flex;align-items:center;justify-content:center}
 .pg-home .step.on .sd{background:var(--text-primary);border-color:var(--text-primary);color:var(--ink-tile-icon)}
 .pg-home .step .t-h4{margin:4px 0}
 /* each step is a button: the title is the button and its box covers the whole step,
