@@ -7,8 +7,11 @@
    side margins, one column. Vertical rhythm: multiples of 8 px. Motion values are Meridian's tokens (--dur-*, --ease-*). */
 
 /* ---------------------------------------------------------------- tokens the design adds */
-/* the header does not stick, so the docs side list sticks to the top of the screen */
-:root{--site-header-h:0px}
+/* the header sticks (76 px and its 1 px edge; 64 px under 761 px): anchor targets land a gap below it, and the docs
+   side list, the docs contents and the pricing table's head stick under it */
+:root{--site-header-h:77px;--anchor-gap:16px}
+@media (max-width:760px){:root{--site-header-h:65px}}
+:where([id]){scroll-margin-top:calc(var(--site-header-h) + var(--anchor-gap))}
 
 :root{
   --code-muted:#b8b0a2;--copper-fill:#e7b496;--copper-edge:#443d32;--cocoa:#3a2418;--cocoa-on:#f4e9d2;--cocoa-soft:#dba582;
@@ -146,7 +149,7 @@ svg.i{flex-shrink:0;display:block}
 /* ---------------------------------------------------------------- marketing pages: base (body.pg) */
 
 :where(.pg),:where(.pg) *{margin:0;padding:0}
-html:has(body.pg){-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-size-adjust:100%;scroll-padding-top:16px}
+html:has(body.pg){-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-size-adjust:100%}
 html:has(body.pg),body.pg{overflow-x:clip}
 body.pg{background:var(--surface-page);color:var(--text-primary);font:400 var(--text-lg)/1.5 var(--font-sans)}
 :where(.pg) a{color:inherit;text-decoration:none}
@@ -671,7 +674,7 @@ svg.art .k-shackle-in{stroke-width:2}
 .pg-pricing .tablewrap{border:1px solid var(--border-default);border-radius:var(--radius-lg);overflow:hidden;background:var(--surface-card)}
 .pg-pricing .table td,.pg-pricing .table th{text-align:center}
 .pg-pricing .table th:first-child,.pg-pricing .table td:first-child,.pg-pricing .table tbody th{text-align:start}
-.pg-pricing .table thead th{position:sticky;top:0}
+.pg-pricing .table thead th{position:sticky;top:var(--site-header-h)}
 .pg-pricing .qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;row-gap:0}
 .pg-pricing .qa div{padding-block:24px;border-top:1px solid var(--border-default)}
 .pg-pricing .qa p{margin-top:8px}
