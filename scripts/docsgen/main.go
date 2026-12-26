@@ -956,7 +956,8 @@ func (r *renderer) table(rows []string) string {
 }
 
 var (
-	codeRe   = regexp.MustCompile("`([^`]+)`")
+	// a code span: two backticks around text that holds a backtick, or one around plain text
+	codeRe   = regexp.MustCompile("`` ?(.+?) ?``|`([^`]+)`")
 	linkRe   = regexp.MustCompile(`\[([^\]]+)\]\(([^)\s]+)\)`)
 	boldRe   = regexp.MustCompile(`\*\*(.+?)\*\*`)
 	italicRe = regexp.MustCompile(`(^|[\s(])\*([^*\s](?:[^*]*[^*\s])?)\*($|[\s.,;:)])`)
@@ -971,7 +972,8 @@ func inline(text, slug string, slugs map[string]bool, l *lang) string {
 func (r *renderer) inline(text string) string {
 	var codes []string
 	text = codeRe.ReplaceAllStringFunc(text, func(m string) string {
-		codes = append(codes, m[1:len(m)-1])
+		s := codeRe.FindStringSubmatch(m)
+		codes = append(codes, s[1]+s[2])
 		return fmt.Sprintf("\x00%d\x00", len(codes)-1)
 	})
 	text = esc(text)

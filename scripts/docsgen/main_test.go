@@ -388,6 +388,24 @@ func TestCodeHTMLBreaksOnlyWhereTheRuleSays(t *testing.T) {
 	}
 }
 
+// A code span opened by two backticks holds single backticks, as in Markdown: the whole question is one piece of code.
+func TestInlineDoubleBacktickCode(t *testing.T) {
+	r := &renderer{}
+	got := r.inline("asks (``web1: about to run `x ...`, ok? [y/N]``); then `--yes`.")
+	if n := strings.Count(got, "<code>"); n != 2 {
+		t.Errorf("got %d code pieces in %s, want 2", n, got)
+	}
+	if !strings.HasPrefix(got, "asks (<code>") || !strings.Contains(got, "N]</span></code>); then <code>") {
+		t.Errorf("the question is not one piece of code: %s", got)
+	}
+	if prose := regexp.MustCompile(`<code>.*?</code>`).ReplaceAllString(got, ""); strings.Contains(prose, "`") {
+		t.Errorf("a backtick is left outside the code in %s", got)
+	}
+	if !strings.Contains(got, "`x</span>") {
+		t.Errorf("the backticks inside the code are lost: %s", got)
+	}
+}
+
 // A flag in running text stays whole: it gets the nb span, as a piece of code does.
 func TestInlineKeepsAFlagWhole(t *testing.T) {
 	r := &renderer{}

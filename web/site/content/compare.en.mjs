@@ -51,6 +51,6 @@ export const notFor = {
   items: [
     ['globe', 'You need a web console', 'Komando has no web app. It runs on your own computer and phone.'],
     ['users', 'Your team must share access today', 'Shared vaults and team approvals are coming soon. Today each person keeps their own.'],
-    ['shield', 'You need a sandbox for the agent', 'komando\'s guard checks the agent\'s commands. It is not a sandbox for everything the agent runs.'],
+    ['shield', 'You need a sandbox for the agent', 'Komando\'s guard checks the agent\'s commands. It is not a sandbox for everything the agent runs.'],
   ],
 };

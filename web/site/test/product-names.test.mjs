@@ -35,6 +35,8 @@ function prose(html) {
     .replace(ERROR_ROW, '$1')
     .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/<(script|style|pre|code|kbd|samp)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ')
+    // a command block with its Copy button (the docs home's install line) is code too
+    .replace(/<div class="code\b[^"]*"[^>]*>[\s\S]*?<\/div>/g, ' ')
     .replace(/<[^>]*>/g, (tag) => ` ${[...tag.matchAll(/\b(?:content|alt|title|aria-label|placeholder)="([^"]*)"/g)].map((m) => m[1]).join(' ; ')} `);
 }
 
@@ -51,6 +53,7 @@ test('the rule finds a name in prose and leaves code and commands', () => {
   assert.equal(lowerNames('<meta name="description" content="What komando does">').length, 1);
   assert.deepEqual(lowerNames('<p>Run <code>komando list</code> or komando test web1 at komando.efolusi.com.</p>'), []);
   assert.equal(lowerNames('<a class="logo"><span class="mark"><svg></svg></span>komando</a>').length, 1);
+  assert.deepEqual(lowerNames('<div class="code cmd"><span id="start-1">komando</span><button class="copy">Copy</button></div><p>Then Komando asks.</p>'), []);
 });
 
 test('every product name in the prose of the built pages starts with a capital', () => {
