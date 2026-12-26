@@ -121,7 +121,7 @@ function homeBody(c, root) {
   <div class="wrap">
     <div class="sec-head" data-reveal><h2 class="t-h2">${esc(c.callers.title)}</h2><p class="t-lead">${esc(c.callers.lede)}</p></div>
     <div class="grid sec-body rows24">
-      ${c.callers.cards.map(([i, t, b, pre]) => `<article class="card caller lift"><div class="disc">${icon(i, 22)}</div><h3 class="t-h3">${esc(t)}</h3><p class="t-body">${inline(b)}</p><pre>${codeText(pre)}</pre></article>`).join('\n      ')}
+      ${c.callers.cards.map(([i, t, b, pre]) => `<article class="card caller lift"><div class="disc">${icon(i, 22)}</div><h3 class="t-h3">${esc(t)}</h3><p class="t-body">${inline(b)}</p><pre${/^ /.test(pre) ? ' class="keep" tabindex="0"' : ''}>${codeText(pre)}</pre></article>`).join('\n      ')}
     </div>
   </div>
 </section>`;

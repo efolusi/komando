@@ -558,6 +558,8 @@ svg.art .k-shackle-in{stroke-width:2}
    at one height and are one height, their text at the top */
 .pg-home .caller{grid-column:span 4;grid-row:span 4;display:grid;grid-template-rows:subgrid;row-gap:16px}
 .pg-home .caller pre{padding:16px;border-radius:14px;background:var(--surface-code);color:var(--text-code);font:13px/1.6 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+/* an indented block (the script card's JSON) keeps its lines and indent and scrolls in its own box */
+.pg-home .caller pre.keep{white-space:pre;overflow-wrap:normal;overflow-x:auto}
 .pg-home .reach-art{grid-column:span 6;align-self:center}
 .pg-home .reach-art svg{width:100%;height:auto;display:block}
 .pg-home .kinds{grid-column:span 6}
