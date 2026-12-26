@@ -304,7 +304,7 @@ test('the vendored CSS carries the label and icon gap tokens', () => {
 test('the footer reads © <year> PT Efolusi Dunia Teknologi and the licence, with the year from the build', () => {
   const year = new Date().getFullYear();
   assert.ok(renderShell(en).footer.includes(`© ${year} PT Efolusi Dunia Teknologi. The command line is free software under AGPL-3.0.`));
-  assert.ok(renderShell(id).footer.includes(`© ${year} PT Efolusi Dunia Teknologi. Command line-nya perangkat lunak bebas dengan lisensi AGPL-3.0.`));
+  assert.ok(renderShell(id).footer.includes(`© ${year} PT Efolusi Dunia Teknologi. Command line Komando adalah perangkat lunak bebas dengan lisensi AGPL-3.0.`));
   for (const c of [en, id]) assert.doesNotMatch(c.shell.footer.rights, /PT\./, 'no dot after PT');
   for (const c of [en, id]) assert.doesNotMatch(c.shell.footer.rights, /\b20\d\d\b/, 'the year is not typed in the copy');
 });

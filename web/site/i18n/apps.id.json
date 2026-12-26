@@ -13,7 +13,7 @@
   "pages": {
     "desktop/first-ten-minutes": {
       "title": "Sepuluh menit pertama Anda",
-      "summary": "Instal Komando, buka Komando, tambahkan satu server, lalu buka terminal di server itu."
+      "summary": "Instal command line Komando, buka aplikasinya, tambahkan satu server, lalu buka terminal di server itu."
     },
     "desktop/add-a-host": {
       "title": "Menambahkan server",

@@ -26,7 +26,7 @@ Then click **Open web-1** to open the server as a tab, or **Close**.
 
 ### Check the host key
 
-A host key is how a server proves it is the same server each time. After the test, the form shows "Host key Komando saved for web-1": the key's type (such as ED25519) and its whole fingerprint, with a button to copy it.
+A host key is how a server proves it is the same server each time. After the test, the form shows "Host key komando saved for web-1": the key's type (such as ED25519) and its whole fingerprint, with a button to copy it.
 
 Compare it with the fingerprint the server's owner gave you.
 

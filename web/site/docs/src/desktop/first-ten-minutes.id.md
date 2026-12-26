@@ -1,4 +1,4 @@
-Komando adalah aplikasi gratis untuk Mac, iPhone, dan iPad. Komando bekerja dengan menjalankan Komando, sebuah command line gratis, di Mac Anda. Jadi Anda instal Komando dulu, lalu Komando memakainya. Dalam sepuluh menit, Anda akan punya satu server di Komando dan command prompt di server itu.
+Komando adalah aplikasi gratis untuk Mac, iPhone, dan iPad. Aplikasi ini bekerja dengan menjalankan command line Komando, yang juga gratis, di Mac Anda. Jadi Anda instal command line-nya dulu, lalu aplikasinya memakai command line itu. Dalam sepuluh menit, Anda akan punya satu server di aplikasi dan command prompt di server itu.
 
 ## Istilah yang akan Anda temui
 
@@ -12,19 +12,19 @@ Komando adalah aplikasi gratis untuk Mac, iPhone, dan iPad. Komando bekerja deng
 
 Komando untuk Mac membutuhkan macOS. Aplikasi iPhone dan iPad dijelaskan di [Komando di ponsel](docs:mobile/) dan [di tablet](docs:tablet/). {coming:app-download}
 
-## 2. Instal Komando
+## 2. Instal command line Komando
 
-Buka Komando. Jika Komando belum ada di Mac ini, jendelanya menampilkan "Install the Komando command line".
+Buka aplikasinya. Jika command line belum ada di Mac ini, jendelanya menampilkan "Install the komando command line".
 
 1. Buka aplikasi Terminal, tempel baris ini, lalu tekan Return. Baris ini mengunduh skrip instal Komando untuk rilis v0.33.1, lalu skrip itu menginstal rilis tersebut:
    `curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/sgnd/komando/v0.33.1/install.sh | KOMANDO_VERSION=v0.33.1 sh`
-2. Kembali ke Komando, klik **Check Again**.
+2. Kembali ke aplikasi, klik **Check Again**.
 
 > Jika mau, periksa dulu: unduh skripnya, baca, lalu jalankan. Di Terminal, jalankan `curl --proto '=https' --tlsv1.2 -fsSLO https://raw.githubusercontent.com/sgnd/komando/v0.33.1/install.sh`, lalu `shasum -a 256 install.sh`. Hasilnya harus `1cc33f33ea8397f726e091d1689e2d53f14f58ec5baf8bd2259833e056f2f073`. Baca skripnya dengan `less install.sh`, lalu jalankan dengan `KOMANDO_VERSION=v0.33.1 sh install.sh`. Installer memeriksa bahwa rilis itu ditandatangani dengan key proyek Komando (pemeriksaan yang sama dengan `komando update`), dan tidak menginstal apa pun jika gagal.
 
-Jika Komando terinstal di folder yang tidak dicari Komando, klik **Choose Komando…** lalu pilih program Komando.
+Jika command line terinstal di folder yang tidak dicari aplikasi, klik **Choose komando…** lalu pilih program `komando`.
 
-{shot:install|Jendela yang ditampilkan Komando saat Komando belum terinstal: perintah instal, Copy Command, Choose Komando…, dan Check Again.}
+{shot:install|Jendela yang ditampilkan aplikasi saat command line belum terinstal: perintah instal, Copy Command, Choose komando…, dan Check Again.}
 
 ## 3. Selamat datang
 

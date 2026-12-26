@@ -26,7 +26,7 @@ Lalu klik **Open web-1** untuk membuka server sebagai tab, atau **Close**.
 
 ### Periksa host key
 
-Host key adalah cara server membuktikan bahwa ia server yang sama setiap kali. Setelah uji, formulir menampilkan "Host key Komando saved for web-1": tipe key (misalnya ED25519) dan fingerprint lengkapnya, dengan tombol untuk menyalinnya.
+Host key adalah cara server membuktikan bahwa ia server yang sama setiap kali. Setelah uji, formulir menampilkan "Host key komando saved for web-1": tipe key (misalnya ED25519) dan fingerprint lengkapnya, dengan tombol untuk menyalinnya.
 
 Bandingkan dengan fingerprint yang diberikan pemilik server.
 

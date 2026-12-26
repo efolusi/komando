@@ -54,7 +54,7 @@ export const shell = {
         { label: 'Lisensi', page: 'https://github.com/sgnd/komando/blob/main/LICENSE' },
       ] },
     ],
-    rights: '© {year} PT Efolusi Dunia Teknologi. Command line-nya perangkat lunak bebas dengan lisensi AGPL-3.0.',
+    rights: '© {year} PT Efolusi Dunia Teknologi. Command line Komando adalah perangkat lunak bebas dengan lisensi AGPL-3.0.',
     legal: [
       { label: 'Ketentuan platform', href: 'https://efolusi.com/id/terms' },
       { label: 'Pemberitahuan privasi', href: 'https://efolusi.com/id/privacy' },

@@ -53,7 +53,7 @@ PLATFORMS = ["desktop", "tablet", "mobile"]                 # the ones this file
 PAGES = {
     "desktop": [
         ("Start here", "first-ten-minutes", "Your first ten minutes",
-         "Install Komando, open Komando, add one server and open a terminal on it."),
+         "Install the Komando command line, open the app, add one server and open a terminal on it."),
         ("Start here", "add-a-host", "Add a server",
          "Put a server in the inventory, test it, and import the ones you already have."),
         ("Start here", "log-in", "Log in with a key or a password",

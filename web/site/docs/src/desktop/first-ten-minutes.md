@@ -1,4 +1,4 @@
-Komando is a free app for Mac, iPhone and iPad. It does its work by running Komando, a free command line, on your Mac. So you install Komando first, then Komando uses it. In ten minutes you will have one server in Komando and a command prompt on it.
+Komando is a free app for Mac, iPhone and iPad. It does its work by running the Komando command line, which is free too, on your Mac. So you install the command line first, then the app uses it. In ten minutes you will have one server in the app and a command prompt on it.
 
 ## Words you will see
 
@@ -12,19 +12,19 @@ Komando is a free app for Mac, iPhone and iPad. It does its work by running Koma
 
 Komando for Mac needs macOS. The phone and tablet app is described in [Komando on a phone](docs:mobile/) and [on a tablet](docs:tablet/). {coming:app-download}
 
-## 2. Install Komando
+## 2. Install the Komando command line
 
-Open Komando. If Komando is not on this Mac yet, the window says "Install the Komando command line".
+Open the app. If the command line is not on this Mac yet, the window says "Install the komando command line".
 
 1. Open the Terminal app, paste this line and press Return. It downloads Komando's install script for release v0.33.1, and the script installs that release:
    `curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/sgnd/komando/v0.33.1/install.sh | KOMANDO_VERSION=v0.33.1 sh`
-2. Back in Komando, click **Check Again**.
+2. Back in the app, click **Check Again**.
 
 > Check it first, if you like: download the script, read it, then run it. In Terminal, run `curl --proto '=https' --tlsv1.2 -fsSLO https://raw.githubusercontent.com/sgnd/komando/v0.33.1/install.sh`, then `shasum -a 256 install.sh`. The result should be `1cc33f33ea8397f726e091d1689e2d53f14f58ec5baf8bd2259833e056f2f073`. Read the script with `less install.sh`, then run it with `KOMANDO_VERSION=v0.33.1 sh install.sh`. The installer checks that the release is signed with the Komando project's key (the check `komando update` makes) and installs nothing otherwise.
 
-If Komando is installed in a folder Komando does not look in, click **Choose Komando…** and pick the Komando program.
+If the command line is installed in a folder the app does not look in, click **Choose komando…** and pick the `komando` program.
 
-{shot:install|The window Komando shows when Komando is not installed: the install command, Copy Command, Choose Komando… and Check Again.}
+{shot:install|The window the app shows when the command line is not installed: the install command, Copy Command, Choose komando… and Check Again.}
 
 ## 3. Welcome
 
