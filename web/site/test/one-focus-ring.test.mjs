@@ -1,7 +1,8 @@
 // A search or text field shows one focus ring, on the outer field; the inner input draws none, and focus stays
 // visible. The site's only field is the docs search (docs home); it is reached with Tab like a keyboard user does.
 // The focused field shows exactly one line: across its left edge at mid height one colour run that is neither the page
-// nor the field ground (its own border turns transparent). English and Indonesian, light and dark, 1440 and 390.
+// nor the field ground, and no edge inside the ring at all (the field's own border and shadow and every nested
+// element's turn transparent). English and Indonesian, light and dark, 1440 and 390.
 // The browser part needs Chrome: set CHROME to its path, or it looks in the usual places.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -89,6 +90,13 @@ test('the focused docs search shows exactly one line, light and dark, in both la
               page: rgb(getComputedStyle(document.body).backgroundColor) }; })()`);
           if (!box) { problems.push(`${at}: no docs search`); continue; }
           await sleep(200);
+          // every edge inside the ring, the field's own and every nested element's: a visible border or a box-shadow
+          const edges = await b.evaluate(`[document.querySelector('.search'), ...document.querySelectorAll('.search *')].flatMap((e) => {
+            const cs = getComputedStyle(e); const out = [];
+            for (const s of ['Top', 'Right', 'Bottom', 'Left']) if (parseFloat(cs['border' + s + 'Width']) > 0 && cs['border' + s + 'Style'] !== 'none' && !/rgba\\(.*,\\s*0\\)|transparent/.test(cs['border' + s + 'Color'])) out.push((e.className || e.tagName.toLowerCase()) + ' border-' + s.toLowerCase() + ' ' + cs['border' + s + 'Color']);
+            if (cs.boxShadow !== 'none') out.push((e.className || e.tagName.toLowerCase()) + ' box-shadow ' + cs.boxShadow);
+            return out; })`);
+          if (edges.length) problems.push(`${at}: edges inside the ring: ${edges.join('; ')}`);
           const row = await rowPixels(b, Math.max(0, box.l - 12), box.l + 12, box.y);
           // runs of pixels that are neither the page nor the field ground
           let runs = 0;
