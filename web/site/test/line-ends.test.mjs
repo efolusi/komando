@@ -12,7 +12,7 @@ import { browser, findChrome, serve, sleep } from './chrome.mjs';
 
 // What each measure returns: pairs of [what, where the line is, where its part is], in CSS px. A measure that finds
 // no line where one is drawn, or a line where none may be, returns a pair 100 px apart (FAULT), so it fails as surely
-// as a stub. A pseudo-element's top and left count from its owner's padding box, so the owner's border is added.
+// as a stub. A pseudo-element's top and left count from its element's padding box, so that element's border is added.
 const PIECE = `const FAULT = [0, 100];
 const piece = (el, pseudo) => {
   const cs = getComputedStyle(el, pseudo);
