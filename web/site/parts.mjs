@@ -170,9 +170,15 @@ export const themeLabel = (lang, to) => {
   return s[0].toUpperCase() + s.slice(1);
 };
 
+// Both names are in the markup, each beside its icon: the sun with "Switch to light theme", the moon with "Switch to
+// dark theme". The CSS that picks the icon from data-theme (set before the first paint, or the system scheme) hides the
+// other pair with display:none, so the button's name, from its content, is the visible pair's text in the first frame
+// and without script; screen readers get exactly one name. The tooltip takes the same text (data-tip-dark and
+// data-tip-light, chosen by the same CSS).
 function themeButton(lang, cls = '') {
-  const name = esc(themeLabel(lang, 'dark'));
-  return `<button type="button" class="head-theme${cls}" data-slot="theme-toggle" data-theme-shown="light" aria-label="${name}" data-tip="${name}"><span data-theme-icon="light">${icon('sun', 20)}</span><span data-theme-icon="dark">${icon('moon', 20)}</span></button>`;
+  const toDark = esc(themeLabel(lang, 'dark'));
+  const toLight = esc(themeLabel(lang, 'light'));
+  return `<button type="button" class="head-theme${cls}" data-slot="theme-toggle" data-theme-shown="light" data-tip="" data-tip-dark="${toDark}" data-tip-light="${toLight}"><span data-theme-icon="light">${icon('sun', 20)}<span class="sr-only">${toLight}</span></span><span data-theme-icon="dark">${icon('moon', 20)}<span class="sr-only">${toDark}</span></span></button>`;
 }
 
 /** The footer of the design: the brand, the link columns, the rights line and the GitHub button. */

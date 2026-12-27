@@ -26,13 +26,24 @@ test('the header\'s language, theme, GitHub and menu buttons are boxed 44 px tar
   assert.doesNotMatch(SITE_CSS, /\.head-(lang|theme)\{[^}]*(width|height):40px/);
 });
 
-test('the theme button\'s tooltip names what a click does, as its name does', () => {
-  for (const page of [readFileSync(join(SITE, 'index.html'), 'utf8'), readFileSync(join(SITE, 'id', 'index.html'), 'utf8')]) {
-    for (const [b] of page.matchAll(/<button type="button" class="head-theme[^"]*"[^>]*>/g)) {
-      const name = /aria-label="([^"]+)"/.exec(b)[1];
-      assert.equal(/data-tip="([^"]+)"/.exec(b)[1], name);
-      assert.match(name, /^[A-Z]/, 'the name starts with a capital letter');
+// The name and the tooltip are right in the first frame and without script: both pairs are in the markup and the CSS
+// that picks the icon picks the name and the tooltip; site.js writes no name and drops what Meridian's script writes.
+test('the theme button holds both names and both tooltips, and the CSS picks them with the icon', () => {
+  const words = { 'index.html': ['Switch to dark theme', 'Switch to light theme'], 'id/index.html': ['Ganti ke tema gelap', 'Ganti ke tema terang'] };
+  for (const [file, [toDark, toLight]] of Object.entries(words)) {
+    const page = readFileSync(join(SITE, file), 'utf8');
+    const buttons = [...page.matchAll(/<button type="button" class="head-theme[^"]*"[^>]*>.*?<\/button>/gs)].map((m) => m[0]);
+    assert.equal(buttons.length, 2, `${file}: the bar's and the panel's theme button`);
+    for (const b of buttons) {
+      assert.doesNotMatch(b, /aria-label=|title=/, `${file}: no aria-label or title on the theme button`);
+      assert.match(b, new RegExp(`data-tip-dark="${toDark}" data-tip-light="${toLight}"`), file);
+      assert.match(b, new RegExp(`data-theme-icon="light">.*?<span class="sr-only">${toLight}</span></span><span data-theme-icon="dark">.*?<span class="sr-only">${toDark}</span>`, 's'), file);
     }
   }
-  assert.match(readFileSync(join(SITE, 'assets', 'site.js'), 'utf8'), /function setupThemeTitle\(doc, win\)/);
+  assert.match(SITE_CSS, /\.head-theme\[data-tip\]::after\{content:attr\(data-tip-dark\)\}/);
+  assert.match(SITE_CSS, /:root\[data-theme="dark"\] \.head-theme\[data-tip\]::after\{content:attr\(data-tip-light\)\}/);
+  assert.match(SITE_CSS, /:root:not\(:where\(\[data-theme="light"\]\)\) \.head-theme\[data-tip\]::after\{content:attr\(data-tip-light\)\}/);
+  const js = readFileSync(join(SITE, 'assets', 'site.js'), 'utf8');
+  assert.match(js, /function setupThemeName\(doc, win\)/);
+  assert.doesNotMatch(js, /head-theme[^\n]*setAttribute\('aria-label'/, 'site.js writes no name on the theme button');
 });

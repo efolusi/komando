@@ -615,21 +615,14 @@ function setupPrefetch(doc, win) {
   }
 }
 
-// The theme buttons' names and tooltips say what a click does, with a capital first letter ("Switch to dark theme"):
-// Meridian's script writes the name in lower case and the title as the theme shown, so this follows it. The tooltip is
-// data-tip (the CSS shows it on hover and on keyboard focus), so the title is dropped.
-export const capitalised = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
-
-function setupThemeTitle(doc, win) {
+// The theme buttons take their name and tooltip from the markup, picked by the CSS (parts.mjs, themeButton). Meridian's
+// script writes an aria-label and a title on every theme toggle; this removes both, so the name has one source and
+// is right in the first frame, with or without script. It does not write a name.
+function setupThemeName(doc, win) {
   for (const b of doc.querySelectorAll('.head-theme')) {
-    const sync = () => {
-      const name = capitalised(b.getAttribute('aria-label'));
-      if (name && b.getAttribute('aria-label') !== name) b.setAttribute('aria-label', name);
-      if (name && b.dataset.tip !== name) b.dataset.tip = name;
-      if (b.hasAttribute('title')) b.removeAttribute('title');
-    };
-    sync();
-    if ('MutationObserver' in win) new win.MutationObserver(sync).observe(b, { attributes: true, attributeFilter: ['aria-label', 'title'] });
+    const drop = () => { if (b.hasAttribute('aria-label')) b.removeAttribute('aria-label'); if (b.hasAttribute('title')) b.removeAttribute('title'); };
+    drop();
+    if ('MutationObserver' in win) new win.MutationObserver(drop).observe(b, { attributes: true, attributeFilter: ['aria-label', 'title'] });
   }
 }
 
@@ -668,7 +661,7 @@ export function init(doc = globalThis.document, win = globalThis.window) {
   setupCodeBlocks(doc, win);
   setupTables(doc, win);
   setupSideFold(doc, win);
-  setupThemeTitle(doc, win);
+  setupThemeName(doc, win);
   setupTipEscape(doc);
   setupPrefetch(doc, win);
 }

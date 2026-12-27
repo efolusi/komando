@@ -76,7 +76,7 @@ async function open(b, url, width, theme) {
 
 // what a tool shows and says: its visible text, name, tooltip text, and whether the tooltip shows
 const TOOL = `(e) => { const r = e.getBoundingClientRect(); const tip = getComputedStyle(e, '::after');
-  return { cls: e.className, text: e.textContent.trim(), name: e.getAttribute('aria-label') || e.textContent.trim(), tip: e.dataset.tip || null,
+  return { cls: e.className, text: e.textContent.trim(), name: (e.querySelector('.sr-only') ? [...e.querySelectorAll('.sr-only')].filter((x) => x.getClientRects().length).map((x) => x.textContent).join(' | ') : (e.getAttribute('aria-label') || e.textContent.trim())), tip: (e.dataset.tip || getComputedStyle(e, '::after').content.replace(/^"|"$/g, '') || null), label: e.getAttribute('aria-label'),
     tipShown: tip.visibility === 'visible' && tip.opacity !== '0', l: r.left, r: r.right, t: r.top, w: r.width, h: r.height }; }`;
 
 test('an anchor jump lands its target below the sticky header, and sticky lists stay below it, in both languages, at 1440 and 390', { skip, timeout: 120000 }, async () => {
@@ -148,14 +148,14 @@ test('the header follows the standard at 1440 and 390, in both languages, light 
           const [l, th, gh, dl] = tools;
           if (l.text !== s.lang[0] || l.name !== s.lang[1] || l.tip !== s.lang[2]) problems.push(`${at}: language ${JSON.stringify([l.text, l.name, l.tip])}`);
           const shown = await b.evaluate(`document.documentElement.getAttribute('data-theme') || 'light'`);
-          if (th.name !== s.theme[shown] || th.tip !== s.theme[shown]) problems.push(`${at}: theme ${JSON.stringify([th.name, th.tip])}`);
+          if (th.name !== s.theme[shown] || th.tip !== s.theme[shown] || th.label !== null) problems.push(`${at}: theme ${JSON.stringify([th.name, th.tip, th.label])}`);
           // the theme control draws the icon of the theme it switches to: the moon on a light page, the sun on a dark one
           const drawn = await b.evaluate(`[...document.querySelectorAll('.site-header .head-actions .head-theme [data-theme-icon]')].filter((e) => e.getClientRects().length).map((e) => e.dataset.themeIcon)`);
           const want = shown === 'dark' ? 'light' : 'dark';
           if (JSON.stringify(drawn) !== JSON.stringify([want])) problems.push(`${at}: the theme control draws ${JSON.stringify(drawn)} on a ${shown} page, not the ${want === 'dark' ? 'moon' : 'sun'}`);
           await b.evaluate(`document.querySelector('.site-header .head-actions .head-theme').click()`);
           await sleep(150);
-          const after = await b.evaluate(`[document.documentElement.getAttribute('data-theme'), [...document.querySelectorAll('.site-header .head-actions .head-theme [data-theme-icon]')].filter((e) => e.getClientRects().length).map((e) => e.dataset.themeIcon), document.querySelector('.site-header .head-actions .head-theme').getAttribute('aria-label')]`);
+          const after = await b.evaluate(`[document.documentElement.getAttribute('data-theme'), [...document.querySelectorAll('.site-header .head-actions .head-theme [data-theme-icon]')].filter((e) => e.getClientRects().length).map((e) => e.dataset.themeIcon), (() => { const e = document.querySelector('.site-header .head-actions .head-theme'); return (e.querySelector('.sr-only') ? [...e.querySelectorAll('.sr-only')].filter((x) => x.getClientRects().length).map((x) => x.textContent).join(' | ') : (e.getAttribute('aria-label') || e.textContent.trim())); })()]`);
           if (JSON.stringify(after[1]) !== JSON.stringify([after[0] === 'dark' ? 'light' : 'dark']) || after[2] !== s.theme[after[0]]) problems.push(`${at}: after a click the page is ${after[0]}, the control draws ${JSON.stringify(after[1])} and is named "${after[2]}"`);
           await b.evaluate(`document.querySelector('.site-header .head-actions .head-theme').click()`);
           await sleep(150);

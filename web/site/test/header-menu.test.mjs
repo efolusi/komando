@@ -24,8 +24,8 @@ const NAV = {
 };
 // the table of the standard: the language link's name and tooltip, the theme's, GitHub's, Download's text, the menu's names
 const TOOLS = {
-  en: { lang: ['Bahasa Indonesia (ID)', 'Bahasa Indonesia', 'ID'], theme: 'Switch to dark theme', download: 'Download', menu: ['Open menu', 'Close menu'], skip: 'Skip to content', home: 'Komando home' },
-  id: { lang: ['English (EN)', 'English', 'EN'], theme: 'Ganti ke tema gelap', download: 'Unduh', menu: ['Buka menu', 'Tutup menu'], skip: 'Lewati ke konten', home: 'Beranda Komando' },
+  en: { lang: ['Bahasa Indonesia (ID)', 'Bahasa Indonesia', 'ID'], theme: 'Switch to dark theme', themeLight: 'Switch to light theme', download: 'Download', menu: ['Open menu', 'Close menu'], skip: 'Skip to content', home: 'Komando home' },
+  id: { lang: ['English (EN)', 'English', 'EN'], theme: 'Ganti ke tema gelap', themeLight: 'Ganti ke tema terang', download: 'Unduh', menu: ['Buka menu', 'Tutup menu'], skip: 'Lewati ke konten', home: 'Beranda Komando' },
 };
 const linksOf = (part) => [...part.matchAll(/data-nav="([^"]+)"[^>]*>([^<]+)</g)].map((m) => [m[1], m[2]]);
 const attrs = (tag) => Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
@@ -52,7 +52,9 @@ test('the tools carry the names and tooltips of the standard, in both languages'
       const [l, th, gh] = toolsOf(part);
       assert.deepEqual([l['aria-label'], l['data-tip']], t.lang.slice(0, 2), `${lang}: language`);
       assert.match(part, new RegExp(`<span>${t.lang[2]}</span></a>`), `${lang}: the language shows the code it switches to`);
-      assert.deepEqual([th['aria-label'], th['data-tip']], [t.theme, t.theme], `${lang}: theme`);
+      // the theme button: no aria-label; both names in its content, each beside its icon, and both tooltips
+      assert.deepEqual([th['aria-label'], th['data-tip-dark'], th['data-tip-light']], [undefined, t.theme, t.themeLight], `${lang}: theme`);
+      assert.match(part, new RegExp(`<span data-theme-icon="light"><svg[^>]*>.*?</svg><span class="sr-only">${t.themeLight}</span></span><span data-theme-icon="dark"><svg[^>]*>.*?</svg><span class="sr-only">${t.theme}</span></span></button>`, 's'), `${lang}: both names beside their icons`);
       assert.deepEqual([gh['aria-label'], gh['data-tip'], gh.href], ['GitHub', 'GitHub', 'https://github.com/sgnd/komando'], `${lang}: GitHub`);
       assert.match(part, /class="head-gh[^"]*"[^>]*><svg[^>]*>.*?<\/svg><\/a>/s, `${lang}: GitHub is the icon alone`);
       for (const tag of [l, th, gh]) assert.equal(tag.title, undefined, `${lang}: the tooltip is data-tip, not a title`);
