@@ -650,7 +650,8 @@ svg.art .k-shackle-in{stroke-width:2}
   .pg-home .hero .t-lead{margin:16px 0 0}
   .pg-home .hero .actions{margin-top:32px}
   .pg-home .install-line{display:none}
-  .pg-home .stage{height:auto;margin-top:32px;padding:256px 12px 12px;border-radius:var(--radius-lg)}
+  /* the approval window starts below the drawing (335 px tall), so it covers none of its parts */
+  .pg-home .stage{height:auto;margin-top:32px;padding:336px 12px 12px;border-radius:var(--radius-lg)}
   .pg-home .stage .world{left:-104px;top:0;width:560px;height:335px}
   .pg-home .bubble,.pg-home .tchip,.pg-home .audit{display:none}
   .pg-home .suite-art{height:216px}
