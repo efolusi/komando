@@ -54,7 +54,7 @@ SHIPPING = [REPO / "web" / "deploy" / "build_dist.py", SITE / "content" / "home.
 
 
 def archive_url(config):
-    path = config["archivePath"].replace("{channel}", "stable").replace("{version}", config["macApp"]["version"] or "")
+    path = config["archivePath"].replace("{channel}", "release").replace("{version}", config["macApp"]["version"] or "")
     return f"https://{config['downloadHost']}{path}"
 
 

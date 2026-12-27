@@ -4,7 +4,7 @@
   "downloadHost": "komando.efolusi.com",
   "feedPath": "/updates/mac/{channel}/feed.json",
   "archivePath": "/updates/mac/{channel}/Komando-{version}.zip",
-  "channels": ["stable", "beta"],
+  "channels": ["release", "beta"],
   "minMacOS": "15",
   "macApp": {
     "released": false,

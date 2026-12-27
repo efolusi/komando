@@ -37,7 +37,7 @@ export function downloadBlocks(c, config) {
   const app = config.macApp;
   const d = c.download;
   if (!app.released) return [{ h: d.notReleased.title }, ...d.notReleased.body];
-  const file = config.archivePath.replace('{channel}', 'stable').replace('{version}', app.version);
+  const file = config.archivePath.replace('{channel}', 'release').replace('{version}', app.version);
   const url = `https://${config.downloadHost}${file}`;
   const out = [{ h: d.released.title }, d.released.lead.replace('{version}', app.version),
     { ul: [`[${d.released.get}](${url})`] }, { h3: d.released.checkTitle }, d.released.checkBody.replace('{sha}', app.sha256),
