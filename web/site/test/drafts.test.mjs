@@ -46,7 +46,7 @@ test('a released state shows the version, the checksum, the check and the downlo
   const live = { ...CONFIG, downloadHost: 'download.example.org', macApp: { released: true, version: 'v1.2.3', sha256: 'c'.repeat(64), releaseNotesUrl: 'https://example.org/notes' } };
   const html = renderDraft('en', 'download', live, shell);
   assert.match(html, /Komando v1\.2\.3 for Mac/);
-  assert.match(html, /href="https:\/\/download\.example\.org\/updates\/mac\/stable\/Komando-v1\.2\.3\.zip"/);
+  assert.match(html, /href="https:\/\/download\.example\.org\/updates\/mac\/release\/Komando-v1\.2\.3\.zip"/);
   assert.match(html, /c{64}/);
   assert.match(html, /shasum -a 256 Komando-v1\.2\.3\.zip/);
   assert.match(html, /https:\/\/example\.org\/notes/);
@@ -58,7 +58,7 @@ test('a released download page names the update feed over HTTPS with a signature
   assert.match(html, /over HTTPS and verifies a signature before it installs/);
   assert.ok(html.includes(CONFIG.feedPath));
   assert.ok(html.includes(CONFIG.archivePath));
-  assert.match(html, /href="https:\/\/komando\.efolusi\.com\/updates\/mac\/stable\/Komando-v1\.2\.3\.zip"/);
+  assert.match(html, /href="https:\/\/komando\.efolusi\.com\/updates\/mac\/release\/Komando-v1\.2\.3\.zip"/);
 });
 
 test('English and Indonesian have the same blocks in the same order, page by page', () => {
@@ -75,7 +75,7 @@ const FREE_FOREVER = [
   'After a plan ends: your local data, and AI with your own key.',
   'Widgets, Live Activities, Shortcuts and local notifications, because they work on local data.',
   'Backing up and restoring your own data (Time Machine, a device backup, a new computer), and the last-known view when a host cannot be reached.',
-  'Accessibility, any translated app text, and update channels (stable and beta).',
+  'Accessibility, any translated app text, and update channels (release and beta).',
   'Support through GitHub issues and the docs, and security reports through SECURITY.md.',
   'No trial anywhere in the free apps, and no telemetry.',
 ];

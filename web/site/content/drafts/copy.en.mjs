@@ -142,7 +142,7 @@ export const pricing = {
       'After a plan ends: your local data, and AI with your own key.',
       'Widgets, Live Activities, Shortcuts and local notifications, because they work on local data.',
       'Backing up and restoring your own data (Time Machine, a device backup, a new computer), and the last-known view when a host cannot be reached.',
-      'Accessibility, any translated app text, and update channels (stable and beta).',
+      'Accessibility, any translated app text, and update channels (release and beta).',
       'Support through GitHub issues and the docs, and security reports through SECURITY.md.',
       'No trial anywhere in the free apps, and no telemetry.',
     ] },

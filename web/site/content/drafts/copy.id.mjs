@@ -141,7 +141,7 @@ export const pricing = {
       'Setelah paket berakhir: data lokal Anda, dan AI dengan kunci Anda sendiri.',
       'Widget, Live Activities, Shortcuts, dan pemberitahuan lokal, karena semuanya bekerja pada data lokal.',
       'Mencadangkan dan memulihkan data Anda sendiri (Time Machine, cadangan perangkat, komputer baru), dan tampilan terakhir yang diketahui saat host tidak terjangkau.',
-      'Aksesibilitas, teks aplikasi terjemahan apa pun, dan kanal pembaruan (stable dan beta).',
+      'Aksesibilitas, teks aplikasi terjemahan apa pun, dan kanal pembaruan (release dan beta).',
       'Dukungan lewat GitHub issues dan dokumentasi, serta laporan keamanan lewat SECURITY.md.',
       'Tanpa masa percobaan di aplikasi gratis mana pun, dan tanpa telemetri.',
     ] },
