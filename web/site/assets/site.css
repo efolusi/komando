@@ -102,9 +102,12 @@ svg.i{flex-shrink:0;display:block}
    (theme-init and Meridian's script set data-theme), and the system theme unless the page is set light, as the colour
    tokens do */
 .head-theme [data-theme-icon="dark"]{display:block}
+/* the tooltip follows the same pick: the moon's "Switch to dark theme", or on a dark page the sun's "Switch to light theme" */
+.head-theme[data-tip]::after{content:attr(data-tip-dark)}
+:root[data-theme="dark"] .head-theme[data-tip]::after{content:attr(data-tip-light)}
 :root[data-theme="dark"] .head-theme [data-theme-icon="dark"]{display:none}
 :root[data-theme="dark"] .head-theme [data-theme-icon="light"]{display:block}
-@media (prefers-color-scheme:dark){:root:not(:where([data-theme="light"])) .head-theme [data-theme-icon="dark"]{display:none}:root:not(:where([data-theme="light"])) .head-theme [data-theme-icon="light"]{display:block}}
+@media (prefers-color-scheme:dark){:root:not(:where([data-theme="light"])) .head-theme [data-theme-icon="dark"]{display:none}:root:not(:where([data-theme="light"])) .head-theme [data-theme-icon="light"]{display:block}:root:not(:where([data-theme="light"])) .head-theme[data-tip]::after{content:attr(data-tip-light)}}
 .menu-btn{display:none}
 /* Download, beside the three 44 px tools, is 44 px at every width too */
 .head-actions .btn-m{height:44px}

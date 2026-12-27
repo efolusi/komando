@@ -28,11 +28,11 @@ test('the header tools: Download as tall as the boxed tools, the menu button box
       const h = await b.evaluate(`[...document.querySelectorAll('.head-actions > *')].filter((e) => e.getClientRects().length).map((e) => [e.className, Math.round(e.getBoundingClientRect().height)])`);
       for (const [cls, height] of h) if (height !== 44) problems.push(`${page} 1440: ${cls} is ${height} px tall, not 44`);
       // the theme button: its tooltip is its name, before and after a click
-      const before = await b.evaluate(`(() => { const t = document.querySelector('.head-theme'); return [t.getAttribute('aria-label'), t.dataset.tip]; })()`);
+      const before = await b.evaluate(`(() => { const e = document.querySelector('.head-theme'); return [(e.querySelector('.sr-only') ? [...e.querySelectorAll('.sr-only')].filter((x) => x.getClientRects().length).map((x) => x.textContent).join(' | ') : (e.getAttribute('aria-label') || e.textContent.trim())), (e.dataset.tip || getComputedStyle(e, '::after').content.replace(/^"|"$/g, '') || null)]; })()`);
       if (before[0] !== before[1]) problems.push(`${page}: the theme tooltip "${before[1]}" is not its name "${before[0]}"`);
       await b.evaluate(`document.querySelector('.head-theme').click()`);
       await sleep(150);
-      const after = await b.evaluate(`(() => { const t = document.querySelector('.head-theme'); return [t.getAttribute('aria-label'), t.dataset.tip]; })()`);
+      const after = await b.evaluate(`(() => { const e = document.querySelector('.head-theme'); return [(e.querySelector('.sr-only') ? [...e.querySelectorAll('.sr-only')].filter((x) => x.getClientRects().length).map((x) => x.textContent).join(' | ') : (e.getAttribute('aria-label') || e.textContent.trim())), (e.dataset.tip || getComputedStyle(e, '::after').content.replace(/^"|"$/g, '') || null)]; })()`);
       if (after[0] === before[0]) problems.push(`${page}: the theme button's name did not change on a click`);
       if (after[0] !== after[1]) problems.push(`${page}: after a click the theme tooltip "${after[1]}" is not its name "${after[0]}"`);
       await b.evaluate(`document.querySelector('.head-theme').click()`);

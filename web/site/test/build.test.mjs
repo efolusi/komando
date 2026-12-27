@@ -45,7 +45,9 @@ test('the theme button is the plain markup marketing.js wires: two icons, no dat
   assert.doesNotMatch(shell.header, /data-ef-react/);
   assert.deepEqual([...button.matchAll(/data-theme-icon="([a-z]+)"/g)].map((m) => m[1]).sort(), ['dark', 'light']);
   assert.match(button, /data-theme-shown="light"/);
-  assert.match(button, /aria-label="Switch to dark theme"/);
+  // both names in the markup, each beside its icon, and no aria-label (the CSS picks the visible pair)
+  assert.doesNotMatch(button, /aria-label=/);
+  assert.match(button, /<span class="sr-only">Switch to light theme<\/span><\/span><span data-theme-icon="dark">.*?<span class="sr-only">Switch to dark theme<\/span>/s);
 });
 
 test('nothing loads from another origin', () => {
