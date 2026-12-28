@@ -190,7 +190,7 @@ komando vpn globalprotect start corp
 
 `komando vpn KIND start` menanyakan ke portal bagaimana cara loginnya. Untuk login browser, Komando membuka jendela Chrome, Edge, Brave, atau Chromium (mana pun yang ada di komputer ini) dengan profil sementara yang kosong: tidak berbagi apa pun dengan browser sendiri dan dihapus sesudahnya. Login di sana, dengan kata sandi dan kode Anda. Jendela menutup sendiri dan VPN tersambung. Perintah berikutnya, dan agen AI, memakai sesi itu; Komando tidak pernah mengetikkan kata sandi atau kode ke halaman itu.
 
-Di Windows Komando mencari browser di Program Files, lalu Program Files (x86), sebagaimana Windows menamainya (bukan sebagaimana environment menamainya): Chrome, lalu Edge, lalu Brave. Komando hanya memakai browser yang hanya bisa diubah, beserta foldernya, oleh administrator. Browser yang hanya diinstal di folder user Anda sendiri (AppData) tidak dipakai: program apa pun yang Anda jalankan, agen AI juga, bisa menulis di sana.
+Di Windows, Komando mencari browser di Program Files, lalu Program Files (x86), sebagaimana Windows menamainya (bukan sebagaimana environment menamainya): Chrome, lalu Edge, lalu Brave. Komando hanya memakai browser yang hanya bisa diubah, beserta foldernya, oleh administrator. Browser yang hanya diinstal di folder user Anda sendiri (AppData) tidak dipakai: program apa pun yang Anda jalankan, agen AI juga, bisa menulis di sana.
 
 - Portal mencantumkan gateway-nya. Komando memilih yang diurutkan pertama oleh portal untuk region, dan yang berikutnya bila gateway itu tidak bisa dijangkau.
 - Gateway yang tidak menerima login portal punya login sendiri. Komando menyatakannya dan menampilkannya di jendela yang sama; apakah kata sandi diketik lagi di sana bergantung pada login perusahaan.

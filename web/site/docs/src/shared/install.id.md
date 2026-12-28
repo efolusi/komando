@@ -116,7 +116,7 @@ Diinstal dengan `sudo` dan baris instal? Update dengan cara yang sama, dengan ba
 
 ## Update ke v0.34.0
 
-v0.34.0 memperbaiki masalah keamanan pada guard dan pemeriksaan; setelah update, jalankan `komando agent skill install` sekali untuk memperbarui hook guard (`komando doctor` memberi tahu saat sebuah hook membutuhkannya). Versi ini menambah kode kesalahan `COMPOSE_COPY_FAILED`, dan penolakan guard kini diawali `komando's agent guard:` (sebelumnya `komando guard:`). Versi ini tidak menghapus atau mengganti nama perintah, flag, kode kesalahan, field JSON, atau exit code dan tidak memindahkan store, jadi `komando update v0.33.1` mengembalikannya, sekaligus mengembalikan apa yang diperbaiki v0.34.0 ([CHANGELOG](../../CHANGELOG.md)).
+v0.34.0 memperbaiki masalah keamanan pada guard dan pemeriksaan; setelah update, jalankan `komando agent skill install` sekali untuk memperbarui hook guard (`komando doctor` memberi tahu saat sebuah hook membutuhkannya). Versi ini menambah kode kesalahan `COMPOSE_COPY_FAILED`, dan penolakan guard kini diawali `komando's agent guard:` (sebelumnya `komando guard:`). Versi ini tidak menghapus atau mengganti nama perintah, flag, kode kesalahan, field JSON, atau exit code dan tidak memindahkan store, jadi `komando update v0.33.1` kembali ke versi itu, sekaligus mengembalikan celah yang ditutup v0.34.0 ([CHANGELOG](../../CHANGELOG.md)).
 
 ## Update ke v0.33.1
 
