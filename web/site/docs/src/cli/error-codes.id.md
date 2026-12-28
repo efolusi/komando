@@ -33,6 +33,7 @@ Setiap kode kesalahan yang diberikan Komando, dengan exit code-nya, pesan yang d
 | `CODE_WRONG` | 2 | that code does not match; nothing was changed | periksa jam ponsel dan jalankan lagi |
 | `COMMAND_FAILED` | 5 | exit code … | baca output kesalahan (stderr) untuk alasannya |
 | `COMMAND_NOT_FOUND` | 3 | no command … | jalankan `komando --help` untuk daftar grup, atau `komando schema --compact cluster` untuk perintah satu grup |
+| `COMPOSE_COPY_FAILED` | 1 | komando cannot write its copy of the compose files on …: … | periksa bahwa folder home bisa ditulis dan punya ruang kosong: `komando host ssh exec TARGET --read-only -- df -h ~` |
 | `CONFIRM_REQUIRED` | 6 | deleting group … takes … entries out of it | periksa dengan --dry-run, tanyakan kepada pengguna; setelah mereka setuju, jalankan lagi dengan --yes (Komando lalu bertanya kepada mereka di jendela di layar mereka) |
 | `CONNECTION_LOST` | 4 | the connection to … was lost before the command started…; it did not run | periksa tautan dengan `komando test …`, lalu jalankan lagi |
 | `CONNECTION_REFUSED` | 4 | the server refused the connection: nothing listens on that port | periksa bahwa sshd berjalan di server dan mendengarkan port ini: `komando host ssh show …` |
