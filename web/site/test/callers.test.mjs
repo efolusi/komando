@@ -14,12 +14,12 @@ import * as id from '../content/home.id.mjs';
 // The blocks hold the CLI's words; a no-break space (\u00a0) inside a drawn button keeps it on one line at
 // 1024 px, where the cards are narrow. The script card's JSON is indented, so it keeps its lines and scrolls in its
 // own box (class "keep", tabindex="0").
-// sgnd/komando v0.33.1, by file and line:
+// sgnd/komando v0.34.0, by file and line:
 // internal/cli/confirm_tty.go:70, the question at a terminal;
 // a script: its stdout is not a terminal, so komando prints JSON (internal/cli/root.go:96-98 and 729-737). The card
 // shows an excerpt of that envelope as --pretty lays it out (internal/out/out.go:548-556, two spaces a level), each
 // line unchanged: "ok", then "error" with its code first (internal/out/out.go:162-168 and 33-36), the code
-// (internal/cli/common.go:354, internal/cli/errcodes.go:160, exit 6). A block marks only the end it cuts off, with
+// (internal/cli/common.go:356, internal/cli/errcodes.go:161, exit 6). A block marks only the end it cuts off, with
 // a … line of its own; the "command" line left out between "ok" and "error" is not marked, as the window's gap;
 // internal/cli/approval_words_id.go:23-27 and 40-44, the approval window's words in English and Indonesian (the title,
 // "Asked by", the command and the two buttons). Its gap ("Status: Protected" and a blank line) is not marked, as
@@ -50,7 +50,7 @@ test('the home page names the product Komando in its prose; commands, code and a
 });
 
 test('each caller card shows komando\'s own words, as the release prints them', () => {
-  assert.equal(en.release, 'v0.33.1', 'the quotes here are from v0.33.1: read them again at the new release');
+  assert.equal(en.release, 'v0.34.0', 'the quotes here are from v0.34.0: read them again at the new release');
   for (const [lang, c] of Object.entries({ en, id })) {
     const [terminal, script, agent] = c.callers.cards.map((card) => card[3]);
     assert.equal(terminal, TERMINAL, lang);
