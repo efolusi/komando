@@ -19,6 +19,10 @@ python3 -I web/deploy/test_build_dist.py
 python3 -I web/deploy/build_dist.py
 ```
 
+The page tests are `node --test test/` in `web/site` (after `pnpm install`); the browser tests
+skip when no Chrome is found (set `CHROME` to its path). The full build order is in `web/site/README.md`, "How the
+pages are made", and `.github/workflows/site.yml` lists what CI runs on a pull request.
+
 ## Deploy
 
 `.github/workflows/deploy-site.yml` deploys from a `v*` tag on `main`, with the `CLOUDFLARE_API_TOKEN` secret and the
@@ -85,6 +89,10 @@ checks the live site. Its message names the fix:
 A lookup of the newest release that fails (no network, a rate limit) only warns, so a GitHub outage blocks nothing.
 To go back to an older site, revert on `main` and tag again; the deploy refuses a commit that names an older Komando
 release than the newest one.
+
+## Security
+
+Report a security problem privately, as [SECURITY.md](SECURITY.md) says, not in a public issue.
 
 ## Licence
 
