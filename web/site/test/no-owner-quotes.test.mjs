@@ -4,7 +4,7 @@
 // web/site/docs/src/ and the pages built from them under web/site/docs/ and web/site/id/docs/), where "owner" is a
 // server's or a file's owner in the product's own words. It fails on:
 //   - a person or a role as a word: "owner", "pemilik", "coordinator", "koordinator", "chief", as in a credit
-//     "(owner, 2026-11-18)" or a quote "the owner's points";
+//     "(owner, on a date)" or a quote "the owner's points";
 //   - the shape of a path into a notes folder outside this repository: a numbered folder ("01-Name/") or a dated note
 //     ("2026-01-02-name.md", "2026-01-02-name/").
 import { test } from 'node:test';
@@ -49,7 +49,7 @@ test('no tracked file credits a person or a role, or points into an outside note
 });
 
 test('the check catches a credit, a quote, a role and a note path, and leaves code alone', () => {
-  for (const line of ['/* flat (owner, after trying the live site) */', "// The owner's points", '# owner, 2026-11-18: a Worker',
+  for (const line of ['/* flat (owner, after trying the live site) */', "// The owner's points", '# owner: a Worker',
     'menunggu pemilik.', 'the coordinator, on the read', "(chief, 2026-12-05)", 'Decision note: `03-Business/x/y.md`',
     'notes `komando/research/2026-11-28-site/note.md`', 'the brief `briefs/2026-12-04-pictures-wanted.md`'])
     assert.ok(found(line), line);
