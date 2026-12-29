@@ -115,9 +115,11 @@ export const markBox = (size) => `<svg viewBox="0 0 64 64" width="${size}" heigh
 // the version of the tab icons in their addresses, so that a browser fetches new ones: the day the logo files were taken
 export const ICONS_V = '2026-12-24';
 
-/** A product logo with its name written beside it; spec is a glyphs/ name, or name:Label to show another name. */
+/** A product logo with its name written beside it; spec is a glyphs/ name, name:Label to show another name, or
+ * :Label for a name with no mark (no icon set we may use has one). */
 export function named(spec, size = 20) {
   const [name, label] = spec.split(':');
+  if (!name) return `<span class="named">${esc(label)}</span>`;
   const s = readFileSync(join(HERE, 'glyphs', `${name}.svg`), 'utf8');
   const d = s.match(/ d="([^"]+)"/)[1];
   return `<span class="named"><svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><path fill="currentColor" d="${d}"/></svg>${esc(label || s.match(/<title>([^<]+)<\/title>/)[1])}</span>`;
@@ -134,7 +136,7 @@ export const art = (name, label) => readFileSync(join(HERE, 'art', `${name}.svg`
 /** Where a link goes from a page: a site page ('' is the home page, 'pricing/', 'docs/#guides') or an outside address. */
 export function href(link, root, lang) {
   if (/^(https?:|#|mailto:)/.test(link)) return link;
-  // the home page from itself: an empty address reloads it, so it is ./ (RV26)
+  // the home page from itself: an empty address reloads it, so it is ./
   return `${root}${BASE[lang]}${link}` || './';
 }
 

@@ -1,5 +1,5 @@
-// The home page's feature list stays equal to the command line's docs/features (RV8: a redraw dropped the outside
-// secret stores). The list of features is read from the docs pages, which docsgen builds from docs/features at the
+// The home page's feature list stays equal to the command line's docs/features: a redraw once dropped the outside
+// secret stores. The list of features is read from the docs pages, which docsgen builds from docs/features at the
 // release the site names (each page links its source, docs/features/NAME.md). test/home-features.json says, for each,
 // where the home page shows it, or why it is left off. A new feature page fails here until it is placed.
 import { test } from 'node:test';
@@ -62,10 +62,10 @@ test('the outside secret stores show as Coming soon, not as working', () => {
   for (const [lang, c] of Object.entries({ en, id })) {
     const row = c.kinds.rows.find(([i]) => i === 'key-round');
     assert.ok(row, `${lang}: no row for the outside secret stores`);
-    assert.equal(row[4], true, `${lang}: the outside secret stores row is not marked Coming soon`);
-    const kind = section(renderHome(c), 'targets').split('<div class="kind">').find((k) => k.includes('Azure Key Vault'));
+    assert.equal(row[5], true, `${lang}: the outside secret stores row is not marked Coming soon`);
+    const kind = section(renderHome(c), 'targets').split('<div class="kind">').find((k) => k.includes('AWS Secrets Manager'));
     assert.match(kind, new RegExp(`badge-soon">${c.common.soon}<`), `${lang}: the row shows no Coming soon badge`);
     // only the stores row is unbuilt
-    assert.equal(c.kinds.rows.filter((r) => r[4]).length, 1, `${lang}: another row is marked Coming soon`);
+    assert.equal(c.kinds.rows.filter((r) => r[5]).length, 1, `${lang}: another row is marked Coming soon`);
   }
 });

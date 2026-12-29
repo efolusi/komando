@@ -397,7 +397,7 @@ func writeLang(l *lang, pages []*page, all, twin map[string]bool, summary map[st
 		fmt.Fprintf(&b, `<article class="g-article">%s`, breadcrumb(l, trail))
 		fmt.Fprintf(&b, `<h1 class="ef-page-title">%s</h1><p class="g-lead">%s</p>%s`, r.inline(p.title), r.inline(p.lead), toc(l, heads))
 		fmt.Fprintf(&b, `<div class="g-body">%s</div>%s`, body, pager(l, group, at, path))
-		// a page the site wrote names no source to a visitor: its path means nothing there (RV27)
+		// a page the site wrote names no source to a visitor: its path means nothing there
 		if !p.site {
 			fmt.Fprintf(&b, `<p class="g-path g-small g-muted">%s</p>`, source(ref, p))
 		}

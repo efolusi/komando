@@ -1,7 +1,7 @@
 // The English copy of the pricing page, word for word the approved design of round 4 (2026-12-22). The paid plans
 // are coming soon. The Indonesian twin is pricing.id.mjs.
 
-import { CONTACT, NEW_ISSUE, RELEASES } from './contact.mjs';
+import { CONTACT, RELEASES } from './contact.mjs';
 
 export const meta = {
   title: 'Pricing · Komando',

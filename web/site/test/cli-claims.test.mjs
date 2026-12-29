@@ -79,16 +79,16 @@ test('Windows is told the download the release has, and never that it needs WSL'
 // names it.
 const STORAGE = { s3: 'S3', gs: 'GCS', azblob: 'Azure Blob', webdavs: 'WebDAV', ftps: 'FTPS', sftp: 'SFTP', smb: 'SMB', ftp: 'FTP' };
 
-test('the home page\'s Storage row names every kind of storage the storage docs list', () => {
+test('the home page\'s Storage row names kinds the storage docs list, and says "and more" for the rest', () => {
   const docs = readFileSync(join(SITE, 'docs', 'cli', 'storage', 'index.html'), 'utf8');
   const schemes = new Set([...docs.matchAll(/<td><code>(?:<span class="nb">)?([a-z0-9]+):\/\//g)].map((m) => m[1]));
   assert.ok(schemes.size >= 8, `only ${schemes.size} storage address schemes found in the docs: the read is broken`);
   for (const [lang, c] of Object.entries(PAGES)) {
-    const row = c.kinds.rows.find(([icon]) => icon === 'hard-drive')[3].split(', ');
-    for (const scheme of schemes) {
-      assert.ok(STORAGE[scheme], `the storage docs list ${scheme}://: name it in STORAGE and on the home page`);
-      assert.ok(row.includes(STORAGE[scheme]), `${lang}: the Storage row does not name ${STORAGE[scheme]}`);
-    }
+    const [, , , names, more] = c.kinds.rows.find(([icon]) => icon === 'hard-drive');
+    for (const scheme of schemes) assert.ok(STORAGE[scheme], `the storage docs list ${scheme}://: name it in STORAGE`);
+    const shown = names.map((n) => n.split(':')[1]);
+    for (const n of shown) assert.ok([...schemes].some((s) => STORAGE[s] === n), `${lang}: the Storage row names ${n}, which the docs do not list`);
+    assert.ok(more && shown.length < schemes.size, `${lang}: the Storage row shows a part of the list and must say "and more"`);
   }
 });
 

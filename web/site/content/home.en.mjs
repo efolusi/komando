@@ -184,18 +184,19 @@ export const kinds = {
   title: 'Every target, one way to name it',
   lede: 'Add a target once. You, your scripts and your agent reach it by its name.',
   rows: [
-    ['server', 'Servers', [], 'SSH, with sessions that outlive a lost connection. Windows over SSH or WinRM'],
-    ['database', 'Databases', ['postgresql', 'mysql', 'mongodb', 'clickhouse', 'snowflake'], 'Oracle, SQL Server, BigQuery'],
-    ['zap', 'Caches', ['redis'], 'Memcached'],
-    ['layers', 'Queues', ['apachekafka', 'rabbitmq', 'natsdotio'], 'SQS, Pub/Sub'],
-    ['hard-drive', 'Storage', [], 'S3, GCS, Azure Blob, WebDAV, FTPS, SFTP, SMB, FTP'],
-    ['network', 'Clusters', ['kubernetes', 'docker:Docker Swarm'], ''],
-    ['package', 'Registries', [], 'Any OCI registry'],
-    ['lock', 'VPNs', ['wireguard', 'openvpn', 'tailscale'], 'AnyConnect, GlobalProtect, IPsec'],
-    ['globe', 'Sites', [], 'Internal web pages, with the bastion or VPN that reaches them'],
-    // the fifth field marks a kind the command line does not have yet: it shows "Coming soon" (see test/home-features)
-    ['key-round', 'Secret stores', ['vault', 'googlecloud:Google Secret Manager', '1password', 'bitwarden', 'keepassxc'], 'AWS Secrets Manager, Azure Key Vault, OpenBao', true],
+    ['server', 'Servers', 'docs/cli/servers/', [':SSH', ':WinRM'], false],
+    ['database', 'Databases', 'docs/cli/databases/', ['postgresql', 'mysql', 'mongodb'], true],
+    ['zap', 'Caches', 'docs/cli/caches/', ['redis', ':Memcached', ':Valkey'], true],
+    ['layers', 'Queues', 'docs/cli/queues/', ['apachekafka', 'rabbitmq', 'natsdotio'], true],
+    ['hard-drive', 'Storage', 'docs/cli/storage/', [':S3', ':GCS', ':Azure Blob'], true],
+    ['network', 'Clusters', 'docs/cli/cluster/', ['kubernetes', 'docker:Docker Swarm'], true],
+    ['package', 'Registries', 'docs/cli/registry/', ['docker:Docker Hub', ':GHCR', ':Harbor'], true],
+    ['lock', 'VPNs', 'docs/cli/vpn/', ['wireguard', 'openvpn', 'tailscale'], true],
+    ['globe', 'Sites', 'docs/cli/sites/', [':Internal pages via a bastion or VPN'], false],
+    // the sixth field marks a kind the command line does not have yet: it shows "Coming soon" (see test/home-features)
+    ['key-round', 'Credential stores', 'docs/shared/secrets/', [':AWS Secrets Manager', 'vault'], true, true],
   ],
+  more: 'and more',
 };
 
 export const vault = {

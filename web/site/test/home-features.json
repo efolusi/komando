@@ -3,18 +3,18 @@
   "home": {
     "servers": {
       "section": "targets",
-      "en": "sessions that outlive a lost connection",
-      "id": "sesi yang tetap hidup saat koneksi terputus"
+      "en": "SSH",
+      "id": "SSH"
     },
     "windows": {
       "section": "targets",
-      "en": "Windows over SSH or WinRM",
-      "id": "Windows lewat SSH atau WinRM"
+      "en": "WinRM",
+      "id": "WinRM"
     },
     "databases": {
       "section": "targets",
-      "en": "Oracle, SQL Server, BigQuery",
-      "id": "Oracle, SQL Server, BigQuery"
+      "en": "PostgreSQL",
+      "id": "PostgreSQL"
     },
     "caches": {
       "section": "targets",
@@ -23,8 +23,8 @@
     },
     "queues": {
       "section": "targets",
-      "en": "SQS, Pub/Sub",
-      "id": "SQS, Pub/Sub"
+      "en": "RabbitMQ",
+      "id": "RabbitMQ"
     },
     "storage": {
       "section": "targets",
@@ -38,18 +38,18 @@
     },
     "registry": {
       "section": "targets",
-      "en": "Any OCI registry",
-      "id": "Registry OCI apa pun"
+      "en": "Harbor",
+      "id": "Harbor"
     },
     "vpn": {
       "section": "targets",
-      "en": "GlobalProtect",
-      "id": "GlobalProtect"
+      "en": "WireGuard",
+      "id": "WireGuard"
     },
     "sites": {
       "section": "targets",
-      "en": "Internal web pages",
-      "id": "Halaman web internal"
+      "en": "Internal pages via a bastion or VPN",
+      "id": "Halaman internal lewat bastion atau VPN"
     },
     "targets": {
       "section": "targets",

@@ -1,7 +1,7 @@
 // The Indonesian copy of the pricing page: the same blocks and layout as pricing.en.mjs (the approved design of round
 // 4), in its own words.
 
-import { CONTACT, NEW_ISSUE, RELEASES } from './contact.mjs';
+import { CONTACT, RELEASES } from './contact.mjs';
 
 export const meta = {
   title: 'Harga · Komando',
