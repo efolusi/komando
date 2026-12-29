@@ -397,7 +397,11 @@ func writeLang(l *lang, pages []*page, all, twin map[string]bool, summary map[st
 		fmt.Fprintf(&b, `<article class="g-article">%s`, breadcrumb(l, trail))
 		fmt.Fprintf(&b, `<h1 class="ef-page-title">%s</h1><p class="g-lead">%s</p>%s`, r.inline(p.title), r.inline(p.lead), toc(l, heads))
 		fmt.Fprintf(&b, `<div class="g-body">%s</div>%s`, body, pager(l, group, at, path))
-		fmt.Fprintf(&b, `<p class="g-path g-small g-muted">%s</p></article></div></main>`+"\n", source(l, p, ref))
+		// a page the site wrote names no source to a visitor: its path means nothing there (RV27)
+		if !p.site {
+			fmt.Fprintf(&b, `<p class="g-path g-small g-muted">%s</p>`, source(ref, p))
+		}
+		b.WriteString("</article></div></main>\n")
 		b.WriteString(foot(l, path, l.code == "id" || twin[p.slug]))
 		dir := filepath.Join(out, p.dir, p.slug)
 		if err := os.MkdirAll(dir, 0o755); err != nil {
@@ -549,14 +553,7 @@ func refText(ref string) string {
 	return fmt.Sprintf(" at commit <code>%s</code>", codeHTML(ref))
 }
 
-func source(l *lang, p *page, ref string) string {
-	if p.site {
-		suffix := ""
-		if l.code == "id" {
-			suffix = ".id"
-		}
-		return fmt.Sprintf("%s <code>%s</code>, %s", esc(l.ui("Source:")), codeHTML("web/site/docs/src/"+p.dir+"/"+p.slug+suffix+".md"), esc(l.ui("written from Komando's own docs.")))
-	}
+func source(ref string, p *page) string {
 	return fmt.Sprintf(`Source: <a href="%s%s.md">docs/features/%s.md</a> in sgnd/komando%s.`, repoBlob, p.slug, p.slug, refText(ref))
 }
 

@@ -19,7 +19,7 @@ import * as id from './content/home.id.mjs';
 import * as docsEn from './content/docs.en.mjs';
 import * as docsId from './content/docs.id.mjs';
 import { renderDrafts } from './content/drafts/render.mjs';
-import { BASE, GITHUB, HERE, ICONS_V, INSTALL, art, codeTags, codeText, esc, sectionHead, footer, header, headShared, href, icon, iconLinks, inline, logo, renderPage } from './parts.mjs';
+import { BASE, GITHUB, HERE, ICONS_V, INSTALL, art, codeTags, codeText, esc, sectionHead, footer, header, headShared, href, icon, iconLinks, inline, named, renderPage } from './parts.mjs';
 import { PAGES, copyButton } from './pages.mjs';
 
 export { header, footer };
@@ -71,7 +71,7 @@ function homeBody(c, root) {
     <div class="hero-copy" data-enter>
       <h1 class="t-display">${esc(c.hero.title)}</h1>
       <p class="t-lead">${esc(c.hero.sub)}</p>
-      <div class="actions"><a class="btn btn-primary" href="${to('download/')}">${icon('download', 18)}${esc(c.hero.primary)}</a><a class="btn btn-secondary" href="#session"><span class="lnk-ic">${icon('play', 18)}</span>${esc(c.hero.secondary)}</a></div>
+      <div class="actions"><a class="btn btn-primary" href="${to('download/')}">${icon('download', 18)}${esc(c.hero.primary)}</a><a class="btn btn-secondary" href="#session"><span class="lnk-ic">${icon('terminal', 18)}</span>${esc(c.hero.secondary)}</a></div>
       <div class="install-line"><span class="p">$</span><span id="hero-install" data-copy-text="${esc(INSTALL)}">${esc(c.hero.installShort)}</span>${copyButton(c, 'ib', 'hero-install', INSTALL, icon('copy', 16), false)}</div>
     </div>
     ${stage(c)}
@@ -82,7 +82,7 @@ function homeBody(c, root) {
   const works = `<section class="works" aria-label="${esc(c.works.title)}">
   <div class="wrap">
     <p class="t-label">${esc(c.works.title)}</p>
-    <div class="logos" data-reveal="stagger">${c.works.logos.map((n) => logo(n, 28)).join('')}</div>
+    <div class="logos" data-reveal="stagger">${c.works.logos.map((n) => named(n, 24)).join('')}</div>
     <p class="t-small more">${esc(c.works.more)}</p>
   </div>
 </section>`;
@@ -133,7 +133,7 @@ function homeBody(c, root) {
     <div class="grid sec-body mid">
       <div class="reach-art flow" data-reveal>${art('reach', c.drawings.reach)}</div>
       <div class="kinds">
-        ${k.rows.map(([i, name, logos, text, soon]) => `<div class="kind"><span class="ib">${icon(i, 20)}</span><b>${esc(name)}</b><span class="who-list">${logos.map((n) => logo(n, 20)).join('')}${esc(text)}${soon ? `<span class="badge badge-soon">${esc(c.common.soon)}</span>` : ''}</span></div>`).join('\n        ')}
+        ${k.rows.map(([i, name, logos, text, soon]) => `<div class="kind"><span class="ib">${icon(i, 20)}</span><b>${esc(name)}</b><span class="who-list">${logos.map((n) => named(n, 20)).join('')}${text ? `<span>${esc(text)}</span>` : ''}${soon ? `<span class="badge badge-soon">${esc(c.common.soon)}</span>` : ''}</span></div>`).join('\n        ')}
       </div>
     </div>
   </div>

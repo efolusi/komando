@@ -8,6 +8,8 @@ import { release } from './home.en.mjs';
 
 export { release };
 
+import { CONTACT, NEW_ISSUE, RELEASES } from './contact.mjs';
+
 export const meta = {
   lang: 'id',
   title: 'Komando · ruang kerja DevOps untuk Anda dan agen AI Anda',
@@ -50,7 +52,9 @@ export const shell = {
       ] },
       { heading: 'Proyek', links: [
         { label: 'Kode sumber di GitHub', page: 'https://github.com/sgnd/komando' },
-        { label: 'Rilis', page: 'https://github.com/sgnd/komando/releases' },
+        { label: 'Rilis', page: RELEASES },
+        { label: 'Buka issue', page: NEW_ISSUE },
+        { label: CONTACT, page: `mailto:${CONTACT}` },
         { label: 'Lisensi', page: 'https://github.com/sgnd/komando/blob/main/LICENSE' },
       ] },
     ],
@@ -175,14 +179,14 @@ export const kinds = {
   rows: [
     ['server', 'Server', [], 'SSH, dengan sesi yang tetap hidup saat koneksi terputus. Windows lewat SSH atau WinRM'],
     ['database', 'Database', ['postgresql', 'mysql', 'mongodb', 'clickhouse', 'snowflake'], 'Oracle, SQL Server, BigQuery'],
-    ['zap', 'Cache', ['redis'], 'Redis, Memcached'],
+    ['zap', 'Cache', ['redis'], 'Memcached'],
     ['layers', 'Antrean', ['apachekafka', 'rabbitmq', 'natsdotio'], 'SQS, Pub/Sub'],
     ['hard-drive', 'Storage', [], 'S3, GCS, Azure Blob, WebDAV, FTPS, SFTP, SMB, FTP'],
-    ['network', 'Cluster', ['kubernetes', 'docker'], 'Kubernetes, Docker Swarm'],
+    ['network', 'Cluster', ['kubernetes', 'docker:Docker Swarm'], ''],
     ['package', 'Registry', [], 'Registry OCI apa pun'],
     ['lock', 'VPN', ['wireguard', 'openvpn', 'tailscale'], 'AnyConnect, GlobalProtect, IPsec'],
     ['globe', 'Situs', [], 'Halaman web internal, dengan bastion atau VPN yang menjangkaunya'],
-    ['key-round', 'Brankas eksternal', ['vault', 'googlecloud', '1password', 'bitwarden', 'keepassxc'], 'AWS Secrets Manager, Google Secret Manager, Azure Key Vault, OpenBao', true],
+    ['key-round', 'Brankas eksternal', ['vault', 'googlecloud:Google Secret Manager', '1password', 'bitwarden', 'keepassxc'], 'AWS Secrets Manager, Azure Key Vault, OpenBao', true],
   ],
 };
 

@@ -18,8 +18,8 @@
     },
     "caches": {
       "section": "targets",
-      "en": "Redis, Memcached",
-      "id": "Redis, Memcached"
+      "en": "Memcached",
+      "id": "Memcached"
     },
     "queues": {
       "section": "targets",
@@ -84,12 +84,12 @@
     "glossary": "A reference of the words the docs use, not a feature to show.",
     "settings": "A reference of the settings and files, not a feature to show.",
     "security-standards": "A reference of the security standards the code is held to, not a feature to show; the Security page, linked from the vault section, says how Komando keeps you safe.",
-    "cloud": "AWS sign-in for storage, queue and registry targets; the targets section names S3, SQS and the registries. A home section of everyday actions is a new design that waits for the owner's word.",
-    "tunnels": "An action on a target (bastions, port forwards), not a kind of target. A home section of everyday actions is a new design that waits for the owner's word.",
-    "files": "An action on a target, not a kind of target. A home section of everyday actions is a new design that waits for the owner's word.",
-    "health": "An action on a target, not a kind of target. A home section of everyday actions is a new design that waits for the owner's word.",
-    "system": "An action on a target (services, logs, Docker, packages, users), not a kind of target. A home section of everyday actions is a new design that waits for the owner's word.",
-    "rotate": "An action on keys and passwords, not a kind of target. A home section of everyday actions is a new design that waits for the owner's word.",
-    "import": "An action (moving in from other tools), not a kind of target. A home section of everyday actions is a new design that waits for the owner's word."
+    "cloud": "AWS sign-in for storage, queue and registry targets; the targets section names S3, SQS and the registries. Its docs page carries it; the home page has no section for actions on a target.",
+    "tunnels": "An action on a target (bastions, port forwards), not a kind of target. Its docs page carries it; the home page has no section for actions on a target.",
+    "files": "An action on a target, not a kind of target. Its docs page carries it; the home page has no section for actions on a target.",
+    "health": "An action on a target, not a kind of target. Its docs page carries it; the home page has no section for actions on a target.",
+    "system": "An action on a target (services, logs, Docker, packages, users), not a kind of target. Its docs page carries it; the home page has no section for actions on a target.",
+    "rotate": "An action on keys and passwords, not a kind of target. Its docs page carries it; the home page has no section for actions on a target.",
+    "import": "An action (moving in from other tools), not a kind of target. Its docs page carries it; the home page has no section for actions on a target."
   }
 }

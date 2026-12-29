@@ -115,12 +115,12 @@ export const markBox = (size) => `<svg viewBox="0 0 64 64" width="${size}" heigh
 // the version of the tab icons in their addresses, so that a browser fetches new ones: the day the logo files were taken
 export const ICONS_V = '2026-12-24';
 
-/** A product logo of glyphs/ (Simple Icons), in the text colour, named for screen readers. */
-export function logo(name, size = 28) {
+/** A product logo with its name written beside it; spec is a glyphs/ name, or name:Label to show another name. */
+export function named(spec, size = 20) {
+  const [name, label] = spec.split(':');
   const s = readFileSync(join(HERE, 'glyphs', `${name}.svg`), 'utf8');
-  const title = s.match(/<title>([^<]+)<\/title>/)[1];
   const d = s.match(/ d="([^"]+)"/)[1];
-  return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" role="img" aria-label="${esc(title)}"><path fill="currentColor" d="${d}"/></svg>`;
+  return `<span class="named"><svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><path fill="currentColor" d="${d}"/></svg>${esc(label || s.match(/<title>([^<]+)<\/title>/)[1])}</span>`;
 }
 
 /**
@@ -134,7 +134,8 @@ export const art = (name, label) => readFileSync(join(HERE, 'art', `${name}.svg`
 /** Where a link goes from a page: a site page ('' is the home page, 'pricing/', 'docs/#guides') or an outside address. */
 export function href(link, root, lang) {
   if (/^(https?:|#|mailto:)/.test(link)) return link;
-  return `${root}${BASE[lang]}${link}`;
+  // the home page from itself: an empty address reloads it, so it is ./ (RV26)
+  return `${root}${BASE[lang]}${link}` || './';
 }
 
 /**
@@ -153,7 +154,7 @@ export function header(c, root, switchHref, current = null) {
   const tools = (cls) => `<a class="head-lang${cls}" href="${switchHref}" hreflang="${s.hrefLang}" lang="${s.hrefLang}" aria-label="${esc(`${s.label} (${s.code})`)}" data-tip="${esc(s.label)}">${icon('globe', 20)}<span>${esc(s.code)}</span></a>${themeButton(lang, cls)}<a class="head-gh${cls}" href="${GITHUB}" aria-label="GitHub" data-tip="GitHub">${icon('github', 20)}</a>`;
   return `<a class="skip" href="#top">${esc(c.shell.skip)}</a>
 <header class="site-header"><div class="wrap">
-<a class="logo" href="${href('', root, lang) || './'}" aria-label="${esc(c.shell.brandLabel)}"><span class="mark">${markBox(32)}</span>Komando</a>
+<a class="logo" href="${href('', root, lang)}" aria-label="${esc(c.shell.brandLabel)}"><span class="mark">${markBox(32)}</span>Komando</a>
 <nav class="nav" aria-label="${esc(c.shell.navLabel)}">${nav()}</nav>
 <div class="head-actions">${tools(' hide-s')}<a class="btn btn-m btn-primary head-dl hide-s" href="${dl}">${icon('download', 20)}${esc(c.shell.download)}</a><button class="menu-btn" type="button" aria-label="${esc(c.shell.menu)}" data-label-open="${esc(c.shell.menu)}" data-label-close="${esc(c.shell.menuClose)}" aria-expanded="false" aria-controls="mnav">${icon('menu', 20, 'i-menu')}${icon('x', 20, 'i-close')}</button></div>
 </div>
@@ -189,7 +190,7 @@ export function footer(c, root, legalOn = DRAFTS_ON) {
   const legal = legalOn ? f.legal.map((l) => `<a class="foot-lang" href="${l.href}">${esc(l.label)}</a>`).join('') : '';
   return `<footer class="site-footer"><div class="wrap">
 <div class="foot-top">
-<div class="foot-brand"><a class="logo" href="${href('', root, lang) || './'}" aria-label="${esc(c.shell.brandLabel)}"><span class="mark mark-plain">${mark(28)}</span>Komando</a><p>${esc(f.tagline)}</p></div>
+<div class="foot-brand"><a class="logo" href="${href('', root, lang)}" aria-label="${esc(c.shell.brandLabel)}"><span class="mark mark-plain">${mark(28)}</span>Komando</a><p>${esc(f.tagline)}</p></div>
 ${cols}
 </div>
 <div class="foot-bottom"><span>${esc(f.rights.replace('{year}', YEAR))}</span><div class="foot-end">${legal}<a class="btn btn-m btn-secondary" href="${GITHUB}" aria-label="${esc(f.starLabel)}">${icon('github', 16)}${esc(f.star)}</a></div></div>
