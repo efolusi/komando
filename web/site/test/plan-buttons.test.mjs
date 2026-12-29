@@ -6,7 +6,7 @@ import { browser, findChrome, serve, sleep } from './chrome.mjs';
 
 const chrome = findChrome();
 
-test('the plan buttons in one row have the same top, within 1 px, in both languages and themes', { skip: chrome ? false : 'no Chrome on this machine (set CHROME)', timeout: 240000 }, async () => {
+test('the plan buttons and dividers in one row have the same top, within 1 px, in both languages and themes', { skip: chrome ? false : 'no Chrome on this machine (set CHROME)', timeout: 240000 }, async () => {
   const server = await serve();
   const origin = `http://127.0.0.1:${server.address().port}`;
   const problems = [];
@@ -20,15 +20,18 @@ test('the plan buttons in one row have the same top, within 1 px, in both langua
       await b.send('Page.navigate', { url: `${origin}${lang}/pricing/` });
       await sleep(600);
       await b.evaluate(`document.documentElement.dataset.theme = '${theme}'; document.fonts.ready.then(() => true)`);
-      const cards = await b.evaluate(`[...document.querySelectorAll('.pg-pricing .plan')].map((p) => ({ card: p.getBoundingClientRect().top, btn: p.querySelector(':scope > .btn').getBoundingClientRect().top }))`);
+      const cards = await b.evaluate(`[...document.querySelectorAll('.pg-pricing .plan')].map((p) => ({ card: p.getBoundingClientRect().top, btn: p.querySelector(':scope > .btn').getBoundingClientRect().top, rule: p.querySelector(':scope > ul').getBoundingClientRect().top }))`);
       // cards in one row: the same card top
       const byRow = new Map();
-      for (const c of cards) { const k = Math.round(c.card); byRow.set(k, [...(byRow.get(k) || []), c.btn]); }
-      for (const tops of byRow.values()) {
-        if (tops.length < 2) continue;
+      for (const c of cards) { const k = Math.round(c.card); byRow.set(k, [...(byRow.get(k) || []), c]); }
+      for (const row of byRow.values()) {
+        if (row.length < 2) continue;
         rows++;
-        const spread = Math.max(...tops) - Math.min(...tops);
-        if (spread > 1) problems.push(`${lang || '/'}pricing ${width} ${theme}: the button tops differ by ${spread.toFixed(1)} px (${tops.map((t) => t.toFixed(1)).join(', ')})`);
+        for (const [part, what] of [['btn', 'button tops'], ['rule', 'dividers']]) {
+          const tops = row.map((c) => c[part]);
+          const spread = Math.max(...tops) - Math.min(...tops);
+          if (spread > 1) problems.push(`${lang || '/'}pricing ${width} ${theme}: the ${what} differ by ${spread.toFixed(1)} px (${tops.map((t) => t.toFixed(1)).join(', ')})`);
+        }
       }
     }
   } finally {

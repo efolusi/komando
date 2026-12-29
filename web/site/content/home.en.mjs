@@ -125,7 +125,7 @@ export const hero = {
 
 export const works = {
   title: 'Works with what you already run',
-  logos: ['postgresql', 'mysql', 'mongodb', 'clickhouse', 'snowflake', 'redis', 'apachekafka', 'rabbitmq', 'natsdotio', 'kubernetes', 'docker', 'wireguard', 'openvpn', 'tailscale'],
+  logos: ['postgresql', ':MySQL', 'mongodb', 'clickhouse', 'snowflake', 'redis', 'apachekafka', 'rabbitmq', 'natsdotio', 'kubernetes', 'docker', 'wireguard', 'openvpn', 'tailscale'],
   more: 'And Oracle, SQL Server, BigQuery, Memcached, Amazon S3 and SQS, Google Cloud Storage and Pub/Sub, Azure Blob, Cisco AnyConnect and GlobalProtect.',
 };
 
@@ -185,7 +185,7 @@ export const kinds = {
   lede: 'Add a target once. You, your scripts and your agent reach it by its name.',
   rows: [
     ['server', 'Servers', 'docs/cli/servers/', [':SSH', ':WinRM'], false],
-    ['database', 'Databases', 'docs/cli/databases/', ['postgresql', 'mysql', 'mongodb'], true],
+    ['database', 'Databases', 'docs/cli/databases/', ['postgresql', ':MySQL', 'mongodb'], true],
     ['zap', 'Caches', 'docs/cli/caches/', ['redis', ':Memcached', ':Valkey'], true],
     ['layers', 'Queues', 'docs/cli/queues/', ['apachekafka', 'rabbitmq', 'natsdotio'], true],
     ['hard-drive', 'Storage', 'docs/cli/storage/', [':S3', ':GCS', ':Azure Blob'], true],

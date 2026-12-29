@@ -119,7 +119,7 @@ export const hero = {
 
 export const works = {
   title: 'Bekerja dengan yang sudah Anda jalankan',
-  logos: ['postgresql', 'mysql', 'mongodb', 'clickhouse', 'snowflake', 'redis', 'apachekafka', 'rabbitmq', 'natsdotio', 'kubernetes', 'docker', 'wireguard', 'openvpn', 'tailscale'],
+  logos: ['postgresql', ':MySQL', 'mongodb', 'clickhouse', 'snowflake', 'redis', 'apachekafka', 'rabbitmq', 'natsdotio', 'kubernetes', 'docker', 'wireguard', 'openvpn', 'tailscale'],
   more: 'Juga Oracle, SQL Server, BigQuery, Memcached, Amazon S3 dan SQS, Google Cloud Storage dan Pub/Sub, Azure Blob, Cisco AnyConnect, dan GlobalProtect.',
 };
 
@@ -178,7 +178,7 @@ export const kinds = {
   lede: 'Tambahkan target sekali. Anda, skrip Anda, dan agen Anda menjangkaunya dengan namanya.',
   rows: [
     ['server', 'Server', 'docs/cli/servers/', [':SSH', ':WinRM'], false],
-    ['database', 'Database', 'docs/cli/databases/', ['postgresql', 'mysql', 'mongodb'], true],
+    ['database', 'Database', 'docs/cli/databases/', ['postgresql', ':MySQL', 'mongodb'], true],
     ['zap', 'Cache', 'docs/cli/caches/', ['redis', ':Memcached', ':Valkey'], true],
     ['layers', 'Queue', 'docs/cli/queues/', ['apachekafka', 'rabbitmq', 'natsdotio'], true],
     ['hard-drive', 'Storage', 'docs/cli/storage/', [':S3', ':GCS', ':Azure Blob'], true],

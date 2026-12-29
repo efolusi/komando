@@ -51,8 +51,8 @@ function pricing(c, p, to) {
     `<section class="sec sec-top">
   <div class="wrap">
     <div class="grid plans">
-      ${p.plans.map((pl) => `<article class="card plan lift${pl.pop ? ' pop' : ''}"><div class="top"><h2 class="t-h3">${esc(pl.name)}</h2>${pl.ready === null ? '' : `<span class="badge ${pl.ready ? 'badge-ready' : 'badge-soon'}">${esc(pl.ready ? c.common.ready : c.common.soon)}</span>`}</div><div class="price${/\d/.test(pl.price) ? '' : ' words'}">${esc(pl.price)}</div><p class="per">${esc(pl.per)}</p><a class="btn ${pl.ready ? 'btn-primary' : 'btn-secondary'}" href="${to(pl.href)}">${pl.icon ? icon(pl.icon, 18) : ''}${esc(pl.action)}</a>${pl.contact ? `<p class="per contact"><a class="tap" href="mailto:${pl.contact}">${esc(pl.contact)}</a></p>` : ''}
-        <ul>${pl.points.map((t) => `<li>${icon('check', 16)}<span>${esc(t)}</span></li>`).join('')}</ul></article>`).join('\n      ')}
+      ${p.plans.map((pl) => `<article class="card plan lift${pl.pop ? ' pop' : ''}"><div class="top"><h2 class="t-h3">${esc(pl.name)}</h2>${pl.ready === null ? '' : `<span class="badge ${pl.ready ? 'badge-ready' : 'badge-soon'}">${esc(pl.ready ? c.common.ready : c.common.soon)}</span>`}</div><div class="price${/\d/.test(pl.price) ? '' : ' words'}">${esc(pl.price)}</div><p class="per">${esc(pl.per)}</p><a class="btn ${pl.ready ? 'btn-primary' : 'btn-secondary'}" href="${to(pl.href)}">${pl.icon ? icon(pl.icon, 18) : ''}${esc(pl.action)}</a>
+        <ul>${pl.points.map((t) => `<li>${icon('check', 16)}<span>${esc(t)}</span></li>`).join('')}</ul>${pl.contact ? `<p class="per contact"><a class="tap" href="mailto:${pl.contact}">${esc(pl.contact)}</a></p>` : ''}</article>`).join('\n      ')}
     </div>
   </div>
 </section>`,
