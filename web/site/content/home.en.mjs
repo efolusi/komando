@@ -189,12 +189,12 @@ export const kinds = {
     ['zap', 'Caches', 'docs/cli/caches/', [':Redis', ':Memcached', ':Valkey'], true],
     ['layers', 'Queues', 'docs/cli/queues/', ['apachekafka', 'rabbitmq', 'natsdotio'], true],
     ['hard-drive', 'Storage', 'docs/cli/storage/', [':S3', ':GCS', ':Azure Blob'], true],
-    ['network', 'Clusters', 'docs/cli/cluster/', ['kubernetes', 'docker:Docker Swarm'], true],
+    ['network', 'Clusters', 'docs/cli/cluster/', ['kubernetes', 'docker:Docker Swarm'], false],
     ['package', 'Registries', 'docs/cli/registry/', [':Docker Hub', ':GHCR', ':Harbor'], true],
     ['lock', 'VPNs', 'docs/cli/vpn/', ['wireguard', 'openvpn', 'tailscale'], true],
     ['globe', 'Sites', 'docs/cli/sites/', [':Internal pages via a bastion or VPN'], false],
     // the sixth field marks a kind the command line does not have yet: it shows "Coming soon" (see test/home-features)
-    ['key-round', 'Credential stores', 'docs/shared/secrets/', [':AWS Secrets Manager', ':HashiCorp Vault'], true, true],
+    ['key-round', 'Credential stores', 'docs/cli/servers/#passwords-from-your-password-manager', [':AWS Secrets Manager', ':HashiCorp Vault'], true, true],
   ],
   more: 'and more',
 };

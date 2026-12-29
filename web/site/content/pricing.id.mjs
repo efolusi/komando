@@ -35,7 +35,7 @@ export const table = {
   no: 'Tidak',
   groups: [
     ['Menjangkau dan menjalankan', [
-      ['Server, database, cache, antrean, storage, cluster, registry, VPN', 'yes', 'yes', 'yes'],
+      ['Server, database, cache, queue, storage, cluster, registry, VPN', 'yes', 'yes', 'yes'],
       ['Teks untuk orang, JSON untuk agen', 'yes', 'yes', 'yes'],
       ['Aplikasi untuk Mac, iPhone, dan iPad', 'soon', 'soon', 'soon'],
     ]],

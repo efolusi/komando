@@ -31,12 +31,21 @@ test('no page shows a build path or its own address as text', () => {
   for (const [f, h] of ALL) for (const w of words) assert.doesNotMatch(shown(h), w, `${f} shows ${w}`);
 });
 
-test('the footer of both home pages names the contact address and where to report a bug', () => {
-  for (const f of ['index.html', 'id/index.html']) {
-    const foot = read(f).split('<footer')[1];
-    assert.ok(foot.includes(`href="mailto:${CONTACT}">${CONTACT}</a>`), `${f}: no contact address in the footer`);
-    assert.ok(foot.includes(`href="${NEW_ISSUE}"`), `${f}: no link to open an issue`);
+// the label of the bug link, by the language of the page
+const ISSUE_LABEL = { en: 'Open an issue', id: 'Laporkan masalah' };
+
+test('the footer of every page names the contact address and where to report a bug, in its language', () => {
+  const bad = [];
+  for (const [f, h] of ALL) {
+    const at = h.lastIndexOf('<footer');
+    if (at < 0) continue;
+    const foot = h.slice(at);
+    const lang = /<html[^>]*\blang="id"/.test(h) ? 'id' : 'en';
+    if (!foot.includes(`href="mailto:${CONTACT}">${CONTACT}</a>`)) bad.push(`${f}: no contact address`);
+    if (!foot.includes(`href="${NEW_ISSUE}">${ISSUE_LABEL[lang]}</a>`)) bad.push(`${f}: no "${ISSUE_LABEL[lang]}" link`);
   }
+  assert.ok(ALL.filter(([, h]) => h.includes('<footer')).length > 60, 'fewer than 60 pages with a footer: the walk is broken');
+  assert.deepEqual(bad, []);
 });
 
 test('the paid plans point to the releases, and the license card gives the address', () => {
