@@ -125,8 +125,8 @@ export const hero = {
 
 export const works = {
   title: 'Works with what you already run',
-  logos: ['postgresql', ':MySQL', 'mongodb', 'clickhouse', 'snowflake', 'redis', 'apachekafka', 'rabbitmq', 'natsdotio', 'kubernetes', 'docker', 'wireguard', 'openvpn', 'tailscale'],
-  more: 'And Oracle, SQL Server, BigQuery, Memcached, Amazon S3 and SQS, Google Cloud Storage and Pub/Sub, Azure Blob, Cisco AnyConnect and GlobalProtect.',
+  logos: ['postgresql', 'mongodb', 'clickhouse', 'snowflake', 'redis', 'apachekafka', 'rabbitmq', 'natsdotio', 'kubernetes', 'docker', 'wireguard', 'openvpn', 'tailscale'],
+  more: 'And MySQL, Oracle, SQL Server, BigQuery, Memcached, Amazon S3 and SQS, Google Cloud Storage and Pub/Sub, Azure Blob, Cisco AnyConnect and GlobalProtect.',
 };
 
 export const suite = {
@@ -185,16 +185,16 @@ export const kinds = {
   lede: 'Add a target once. You, your scripts and your agent reach it by its name.',
   rows: [
     ['server', 'Servers', 'docs/cli/servers/', [':SSH', ':WinRM'], false],
-    ['database', 'Databases', 'docs/cli/databases/', ['postgresql', ':MySQL', 'mongodb'], true],
-    ['zap', 'Caches', 'docs/cli/caches/', ['redis', ':Memcached', ':Valkey'], true],
+    ['database', 'Databases', 'docs/cli/databases/', ['postgresql', 'mongodb', 'clickhouse'], true],
+    ['zap', 'Caches', 'docs/cli/caches/', [':Redis', ':Memcached', ':Valkey'], true],
     ['layers', 'Queues', 'docs/cli/queues/', ['apachekafka', 'rabbitmq', 'natsdotio'], true],
     ['hard-drive', 'Storage', 'docs/cli/storage/', [':S3', ':GCS', ':Azure Blob'], true],
     ['network', 'Clusters', 'docs/cli/cluster/', ['kubernetes', 'docker:Docker Swarm'], true],
-    ['package', 'Registries', 'docs/cli/registry/', ['docker:Docker Hub', ':GHCR', ':Harbor'], true],
+    ['package', 'Registries', 'docs/cli/registry/', [':Docker Hub', ':GHCR', ':Harbor'], true],
     ['lock', 'VPNs', 'docs/cli/vpn/', ['wireguard', 'openvpn', 'tailscale'], true],
     ['globe', 'Sites', 'docs/cli/sites/', [':Internal pages via a bastion or VPN'], false],
     // the sixth field marks a kind the command line does not have yet: it shows "Coming soon" (see test/home-features)
-    ['key-round', 'Credential stores', 'docs/shared/secrets/', [':AWS Secrets Manager', 'vault'], true, true],
+    ['key-round', 'Credential stores', 'docs/shared/secrets/', [':AWS Secrets Manager', ':HashiCorp Vault'], true, true],
   ],
   more: 'and more',
 };

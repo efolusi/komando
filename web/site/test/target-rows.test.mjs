@@ -14,10 +14,11 @@ const MEASURE = `(() => [...document.querySelectorAll('#targets .kind')].map((k)
   const nameLines = new Set([...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top))).size;
   return { name: k.querySelector('b').textContent.trim(), height: k.getBoundingClientRect().height,
     lines: new Set(tops).size, spread: Math.max(...tops) - Math.min(...tops), nameTall: nameLines > 1,
-    over: list.scrollWidth > list.clientWidth + 1 };
+    over: list.scrollWidth > list.clientWidth + 1,
+    marks: [...list.querySelectorAll('.named')].filter((e) => e.getClientRects().length).map((e) => !!e.querySelector('svg')) };
 }))()`;
 
-test('every target row is one line and every row is the same height, at 1440 and 390', { skip: chrome ? false : 'no Chrome on this machine (set CHROME)', timeout: 240000 }, async () => {
+test('every target row is one line, marks all its names or none, and every row is the same height, at 1440 and 390', { skip: chrome ? false : 'no Chrome on this machine (set CHROME)', timeout: 240000 }, async () => {
   const server = await serve();
   const origin = `http://127.0.0.1:${server.address().port}`;
   const problems = [];
@@ -37,6 +38,7 @@ test('every target row is one line and every row is the same height, at 1440 and
         if (r.spread > 2) problems.push(`${at}: ${r.name} takes more than one line (${r.spread} px between its parts)`);
         if (r.over) problems.push(`${at}: ${r.name} runs past its column`);
         if (r.nameTall) problems.push(`${at}: the name ${r.name} wraps`);
+        if (new Set(r.marks).size > 1) problems.push(`${at}: ${r.name} mixes names with and without a mark`);
       }
       const hs = rows.map((r) => r.height);
       if (Math.max(...hs) - Math.min(...hs) > 1) problems.push(`${at}: row heights differ (${hs.map((h) => h.toFixed(1)).join(', ')})`);
