@@ -173,7 +173,7 @@ export const kinds = {
   title: 'Setiap target, satu cara menamainya',
   lede: 'Tambahkan target sekali. Anda, skrip Anda, dan agen Anda menjangkaunya dengan namanya.',
   rows: [
-    ['server', 'Server', [], 'SSH, dengan sesi yang tetap hidup saat koneksi terputus'],
+    ['server', 'Server', [], 'SSH, dengan sesi yang tetap hidup saat koneksi terputus. Windows lewat SSH atau WinRM'],
     ['database', 'Database', ['postgresql', 'mysql', 'mongodb', 'clickhouse', 'snowflake'], 'Oracle, SQL Server, BigQuery'],
     ['zap', 'Cache', ['redis'], 'Redis, Memcached'],
     ['layers', 'Antrean', ['apachekafka', 'rabbitmq', 'natsdotio'], 'SQS, Pub/Sub'],
@@ -181,6 +181,8 @@ export const kinds = {
     ['network', 'Cluster', ['kubernetes', 'docker'], 'Kubernetes, Docker Swarm'],
     ['package', 'Registry', [], 'Registry OCI apa pun'],
     ['lock', 'VPN', ['wireguard', 'openvpn', 'tailscale'], 'AnyConnect, GlobalProtect, IPsec'],
+    ['globe', 'Situs', [], 'Halaman web internal, dengan bastion atau VPN yang menjangkaunya'],
+    ['key-round', 'Brankas eksternal', ['vault', 'googlecloud', '1password', 'bitwarden', 'keepassxc'], 'AWS Secrets Manager, Google Secret Manager, Azure Key Vault, OpenBao', true],
   ],
 };
 

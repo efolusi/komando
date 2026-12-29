@@ -180,7 +180,7 @@ export const kinds = {
   title: 'Every target, one way to name it',
   lede: 'Add a target once. You, your scripts and your agent reach it by its name.',
   rows: [
-    ['server', 'Servers', [], 'SSH, with sessions that outlive a lost connection'],
+    ['server', 'Servers', [], 'SSH, with sessions that outlive a lost connection. Windows over SSH or WinRM'],
     ['database', 'Databases', ['postgresql', 'mysql', 'mongodb', 'clickhouse', 'snowflake'], 'Oracle, SQL Server, BigQuery'],
     ['zap', 'Caches', ['redis'], 'Redis, Memcached'],
     ['layers', 'Queues', ['apachekafka', 'rabbitmq', 'natsdotio'], 'SQS, Pub/Sub'],
@@ -188,6 +188,9 @@ export const kinds = {
     ['network', 'Clusters', ['kubernetes', 'docker'], 'Kubernetes, Docker Swarm'],
     ['package', 'Registries', [], 'Any OCI registry'],
     ['lock', 'VPNs', ['wireguard', 'openvpn', 'tailscale'], 'AnyConnect, GlobalProtect, IPsec'],
+    ['globe', 'Sites', [], 'Internal web pages, with the bastion or VPN that reaches them'],
+    // the fifth field marks a kind the command line does not have yet: it shows "Coming soon" (see test/home-features)
+    ['key-round', 'Secret stores', ['vault', 'googlecloud', '1password', 'bitwarden', 'keepassxc'], 'AWS Secrets Manager, Google Secret Manager, Azure Key Vault, OpenBao', true],
   ],
 };
 

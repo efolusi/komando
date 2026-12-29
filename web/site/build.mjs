@@ -133,7 +133,7 @@ function homeBody(c, root) {
     <div class="grid sec-body mid">
       <div class="reach-art flow" data-reveal>${art('reach', c.drawings.reach)}</div>
       <div class="kinds">
-        ${k.rows.map(([i, name, logos, text]) => `<div class="kind"><span class="ib">${icon(i, 20)}</span><b>${esc(name)}</b><span class="who-list">${logos.map((n) => logo(n, 20)).join('')}${esc(text)}</span></div>`).join('\n        ')}
+        ${k.rows.map(([i, name, logos, text, soon]) => `<div class="kind"><span class="ib">${icon(i, 20)}</span><b>${esc(name)}</b><span class="who-list">${logos.map((n) => logo(n, 20)).join('')}${esc(text)}${soon ? `<span class="badge badge-soon">${esc(c.common.soon)}</span>` : ''}</span></div>`).join('\n        ')}
       </div>
     </div>
   </div>
