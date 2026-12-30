@@ -68,17 +68,19 @@ test('a reader who comes from this site is never guessed over, and a change of l
 test('the /en redirect never leaves this site', async () => {
   for (const from of ['/en//example.org', '/en/\\example.org', '/en/%2F%2Fexample.org', '/en///\\/example.org/x']) {
     const r = await visit(from);
-    assert.equal(r.status, 308, from);
+    assert.equal(r.status, 307, from);
+    assert.equal(r.headers.get('cache-control'), 'private, no-store', from);
     const to = r.headers.get('location');
     assert.match(to, /^\/(?![/\\])/, `${from} answers ${to}`);
     assert.equal(new URL(to, ORIGIN).origin, ORIGIN, `${from} leaves the site for ${to}`);
   }
 });
 
-test('/en and /en/... go to the page without the prefix with a 308', async () => {
+test('/en and /en/... go to the page without the prefix with a 307 that no browser keeps', async () => {
   for (const [from, to] of [['/en', '/'], ['/en/', '/'], ['/en/pricing/', '/pricing/'], ['/en/docs/?q=1', '/docs/?q=1']]) {
     const r = await visit(from);
-    assert.equal(r.status, 308, from);
+    assert.equal(r.status, 307, from);
+    assert.equal(r.headers.get('cache-control'), 'private, no-store', from);
     assert.equal(r.headers.get('location'), to, from);
   }
 });

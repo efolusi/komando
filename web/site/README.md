@@ -249,7 +249,7 @@ language, then the country, then English. English stays at `/` and Indonesian at
 - A visit from a page of this site is never guessed over: the language button stays a plain link. When it lands on the
   other home page, the page stores that language in the cookie for a year. The button on a deeper page leads to the twin
   page and stores nothing, since only the home pages run the script.
-- `/en` and `/en/…` go `308` to the same page without the prefix, on this host only.
+- `/en` and `/en/…` go `307` (`Cache-Control: private, no-store`, so no browser keeps it) to the same page without the prefix, on this host only.
 - The script imports Meridian's `lang.js` from `assets/meridian/`, which `build.mjs` copies with the other Meridian files, so the deploy bundles it without installing anything. The site checks run `wrangler deploy --dry-run`.
 - Workers logs and traces are off (`observability` in `wrangler.jsonc`): they may cost money.
 - `test/worker.test.mjs` checks each step of the rule, an English browser from Indonesia (English), the cache headers and
