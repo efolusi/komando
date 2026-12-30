@@ -1,16 +1,23 @@
-// The komando website as a Cloudflare Worker with static assets only (decided 2026-11-18: web frontends
-// deploy as Workers). There is no Worker script: Cloudflare serves web/dist as it is, and reads the
-// _headers file that web/deploy/build_dist.py writes into it (CSP, HSTS and the other safety headers).
+// The komando website as a Cloudflare Worker with static assets (decided 2026-11-18: web frontends deploy as
+// Workers). Cloudflare serves web/dist as it is, with the _headers file that web/deploy/build_dist.py writes into it
+// (CSP, HSTS and the other safety headers). The Worker script, web/site/worker.mjs, runs first only on the paths in
+// run_worker_first: the two home pages, for the root language rule, and /en, which goes to the page without it.
 // Deployed by .github/workflows/deploy-site.yml from a v* tag on main.
-// Test: web/deploy/test_build_dist.py checks this file.
+// Test: web/deploy/test_build_dist.py checks this file; web/site/test/worker.test.mjs checks the script.
 {
   "name": "komando",
-  "compatibility_date": "2026-11-01",
+  "main": "./web/site/worker.mjs",
+  // the newest date the pinned wrangler (deploy-site.yml) supports
+  "compatibility_date": "2026-11-24",
   "assets": {
     "directory": "./web/dist",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/", "/id", "/id/", "/en", "/en/*"]
   },
+  // Workers logs and traces stay off: they may cost money
+  "observability": { "enabled": false },
   // The custom domain only (cut over on 2026-11-19); no workers.dev URL.
   "routes": [{ "pattern": "komando.efolusi.com", "custom_domain": true }],
   "workers_dev": false,

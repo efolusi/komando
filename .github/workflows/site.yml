@@ -20,6 +20,8 @@ jobs:
           persist-credentials: false
       - run: python3 -I web/deploy/test_build_dist.py
       - run: python3 -I web/deploy/build_dist.py
+      # The Worker script bundles with nothing installed, as the deploy runs it (deploy-site.yml).
+      - run: npx --yes wrangler@4.164.0 deploy --dry-run --outdir "$RUNNER_TEMP/worker"
       - run: python3 -I web/deploy/test_redirects.py
       - run: python3 -I web/deploy/test_pictures.py
       # The pages, the picture files and the source list agree (web/site/pictures/pictures.json).

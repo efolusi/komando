@@ -350,6 +350,7 @@ function copyMeridian() {
   cpSync(join(pkg, 'assets', 'fonts'), join(out, 'assets', 'fonts'), { recursive: true });
   mkdirSync(join(out, 'browser'));
   for (const f of ['theme-init.js', 'theme.js', 'marketing.js']) cpSync(join(pkg, 'browser', f), join(out, 'browser', f));
+  cpSync(join(pkg, 'lang.js'), join(out, 'lang.js')); // the Worker's language helper (worker.mjs)
   cpSync(join(pkg, 'LICENSE'), join(out, 'LICENSE.txt'));
   const { version } = JSON.parse(readFileSync(join(pkg, 'package.json'), 'utf8'));
   writeFileSync(join(out, 'VERSION.txt'), `@efolusi/meridian ${version}\n`);
