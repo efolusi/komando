@@ -840,7 +840,8 @@ class OlderTagStepTests(unittest.TestCase):
 
 
 class WorkerConfigTests(unittest.TestCase):
-    """wrangler.jsonc deploys web/dist as static assets on komando.efolusi.com, with no Worker script."""
+    """wrangler.jsonc deploys web/dist as static assets on komando.efolusi.com; the Worker script runs first only on
+    the two home pages and /en."""
 
     def setUp(self):
         import json
@@ -857,8 +858,20 @@ class WorkerConfigTests(unittest.TestCase):
     def test_an_unknown_address_gets_the_404_page(self):
         self.assertEqual(self.config["assets"]["not_found_handling"], "404-page")
 
-    def test_assets_only(self):
-        self.assertNotIn("main", self.config)  # no script: _headers is honoured and nothing runs code
+    def test_the_script_runs_only_on_the_home_pages_and_en(self):
+        # every other address is a static asset served without the script, with its _headers
+        self.assertEqual(self.config["main"], "./web/site/worker.mjs")
+        self.assertTrue((HERE.parents[1] / "web" / "site" / "worker.mjs").is_file())
+        self.assertEqual(self.config["assets"]["binding"], "ASSETS")
+        self.assertEqual(self.config["assets"]["run_worker_first"], ["/", "/id", "/id/", "/en", "/en/*"])
+
+    def test_logs_and_traces_are_off(self):
+        # they may cost money: off until spending is agreed
+        self.assertEqual(self.config["observability"], {"enabled": False})
+
+    def test_the_script_is_not_published(self):
+        # build_dist.py copies by name: the script is not one of them
+        self.assertNotIn("worker.mjs", build_dist.TOP_FILES + build_dist.PAGE_FILES)
 
     def test_serves_the_custom_domain(self):
         self.assertEqual(self.config["name"], "komando")  # the Worker has the repo's name

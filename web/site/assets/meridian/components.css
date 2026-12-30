@@ -289,7 +289,9 @@
 /* components/ai/PromptComposer.jsx */
 .ef-composer__attach{display:flex;gap:var(--space-2);flex-wrap:wrap;padding:10px 12px 0}.ef-composer__send-icon{transform:rotate(-45deg)}
 .ef-composer{display:flex;flex-direction:column;background:var(--surface-card);border:1px solid var(--border-strong);border-radius:var(--radius-lg);transition:border-color var(--dur-fast) var(--ease-enter),box-shadow var(--dur-fast) var(--ease-enter)}
-.ef-composer:focus-within{border-color:var(--accent-edge);box-shadow:var(--focus-ring)}
+/* The composer rings its field; the field draws none, and Send and the other buttons ring themselves. */
+.ef-composer:has(.ef-composer__input:focus-visible){border-color:var(--accent-edge);box-shadow:var(--focus-ring)}
+.ef-composer__input:focus-visible{box-shadow:none}
 .ef-composer__input{border:none;background:none;resize:none;padding:var(--space-4) var(--space-4) var(--space-2);font-family:var(--font-sans);font-size:var(--text-md);line-height:1.5;color:var(--text-primary);outline:none;min-height:24px}
 .ef-composer__input::placeholder{color:var(--text-muted)}
 .ef-composer__bar{display:flex;align-items:center;gap:var(--space-0-5);padding:var(--space-2) var(--space-2) var(--space-2)}
@@ -311,6 +313,7 @@
 .ef-promptsteps__other{flex:1;min-width:0;border:none;background:none;outline:none;font-family:var(--font-sans);font-size:var(--text-md);color:var(--text-primary);padding:0}
 .ef-promptsteps__other::placeholder{color:var(--text-muted)}
 .ef-promptsteps__opt--other:has(.ef-promptsteps__other:focus-visible){box-shadow:inset 0 0 0 2px var(--focus-ring-color)}
+.ef-promptsteps__other:focus-visible{box-shadow:none}
 .ef-promptsteps__foot{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2) var(--space-3) var(--space-1);font-size:var(--text-xs);color:var(--text-muted)}
 .ef-promptsteps__back{display:inline-flex;align-items:center;gap:var(--space-1);border:none;background:none;cursor:pointer;padding:var(--space-0-5) var(--space-2);margin-inline-start:calc(-1 * var(--space-2));border-radius:var(--radius-sm);font-family:var(--font-sans);font-size:var(--text-xs);color:var(--text-muted);transition:color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-promptsteps__back:hover{color:var(--text-primary)}}
@@ -331,7 +334,9 @@
 .ef-reasoning__head:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 /* components/ai/RichComposer.jsx */
 .ef-richcomposer{position:relative;border:1px solid var(--border-strong);border-radius:var(--radius-lg);background:var(--surface-card);transition:border-color var(--dur-fast) var(--ease-enter),box-shadow var(--dur-fast) var(--ease-enter)}
-.ef-richcomposer:focus-within{border-color:var(--text-muted);box-shadow:var(--focus-ring)}
+/* The composer rings its field; the field draws none, and Send and the other buttons ring themselves. */
+.ef-richcomposer:has(.ef-richcomposer__input:focus-visible){border-color:var(--text-muted);box-shadow:var(--focus-ring)}
+.ef-richcomposer__input:focus-visible{box-shadow:none}
 .ef-richcomposer__input{min-height:44px;max-height:200px;overflow-y:auto;padding:var(--space-3) var(--space-4) var(--space-1);font-family:var(--font-sans);font-size:var(--text-md);line-height:1.6;color:var(--text-primary);outline:none;white-space:pre-wrap;word-break:break-word}
 .ef-richcomposer__input:empty::before{content:attr(data-placeholder);color:var(--text-muted);pointer-events:none}
 .ef-richcomposer__chip{display:inline-flex;align-items:center;gap:var(--space-1);margin:0 1px;padding:1px var(--space-2);border-radius:var(--radius-sm);background:var(--accent-subtle);border:1px solid var(--accent-subtle-border);color:var(--text-primary);font-size:var(--text-sm);white-space:nowrap;user-select:none}
@@ -687,7 +692,7 @@ a.ef-sourcecard:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])
 .ef-term__dot{width:7px;height:7px;border-radius:var(--radius-full);background:var(--success-on-dark)}
 .ef-term__body{padding:var(--space-3) var(--space-4);font-family:var(--font-mono);font-size:var(--text-sm);line-height:1.7;overflow-x:auto}
 .ef-term__body:focus-visible{outline:2px solid var(--code-ink-strong);outline-offset:-2px}
-.ef-term__line{white-space:pre-wrap;color:var(--code-ink)}
+.ef-term__line{white-space:pre;color:var(--code-ink)}
 .ef-term__line--cmd{color:var(--cream-50)}
 .ef-term__line--cmd::before{content:'$ ';color:var(--caramel-500)}
 .ef-term__line--success{color:var(--success-on-dark)}
@@ -725,6 +730,7 @@ a.ef-sourcecard:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])
 .ef-chart{display:flex;aspect-ratio:16/9;min-height:200px;width:100%;justify-content:center;color:var(--text-secondary);font-size:var(--text-xs)}
 /* The chart surface is a Tab stop (the Recharts accessibility layer: arrows move the tooltip); its ring is drawn on the chart. */
 .ef-chart:has(.recharts-surface:focus-visible){border-radius:var(--radius-sm);box-shadow:var(--focus-ring)}
+.ef-chart .recharts-surface:focus-visible{outline:none;box-shadow:none}
 .ef-chart .recharts-cartesian-axis-tick text{fill:var(--text-muted)}.ef-chart .recharts-cartesian-grid line{stroke:var(--border-default)}.ef-chart .recharts-curve.recharts-tooltip-cursor{stroke:var(--border-default)}.ef-chart .recharts-dot{stroke:transparent}.ef-chart .recharts-layer,.ef-chart .recharts-sector,.ef-chart .recharts-surface{outline:none}.ef-chart .recharts-rectangle.recharts-tooltip-cursor{fill:var(--surface-sunken)}
 .ef-chart-tooltip{display:grid;min-width:128px;gap:var(--space-2);padding:var(--space-2) var(--space-3);border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-card);box-shadow:var(--shadow-lg);font-size:var(--text-xs)}.ef-chart-tooltip__label{font-weight:var(--weight-medium);color:var(--text-primary)}.ef-chart-tooltip__items{display:grid;gap:var(--space-2)}.ef-chart-tooltip__item{display:flex;align-items:center;gap:var(--space-2)}.ef-chart-tooltip__indicator{flex:none;width:10px;height:10px;border-radius:var(--radius-xs);background:var(--chart-indicator)}.ef-chart-tooltip__indicator--line{width:4px;height:14px}.ef-chart-tooltip__indicator--dashed{width:0;height:14px;border-inline-start:2px dashed var(--chart-indicator);background:transparent}.ef-chart-tooltip__name{color:var(--text-muted)}.ef-chart-tooltip__value{margin-inline-start:auto;color:var(--text-primary);font-family:var(--font-mono);font-weight:var(--weight-medium);font-variant-numeric:tabular-nums}
 .ef-chart-legend{display:flex;align-items:center;justify-content:center;gap:var(--space-4)}.ef-chart-legend--top{padding-bottom:var(--space-3)}.ef-chart-legend--bottom{padding-top:var(--space-3)}.ef-chart-legend__item{display:flex;align-items:center;gap:var(--space-2)}.ef-chart-legend__mark{width:8px;height:8px;border-radius:var(--radius-xs)}
@@ -944,9 +950,11 @@ a.ef-sourcecard:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])
 .ef-badge--solid{background:var(--accent);border-color:var(--accent-edge);color:var(--accent-contrast)}
 .ef-badge--soon{background:transparent;border-color:var(--border-strong);color:var(--text-primary);font-weight:var(--weight-semibold)}
 .ef-badge--soon-accent{background:var(--accent-subtle);border-color:var(--accent-subtle-border);color:var(--accent-subtle-fg);font-weight:var(--weight-semibold)}
+.ef-badge--soon-quiet{background:transparent;border-style:dashed;border-color:var(--border-strong);color:var(--text-secondary);font-weight:var(--weight-medium)}
 /* The badge of a product page: 24px, semibold, padded 10px, an icon 6px from the words (design-tokens v0.17.0). */
 .ef-badge[data-size="page"]{height:var(--space-6);padding:0 var(--space-2-5);gap:var(--space-1-5);font-size:var(--text-xs);font-weight:var(--weight-semibold);line-height:1}
 .ef-badge--link[data-size="page"]{height:auto}
+.ef-badge--soon-quiet[data-size="page"]{font-weight:var(--weight-medium)}
 /* A filled page badge takes no room for an edge, as the pages draw it: its forced-colours edge is an inset outline. */
 .ef-badge--secondary[data-size="page"],.ef-badge--ghost[data-size="page"],.ef-badge--accent[data-size="page"],.ef-badge--success[data-size="page"],.ef-badge--warning[data-size="page"],.ef-badge--danger[data-size="page"],.ef-badge--brand[data-size="page"]{border-width:0;outline:1px solid transparent;outline-offset:-1px}
 @media (hover:hover){.ef-badge--default:hover{border-color:var(--border-hover)}}
@@ -1162,6 +1170,17 @@ a.ef-sourcecard:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])
 .ef-tree__count{margin-inline-start:auto;font-family:var(--font-mono);font-size:var(--text-2xs);color:var(--text-muted)}
 @media (pointer:coarse){.ef-tree__row{min-height:var(--tap-min)}}
 .ef-tree__row:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
+/* components/display/VerdictPill.jsx */
+.ef-verdict{--ef-verdict-t:var(--opacity-pill);display:inline-flex;align-items:center;gap:var(--space-2);min-width:0;max-width:100%;vertical-align:middle}
+.ef-verdict__pill{display:inline-flex;align-items:center;gap:var(--space-1);flex:none;min-height:20px;padding:0 var(--space-2) 0 var(--space-1-5);border-radius:var(--radius-full);outline:1px solid transparent;outline-offset:-1px;font-size:var(--text-2xs);line-height:16px;font-weight:var(--weight-medium);white-space:nowrap;color:var(--ef-verdict-c);background:color-mix(in srgb,var(--ef-verdict-c) calc(var(--ef-verdict-t) * 100%),var(--surface-card))}
+.ef-verdict__pill>[data-icon]{flex:none;width:12px;height:12px}
+.ef-verdict--allow{--ef-verdict-c:var(--status-success-solid)}
+.ef-verdict--deny{--ef-verdict-c:var(--status-danger-solid)}
+.ef-verdict__cap{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--text-xs);line-height:16px;color:var(--text-muted)}
+.ef-verdict__sep{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ef-verdict--loading .ef-verdict__pill{width:72px;background:var(--surface-sunken)}
+.ef-verdict__bar{width:48px;height:8px;border-radius:var(--radius-xs);background:var(--surface-sunken)}
+@media (prefers-contrast:more){.ef-verdict{--ef-verdict-t:var(--opacity-increased)}}
 /* components/feedback/Alert.jsx */
 /* The parts are found by class and by descendant, not as direct children: a template runtime (the starters' DC runtime) wraps each
    part in a display:contents element, which a child combinator cannot see through and which left the title in a 0px column.
@@ -1534,7 +1553,7 @@ a.ef-sourcecard:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])
 @media (prefers-reduced-motion:no-preference){.ef-combobox__content[data-state="closed"]{animation:ef-combobox-out var(--dur-fast) var(--ease-exit) forwards}}
 .ef-combobox__list{max-height:min(340px,var(--ef-available-height,340px));overflow-y:auto;padding:var(--space-1);scroll-padding-block:4px}.ef-combobox__item{position:relative;display:flex;width:100%;align-items:center;gap:var(--gap-label-icon);padding:calc(var(--space-2) - 1px) calc(var(--space-2) + var(--icon-md) + var(--space-2)) calc(var(--space-2) - 1px) var(--space-2);border:0;border-radius:var(--radius-sm);outline:0;background:transparent;color:var(--text-primary);font:inherit;font-size:var(--text-sm);text-align:start;cursor:pointer;user-select:none;transition:background-color var(--dur-fast) var(--ease-enter)}.ef-combobox__item[data-highlighted="true"]{background:var(--surface-sunken);box-shadow:inset 0 0 0 2px var(--focus-ring-color)}.ef-combobox__item[data-disabled="true"]{pointer-events:none;opacity:.5}.ef-combobox__item[hidden]{display:none}.ef-combobox__indicator{position:absolute;inset-inline-end:var(--space-2);display:inline-flex;color:var(--accent-edge)}
 .ef-combobox__group{padding:var(--space-1)}.ef-combobox__group:not(:has(.ef-combobox__item:not([hidden]))){display:none}.ef-combobox__label{padding:var(--space-2) var(--space-2);color:var(--text-muted);font-size:var(--text-xs);font-weight:var(--weight-medium)}.ef-combobox__empty{display:flex;justify-content:center;padding:var(--space-3);color:var(--text-muted);font-size:var(--text-sm)}.ef-combobox__separator{height:1px;margin:var(--space-1) calc(-1 * var(--space-1));background:var(--border-default)}
-.ef-combobox__chips{display:flex;min-height:var(--control-h-md);width:100%;flex-wrap:wrap;align-items:center;gap:var(--space-2);padding:var(--space-1) var(--space-2);border:1px solid var(--border-control,var(--border-strong));border-radius:var(--field-radius,var(--radius-sm));background:var(--surface-card)}.ef-combobox__chips:focus-within{border-color:var(--accent-edge);box-shadow:var(--focus-ring)}.ef-combobox__chip{display:inline-flex;height:24px;align-items:center;gap:var(--space-1);padding:0 var(--space-1) 0 var(--space-2);border-radius:var(--radius-sm);background:var(--surface-sunken);font-size:var(--text-xs);font-weight:var(--weight-medium)}.ef-combobox__chip-remove{display:inline-flex;width:20px;height:20px;align-items:center;justify-content:center;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--text-muted);cursor:pointer;transition:background-color var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}@media (hover:hover){.ef-combobox__chip-remove:hover{background:var(--surface-card);color:var(--text-primary)}}.ef-combobox__chips-input{min-width:64px;flex:1;border:0;outline:0;background:transparent;color:var(--text-primary);font:inherit;font-size:var(--text-sm)}
+.ef-combobox__chips{display:flex;min-height:var(--control-h-md);width:100%;flex-wrap:wrap;align-items:center;gap:var(--space-2);padding:var(--space-1) var(--space-2);border:1px solid var(--border-control,var(--border-strong));border-radius:var(--field-radius,var(--radius-sm));background:var(--surface-card)}.ef-combobox__chips:focus-within{border-color:var(--focus-ring-color);box-shadow:var(--focus-ring-field)}.ef-combobox__chip{display:inline-flex;height:24px;align-items:center;gap:var(--space-1);padding:0 var(--space-1) 0 var(--space-2);border-radius:var(--radius-sm);background:var(--surface-sunken);font-size:var(--text-xs);font-weight:var(--weight-medium)}.ef-combobox__chip-remove{display:inline-flex;width:20px;height:20px;align-items:center;justify-content:center;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--text-muted);cursor:pointer;transition:background-color var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}@media (hover:hover){.ef-combobox__chip-remove:hover{background:var(--surface-card);color:var(--text-primary)}}.ef-combobox__chips-input{min-width:64px;flex:1;border:0;outline:0;background:transparent;color:var(--text-primary);font:inherit;font-size:var(--text-sm)}
 /* Touch: fixed-size targets grow to --tap-min; small glyph buttons keep their look and get a centred --tap-min hit area instead. */
 @media (pointer:coarse){.ef-combobox__item{min-height:var(--tap-min)}.ef-combobox__button,.ef-combobox__chip-remove{position:relative}.ef-combobox__button::before,.ef-combobox__chip-remove::before{content:"";position:absolute;inset:calc(50% - var(--tap-min) / 2)}}
 @media (prefers-reduced-motion:reduce){.ef-combobox__content{--ef-motion-guard:var(--dur-fast);animation-name:ef-reduce-fade}}
@@ -1587,10 +1606,10 @@ a.ef-sourcecard:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])
 .ef-input__el::placeholder{color:var(--text-muted)}
 .ef-input__el.ef-glass{background-color:color-mix(in srgb,var(--material-tint) calc(var(--material-clear) * 100%),transparent);border-color:var(--border-control,var(--border-strong));border-radius:var(--radius-full)}
 @media (hover:hover){.ef-input__el:hover:not(:disabled){border-color:var(--border-control-hover)}}
-.ef-input__el:focus-visible{outline:2px solid transparent;border-color:var(--accent-edge);box-shadow:var(--focus-ring)}
+.ef-input__el:focus-visible{outline:2px solid transparent;border-color:var(--focus-ring-color);box-shadow:var(--focus-ring-field)}
 .ef-input__el:disabled{background:var(--surface-subtle);color:var(--text-muted);cursor:not-allowed;opacity:.5}
 .ef-file-input{position:relative;display:flex;width:100%;height:var(--control-h-md);align-items:center;gap:var(--space-3);padding:var(--space-1) var(--space-3) var(--space-1) var(--space-1);overflow:hidden;border:1px solid var(--border-control,var(--border-strong));border-radius:var(--field-radius,var(--radius-sm));background:var(--surface-sunken);color:var(--text-muted);font-family:var(--font-sans);font-size:var(--text-md);transition:border-color var(--dur-fast) var(--ease-enter),box-shadow var(--dur-fast) var(--ease-enter)}
-@media (hover:hover){.ef-file-input:hover{border-color:var(--border-control-hover)}}.ef-file-input:focus-within{border-color:var(--accent-edge);box-shadow:var(--focus-ring)}.ef-file-input:has(.ef-input__el:disabled){background:var(--surface-subtle);cursor:not-allowed;opacity:.5}
+@media (hover:hover){.ef-file-input:hover{border-color:var(--border-control-hover)}}.ef-file-input:focus-within{border-color:var(--focus-ring-color);box-shadow:var(--focus-ring-field)}.ef-file-input:has(.ef-input__el:disabled){background:var(--surface-subtle);cursor:not-allowed;opacity:.5}
 .ef-file-input__button{display:inline-flex;height:var(--control-h-sm);align-items:center;gap:var(--space-2);padding-inline:var(--space-3);border-radius:var(--radius-sm);background:var(--accent);box-shadow:inset 0 0 0 1px var(--accent-edge);color:var(--accent-contrast);font-size:var(--text-sm);font-weight:var(--weight-semibold);white-space:nowrap;transition:background var(--dur-fast) var(--ease-enter),transform var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-file-input:hover:not(:has(.ef-input__el:disabled)) .ef-file-input__button{background:var(--accent-hover)}}.ef-file-input:active:not(:has(.ef-input__el:disabled)) .ef-file-input__button{background:var(--accent-active);transform:scale(var(--motion-press))}
 .ef-file-input__name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1610,7 +1629,7 @@ a.ef-sourcecard:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])
 
 
 .ef-input__el[aria-invalid="true"]{border-color:var(--status-danger-solid)}
-.ef-input__el[aria-invalid="true"]:focus-visible{box-shadow:var(--focus-ring-danger)}
+.ef-input__el[aria-invalid="true"]:focus-visible{border-color:var(--status-danger-solid);box-shadow:var(--focus-ring-field-danger)}
 /* Touch: fixed-size targets grow to --tap-min; small glyph buttons keep their look and get a centred --tap-min hit area instead. */
 @media (pointer:coarse){.ef-input__reveal::before{content:"";position:absolute;inset:calc(50% - var(--tap-min) / 2)}}
 /* The accent edge is an inset shadow, which forced colours drop: an outline in a system colour keeps it. */
@@ -1618,9 +1637,9 @@ a.ef-sourcecard:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])
 .ef-input__reveal:active:not(:is(:disabled,[aria-disabled="true"],[data-disabled])){background:var(--state-pressed)}
 /* components/forms/InputGroup.jsx */
 .ef-input-group{display:flex;min-width:0;width:100%;align-items:center;border:1px solid var(--border-control,var(--border-strong));border-radius:var(--field-radius,var(--radius-sm));background:var(--surface-card);transition:border-color var(--dur-fast) var(--ease-enter),box-shadow var(--dur-fast) var(--ease-enter)}
-.ef-input-group:focus-within{border-color:var(--accent-edge);box-shadow:var(--focus-ring)}.ef-input-group:has([aria-invalid="true"]){border-color:var(--status-danger-solid)}
+.ef-input-group:focus-within{border-color:var(--focus-ring-color);box-shadow:var(--focus-ring-field)}.ef-input-group:focus-within .ef-input-group__addon{border-color:var(--focus-ring-color)}.ef-input-group:has([aria-invalid="true"]){border-color:var(--status-danger-solid)}
 .ef-input-group:has(textarea){flex-wrap:wrap}.ef-input-group__control{min-width:0;flex:1;border:0;background:transparent;font:inherit;color:var(--text-primary)}
-input.ef-input-group__control{height:34px;padding:0 var(--space-3)}textarea.ef-input-group__control{min-height:80px;padding:var(--space-3) var(--space-3);resize:vertical}.ef-input-group__control:focus{outline:none}.ef-input-group__control::placeholder{color:var(--text-muted)}
+input.ef-input-group__control{height:34px;padding:0 var(--space-3)}textarea.ef-input-group__control{min-height:80px;padding:var(--space-3) var(--space-3);resize:vertical}.ef-input-group__control:focus{outline:none;box-shadow:none}.ef-input-group__control::placeholder{color:var(--text-muted)}
 .ef-input-group__addon{display:flex;flex:none;align-items:center;gap:var(--gap-label-icon);padding:0 var(--space-3);color:var(--text-muted);font-size:var(--text-sm);white-space:nowrap}
 .ef-input-group__addon[data-align="inline-start"]{order:-1;border-inline-end:1px solid var(--border-default)}.ef-input-group__addon[data-align="inline-end"]{order:2;border-inline-start:1px solid var(--border-default)}
 .ef-input-group__addon[data-align="block-start"],.ef-input-group__addon[data-align="block-end"]{width:100%;min-height:34px}.ef-input-group__addon[data-align="block-start"]{order:-1;border-block-end:1px solid var(--border-default)}.ef-input-group__addon[data-align="block-end"]{order:3;border-block-start:1px solid var(--border-default)}
@@ -1651,7 +1670,7 @@ input.ef-input-group__control{height:34px;padding:0 var(--space-3)}textarea.ef-i
 /* components/forms/NativeSelect.jsx */
 .ef-native-select{position:relative;display:flex;align-items:center;width:100%}
 .ef-native-select select{width:100%;height:var(--control-h-md);appearance:none;padding-block:0;padding-inline:calc(var(--space-3) - 1px) calc(var(--space-3) + var(--icon-md) + var(--space-2));border:1px solid var(--border-control,var(--border-strong));border-radius:var(--field-radius,var(--radius-sm));background:var(--surface-sunken);color:var(--text-primary);font:inherit;font-size:var(--text-sm);cursor:pointer}
-.ef-native-select select:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.ef-native-select select:focus-visible{outline:none;border-color:var(--focus-ring-color);box-shadow:var(--focus-ring-field)}
 .ef-native-select select:disabled{cursor:not-allowed;opacity:.5}
 .ef-native-select[data-size="sm"] select{height:var(--control-h-sm)}
 .ef-native-select[data-size="lg"] select{height:var(--control-h-lg)}
@@ -1664,12 +1683,12 @@ input.ef-input-group__control{height:34px;padding:0 var(--space-3)}textarea.ef-i
 .ef-field__error{font-size:var(--text-xs);color:var(--status-danger-text);display:flex;align-items:center;gap:var(--space-1)}
 .ef-number{display:flex;align-items:stretch;overflow:hidden;border:1px solid var(--border-control,var(--border-strong));border-radius:var(--field-radius,var(--radius-sm));background:var(--surface-sunken);transition:border-color var(--dur-fast) var(--ease-enter),box-shadow var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-number:hover:not(.ef-number--disabled){border-color:var(--border-control-hover)}}
-.ef-number:focus-within{border-color:var(--accent-edge);box-shadow:var(--focus-ring)}
+.ef-number:focus-within{border-color:var(--focus-ring-color);box-shadow:var(--focus-ring-field)}.ef-number:focus-within .ef-number__steps,.ef-number:focus-within .ef-number__step+.ef-number__step{border-color:var(--focus-ring-color)}
 .ef-number.ef-number--invalid{border-color:var(--status-danger-solid)}
-.ef-number.ef-number--invalid:focus-within{box-shadow:var(--focus-ring-danger)}
+.ef-number.ef-number--invalid:focus-within{border-color:var(--status-danger-solid);box-shadow:var(--focus-ring-field-danger)}
 .ef-number--disabled{background:var(--surface-subtle)}
 .ef-number__el{flex:1;min-width:0;border:none;background:transparent;color:var(--text-primary);font-family:var(--font-sans);font-variant-numeric:tabular-nums}
-.ef-number__el:focus{outline:none}
+.ef-number__el:focus{outline:none;box-shadow:none}
 .ef-number__el::placeholder{color:var(--text-muted)}
 .ef-number__el:disabled{color:var(--text-muted);cursor:not-allowed}
 .ef-number--sm .ef-number__el{height:calc(var(--control-h-sm) - 2px);padding:0 var(--space-3);font-size:var(--text-sm)}
@@ -1699,12 +1718,14 @@ input.ef-input-group__control{height:34px;padding:0 var(--space-3)}textarea.ef-i
 @media (hover:hover){.ef-questionnaire__choice:hover{border-color:var(--border-strong);background:var(--surface-sunken)}}
 .ef-questionnaire__choice:has(input:checked){border-color:var(--accent-edge);background:var(--accent-subtle)}
 .ef-questionnaire__choice:has(input:focus-visible){box-shadow:var(--focus-ring)}
+/* The choice draws the one ring; the input inside draws none (forced colours still paint its Highlight outline). */
+.ef-questionnaire__choice input:focus-visible{outline:none;box-shadow:none}
 .ef-questionnaire__choice:has(input:disabled){opacity:.45;cursor:not-allowed}
 .ef-questionnaire__choice input{width:16px;height:16px;margin:var(--space-0-5) 0 0;accent-color:var(--accent-edge);flex:none}
 .ef-questionnaire__choice-label{display:grid;gap:var(--space-0-5);flex:1;min-width:0}
 .ef-questionnaire__shortcut{font-family:var(--font-mono);font-size:var(--text-xs);color:var(--text-muted)}
 .ef-questionnaire__input{width:100%;min-height:var(--control-h-md);padding:0 var(--space-3);border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-card);color:var(--text-primary);font:inherit;outline:none}
-.ef-questionnaire__input:focus-visible{border-color:var(--accent-edge);box-shadow:var(--focus-ring)}
+.ef-questionnaire__input:focus-visible{border-color:var(--focus-ring-color);box-shadow:var(--focus-ring-field)}
 .ef-questionnaire__required{font-size:var(--text-sm);font-weight:var(--weight-regular);color:var(--text-secondary)}
 .ef-questionnaire__error{font-size:var(--text-sm);color:var(--status-danger-text)}
 .ef-questionnaire__actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--space-2)}
@@ -1733,7 +1754,7 @@ input.ef-input-group__control{height:34px;padding:0 var(--space-3)}textarea.ef-i
 /* components/forms/Select.jsx */
 .ef-select-trigger{display:flex;width:100%;height:var(--control-h-md);align-items:center;justify-content:space-between;gap:var(--gap-label-icon);padding:0 var(--space-3);border:1px solid var(--border-control,var(--border-strong));border-radius:var(--field-radius,var(--radius-sm));background:var(--surface-sunken);color:var(--text-primary);font:inherit;font-size:var(--text-sm);text-align:start;cursor:pointer;transition:border-color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-select-trigger:hover:not(:disabled){border-color:var(--border-control-hover)}}
-.ef-select-trigger:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.ef-select-trigger:focus-visible{outline:none;border-color:var(--focus-ring-color);box-shadow:var(--focus-ring-field)}
 .ef-select-trigger:disabled{cursor:not-allowed;opacity:.5}
 .ef-select-trigger[aria-invalid="true"]{border-color:var(--status-danger-solid)}
 .ef-select-value[data-placeholder]{color:var(--text-muted)}
@@ -1799,10 +1820,10 @@ input.ef-input-group__control{height:34px;padding:0 var(--space-3)}textarea.ef-i
 .ef-textarea{width:100%;min-height:80px;padding:var(--space-3) var(--space-3);border:1px solid var(--border-control,var(--border-strong));border-radius:var(--field-radius,var(--radius-sm));background:var(--surface-sunken);color:var(--text-primary);font-family:var(--font-sans);font-size:var(--text-md);line-height:var(--leading-normal);resize:vertical;transition:border-color var(--dur-fast) var(--ease-enter),box-shadow var(--dur-fast) var(--ease-enter)}
 .ef-textarea::placeholder{color:var(--text-muted)}
 @media (hover:hover){.ef-textarea:hover:not(:disabled){border-color:var(--border-control-hover)}}
-.ef-textarea:focus{outline:none;border-color:var(--accent-edge);box-shadow:var(--focus-ring)}
+.ef-textarea:focus{outline:none;border-color:var(--focus-ring-color);box-shadow:var(--focus-ring-field)}
 .ef-textarea:disabled{background:var(--surface-subtle);color:var(--text-muted);cursor:not-allowed}
 .ef-textarea--invalid{border-color:var(--status-danger-solid)}
-.ef-textarea--invalid:focus{box-shadow:var(--focus-ring-danger)}
+.ef-textarea--invalid:focus{border-color:var(--status-danger-solid);box-shadow:var(--focus-ring-field-danger)}
 /* components/forms/Toggle.jsx */
 .ef-toggle{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-width:var(--control-h-md);height:var(--control-h-md);padding:0 var(--space-3);border:1px solid transparent;border-radius:var(--radius-sm);background:transparent;cursor:pointer;font-family:var(--font-sans);font-size:var(--text-sm);font-weight:500;color:var(--text-secondary);transition:background var(--dur-fast) var(--ease-enter),border-color var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-toggle:hover:not(:disabled):not(.ef-toggle--on){background:var(--surface-sunken);color:var(--text-primary)}}
@@ -1838,9 +1859,9 @@ input.ef-input-group__control{height:34px;padding:0 var(--space-3)}textarea.ef-i
 .ef-feature-card[data-tone="sand"] .ef-feature-card__icon{border-radius:var(--radius-full);background:var(--tone-sand-disc);color:var(--tone-sand-on-disc)}
 .ef-feature-card[data-tone="olive"]{background:var(--tone-olive-fill);color:var(--tone-olive-on-fill);border-color:var(--tone-olive-outline)}
 .ef-feature-card[data-tone="olive"] .ef-feature-card__icon{border-radius:var(--radius-full);background:var(--tone-olive-disc);color:var(--tone-olive-on-disc)}
-@media (hover:hover){a.ef-feature-card:hover{transform:translateY(calc(-1 * var(--space-0-5)));box-shadow:var(--shadow-md);color:inherit}}
+@media (hover:hover){a.ef-feature-card:hover{transform:translateY(calc(-1 * var(--space-0-5)));box-shadow:var(--shadow-md)}}
 @media (hover:hover){a.ef-feature-card:not([data-tone]):hover{border-color:var(--border-strong)}}
-@media (hover:hover){a.ef-feature-card[data-tone]:hover{color:inherit}}
+/* No hover rule sets a colour: the card and tone rules already beat the :where(a:hover) link colour, so a card keeps its ink. */
 a.ef-feature-card:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-feature-card__icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--space-12);height:var(--space-12);border-radius:var(--radius-disc);background:var(--accent-subtle);color:var(--accent-subtle-fg)}
 .ef-feature-card[data-tone="peach"] .ef-feature-card__icon,.ef-feature-card[data-tone="amber"] .ef-feature-card__icon{background:var(--surface-card);color:var(--text-primary)}
@@ -1852,15 +1873,86 @@ a.ef-feature-card:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-feature-card:not([data-tone]) .ef-feature-card__body{color:var(--text-secondary)}
 .ef-feature-card>.ef-badge{align-self:flex-start}
 .ef-feature-card__head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3)}
-.ef-feature-card[data-tone="cocoa"] .ef-badge--soon{border-color:var(--tone-cocoa-edge);color:var(--tone-cocoa-on-fill)}
-.ef-feature-card[data-tone="copper"] .ef-badge--soon{border-color:var(--tone-copper-edge);color:var(--tone-copper-on-fill)}
-.ef-feature-card[data-tone="sand"] .ef-badge--soon{border-color:var(--tone-sand-edge);color:var(--tone-sand-on-fill)}
-.ef-feature-card[data-tone="olive"] .ef-badge--soon{border-color:var(--tone-olive-edge);color:var(--tone-olive-on-fill)}
-.ef-feature-card[data-tone="peach"] .ef-badge--soon{color:var(--tone-peach-on-fill)}
-.ef-feature-card[data-tone="band"] .ef-badge--soon{color:var(--tone-band-on-fill)}
-.ef-feature-card[data-tone="amber"] .ef-badge--soon{color:var(--tone-amber-on-fill)}
+.ef-feature-card[data-tone="cocoa"] .ef-badge--soon,.ef-feature-card[data-tone="cocoa"] .ef-badge--soon-quiet{border-color:var(--tone-cocoa-edge);color:var(--tone-cocoa-on-fill)}
+.ef-feature-card[data-tone="copper"] .ef-badge--soon,.ef-feature-card[data-tone="copper"] .ef-badge--soon-quiet{border-color:var(--tone-copper-edge);color:var(--tone-copper-on-fill)}
+.ef-feature-card[data-tone="sand"] .ef-badge--soon,.ef-feature-card[data-tone="sand"] .ef-badge--soon-quiet{border-color:var(--tone-sand-edge);color:var(--tone-sand-on-fill)}
+.ef-feature-card[data-tone="olive"] .ef-badge--soon,.ef-feature-card[data-tone="olive"] .ef-badge--soon-quiet{border-color:var(--tone-olive-edge);color:var(--tone-olive-on-fill)}
+.ef-feature-card[data-tone="peach"] .ef-badge--soon,.ef-feature-card[data-tone="peach"] .ef-badge--soon-quiet{color:var(--tone-peach-on-fill)}
+.ef-feature-card[data-tone="band"] .ef-badge--soon,.ef-feature-card[data-tone="band"] .ef-badge--soon-quiet{color:var(--tone-band-on-fill)}
+.ef-feature-card[data-tone="amber"] .ef-badge--soon,.ef-feature-card[data-tone="amber"] .ef-badge--soon-quiet{color:var(--tone-amber-on-fill)}
 .ef-feature-card__cta{display:inline-flex;align-items:center;gap:var(--space-1);margin-top:auto;padding-top:var(--space-3);font-weight:var(--weight-semibold)}
 @media (prefers-reduced-motion:reduce){.ef-feature-card{transition:none}@media (hover:hover){a.ef-feature-card:hover{transform:none}}}
+/* components/marketing/FeatureMatrix.jsx */
+/* A size container takes no width from its content, so it sets its own: in a centred flex row it would be 0 px. */
+.ef-matrix{container:ef-matrix / inline-size;inline-size:100%;display:flex;flex-direction:column;gap:var(--space-4);min-width:0;color:var(--text-primary)}
+.ef-matrix__sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.ef-matrix__switch{display:none;min-width:0;margin:0;padding:0;border:0}
+.ef-matrix__legend{margin-block-end:var(--space-2);padding:0;font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--text-primary)}
+.ef-matrix__chips{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.ef-matrix__chip{position:relative;display:inline-flex;align-items:center;gap:var(--space-1-5);min-height:var(--control-h-md-plus);padding:var(--space-1-5) var(--space-3);border:1px solid var(--border-strong);border-radius:var(--radius-lg);background:var(--surface-card);color:var(--text-primary);max-width:100%;font-size:var(--text-sm);font-weight:var(--weight-medium);text-align:start;overflow-wrap:anywhere;cursor:pointer;transition:background-color var(--dur-fast) var(--ease-enter),border-color var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}
+@media (pointer:coarse){.ef-matrix__chip{min-height:var(--tap-min)}}
+/* The radio lies over its whole label, unseen: a click anywhere on the button reaches it, and the label draws its states. */
+.ef-matrix__chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:inherit}
+.ef-matrix__chip>[data-slot="icon"]{display:none;flex:none}
+@media (hover:hover){.ef-matrix__chip:hover{border-color:var(--border-hover);background:var(--surface-subtle)}}
+.ef-matrix__chip:active{background:var(--state-pressed)}
+.ef-matrix__chip:has(input:checked){border-color:var(--accent-subtle-border);background:var(--accent-subtle);color:var(--accent-subtle-fg)}
+.ef-matrix__chip:has(input:checked)>[data-slot="icon"]{display:inline-flex}
+@media (forced-colors:active){.ef-matrix__chip:has(input:checked){border-color:Highlight;outline:2px solid Highlight}}
+/* The focused radio cannot be seen, so its ring is on the label; the clear outline is the ring forced colours draw. */
+.ef-matrix__chip:has(input:focus-visible){outline:2px solid transparent;box-shadow:var(--focus-ring)}
+/* Relative: the hidden words in cells are absolutely placed, and the box must hold them or they widen the page. */
+.ef-matrix__scroll{position:relative;max-width:100%;max-height:var(--ef-feature-matrix-height,80vh);overflow:auto;border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-card)}
+.ef-matrix__scroll:focus-visible{outline:2px solid var(--focus-ring-color);outline-offset:-2px}
+.ef-matrix__table{width:100%;border-collapse:separate;border-spacing:0;font-size:var(--text-md);line-height:var(--leading-snug)}
+.ef-matrix__table th,.ef-matrix__table td{padding:var(--space-3) var(--space-4);border-block-end:1px solid var(--border-default);background:var(--surface-card);text-align:center;vertical-align:middle}
+.ef-matrix__table thead th{position:sticky;inset-block-start:0;z-index:2;min-width:8rem;border-block-end-color:var(--border-strong);font-family:var(--font-display);font-weight:var(--weight-semibold);vertical-align:bottom}
+.ef-matrix__table thead th:first-child{inset-inline-start:0;z-index:3;text-align:start}
+.ef-matrix__table th[scope="row"]{position:sticky;inset-inline-start:0;z-index:1;min-width:10rem;max-width:18rem;border-inline-end:1px solid var(--border-default);background:var(--surface-card);font-weight:var(--weight-medium);text-align:start}
+.ef-matrix__table thead th:first-child{border-inline-end:1px solid var(--border-default)}
+.ef-matrix__table th[scope="rowgroup"]{padding-block:var(--space-2);background:var(--surface-subtle);font-size:var(--text-sm);font-weight:var(--weight-semibold);text-align:start}
+.ef-matrix__group{position:sticky;inset-inline-start:var(--space-4)}
+.ef-matrix__table tbody:last-child tr:last-child>*{border-block-end:0}
+@media (hover:hover){.ef-matrix__table tbody tr:hover>:is(th[scope="row"],td){background:var(--surface-subtle)}}
+.ef-matrix__name{display:block;overflow-wrap:anywhere}
+.ef-matrix__note{display:block;margin-block-start:var(--space-0-5);font-family:var(--font-sans);font-size:var(--text-sm);font-weight:var(--weight-regular);color:var(--text-secondary);overflow-wrap:anywhere}
+.ef-matrix__mark{display:inline-flex;vertical-align:middle}
+.ef-matrix__table td[data-value="yes"] .ef-matrix__mark{color:var(--status-success-text)}
+.ef-matrix__table td[data-value="no"] .ef-matrix__mark{color:var(--text-muted)}
+.ef-matrix__table td[data-value="text"]{font-weight:var(--weight-medium);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ef-matrix__empty{margin:0;padding:var(--space-8) var(--space-6);border:1px dashed var(--border-strong);border-radius:var(--radius-md);text-align:center;color:var(--text-secondary)}
+/* Plan groups: a header row over the plan columns. It does not stick (the plan names do), and the narrow one-plan view
+   hides it: the shown plan's column carries its own name. An available group or plan is told by the success ink and,
+   on the group, an edge under it. */
+.ef-matrix__table .ef-matrix__groups>*{position:static;padding-block:var(--space-2);border-block-end-color:var(--border-default);font-family:var(--font-sans);font-size:var(--text-sm);font-weight:var(--weight-medium);color:var(--text-secondary)}
+.ef-matrix__table .ef-matrix__groups>:first-child{position:sticky;inset-inline-start:0;z-index:3;border-inline-end:1px solid var(--border-default)}
+.ef-matrix__table .ef-matrix__groups th[data-state="available"]{color:var(--status-success-text);box-shadow:inset 0 -2px 0 var(--status-success-text)}
+.ef-matrix__table thead th[data-state="available"] .ef-matrix__name{color:var(--status-success-text)}
+.ef-matrix:has(.ef-matrix__switch) .ef-matrix__groups{display:none}
+/* size="compact": columns sized to their words, so eleven plans fit 75rem; a Coming soon cell is a clock. */
+.ef-matrix[data-size="compact"] .ef-matrix__table{font-size:var(--text-sm)}
+.ef-matrix[data-size="compact"] .ef-matrix__table :is(th,td){padding:var(--space-2-5) var(--space-2)}
+.ef-matrix[data-size="compact"] .ef-matrix__table thead th{min-width:4.5rem;font-family:var(--font-sans);font-size:var(--text-sm)}
+.ef-matrix[data-size="compact"] .ef-matrix__table th[scope="row"]{min-width:8rem;max-width:12rem;padding-inline:var(--space-4)}
+.ef-matrix[data-size="compact"] .ef-matrix__note{font-size:var(--text-xs)}
+.ef-matrix[data-size="compact"] .ef-matrix__table td[data-value="soon"] .ef-matrix__mark{color:var(--text-secondary)}
+@media (prefers-reduced-motion:reduce){.ef-matrix__chip{transition:none}}
+@container ef-matrix (max-width:40rem){
+.ef-matrix__switch{display:block}
+.ef-matrix__scroll{max-height:none}
+/* One plan beside the first column only when the switch is there; with more than eight plans the table keeps its
+   column widths and scrolls sideways. */
+.ef-matrix:has(.ef-matrix__switch) .ef-matrix__table thead th{min-width:0}
+.ef-matrix:has(.ef-matrix__switch) .ef-matrix__table th[scope="row"]{min-width:0;max-width:none;inline-size:55%}
+.ef-matrix:has(.ef-matrix__switch input[value="0"]:checked) .ef-matrix__table [data-plan]:not([data-plan="0"]){display:none}
+.ef-matrix:has(.ef-matrix__switch input[value="1"]:checked) .ef-matrix__table [data-plan]:not([data-plan="1"]){display:none}
+.ef-matrix:has(.ef-matrix__switch input[value="2"]:checked) .ef-matrix__table [data-plan]:not([data-plan="2"]){display:none}
+.ef-matrix:has(.ef-matrix__switch input[value="3"]:checked) .ef-matrix__table [data-plan]:not([data-plan="3"]){display:none}
+.ef-matrix:has(.ef-matrix__switch input[value="4"]:checked) .ef-matrix__table [data-plan]:not([data-plan="4"]){display:none}
+.ef-matrix:has(.ef-matrix__switch input[value="5"]:checked) .ef-matrix__table [data-plan]:not([data-plan="5"]){display:none}
+.ef-matrix:has(.ef-matrix__switch input[value="6"]:checked) .ef-matrix__table [data-plan]:not([data-plan="6"]){display:none}
+.ef-matrix:has(.ef-matrix__switch input[value="7"]:checked) .ef-matrix__table [data-plan]:not([data-plan="7"]){display:none}
+}
 /* components/marketing/Hero.jsx */
 .ef-hero{padding-block:var(--hero-top,var(--space-16)) var(--hero-bottom,var(--space-16));color:var(--text-primary)}
 .ef-hero__inner{display:flex;flex-direction:column;gap:var(--space-5);width:100%;max-width:var(--container-max);margin-inline:auto;padding-inline:var(--space-6)}
@@ -1870,11 +1962,12 @@ a.ef-feature-card:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-hero__actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-2)}
 .ef-hero[data-align="center"] .ef-hero__actions{justify-content:center}
 @media (max-width:640px){.ef-hero__actions{display:grid;grid-template-columns:minmax(0,max-content);justify-content:center}.ef-hero[data-align="start"] .ef-hero__actions{justify-content:start}.ef-hero__actions[data-width="full"]{grid-template-columns:minmax(0,1fr);justify-content:stretch}}
-/* With a visual the DOM order is the phone order: title, visual, actions, sub, proof. Between the phone and 1024px the visual
-   goes under the text; from 1024px it sits beside it, and the text column is centred on its height. */
+/* With a visual the DOM keeps the reading order, title, sub, actions, proof, visual, so Tab reaches the actions before any
+   control in the visual on every width. A phone shows title, visual, actions, sub, proof through order. Between the phone
+   and 1024px the visual goes under the text; from 1024px it sits beside it, and the text column is centred on its height. */
 .ef-hero__visual{min-width:0}
-.ef-hero[data-visual] .ef-hero__sub{order:1}.ef-hero[data-visual] .ef-hero__actions{order:2}.ef-hero[data-visual] .ef-hero__proof{order:3}.ef-hero[data-visual] .ef-hero__visual{order:4;margin-top:var(--space-5)}
-@media (max-width:640px){.ef-hero[data-visual] :is(.ef-hero__sub,.ef-hero__actions,.ef-hero__proof,.ef-hero__visual){order:0;margin-top:0}}
+.ef-hero[data-visual] .ef-hero__visual{margin-top:var(--space-5)}
+@media (max-width:640px){.ef-hero[data-visual] .ef-hero__visual{order:1;margin-top:0}.ef-hero[data-visual] .ef-hero__actions{order:2}.ef-hero[data-visual] .ef-hero__sub{order:3}.ef-hero[data-visual] .ef-hero__proof{order:4}}
 @media (min-width:1024px){.ef-hero[data-visual] .ef-hero__inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr repeat(4,auto) 1fr;column-gap:var(--space-12);row-gap:0;align-items:start;text-align:start}.ef-hero[data-visual] .ef-hero__title{grid-column:1;grid-row:2}.ef-hero[data-visual] .ef-hero__sub{grid-column:1;grid-row:3;margin-top:var(--space-6)}.ef-hero[data-visual] .ef-hero__actions{grid-column:1;grid-row:4;margin-top:var(--space-8);justify-content:start}.ef-hero[data-visual] .ef-hero__proof{grid-column:1;grid-row:5;margin-top:var(--space-5)}.ef-hero[data-visual] .ef-hero__visual{grid-column:2;grid-row:1 / -1;align-self:center;margin-top:0}}
 .ef-hero__proof{display:flex;align-items:center;gap:var(--space-2);font-size:var(--text-sm);color:var(--text-muted)}
 .ef-hero-accent{position:relative;display:inline-block}
@@ -1882,6 +1975,129 @@ a.ef-feature-card:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ef-hero-accent path{fill:none;stroke:var(--brand-500);stroke-width:7;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:ef-hero-draw var(--dur-slow) var(--ease-enter) var(--dur-slow) forwards}
 @keyframes ef-hero-draw{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.ef-hero-accent path{animation:none;stroke-dashoffset:0}}
+/* components/marketing/IntegrationGrid.jsx */
+.ef-integrations{display:flex;flex-direction:column;gap:var(--space-6);color:var(--text-primary)}
+.ef-integrations__bar{display:flex;flex-direction:column;gap:var(--space-4)}
+@media (scripting:none){.ef-integrations__bar{display:none}}
+.ef-integrations__bar>.ef-field{max-width:28rem}
+.ef-integrations__chips{min-width:0;margin:0;padding:0;border:0}
+.ef-integrations__legend{margin-block-end:var(--space-2);padding:0;font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--text-primary)}
+.ef-integrations__row{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.ef-integrations__chip{position:relative;display:inline-flex;align-items:center;gap:var(--space-1-5);min-height:var(--control-h-md-plus);padding:var(--space-1-5) var(--space-3);border:1px solid var(--border-strong);border-radius:var(--radius-lg);background:var(--surface-card);color:var(--text-primary);max-width:100%;font-size:var(--text-sm);font-weight:var(--weight-medium);text-align:start;overflow-wrap:anywhere;cursor:pointer;transition:background-color var(--dur-fast) var(--ease-enter),border-color var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}
+@media (pointer:coarse){.ef-integrations__chip{min-height:var(--tap-min)}}
+/* The radio lies over its whole label, unseen: a click anywhere on the button reaches it, and the label draws its states. */
+.ef-integrations__chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:inherit}
+.ef-integrations__chip>[data-slot="icon"]{display:none;flex:none}
+.ef-integrations__tally{color:var(--text-secondary);font-variant-numeric:tabular-nums}
+@media (hover:hover){.ef-integrations__chip:hover{border-color:var(--border-hover);background:var(--surface-subtle)}}
+.ef-integrations__chip:active{background:var(--state-pressed)}
+.ef-integrations__chip:has(input:checked){border-color:var(--accent-subtle-border);background:var(--accent-subtle);color:var(--accent-subtle-fg)}
+.ef-integrations__chip:has(input:checked)>[data-slot="icon"]{display:inline-flex}
+.ef-integrations__chip:has(input:checked) .ef-integrations__tally{color:inherit}
+@media (forced-colors:active){.ef-integrations__chip:has(input:checked){border-color:Highlight;outline:2px solid Highlight}}
+/* The focused radio cannot be seen, so its ring is on the label; the clear outline is the ring forced colours draw. */
+.ef-integrations__chip:has(input:focus-visible){outline:2px solid transparent;box-shadow:var(--focus-ring)}
+.ef-integrations__bar[data-inline]{flex-direction:row;flex-wrap:wrap;align-items:flex-end;gap:var(--space-3) var(--space-4)}
+.ef-integrations__bar[data-inline]>.ef-field{flex:0 1 20rem}
+.ef-integrations__bar[data-inline]>.ef-integrations__chips{flex:1 1 20rem}
+.ef-integrations__break{flex-basis:100%;height:0}
+.ef-integrations__count{margin:0;font-size:var(--text-sm);color:var(--text-secondary);font-variant-numeric:tabular-nums}
+.ef-integrations__sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.ef-integrations__group{display:flex;flex-direction:column;gap:var(--space-3);content-visibility:auto;contain-intrinsic-block-size:auto calc(var(--ef-integrations-rows,6) * var(--ef-integrations-row,5.5rem) + 3rem)}
+.ef-integrations__heading{margin:0;font-family:var(--font-display);font-size:var(--text-lg);font-weight:var(--weight-semibold);line-height:var(--leading-snug);letter-spacing:var(--tracking-tight);overflow-wrap:anywhere}
+.ef-integrations__list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:var(--space-3);margin:0;padding:0;list-style:none}
+.ef-integrations__item{display:flex;min-width:0;content-visibility:auto;contain-intrinsic-block-size:auto 4.75rem}
+.ef-integrations__item[hidden]{display:none}
+/* A group hidden by the filter keeps its rendering state (content-visibility:hidden, no box height), so showing it again
+   does not restyle every item in it. The negative margin takes back the gap the empty box would leave. */
+.ef-integrations__group[hidden]{display:flex;content-visibility:hidden;contain-intrinsic-block-size:0;block-size:0;margin-block-start:calc(-1 * var(--space-6));overflow:hidden}
+.ef-integrations__tile{display:flex;align-items:flex-start;gap:var(--space-3);width:100%;min-width:0;padding:var(--space-3) var(--space-4);border:1px solid var(--border-default);border-radius:var(--radius-md-minus);background:var(--surface-card);color:var(--text-primary);text-decoration:none;transition:border-color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
+.ef-integrations__tile[data-edge="dashed"]{border-style:dashed;border-color:var(--border-strong);background:transparent}
+@media (hover:hover){a.ef-integrations__tile:hover{border-color:var(--border-hover);background:var(--surface-subtle);color:var(--text-primary)}}
+a.ef-integrations__tile:active{background:var(--state-pressed)}
+a.ef-integrations__tile:focus-visible{outline:2px solid transparent;box-shadow:var(--focus-ring)}
+.ef-integrations__mark{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--control-h-md-plus);height:var(--control-h-md-plus);border-radius:var(--radius-sm);background:var(--surface-subtle);color:var(--text-secondary)}
+.ef-integrations__mark[data-mark="glyph"]{color:var(--text-primary)}
+.ef-integrations__mark img{display:block;width:28px;height:28px;object-fit:contain}
+.ef-integrations__text{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-1);min-width:0;padding-block:var(--space-0-5)}
+.ef-integrations__name{font-size:var(--text-md);font-weight:var(--weight-semibold);line-height:var(--leading-snug);overflow-wrap:anywhere}
+.ef-integrations__note{font-size:var(--text-sm);line-height:var(--leading-normal);color:var(--text-secondary);overflow-wrap:anywhere}
+.ef-integrations__text>.ef-badge{margin-block-start:var(--space-1)}
+.ef-integrations__empty{display:flex;flex-direction:column;align-items:center;gap:var(--space-3);padding:var(--space-10) var(--space-6);border:1px dashed var(--border-strong);border-radius:var(--radius-md);text-align:center;color:var(--text-secondary)}
+.ef-integrations__empty>[data-slot="icon"]{color:var(--text-muted)}
+.ef-integrations__empty p{margin:0;max-width:var(--container-text);overflow-wrap:anywhere}
+/* Layout. The root is a size container; from 64rem across, a grid with the columns prop holds its tracks, groups side by side
+   (arrange="side") take the span of a group and each item the itemSpan of its group. Narrower, groups stack and items flow. */
+.ef-integrations{container-type:inline-size;inline-size:100%}
+.ef-integrations__groups{display:flex;flex-direction:column;gap:var(--space-6)}
+.ef-integrations__glabel{display:flex;align-items:center;gap:var(--space-2);margin:0;font-size:var(--text-md);font-weight:var(--weight-medium);line-height:var(--leading-snug);color:var(--text-secondary);overflow-wrap:anywhere}
+.ef-integrations__glabel>[data-slot="icon"]{flex:none}
+@container (min-width:64rem){
+  .ef-integrations[data-columns] .ef-integrations__list{grid-template-columns:repeat(var(--ef-ig-span,var(--ef-ig-cols)),minmax(0,1fr))}
+  .ef-integrations[data-arrange="side"] .ef-integrations__groups{display:grid;grid-template-columns:repeat(var(--ef-ig-cols),minmax(0,1fr));gap:var(--space-8) var(--space-3);align-items:stretch}
+  .ef-integrations[data-arrange="side"] .ef-integrations__group{grid-column:span var(--ef-ig-span,var(--ef-ig-cols))}
+  .ef-integrations[data-arrange="side"] .ef-integrations__group[hidden]{display:none}
+  .ef-integrations[data-columns] .ef-integrations__item{grid-column:span var(--ef-ig-item,1)}
+}
+/* Under 64rem a wide item (itemSpan 2 or more) takes two of the flowing tracks, and the whole row under 40rem. */
+@container (max-width:63.99rem){.ef-integrations__item[data-item-span]:not([data-item-span="1"]){grid-column:span 2}}
+@container (max-width:40rem){.ef-integrations__item[data-item-span]:not([data-item-span="1"]){grid-column:1/-1}}
+/* A vertical tile (tile="stack"): the mark on top, then the name, the badge and the note. */
+.ef-integrations[data-tile="stack"] .ef-integrations__list{grid-template-columns:repeat(auto-fill,minmax(min(100%,8.5rem),1fr))}
+.ef-integrations[data-tile="stack"] .ef-integrations__item{contain-intrinsic-block-size:auto 12rem}
+.ef-integrations[data-tile="stack"] .ef-integrations__tile{flex-direction:column;gap:var(--space-3);height:100%;padding:var(--space-4);border-radius:var(--radius-lg)}
+.ef-integrations[data-tile="stack"] .ef-integrations__mark{width:var(--control-h-lg);height:var(--control-h-lg);border-radius:var(--radius-full)}
+.ef-integrations[data-tile="stack"] .ef-integrations__text{gap:var(--space-2);padding:0}
+.ef-integrations[data-tile="stack"] .ef-integrations__text>.ef-badge{margin:0}
+/* A list row (tile="list"): the state glyph, the name and its code line, the badge at the end; no box. */
+.ef-integrations[data-tile="list"] .ef-integrations__list{grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:var(--space-5) var(--space-6)}
+.ef-integrations[data-tile="list"] .ef-integrations__item{contain-intrinsic-block-size:auto 2.75rem}
+.ef-integrations[data-tile="list"] .ef-integrations__tile{flex-wrap:wrap;gap:var(--space-1) var(--space-2-5);padding:0;border:0;border-radius:0;background:transparent;color:inherit}
+.ef-integrations[data-tile="list"] .ef-integrations__state{display:inline-flex;flex:none;margin-block-start:var(--space-0-5)}
+.ef-integrations[data-tile="list"] .ef-integrations__tile[data-state="available"] .ef-integrations__state{color:var(--status-success-text)}
+.ef-integrations[data-tile="list"] .ef-integrations__text{flex:1 1 8rem;gap:var(--space-0-5);padding:0}
+.ef-integrations[data-tile="list"] .ef-integrations__name{font-size:var(--text-sm)}
+.ef-integrations[data-tile="list"] .ef-integrations__tile>.ef-badge{margin-inline-start:auto}
+.ef-integrations__code{font-family:var(--font-mono);font-size:var(--text-xs);line-height:var(--leading-normal);color:var(--text-secondary);overflow-wrap:anywhere}
+.ef-integrations__item--more .ef-integrations__state{color:inherit}
+/* An available item tinted (tint): the success ground and edge, its mark on the card surface. */
+.ef-integrations[data-tint] .ef-integrations__tile[data-state="available"]{border-color:var(--status-success-border);background:var(--status-success-bg)}
+.ef-integrations[data-tint] .ef-integrations__tile[data-state="available"] .ef-integrations__mark{background:var(--surface-card);box-shadow:inset 0 0 0 1px var(--border-default)}
+/* A badge with its glyph (badgeIcons): Coming soon on the sunken ground, Available in the success ink. */
+.ef-integrations .ef-integrations__badge-soon{border-color:transparent;background:var(--surface-sunken);color:var(--text-secondary);font-weight:var(--weight-medium)}
+.ef-integrations .ef-integrations__badge-on{background:transparent;padding-inline:0}
+/* A group as a card (groupStyle="card"): its own surface or tone, its glyph on a disc, its count, a line on what it holds. */
+.ef-integrations__group--card{content-visibility:visible;contain-intrinsic-block-size:none;gap:var(--space-5);padding:var(--space-8);border:1px solid var(--border-default);border-radius:var(--radius-xl);background:var(--surface-card);color:var(--text-primary)}
+.ef-integrations__ghead{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-3)}
+.ef-integrations__disc{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--control-h-xl);height:var(--control-h-xl);border-radius:var(--radius-full);background:var(--surface-subtle);color:var(--text-secondary)}
+.ef-integrations__gtitle{display:flex;flex-direction:column;gap:var(--space-2)}
+.ef-integrations__group--card .ef-integrations__heading{font-size:var(--text-xl)}
+.ef-integrations__gline{margin:0;font-size:var(--text-sm);line-height:var(--leading-normal);color:var(--text-secondary);overflow-wrap:anywhere}
+.ef-integrations__group--card .ef-integrations__list{align-content:start}
+.ef-integrations__group[data-tone="cocoa"]{border-color:var(--tone-cocoa-outline);background:var(--tone-cocoa-fill);color:var(--tone-cocoa-on-fill)}
+.ef-integrations__group[data-tone="cocoa"] .ef-integrations__disc{background:var(--tone-cocoa-disc);color:var(--tone-cocoa-on-disc)}
+.ef-integrations__group[data-tone="cocoa"] :is(.ef-integrations__gline,.ef-integrations__code){color:var(--tone-cocoa-muted)}
+.ef-integrations__group[data-tone="cocoa"] .ef-integrations__tile[data-state="available"] .ef-integrations__state{color:inherit}
+.ef-integrations__group[data-tone="cocoa"] .ef-badge--soon{border-color:var(--tone-cocoa-edge);color:var(--tone-cocoa-on-fill)}
+.ef-integrations__group[data-tone="copper"]{border-color:var(--tone-copper-outline);background:var(--tone-copper-fill);color:var(--tone-copper-on-fill)}
+.ef-integrations__group[data-tone="copper"] .ef-integrations__disc{background:var(--tone-copper-disc);color:var(--tone-copper-on-disc)}
+.ef-integrations__group[data-tone="copper"] :is(.ef-integrations__gline,.ef-integrations__code){color:var(--tone-copper-muted)}
+.ef-integrations__group[data-tone="copper"] .ef-integrations__tile[data-state="available"] .ef-integrations__state{color:inherit}
+.ef-integrations__group[data-tone="copper"] .ef-badge--soon{border-color:var(--tone-copper-edge);color:var(--tone-copper-on-fill)}
+.ef-integrations__group[data-tone="sand"]{border-color:var(--tone-sand-outline);background:var(--tone-sand-fill);color:var(--tone-sand-on-fill)}
+.ef-integrations__group[data-tone="sand"] .ef-integrations__disc{background:var(--tone-sand-disc);color:var(--tone-sand-on-disc)}
+.ef-integrations__group[data-tone="sand"] :is(.ef-integrations__gline,.ef-integrations__code){color:var(--tone-sand-muted)}
+.ef-integrations__group[data-tone="sand"] .ef-integrations__tile[data-state="available"] .ef-integrations__state{color:inherit}
+.ef-integrations__group[data-tone="sand"] .ef-badge--soon{border-color:var(--tone-sand-edge);color:var(--tone-sand-on-fill)}
+.ef-integrations__group[data-tone="olive"]{border-color:var(--tone-olive-outline);background:var(--tone-olive-fill);color:var(--tone-olive-on-fill)}
+.ef-integrations__group[data-tone="olive"] .ef-integrations__disc{background:var(--tone-olive-disc);color:var(--tone-olive-on-disc)}
+.ef-integrations__group[data-tone="olive"] :is(.ef-integrations__gline,.ef-integrations__code){color:var(--tone-olive-muted)}
+.ef-integrations__group[data-tone="olive"] .ef-integrations__tile[data-state="available"] .ef-integrations__state{color:inherit}
+.ef-integrations__group[data-tone="olive"] .ef-badge--soon{border-color:var(--tone-olive-edge);color:var(--tone-olive-on-fill)}
+.ef-integrations[data-columns="1"]{--ef-ig-cols:1}.ef-integrations[data-columns="2"]{--ef-ig-cols:2}.ef-integrations[data-columns="3"]{--ef-ig-cols:3}.ef-integrations[data-columns="4"]{--ef-ig-cols:4}.ef-integrations[data-columns="5"]{--ef-ig-cols:5}.ef-integrations[data-columns="6"]{--ef-ig-cols:6}.ef-integrations[data-columns="7"]{--ef-ig-cols:7}.ef-integrations[data-columns="8"]{--ef-ig-cols:8}.ef-integrations[data-columns="9"]{--ef-ig-cols:9}.ef-integrations[data-columns="10"]{--ef-ig-cols:10}.ef-integrations[data-columns="11"]{--ef-ig-cols:11}.ef-integrations[data-columns="12"]{--ef-ig-cols:12}
+.ef-integrations__group[data-span="1"]{--ef-ig-span:1}.ef-integrations__group[data-span="2"]{--ef-ig-span:2}.ef-integrations__group[data-span="3"]{--ef-ig-span:3}.ef-integrations__group[data-span="4"]{--ef-ig-span:4}.ef-integrations__group[data-span="5"]{--ef-ig-span:5}.ef-integrations__group[data-span="6"]{--ef-ig-span:6}.ef-integrations__group[data-span="7"]{--ef-ig-span:7}.ef-integrations__group[data-span="8"]{--ef-ig-span:8}.ef-integrations__group[data-span="9"]{--ef-ig-span:9}.ef-integrations__group[data-span="10"]{--ef-ig-span:10}.ef-integrations__group[data-span="11"]{--ef-ig-span:11}.ef-integrations__group[data-span="12"]{--ef-ig-span:12}
+.ef-integrations__item[data-item-span="1"]{--ef-ig-item:1}.ef-integrations__item[data-item-span="2"]{--ef-ig-item:2}.ef-integrations__item[data-item-span="3"]{--ef-ig-item:3}.ef-integrations__item[data-item-span="4"]{--ef-ig-item:4}.ef-integrations__item[data-item-span="5"]{--ef-ig-item:5}.ef-integrations__item[data-item-span="6"]{--ef-ig-item:6}.ef-integrations__item[data-item-span="7"]{--ef-ig-item:7}.ef-integrations__item[data-item-span="8"]{--ef-ig-item:8}.ef-integrations__item[data-item-span="9"]{--ef-ig-item:9}.ef-integrations__item[data-item-span="10"]{--ef-ig-item:10}.ef-integrations__item[data-item-span="11"]{--ef-ig-item:11}.ef-integrations__item[data-item-span="12"]{--ef-ig-item:12}
+@media (prefers-reduced-motion:reduce){.ef-integrations__chip,.ef-integrations__tile{transition:none}}
 /* components/marketing/LanguageSwitch.jsx */
 .ef-language-switch__list{display:flex;align-items:center;gap:var(--space-1);margin:0;padding:0;list-style:none}
 .ef-language-switch__item{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:var(--control-h-md);min-height:var(--control-h-md);padding-inline:var(--space-2);border-radius:var(--radius-full);color:var(--text-secondary);font-size:var(--text-md);font-weight:var(--weight-medium);line-height:1;text-decoration:none;transition:background var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}
@@ -1937,10 +2153,10 @@ a.ef-language-switch__item:active{background:var(--state-pressed);color:var(--te
 .ef-postcard[data-tone="copper"]{padding:var(--space-5);border-radius:var(--radius-lg);background:var(--tone-copper-fill);color:var(--tone-copper-on-fill);border-color:var(--tone-copper-outline);--ef-pc-muted:var(--tone-copper-muted);--ef-pc-disc:var(--tone-copper-disc);--ef-pc-on-disc:var(--tone-copper-on-disc)}
 .ef-postcard[data-tone="sand"]{padding:var(--space-5);border-radius:var(--radius-lg);background:var(--tone-sand-fill);color:var(--tone-sand-on-fill);border-color:var(--tone-sand-outline);--ef-pc-muted:var(--tone-sand-muted);--ef-pc-disc:var(--tone-sand-disc);--ef-pc-on-disc:var(--tone-sand-on-disc)}
 .ef-postcard[data-tone="olive"]{padding:var(--space-5);border-radius:var(--radius-lg);background:var(--tone-olive-fill);color:var(--tone-olive-on-fill);border-color:var(--tone-olive-outline);--ef-pc-muted:var(--tone-olive-muted);--ef-pc-disc:var(--tone-olive-disc);--ef-pc-on-disc:var(--tone-olive-on-disc)}
-.ef-postcard[data-tone="cocoa"] .ef-badge--soon{border-color:var(--tone-cocoa-edge);color:var(--tone-cocoa-on-fill)}
-.ef-postcard[data-tone="copper"] .ef-badge--soon{border-color:var(--tone-copper-edge);color:var(--tone-copper-on-fill)}
-.ef-postcard[data-tone="sand"] .ef-badge--soon{border-color:var(--tone-sand-edge);color:var(--tone-sand-on-fill)}
-.ef-postcard[data-tone="olive"] .ef-badge--soon{border-color:var(--tone-olive-edge);color:var(--tone-olive-on-fill)}
+.ef-postcard[data-tone="cocoa"] .ef-badge--soon,.ef-postcard[data-tone="cocoa"] .ef-badge--soon-quiet{border-color:var(--tone-cocoa-edge);color:var(--tone-cocoa-on-fill)}
+.ef-postcard[data-tone="copper"] .ef-badge--soon,.ef-postcard[data-tone="copper"] .ef-badge--soon-quiet{border-color:var(--tone-copper-edge);color:var(--tone-copper-on-fill)}
+.ef-postcard[data-tone="sand"] .ef-badge--soon,.ef-postcard[data-tone="sand"] .ef-badge--soon-quiet{border-color:var(--tone-sand-edge);color:var(--tone-sand-on-fill)}
+.ef-postcard[data-tone="olive"] .ef-badge--soon,.ef-postcard[data-tone="olive"] .ef-badge--soon-quiet{border-color:var(--tone-olive-edge);color:var(--tone-olive-on-fill)}
 .ef-postcard__head{display:flex;align-items:center;gap:var(--space-2);min-width:0}
 .ef-postcard__disc{display:inline-grid;place-items:center;flex:none;width:var(--control-h-md);height:var(--control-h-md);border-radius:var(--radius-full);background:var(--ef-pc-disc);color:var(--ef-pc-on-disc)}
 .ef-postcard__label{min-width:0;font-weight:var(--weight-semibold);overflow-wrap:anywhere}
@@ -1993,9 +2209,9 @@ a.ef-language-switch__item:active{background:var(--state-pressed);color:var(--te
 .ef-section[data-tone="band-dark"] .ef-feature-card:not([data-tone]) .ef-feature-card__icon{border-radius:var(--radius-full);background:color-mix(in oklch,var(--tone-band-dark-muted) 18%,transparent);color:var(--tone-band-dark-muted)}
 .ef-section[data-tone="band-dark"] .ef-feature-card:not([data-tone]) .ef-feature-card__body{color:inherit}
 .ef-section[data-tone="band-dark"] .ef-badge--outline{border-color:var(--tone-band-dark-edge);color:var(--tone-band-dark-on-fill)}
-.ef-section[data-tone="band-dark"] .ef-badge--soon{border-color:var(--tone-band-dark-edge);color:var(--tone-band-dark-on-fill)}
-.ef-section[data-tone="band-strong"] .ef-badge--soon{border-color:var(--tone-band-strong-edge);color:var(--tone-band-strong-on-fill)}
-.ef-section[data-tone="band"] .ef-badge--soon{border-color:var(--text-on-brand-muted);color:var(--text-on-brand)}
+.ef-section[data-tone="band-dark"] .ef-badge--soon,.ef-section[data-tone="band-dark"] .ef-badge--soon-quiet{border-color:var(--tone-band-dark-edge);color:var(--tone-band-dark-on-fill)}
+.ef-section[data-tone="band-strong"] .ef-badge--soon,.ef-section[data-tone="band-strong"] .ef-badge--soon-quiet{border-color:var(--tone-band-strong-edge);color:var(--tone-band-strong-on-fill)}
+.ef-section[data-tone="band"] .ef-badge--soon,.ef-section[data-tone="band"] .ef-badge--soon-quiet{border-color:var(--text-on-brand-muted);color:var(--text-on-brand)}
 .ef-section__inner{width:100%;max-width:var(--container-max);margin-inline:auto;padding-inline:var(--space-6)}
 .ef-section-head{display:flex;flex-direction:column;gap:var(--space-3);overflow-wrap:break-word;max-width:var(--container-text)}
 .ef-section-head[data-align="center"]{margin-inline:auto;text-align:center;align-items:center}
@@ -2029,56 +2245,85 @@ a.ef-language-switch__item:active{background:var(--state-pressed);color:var(--te
 .ef-site-footer__sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 @media (max-width:640px){.ef-site-footer__top{grid-template-columns:1fr}}
 /* components/marketing/SiteHeader.jsx */
-.ef-site-header{position:sticky;inset-block-start:0;z-index:var(--z-sticky);background:var(--surface-page);border-bottom:1px solid transparent;transition:border-color var(--dur-fast) var(--ease-enter)}
-.ef-site-header[data-scrolled]{border-bottom-color:var(--border-default)}
-.ef-site-header__inner{display:flex;align-items:center;gap:var(--space-6);width:100%;max-width:var(--container-max);min-height:calc(var(--control-h-lg) + var(--space-4));margin-inline:auto;padding-inline:var(--space-6)}
-.ef-site-header__brand{display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--tap-min);color:var(--text-primary);font-family:var(--font-display);font-size:var(--text-lg);font-weight:var(--weight-bold);text-decoration:none}
-.ef-site-header__nav{display:flex;align-items:center;gap:var(--space-1);margin-inline-end:auto}
+/* The bar keeps the live product headers' container and edge: a 1px bottom edge always shown, the content min(1200px, the viewport
+   less two 16px gutters), centred. A site sets its own on .ef-site-header: --ef-site-header-gutter and --ef-site-header-max. */
+.ef-site-header{position:sticky;inset-block-start:0;z-index:var(--z-sticky);background:var(--surface-page);border-bottom:1px solid var(--border-default)}
+.ef-site-header__inner{display:flex;align-items:center;gap:var(--space-6);box-sizing:border-box;width:100%;max-width:calc(var(--ef-site-header-max,1200px) + 2 * var(--ef-site-header-gutter,16px));min-height:calc(var(--tap-min) + var(--space-8));margin-inline:auto;padding-inline:var(--ef-site-header-gutter,16px)}
+/* The brand keeps the look of the live product headers: by default the Komando header's (22px, weight 600, line height 1,
+   -0.02em, 10px from the mark). A site sets its own on .ef-site-header in its stylesheet (Cops: 23px, 650, -0.03em). */
+.ef-site-header__brand{display:inline-flex;align-items:center;gap:var(--ef-site-header-brand-gap,var(--space-2-5));min-height:var(--tap-min);color:var(--text-primary);font-family:var(--font-display);font-size:var(--ef-site-header-brand-size,22px);font-weight:var(--ef-site-header-brand-weight,600);line-height:1;letter-spacing:var(--ef-site-header-brand-tracking,-0.02em);text-decoration:none}
+.ef-site-header__nav{display:flex;align-items:center;gap:var(--space-1)}
+.ef-site-header__inner>.ef-header-tools{flex:0 1 auto;margin-inline-start:auto}
+/* The bar is 76px high above the fold (the 44px tools and 16px above and below), as the header standard says. */
+/* The wordmark stands 32px (--space-8) clear of what follows it; the bar's own gap is 24px. */
+.ef-site-header__inner>.ef-site-header__brand{margin-inline-end:calc(var(--space-8) - var(--space-6))}
 .ef-site-header__link{display:inline-flex;align-items:center;min-height:var(--tap-min);padding-inline:var(--space-3);border-radius:var(--radius-full);color:var(--text-secondary);font-size:var(--text-md);font-weight:var(--weight-medium);text-decoration:none;transition:background var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-site-header__link:hover{background:var(--surface-sunken);color:var(--text-primary)}}
 .ef-site-header__link[aria-current="page"]{color:var(--text-primary);background:var(--surface-sunken)}
 .ef-site-header__brand:focus-visible,.ef-site-header__link:focus-visible,.ef-site-header__menu:focus-visible{outline:none;box-shadow:var(--focus-ring)}
-.ef-site-header__actions{display:flex;align-items:center;gap:var(--space-2)}
-.ef-site-header__menu{display:none;align-items:center;justify-content:center;width:var(--control-h-md);height:var(--control-h-md);padding:0;border:0;border-radius:var(--radius-full);background:transparent;color:var(--text-primary);cursor:pointer}
+.ef-site-header__menu{display:none;align-items:center;justify-content:center;flex:none;box-sizing:border-box;width:var(--tap-min);height:var(--tap-min);padding:0;border:1px solid var(--border-control);border-radius:var(--radius-md);background:transparent;color:var(--text-primary);cursor:pointer}
 @media (hover:hover){.ef-site-header__menu:hover{background:var(--surface-sunken)}}
 .ef-site-header__menu:active{background:var(--state-pressed)}
 .ef-site-header__menu [data-icon="x"]{display:none}
+/* The menu and close icons draw the live headers' stroke (2); a site sets its own (Toolips: 1.5). */
+.ef-site-header__menu svg *{stroke-width:var(--ef-site-header-menu-stroke,2)}
 .ef-site-header__menu[aria-expanded="true"] [data-icon="menu"]{display:none}
 .ef-site-header__menu[aria-expanded="true"] [data-icon="x"]{display:inline-flex}
 .ef-site-header__panel{display:none}
 .ef-site-header__scrim{display:none}
-@media (max-width:860px){
-  .ef-site-header__nav,.ef-site-header__actions{display:none}
-  .ef-site-header__menu{display:inline-flex;margin-inline-start:auto}
-  /* The open menu lies over the page under the bar and moves nothing: the panel is out of the flow, a scrim dims the page below it,
-     and the page behind it does not scroll (its scroll position stays). Above 860px none of this applies, so a window widened while
-     the menu is open lets go of the page again. */
+@media (max-width:859px){
+  /* Below the fold the bar keeps the brand and the menu button; the tools move into the menu: the links as rows, the primary
+     action and under it the account action as full-width buttons, then the boxed tools in one row. 859px is the default fold
+     (Cops, Zoyya, Serv); every other live site's fold is site-header-folds/<N>.css, the same rules scoped to that header, which only
+     that site links (tests/header-standard.test.jsx keeps them equal). The open menu
+     lies over the page under the bar and moves nothing; the page behind it does not scroll. */
+  .ef-site-header .ef-site-header__nav,.ef-site-header .ef-site-header__inner>.ef-header-tools{display:none}
+  .ef-site-header .ef-site-header__inner{min-height:calc(var(--tap-min) + var(--space-5))}
+  .ef-site-header .ef-site-header__menu{display:inline-flex;margin-inline-start:auto}
   html:has(.ef-site-header__panel[data-open]){overflow:hidden;scrollbar-gutter:stable}
-  .ef-site-header__panel[data-open]{display:flex;flex-direction:column;gap:var(--space-5);position:absolute;z-index:1;inset-inline:0;inset-block-start:100%;max-block-size:calc(100vh - var(--ef-site-header-bottom,100%));max-block-size:calc(100dvh - var(--ef-site-header-bottom,100%));overflow-y:auto;overscroll-behavior:contain;padding:var(--space-3) var(--space-6) var(--space-6);background:var(--surface-page);border-block:1px solid var(--border-default);box-shadow:var(--shadow-md)}
-  .ef-site-header__panel[data-open]~.ef-site-header__scrim{display:block;position:absolute;z-index:0;inset-inline:0;inset-block-start:100%;block-size:100vh;block-size:100dvh;background:var(--overlay-scrim)}
-  .ef-site-header__panel-nav{display:flex;flex-direction:column;gap:var(--space-1)}
-  .ef-site-header__panel .ef-site-header__link{min-height:var(--tap-min);padding-inline:var(--space-2);border-radius:var(--radius-sm)}
-  /* The actions are full-width buttons, large; the primary one comes first, as in the footer of a Dialog on a phone. */
-  .ef-site-header__panel-actions{display:flex;flex-direction:column-reverse;gap:var(--space-3)}
-  .ef-site-header__panel-actions .ef-btn:not(.ef-btn--link){width:100%;height:auto;min-height:var(--control-h-lg);padding-inline:var(--space-5);font-size:var(--text-lg)}
-  .ef-site-header__panel-settings{display:flex;flex-direction:column;border-block-start:1px solid var(--border-default)}
-  .ef-site-header__setting{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);min-height:calc(var(--tap-min) + var(--space-3));border-block-end:1px solid var(--border-default)}
-  .ef-site-header__setting:last-child{border-block-end:0}
-  .ef-site-header__setting-label{color:var(--text-primary);font-size:var(--text-md);font-weight:var(--weight-medium)}
+  .ef-site-header .ef-site-header__panel[data-open]{display:flex;flex-direction:column;gap:var(--space-5);position:absolute;z-index:1;inset-inline:0;inset-block-start:100%;max-block-size:calc(100vh - var(--ef-site-header-bottom,100%));max-block-size:calc(100dvh - var(--ef-site-header-bottom,100%));overflow-y:auto;overscroll-behavior:contain;padding:var(--space-1) var(--space-6) var(--space-6);background:var(--surface-page);border-block:1px solid var(--border-default);box-shadow:var(--shadow-md)}
+  .ef-site-header .ef-site-header__panel[data-open]~.ef-site-header__scrim{display:block;position:absolute;z-index:0;inset-inline:0;inset-block-start:100%;block-size:100vh;block-size:100dvh;background:var(--overlay-scrim)}
+  .ef-site-header .ef-site-header__panel-nav{display:flex;flex-direction:column}
+  .ef-site-header .ef-site-header__panel .ef-site-header__link{min-height:52px;padding:14px 4px;border-radius:0;border-bottom:1px solid var(--border-default);background:none;color:var(--text-primary);font-size:17px;font-weight:var(--weight-regular)}
+  .ef-site-header .ef-site-header__panel .ef-site-header__link[aria-current="page"]{background:none;font-weight:var(--weight-semibold)}
+  .ef-site-header .ef-site-header__panel .ef-header-tools{flex-wrap:wrap}
+  .ef-site-header .ef-site-header__panel-actions{display:flex;flex-direction:column;gap:var(--space-3)}
+  .ef-site-header .ef-site-header__panel-actions .ef-btn{width:100%;height:auto;min-height:var(--control-h-lg);padding-inline:var(--space-5);font-size:var(--text-lg)}
 }
-@media (prefers-reduced-motion:reduce){.ef-site-header,.ef-site-header__link{transition:none}}
+@media (prefers-reduced-motion:reduce){.ef-site-header__link{transition:none}}
+/* components/marketing/SiteHeaderTools.jsx */
+.ef-header-tools{display:flex;align-items:center;gap:var(--space-2);min-width:0}
+.ef-header-tools .ef-header-tools__button{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-1-5);flex:none;position:relative;box-sizing:border-box;width:auto;min-width:var(--tap-min);height:var(--tap-min);padding:0 var(--space-2-5);border:1px solid var(--border-control);border-radius:var(--radius-md);background:transparent;color:var(--text-secondary);font-family:var(--font-sans);font-size:var(--text-sm);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-wide);line-height:1;text-decoration:none;cursor:pointer;transition:background var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}
+.ef-header-tools .ef-header-tools__button:is(.ef-theme-toggle,.ef-header-tools__github){width:var(--tap-min);padding:0}
+@media (hover:hover){.ef-header-tools .ef-header-tools__button:hover{background:var(--surface-sunken);color:var(--text-primary)}}
+.ef-header-tools .ef-header-tools__button:active{background:var(--state-pressed);color:var(--text-primary)}
+.ef-header-tools .ef-header-tools__button:focus-visible{outline:2px solid transparent;box-shadow:var(--focus-ring)}
+/* The two actions may shrink, so a long label wraps inside its button instead of pushing the bar wider. */
+.ef-header-tools :is(.ef-header-tools__account,.ef-header-tools__primary){flex:0 1 auto;min-width:0;min-height:var(--tap-min)}
+/* The download action: 16px side padding (its icon is drawn at 20px), as the header standard says. */
+.ef-header-tools__primary.ef-btn{padding-inline:var(--space-4)}
+.ef-header-tools .ef-header-tools__tip{position:absolute;inset-block-start:calc(100% + var(--space-1-5));inset-inline-start:50%;z-index:var(--z-tooltip);translate:-50% 0;padding:var(--space-1) var(--space-2);border-radius:var(--radius-sm);background:var(--surface-inverse);color:var(--text-inverse);font-size:var(--text-xs);font-weight:var(--weight-medium);letter-spacing:normal;line-height:var(--leading-tight);white-space:nowrap;pointer-events:none;display:none}
+/* Hidden tooltips take no room, so one near the page edge never makes the page scroll sideways. */
+@media (hover:hover){.ef-header-tools .ef-header-tools__button:hover>.ef-header-tools__tip{display:block}}
+.ef-header-tools .ef-header-tools__button:focus-visible>.ef-header-tools__tip{display:block}
+@media (prefers-reduced-motion:reduce){.ef-header-tools .ef-header-tools__button{transition:none}}
 /* components/marketing/Stage.jsx */
 .ef-stage{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--radius-xl);background:var(--surface-stage);color:var(--text-primary)}
 .ef-stage__art{filter:drop-shadow(0 18px 28px color-mix(in srgb,var(--illustration-accent-right) 16%,transparent))}
 .ef-stage__art>svg,.ef-stage__art>img{display:block;width:100%;height:auto}
 @media (max-width:639px){.ef-stage{border-radius:var(--radius-lg)}}
 /* components/marketing/ThemeToggle.jsx */
-.ef-theme-toggle{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--control-h-md);height:var(--control-h-md);padding:0;border:0;border-radius:var(--radius-full);background:transparent;color:var(--text-secondary);cursor:pointer;transition:background var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}
+.ef-theme-toggle{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--control-h-md);height:var(--control-h-md);padding:0;border:0;border-radius:var(--radius-full);background:transparent;color:var(--text-secondary);cursor:pointer;transition:background var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.ef-theme-toggle:hover{background:var(--surface-sunken);color:var(--text-primary)}}
 .ef-theme-toggle:active{background:var(--state-pressed);color:var(--text-primary)}
 .ef-theme-toggle:focus-visible{outline:2px solid transparent;box-shadow:var(--focus-ring)}
-.ef-theme-toggle [data-theme-icon]{display:none}
-.ef-theme-toggle[data-theme-shown="light"] [data-theme-icon="light"],.ef-theme-toggle[data-theme-shown="dark"] [data-theme-icon="dark"]{display:inline-flex}
+.ef-theme-toggle [data-theme-for]{display:none}
+:root[data-theme="light"] .ef-theme-toggle [data-theme-for="light"],:root[data-theme="dark"] .ef-theme-toggle [data-theme-for="dark"]{display:inline-flex}
+@media (prefers-color-scheme:light){:root:not([data-theme]) .ef-theme-toggle [data-theme-for="light"]{display:inline-flex}}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) .ef-theme-toggle [data-theme-for="dark"]{display:inline-flex}}
+.ef-theme-toggle .ef-theme-toggle__tip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (hover:hover){.ef-theme-toggle:hover .ef-theme-toggle__tip{width:auto;height:auto;overflow:visible;clip-path:none;inset-block-start:calc(100% + var(--space-1-5));inset-inline-end:0;z-index:var(--z-tooltip);padding:var(--space-1) var(--space-2);border-radius:var(--radius-sm);background:var(--surface-inverse);color:var(--text-inverse);font-family:var(--font-sans);font-size:var(--text-xs);font-weight:var(--weight-medium);line-height:var(--leading-tight);pointer-events:none}}
+.ef-theme-toggle:focus-visible .ef-theme-toggle__tip{width:auto;height:auto;overflow:visible;clip-path:none;inset-block-start:calc(100% + var(--space-1-5));inset-inline-end:0;z-index:var(--z-tooltip);padding:var(--space-1) var(--space-2);border-radius:var(--radius-sm);background:var(--surface-inverse);color:var(--text-inverse);font-family:var(--font-sans);font-size:var(--text-xs);font-weight:var(--weight-medium);line-height:var(--leading-tight);pointer-events:none}
 @media (prefers-reduced-motion:reduce){.ef-theme-toggle{transition:none}}
 /* components/marketing/Thread.jsx */
 .ef-thread{min-width:0;padding:var(--space-5);border-radius:var(--radius-xl);background:var(--surface-page);color:var(--text-primary);box-shadow:var(--shadow-xl)}
@@ -2091,6 +2336,9 @@ a.ef-language-switch__item:active{background:var(--state-pressed);color:var(--te
 .ef-thread__who{display:inline-flex;align-items:center;gap:var(--space-2);margin:0;font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--text-secondary)}
 .ef-thread__disc{display:inline-grid;place-items:center;flex:none;width:var(--space-6);height:var(--space-6);border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--text-primary)}
 @media (max-width:639px){.ef-thread{padding:var(--space-3)}.ef-thread__list{gap:var(--space-2)}}
+/* The deal order comes from the position, never a style attribute (a page with style-src 'self' blocks those);
+   from the twelfth message on they come in together. */
+.ef-thread__msg:nth-child(2){--ef-thread-i:1}.ef-thread__msg:nth-child(3){--ef-thread-i:2}.ef-thread__msg:nth-child(4){--ef-thread-i:3}.ef-thread__msg:nth-child(5){--ef-thread-i:4}.ef-thread__msg:nth-child(6){--ef-thread-i:5}.ef-thread__msg:nth-child(7){--ef-thread-i:6}.ef-thread__msg:nth-child(8){--ef-thread-i:7}.ef-thread__msg:nth-child(9){--ef-thread-i:8}.ef-thread__msg:nth-child(10){--ef-thread-i:9}.ef-thread__msg:nth-child(11){--ef-thread-i:10}.ef-thread__msg:nth-child(n+12){--ef-thread-i:11}
 @keyframes ef-thread-deal{from{opacity:0;transform:translateY(var(--shift-lg))}}
 .ef-thread[data-animate] .ef-thread__msg{animation:ef-thread-deal var(--dur-modal) var(--ease-enter) both;animation-delay:calc(var(--dur-slow) + var(--ef-thread-i,0) * var(--dur-modal))}
 @media (prefers-reduced-motion:reduce){.ef-thread[data-animate] .ef-thread__msg{--ef-motion-guard:var(--dur-fast);animation-name:ef-reduce-fade}}
@@ -2278,7 +2526,7 @@ a.ef-language-switch__item:active{background:var(--state-pressed);color:var(--te
 @media (hover:none),(pointer:coarse){.ef-sidebar-menu-action[data-show-on-hover=true]{opacity:1}}
 .ef-sidebar-menu-badge{position:absolute;inset-block-start:7px;inset-inline-end:8px;min-width:20px;padding-inline:var(--space-1);border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--text-muted);font-size:10px;line-height:18px;text-align:center;pointer-events:none}
 .ef-sidebar-menu-sub{margin-inline-start:var(--space-4);padding:var(--space-1) 0 var(--space-1) var(--space-3);border-inline-start:1px solid var(--border-default)}.ef-sidebar-menu-sub-button{min-height:28px;padding:var(--space-1) var(--space-2);font-size:var(--text-xs)}
-.ef-sidebar-input{width:100%;height:32px;padding-inline:var(--space-3);border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--surface-sunken);color:var(--text-primary);font:inherit;font-size:var(--text-sm)}.ef-sidebar-input:focus-visible{outline:0;box-shadow:var(--focus-ring)}
+.ef-sidebar-input{width:100%;height:32px;padding-inline:var(--space-3);border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--surface-sunken);color:var(--text-primary);font:inherit;font-size:var(--text-sm)}.ef-sidebar-input:focus-visible{outline:0;border-color:var(--focus-ring-color);box-shadow:var(--focus-ring-field)}
 .ef-sidebar-separator{height:1px;margin:var(--space-1) var(--space-2);border:0;background:var(--border-default)}.ef-sidebar-skeleton{width:72%;height:32px;border-radius:var(--radius-sm);background:var(--surface-sunken)}.ef-sidebar-skeleton--icon{width:84%}
 .ef-sidebar-inset{position:relative;display:flex;min-width:0;flex:1;flex-direction:column;background:var(--surface-page)}.ef-sidebar-trigger{display:inline-flex;width:32px;height:32px;align-items:center;justify-content:center;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--text-secondary);cursor:pointer;transition:background-color var(--dur-fast) var(--ease-enter),color var(--dur-fast) var(--ease-enter)}@media (hover:hover){.ef-sidebar-trigger:hover{background:var(--surface-sunken);color:var(--text-primary)}}
 .ef-sidebar-rail{position:absolute;inset-block:0;inset-inline-end:-6px;z-index:40;width:12px;border:0;background:transparent;cursor:ew-resize}@media (hover:hover){.ef-sidebar-rail:hover:after{content:"";position:absolute;inset-block:0;inset-inline-start:5px;width:2px;background:var(--border-strong)}}

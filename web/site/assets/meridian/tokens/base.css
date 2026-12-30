@@ -14,6 +14,9 @@
    increased-contrast tables follow it. It sits on :root and on every [data-theme] element: a themed subtree
    resolves its own --accent-edge, not the root's. A product deletes its own --accent-word remap. */
 :root,[data-theme]{--accent-word:var(--accent-edge)}
+/* A field draws one focus line: its border takes the ring colour and this flush 1px ring thickens it, with no
+   page-coloured gap. Buttons and links keep --focus-ring with its gap. Per theme, like --accent-word. */
+:root,[data-theme]{--focus-ring-field:0 0 0 1px var(--focus-ring-color);--focus-ring-field-danger:0 0 0 1px var(--status-danger-solid)}
 /* The dimmest opacity of a loading pulse (Loader pulse, GeneratedImage status, Task, Reasoning, ToolCall). A pulse keeps
    running under reduce (MD122), so axe or a reader can land on its dimmest frame: the text must pass there too.
    Measured from the tokens in light and dark, on every surface (page, card, subtle, sunken, elevated): the lowest opacity

@@ -110,7 +110,7 @@ The side navigation of every docs page shows four groups in this order, in both 
 
 ## Redirects
 
-The site is a Worker with static assets and no script. Workers static assets read a `_redirects` file beside `_headers`.
+The site is a Worker with static assets. Its script runs only on the two home pages and `/en` (see "Language at the root"); every other address, these redirects among them, is served by Workers static assets, which read a `_redirects` file beside `_headers`.
 `redirects.json` lists every address the site had before the docs were grouped by platform (`/docs/<page>/`, `/guide/` and
 `/guide/<page>/`, site tag v0.17.24) and where it goes now: 55 pairs, in English; `build_dist.py` writes both languages
 (`/id` in front) and each rule with and without its trailing slash, status 301, 220 lines, under the limit of 2,000.
@@ -202,6 +202,7 @@ English is at `/`, Indonesian at `/id/`. Same slugs, so a switch between languag
 - **Footer** (design round 4, 2026-12-22): `© <year> PT Efolusi Dunia Teknologi. The command line is free software under AGPL-3.0.` The design's line named the person; the site under efolusi names the company, as the holder decision of 2026-12-20 says. The year is worked out by `parts.mjs` (`YEAR`); the pages are committed, so rebuild in January. Platform terms, Privacy notice and Status (efolusi.com's pages and status page) show in the footer only when `content/drafts/config.json` has `switchedOn: true`.
 - **Not-found pages**: `404.html` and `id/404.html`, with `"not_found_handling": "404-page"` in `wrangler.jsonc`. Cloudflare serves the nearest one up the path, so `/id/...` gets the Indonesian page. Since Meridian 2.6.0 each is Meridian's shared 404 page, both languages in each file (the page's own first), as the shared file has them: the Komando mark, one link home per language, two stylesheets (`assets/meridian/styles.css` and, since Meridian 2.8.0, `assets/meridian/not-found.css`), no script, no `<style>`, no `style` attribute, light or dark from the system (no theme script). It has no header, footer or Docs link any more. `build.mjs` writes both from `notFound` in `content/home.*.mjs`. Every address in them starts at the root, they carry `noindex` and are not in the sitemap.
 - **Button sizes** (design round 4, 2026-12-22): the design's: 40 px (`btn-m`) in the header, 48 px elsewhere, 44 px on a phone; both hero actions one size.
+- **Meridian 2.21.0** (2026-12-30, from 2.18.0): the site takes the tokens, `components.css` and `marketing.js` of 2.21.0 (one focus ring) and `@efolusi/meridian/lang` for the language at the root (see "Language at the root"). `SiteHeaderTools` and the new `SiteHeader` props change nothing here: since design round 4 the header is the site's own markup, and it already draws the tools in that order and form (language as globe and code, named `Bahasa Indonesia (ID)`, theme, GitHub as an icon, Download; `test/header-standard.test.mjs`).
 - **Meridian 2.5.0** (2026-11-27): `data-shape="pill"` is on the `html` element of every page (the four builders and the drafts renderer), so buttons, tags and badges are pills and fields are 16 px; the site draws none of that. Page titles of the guide and the docs are `ef-page-title`, the "Coming" and "In testing" markers are Meridian's warning Badge, the agent names are Meridian's Tag, links in running text are Meridian's classless anchors (underlined by Meridian). The site has no `--ember-*` token, no text field and no forced-colors rule. Stays: the underline of the breadcrumb and the contents list (navigation lists, not running text) and the drawn app screens (`.kmd`) with the apps' own pill and blue.
 - **Meridian 2.5.1** (2026-11-28): classless links in `li`, `td`, `caption`, `label` and the Alert description are underlined by Meridian too, so the site's own `li` and `td` underline rule in `guide.css` is deleted. The site has no `Input`, so the password reveal change does not apply.
 - **Meridian 2.5.2** (2026-11-28): the link underline no longer reaches classless links inside `nav`, `role=navigation`, `menu`, `menubar`, `tablist` and `toolbar` (a defect of 2.5.1). The side navigation sits in a `nav`, so the site's `.g-side li a` rule is deleted. Links in running text are still underlined.
@@ -235,10 +236,29 @@ English is at `/`, Indonesian at `/id/`. Same slugs, so a switch between languag
   version; check its age by hand when you change it. `npx` also resolves Wrangler's own dependencies at run
   time, with no age limit and no lockfile.
 
+## Language at the root
+
+The Efolusi sites share one rule (Meridian's `@efolusi/meridian/lang`): the stored choice (cookie `lang`), then the browser
+language, then the country, then English. English stays at `/` and Indonesian at `/id/`.
+
+- `worker.mjs` runs first on `/`, `/id`, `/id/`, `/en` and `/en/*` only (`run_worker_first` in `wrangler.jsonc`); every other page is a
+  static asset. `build_dist.py` copies files by name, so the script is never published.
+- A visit to `/` from outside the site is guessed: a reader whose language is Indonesian gets `307` to `/id/`, with
+  `Cache-Control: private, no-store` and `Vary: Cookie, Accept-Language`. The English home carries the same headers,
+  because it too depends on the guess. A guess is not stored.
+- A visit from a page of this site is never guessed over: the language button stays a plain link. When it lands on the
+  other home page, the page stores that language in the cookie for a year. The button on a deeper page leads to the twin
+  page and stores nothing, since only the home pages run the script.
+- `/en` and `/en/…` go `308` to the same page without the prefix, on this host only.
+- The script imports Meridian's `lang.js` from `assets/meridian/`, which `build.mjs` copies with the other Meridian files, so the deploy bundles it without installing anything. The site checks run `wrangler deploy --dry-run`.
+- Workers logs and traces are off (`observability` in `wrangler.jsonc`): they may cost money.
+- `test/worker.test.mjs` checks each step of the rule, an English browser from Indonesia (English), the cache headers and
+  `/en`. Pages the script returns keep their `_headers` (checked with `wrangler dev`: the CSP is on `/id/`).
+
 ## Git and deploy
 
 The site lives in `efolusi/komando`, under `web/site/`. It deploys as a Cloudflare Worker with static assets
-(`wrangler.jsonc`, Worker `komando`, custom domain `komando.efolusi.com` only, no Worker script) from a `v*` tag on
+(`wrangler.jsonc`, Worker `komando`, custom domain `komando.efolusi.com` only, the script `worker.mjs` on the home pages and `/en` only) from a `v*` tag on
 `main` (`.github/workflows/deploy-site.yml`). Never serve `web/site` itself; serve what `web/deploy/build_dist.py`
 writes to `web/dist/`:
 

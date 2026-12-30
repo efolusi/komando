@@ -5,7 +5,6 @@
 // re-render or route on the client keep working.
 // CSP: no eval, no HTML strings, no style attributes; values go through the CSSOM.
 import {
-  LABELS,
   THEME_CHANGE_EVENT,
   THEME_PREFERENCES,
   THEME_STORAGE_KEY,
@@ -25,13 +24,13 @@ const TOGGLE = '[data-slot="theme-toggle"]:not([data-ef-react])';
 const MENU = '[data-slot="site-header"] .ef-site-header__menu';
 const PANEL_LINK = '[data-slot="site-header"] .ef-site-header__panel a[href]';
 const PANEL_BUTTON = '[data-slot="site-header"] .ef-site-header__panel button';
-// a switch of the settings group, or any theme toggle, keeps the menu open
-const PANEL_KEEPS_OPEN = '.ef-site-header__panel-settings, [data-slot="theme-toggle"]';
+// the theme button keeps the menu open
+const PANEL_KEEPS_OPEN = '[data-slot="theme-toggle"]';
 const SCRIM = '[data-slot="site-header-scrim"]';
 const FOCUSABLE = 'a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])';
 // The button's name while the menu is open when the markup carries no data-label-close (SiteHeader's `close` label). The name it had closed is put back on closing.
 const MENU_LABELS = { en: 'Close menu', id: 'Tutup menu' };
-const NARROW = '(max-width: 860px)';
+const NARROW = '(max-width: 859px)';
 const closedLabel = new WeakMap();
 const MARQUEE = '[data-slot="marquee"]';
 const active = new WeakMap();
@@ -40,15 +39,10 @@ const langOf = (el) =>
   (el.closest('[lang]')?.getAttribute('lang') || '').toLowerCase().startsWith('id') ? 'id' : 'en';
 const otherOf = (shown) => THEME_PREFERENCES.find((t) => t !== shown);
 
+// The toggle's icon and name are both faces in the markup, picked by CSS on <html data-theme>; this only records the theme in use.
 function labelToggles(root) {
   const shown = resolveTheme(readThemePreference());
-  for (const b of root.querySelectorAll(TOGGLE)) {
-    const text = LABELS[langOf(b)];
-    const label = `${text.next} ${text[otherOf(shown)].toLowerCase()}`;
-    if (b.dataset.themeShown !== shown) b.dataset.themeShown = shown;
-    if (b.getAttribute('aria-label') !== label) b.setAttribute('aria-label', label);
-    if (b.getAttribute('title') !== text[shown]) b.setAttribute('title', text[shown]);
-  }
+  for (const b of root.querySelectorAll(TOGGLE)) if (b.dataset.themeShown !== shown) b.dataset.themeShown = shown;
 }
 
 function setPaused(marquee, button, paused) {
@@ -107,8 +101,6 @@ export function init(root = document) {
   const refresh = () => {
     labelToggles(root);
     prepareMarquees(root);
-    for (const header of root.querySelectorAll('[data-slot="site-header"]'))
-      header.toggleAttribute('data-scrolled', win.scrollY > 4);
   };
   const sync = () => {
     applyTheme(readThemePreference());
@@ -159,8 +151,15 @@ export function init(root = document) {
     const open = header?.querySelector(`${MENU}[aria-expanded="true"]`);
     if (open && e.relatedTarget instanceof Element && !header.contains(e.relatedTarget)) setMenu(open, false, false);
   };
+  // The panel follows the bar's bottom edge. A header with a wider fold (data-fold) also closes its open menu once the window is
+  // wider than that fold; the 859px query below covers the default fold.
   const onResize = () => {
-    for (const open of root.querySelectorAll(`${MENU}[aria-expanded="true"]`)) setBarBottom(open);
+    for (const open of root.querySelectorAll(`${MENU}[aria-expanded="true"]`)) {
+      const fold = Number(open.closest('[data-slot="site-header"]')?.dataset.fold) || 859;
+      if (fold > 859 && win.matchMedia && !win.matchMedia(`(max-width: ${fold}px)`).matches)
+        setMenu(open, false, false);
+      else setBarBottom(open);
+    }
   };
   const narrow = win.matchMedia?.(NARROW);
   // A window widened with the menu open: the panel is gone, so the state goes with it.
@@ -170,10 +169,6 @@ export function init(root = document) {
   };
   const onStorage = (e) => {
     if (e.key === null || e.key === THEME_STORAGE_KEY) sync();
-  };
-  const onScroll = () => {
-    for (const h of root.querySelectorAll('[data-slot="site-header"]'))
-      h.toggleAttribute('data-scrolled', win.scrollY > 4);
   };
   // With no choice yet, follow the device. Nothing is stored.
   const media = win.matchMedia?.('(prefers-color-scheme: dark)');
@@ -192,7 +187,6 @@ export function init(root = document) {
   doc.addEventListener('keydown', onKey);
   win.addEventListener(THEME_CHANGE_EVENT, sync);
   win.addEventListener('storage', onStorage);
-  win.addEventListener('scroll', onScroll, { passive: true });
   media?.addEventListener('change', onMedia);
   observer.observe(root, { childList: true, subtree: true });
   sync();
@@ -206,7 +200,6 @@ export function init(root = document) {
     doc.removeEventListener('keydown', onKey);
     win.removeEventListener(THEME_CHANGE_EVENT, sync);
     win.removeEventListener('storage', onStorage);
-    win.removeEventListener('scroll', onScroll);
     media?.removeEventListener('change', onMedia);
     observer.disconnect();
     active.delete(root);
