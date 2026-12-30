@@ -1,6 +1,6 @@
 # Cloud plan
 
-The Komando command line is free and open source, and the Komando apps for Mac, iPhone and iPad are free too. This page is about the two paid plans, Pro and Team, coming soon.
+The Komando command line and apps are free. This page is about the two paid plans, Pro at $9 a month and Team at $15 a user a month, coming soon.
 
 ## What is free now
 
