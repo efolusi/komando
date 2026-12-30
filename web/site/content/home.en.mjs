@@ -4,6 +4,8 @@
 // The Indonesian twin is home.id.mjs; build.mjs renders both. Every sentence about the command line is held to
 // sgnd/komando at the release below: the file and line of each is in test/cli-claims.test.mjs and the README.
 
+import { CONTACT, NEW_ISSUE, RELEASES } from './contact.mjs';
+
 export const release = 'v0.34.0';
 
 export const meta = {
@@ -50,7 +52,9 @@ export const shell = {
       ] },
       { heading: 'Project', links: [
         { label: 'Source on GitHub', page: 'https://github.com/sgnd/komando' },
-        { label: 'Releases', page: 'https://github.com/sgnd/komando/releases' },
+        { label: 'Releases', page: RELEASES },
+        { label: 'Open an issue', page: NEW_ISSUE },
+        { label: CONTACT, page: `mailto:${CONTACT}` },
         { label: 'License', page: 'https://github.com/sgnd/komando/blob/main/LICENSE' },
       ] },
     ],
@@ -121,8 +125,8 @@ export const hero = {
 
 export const works = {
   title: 'Works with what you already run',
-  logos: ['postgresql', 'mysql', 'mongodb', 'clickhouse', 'snowflake', 'redis', 'apachekafka', 'rabbitmq', 'natsdotio', 'kubernetes', 'docker', 'wireguard', 'openvpn', 'tailscale'],
-  more: 'And Oracle, SQL Server, BigQuery, Memcached, Amazon S3 and SQS, Google Cloud Storage and Pub/Sub, Azure Blob, Cisco AnyConnect and GlobalProtect.',
+  logos: ['postgresql', 'mongodb', 'clickhouse', 'snowflake', 'redis', 'apachekafka', 'rabbitmq', 'natsdotio', 'kubernetes', 'docker', 'wireguard', 'openvpn', 'tailscale'],
+  more: 'And MySQL, Oracle, SQL Server, BigQuery, Memcached, Amazon S3 and SQS, Google Cloud Storage and Pub/Sub, Azure Blob, Cisco AnyConnect and GlobalProtect.',
 };
 
 export const suite = {
@@ -180,15 +184,19 @@ export const kinds = {
   title: 'Every target, one way to name it',
   lede: 'Add a target once. You, your scripts and your agent reach it by its name.',
   rows: [
-    ['server', 'Servers', [], 'SSH, with sessions that outlive a lost connection'],
-    ['database', 'Databases', ['postgresql', 'mysql', 'mongodb', 'clickhouse', 'snowflake'], 'Oracle, SQL Server, BigQuery'],
-    ['zap', 'Caches', ['redis'], 'Redis, Memcached'],
-    ['layers', 'Queues', ['apachekafka', 'rabbitmq', 'natsdotio'], 'SQS, Pub/Sub'],
-    ['hard-drive', 'Storage', [], 'S3, GCS, Azure Blob, WebDAV, FTPS, SFTP, SMB, FTP'],
-    ['network', 'Clusters', ['kubernetes', 'docker'], 'Kubernetes, Docker Swarm'],
-    ['package', 'Registries', [], 'Any OCI registry'],
-    ['lock', 'VPNs', ['wireguard', 'openvpn', 'tailscale'], 'AnyConnect, GlobalProtect, IPsec'],
+    ['server', 'Servers', 'docs/cli/servers/', [':SSH', ':WinRM'], false],
+    ['database', 'Databases', 'docs/cli/databases/', ['postgresql', 'mongodb', 'clickhouse'], true],
+    ['zap', 'Caches', 'docs/cli/caches/', [':Redis', ':Memcached', ':Valkey'], true],
+    ['layers', 'Queues', 'docs/cli/queues/', ['apachekafka', 'rabbitmq', 'natsdotio'], true],
+    ['hard-drive', 'Storage', 'docs/cli/storage/', [':S3', ':GCS', ':Azure Blob'], true],
+    ['network', 'Clusters', 'docs/cli/cluster/', ['kubernetes', 'docker:Docker Swarm'], false],
+    ['package', 'Registries', 'docs/cli/registry/', [':Docker Hub', ':GHCR', ':Harbor'], true],
+    ['lock', 'VPNs', 'docs/cli/vpn/', ['wireguard', 'openvpn', 'tailscale'], true],
+    ['globe', 'Sites', 'docs/cli/sites/', [':Internal pages via a bastion or VPN'], false],
+    // the sixth field marks a kind the command line does not have yet: it shows "Coming soon" (see test/home-features)
+    ['key-round', 'Credential stores', 'docs/cli/servers/#passwords-from-your-password-manager', [':AWS Secrets Manager', ':HashiCorp Vault'], true, true],
   ],
+  more: 'and more',
 };
 
 export const vault = {

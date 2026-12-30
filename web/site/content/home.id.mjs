@@ -8,10 +8,12 @@ import { release } from './home.en.mjs';
 
 export { release };
 
+import { CONTACT, NEW_ISSUE, RELEASES } from './contact.mjs';
+
 export const meta = {
   lang: 'id',
   title: 'Komando · ruang kerja DevOps untuk Anda dan agen AI Anda',
-  description: 'Satu gerbang aman untuk setiap server, database, cache, antrean, bucket, cluster, dan VPN. Agen AI bekerja; perubahan yang dilindungi menunggu persetujuan Anda.',
+  description: 'Satu gerbang aman untuk setiap server, database, cache, queue, bucket, cluster, dan VPN. Agen AI bekerja; perubahan yang dilindungi menunggu persetujuan Anda.',
   ogDescription: 'Agen AI Anda menjalankan perintahnya, Anda yang memberi izin. Target yang dilindungi bertanya dulu, kata sandi tersegel di brankas, dan setiap perintah tercatat.',
 };
 
@@ -50,7 +52,9 @@ export const shell = {
       ] },
       { heading: 'Proyek', links: [
         { label: 'Kode sumber di GitHub', page: 'https://github.com/sgnd/komando' },
-        { label: 'Rilis', page: 'https://github.com/sgnd/komando/releases' },
+        { label: 'Rilis', page: RELEASES },
+        { label: 'Laporkan masalah', page: NEW_ISSUE },
+        { label: CONTACT, page: `mailto:${CONTACT}` },
         { label: 'Lisensi', page: 'https://github.com/sgnd/komando/blob/main/LICENSE' },
       ] },
     ],
@@ -87,7 +91,7 @@ export const common = {
 export const drawings = {
   hero: 'Agen AI Anda meminta izin memulai ulang nginx di web1; Komando menahannya di gerbang sampai Anda mengklik Izinkan sekali di layar Anda sendiri, lalu mencatat siapa yang meminta dan siapa yang mengizinkan.',
   suite: 'Satu mesin Komando di tengah, terhubung ke command line di laptop, yang sudah bisa dipakai hari ini, dan dengan garis putus-putus ke aplikasi di layar desktop, ponsel, dan server sinkronisasi, yang segera hadir.',
-  reach: 'Komando di tengah delapan petak: server, database, cache, antrean, storage, cluster, registry, dan VPN.',
+  reach: 'Komando di tengah delapan petak: server, database, cache, queue, storage, cluster, registry, dan VPN.',
   safe: 'Sebuah laptop yang terhubung ke kartu berisi nama di depan brankas terkunci: agen hanya melihat namanya, tidak pernah melihat nilai yang disimpan.',
   record: 'Lima catatan berderet, masing-masing tersemat ke catatan sebelumnya: sebuah rantai yang sambungannya putus bila satu catatan diubah.',
   install: 'Sebuah laptop yang terhubung ke paket berperisai: installer memeriksa tanda tangan rilis sebelum Komando masuk ke komputer.',
@@ -95,7 +99,7 @@ export const drawings = {
 
 export const hero = {
   title: 'Agen AI Anda menjalankan perintahnya. Anda yang memberi izin.',
-  sub: 'Komando adalah ruang kerja DevOps untuk Anda dan agen AI Anda. Setiap server, database, cache, antrean, bucket, cluster, dan VPN ada di balik satu gerbang aman, dan perubahan yang dilindungi menunggu Anda.',
+  sub: 'Komando adalah ruang kerja DevOps untuk Anda dan agen AI Anda. Setiap server, database, cache, queue, bucket, cluster, dan VPN ada di balik satu gerbang aman, dan perubahan yang dilindungi menunggu Anda.',
   primary: 'Unduh Komando',
   secondary: 'Tonton sesi nyata',
   installShort: 'curl -fsSL …/sgnd/komando/main/install.sh | sh',
@@ -115,8 +119,8 @@ export const hero = {
 
 export const works = {
   title: 'Bekerja dengan yang sudah Anda jalankan',
-  logos: ['postgresql', 'mysql', 'mongodb', 'clickhouse', 'snowflake', 'redis', 'apachekafka', 'rabbitmq', 'natsdotio', 'kubernetes', 'docker', 'wireguard', 'openvpn', 'tailscale'],
-  more: 'Juga Oracle, SQL Server, BigQuery, Memcached, Amazon S3 dan SQS, Google Cloud Storage dan Pub/Sub, Azure Blob, Cisco AnyConnect, dan GlobalProtect.',
+  logos: ['postgresql', 'mongodb', 'clickhouse', 'snowflake', 'redis', 'apachekafka', 'rabbitmq', 'natsdotio', 'kubernetes', 'docker', 'wireguard', 'openvpn', 'tailscale'],
+  more: 'Juga MySQL, Oracle, SQL Server, BigQuery, Memcached, Amazon S3 dan SQS, Google Cloud Storage dan Pub/Sub, Azure Blob, Cisco AnyConnect, dan GlobalProtect.',
 };
 
 export const suite = {
@@ -173,15 +177,18 @@ export const kinds = {
   title: 'Setiap target, satu cara menamainya',
   lede: 'Tambahkan target sekali. Anda, skrip Anda, dan agen Anda menjangkaunya dengan namanya.',
   rows: [
-    ['server', 'Server', [], 'SSH, dengan sesi yang tetap hidup saat koneksi terputus'],
-    ['database', 'Database', ['postgresql', 'mysql', 'mongodb', 'clickhouse', 'snowflake'], 'Oracle, SQL Server, BigQuery'],
-    ['zap', 'Cache', ['redis'], 'Redis, Memcached'],
-    ['layers', 'Antrean', ['apachekafka', 'rabbitmq', 'natsdotio'], 'SQS, Pub/Sub'],
-    ['hard-drive', 'Storage', [], 'S3, GCS, Azure Blob, WebDAV, FTPS, SFTP, SMB, FTP'],
-    ['network', 'Cluster', ['kubernetes', 'docker'], 'Kubernetes, Docker Swarm'],
-    ['package', 'Registry', [], 'Registry OCI apa pun'],
-    ['lock', 'VPN', ['wireguard', 'openvpn', 'tailscale'], 'AnyConnect, GlobalProtect, IPsec'],
+    ['server', 'Server', 'docs/cli/servers/', [':SSH', ':WinRM'], false],
+    ['database', 'Database', 'docs/cli/databases/', ['postgresql', 'mongodb', 'clickhouse'], true],
+    ['zap', 'Cache', 'docs/cli/caches/', [':Redis', ':Memcached', ':Valkey'], true],
+    ['layers', 'Queue', 'docs/cli/queues/', ['apachekafka', 'rabbitmq', 'natsdotio'], true],
+    ['hard-drive', 'Storage', 'docs/cli/storage/', [':S3', ':GCS', ':Azure Blob'], true],
+    ['network', 'Cluster', 'docs/cli/cluster/', ['kubernetes', 'docker:Docker Swarm'], false],
+    ['package', 'Registry', 'docs/cli/registry/', [':Docker Hub', ':GHCR', ':Harbor'], true],
+    ['lock', 'VPN', 'docs/cli/vpn/', ['wireguard', 'openvpn', 'tailscale'], true],
+    ['globe', 'Situs', 'docs/cli/sites/', [':Halaman internal lewat bastion atau VPN'], false],
+    ['key-round', 'Credential store', 'docs/cli/servers/#passwords-from-your-password-manager', [':AWS Secrets Manager', ':HashiCorp Vault'], true, true],
   ],
+  more: 'dan lainnya',
 };
 
 export const vault = {
@@ -221,7 +228,7 @@ export const faq = {
   title: 'Pertanyaan yang pertama kali diajukan',
   lede: 'Jawabannya diambil dari README dan panduan keamanannya.',
   items: [
-    ['Apa itu Komando?', 'Komando adalah command line DevOps yang gratis dan sumber terbuka, untuk pekerjaan yang Anda lakukan bersama agen AI Anda. Server, database, cache, antrean, bucket, cluster, dan VPN Anda ada di balik satu gerbang aman: kata sandi tetap di brankasnya, dan perubahan pada target yang Anda lindungi menunggu persetujuan Anda.'],
+    ['Apa itu Komando?', 'Komando adalah command line DevOps yang gratis dan sumber terbuka, untuk pekerjaan yang Anda lakukan bersama agen AI Anda. Server, database, cache, queue, bucket, cluster, dan VPN Anda ada di balik satu gerbang aman: kata sandi tetap di brankasnya, dan perubahan pada target yang Anda lindungi menunggu persetujuan Anda.'],
     ['Bisakah agen saya melihat kata sandi saya?', 'Tidak ada perintah Komando yang menunjukkan kata sandi kepada agen, dan nilai di keluaran server disembunyikan sebaik yang bisa dilakukan Komando. Brankas tidak tersegel dari program lain yang berjalan sebagai pengguna Anda.'],
     ['Agen apa saja yang didukung?', '<code>komando agent skill install</code> mengajari Claude Code, Codex, Cursor, dan Gemini CLI memakai Komando. Untuk agen lain, setel <code>KOMANDO_AGENT=1</code> di lingkungan tempat agen itu menjalankan perintah.'],
     ['Apakah Komando mengirim data tentang saya?', 'Tidak. Komando tidak punya statistik pemakaian dan laporan crash. Paling sering sekali sehari Komando menanyakan tag rilis terbaru ke GitHub, dan <code>komando config set update_notice off</code> menghentikannya.'],

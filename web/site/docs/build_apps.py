@@ -769,7 +769,6 @@ def build_platform(platform, lang, english_ids):
                + f'<article class="g-article">{breadcrumb(trail_head(platform, page.path, lang) + [(title, None)], lang)}'
                + f'<h1 class="ef-page-title">{html.escape(title)}</h1><p class="g-lead">{html.escape(summary)}</p>{app_status(page.path, lang, bool(page.coming) and slug != "coming")}{toc(headings, lang)}'
                + f'<div class="g-body">{body}</div>{prev_next(platform, slug, lang)}'
-               + f'<p class="g-path g-small g-muted">{lang.ui("Help link for this page")}: <code>{code_html("/" + lang.base + page.path)}</code></p>'
                + '</article></div></main>\n' + foot(page.path, lang))
         os.makedirs(os.path.join(lang.out(platform), slug), exist_ok=True)
         with open(os.path.join(lang.out(platform), slug, "index.html"), "w", encoding="utf-8") as f:
@@ -809,7 +808,7 @@ def build_platform(platform, lang, english_ids):
            + f'<p class="g-lead">{lead_html}</p>{app_status(land.path, lang)}'
            + f'<div class="g-body g-intro">{status_table(platform, lang)}{land_body}{where}{legend}</div>'
            + "".join(cards)
-           + f'<p class="g-path g-small g-muted">{lang.ui("Help link for this page")}: <code>{code_html("/" + lang.base + land.path)}</code></p></article></div></main>\n'
+           + '</article></div></main>\n'
            + foot(land.path, lang))
     os.makedirs(lang.out(platform), exist_ok=True)
     with open(os.path.join(lang.out(platform), "index.html"), "w", encoding="utf-8") as f:

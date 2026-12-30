@@ -1,6 +1,8 @@
 // The English copy of the pricing page, word for word the approved design of round 4 (2026-12-22). The paid plans
 // are coming soon. The Indonesian twin is pricing.id.mjs.
 
+import { CONTACT, RELEASES } from './contact.mjs';
+
 export const meta = {
   title: 'Pricing · Komando',
   description: 'The Komando command line is free and open source. Pro adds sync, phone approvals and the AI assistant; Team adds shared vaults. Both are coming soon.',
@@ -10,17 +12,17 @@ export const hero = {
   label: 'Pricing',
   title: 'Free to run. Pay when your team grows.',
   lede: 'The command line, every safety check and every target are free. Plans add sync, approvals from your phone, the AI assistant and teams.',
-  noteHtml: '<b class="ink">Pro and Team are coming soon.</b> Ask to be told the day they open. The Free plan is yours today.',
+  noteHtml: '<b class="ink">Pro and Team are coming soon.</b> Watch the releases on GitHub to hear the day they open. The Free plan is yours today.',
 };
 
 export const plans = [
   { name: 'Free', price: '$0', per: 'For one person, forever', ready: true, action: 'Download', href: 'download/',
     points: ['The command line on macOS, Linux and Windows', 'Every kind of target', 'Sealed vault, approvals, audit log', 'Agent skill for Claude Code, Codex, Cursor, Gemini CLI', 'Apps for Mac, iPhone and iPad when they ship'] },
-  { name: 'Pro', pop: true, price: '$9', per: 'A month', ready: false, action: 'Get notified', href: '#notify', icon: 'bell',
+  { name: 'Pro', pop: true, price: '$9', per: 'A month', ready: false, action: 'Watch releases', href: RELEASES, icon: 'bell',
     points: ['Everything in Free', 'Sync between your devices, end-to-end encrypted', 'Approve from your phone', 'Built-in AI assistant'] },
-  { name: 'Team', price: '$15', per: 'A user a month', ready: false, action: 'Get notified', href: '#notify', icon: 'bell',
+  { name: 'Team', price: '$15', per: 'A user a month', ready: false, action: 'Watch releases', href: RELEASES, icon: 'bell',
     points: ['Everything in Pro', 'Shared vaults with access levels', 'Team approvals and a two-person rule', 'Recovery kit, two of several people'] },
-  { name: 'Commercial license', price: 'Talk to us', per: 'For a closed-source product', ready: null, action: 'Read the license', href: 'https://github.com/sgnd/komando/blob/main/COMMERCIAL_LICENSE.md',
+  { name: 'Commercial license', price: 'Talk to us', per: 'For a closed-source product', ready: null, contact: CONTACT, action: 'Read the license', href: 'https://github.com/sgnd/komando/blob/main/COMMERCIAL_LICENSE.md',
     points: ['Build Komando into a product you do not open', 'For companies that cannot use AGPL software', 'Same code, same safety checks'] },
 ];
 

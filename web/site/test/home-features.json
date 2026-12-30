@@ -1,0 +1,95 @@
+{
+  "about": "Every page of the command line's docs/features at the release the site names, and where the home page shows it. A feature on the home page names its section and the words that show it, in both languages. A feature left off the home page says why, and its docs page carries it. test/home-features.test.mjs keeps this list equal to the docs pages built from docs/features.",
+  "home": {
+    "servers": {
+      "section": "targets",
+      "en": "SSH",
+      "id": "SSH"
+    },
+    "windows": {
+      "section": "targets",
+      "en": "WinRM",
+      "id": "WinRM"
+    },
+    "databases": {
+      "section": "targets",
+      "en": "PostgreSQL",
+      "id": "PostgreSQL"
+    },
+    "caches": {
+      "section": "targets",
+      "en": "Memcached",
+      "id": "Memcached"
+    },
+    "queues": {
+      "section": "targets",
+      "en": "RabbitMQ",
+      "id": "RabbitMQ"
+    },
+    "storage": {
+      "section": "targets",
+      "en": "Azure Blob",
+      "id": "Azure Blob"
+    },
+    "cluster": {
+      "section": "targets",
+      "en": "Docker Swarm",
+      "id": "Docker Swarm"
+    },
+    "registry": {
+      "section": "targets",
+      "en": "Harbor",
+      "id": "Harbor"
+    },
+    "vpn": {
+      "section": "targets",
+      "en": "WireGuard",
+      "id": "WireGuard"
+    },
+    "sites": {
+      "section": "targets",
+      "en": "Internal pages via a bastion or VPN",
+      "id": "Halaman internal lewat bastion atau VPN"
+    },
+    "targets": {
+      "section": "targets",
+      "en": "Every target, one way to name it",
+      "id": "Setiap target, satu cara menamainya"
+    },
+    "secrets": {
+      "section": "vault",
+      "en": "Passwords stay in the vault",
+      "id": "Kata sandi tetap di brankas"
+    },
+    "safety": {
+      "section": "callers",
+      "en": "Who runs the command decides who is asked",
+      "id": "Siapa yang menjalankan perintah menentukan siapa yang ditanya"
+    },
+    "output": {
+      "section": "product",
+      "en": "JSON for your agent",
+      "id": "JSON untuk agen Anda"
+    },
+    "install": {
+      "section": "hero",
+      "en": "install.sh",
+      "id": "install.sh"
+    }
+  },
+  "off": {
+    "answers": "A reference of the JSON fields that scripts and the apps read, not a feature to show.",
+    "commands": "A reference of every command, not a feature to show.",
+    "error-codes": "A reference of the error codes, not a feature to show.",
+    "glossary": "A reference of the words the docs use, not a feature to show.",
+    "settings": "A reference of the settings and files, not a feature to show.",
+    "security-standards": "A reference of the security standards the code is held to, not a feature to show; the Security page, linked from the vault section, says how Komando keeps you safe.",
+    "cloud": "AWS sign-in for storage, queue and registry targets; the targets section names S3, SQS and the registries. Its docs page carries it; the home page has no section for actions on a target.",
+    "tunnels": "An action on a target (bastions, port forwards), not a kind of target. Its docs page carries it; the home page has no section for actions on a target.",
+    "files": "An action on a target, not a kind of target. Its docs page carries it; the home page has no section for actions on a target.",
+    "health": "An action on a target, not a kind of target. Its docs page carries it; the home page has no section for actions on a target.",
+    "system": "An action on a target (services, logs, Docker, packages, users), not a kind of target. Its docs page carries it; the home page has no section for actions on a target.",
+    "rotate": "An action on keys and passwords, not a kind of target. Its docs page carries it; the home page has no section for actions on a target.",
+    "import": "An action (moving in from other tools), not a kind of target. Its docs page carries it; the home page has no section for actions on a target."
+  }
+}
