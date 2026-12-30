@@ -11,6 +11,8 @@ export const hero = {
   label: 'Security',
   title: 'Built so an agent can help without holding the keys',
   lede: 'Every claim on this page comes from Komando\'s own safety guide and source code, which are open for anyone to read.',
+  // the words of the lede that link their source
+  sources: [['safety guide', 'docs/shared/safety/'], ['source code', 'https://github.com/sgnd/komando']],
 };
 
 export const facts = [

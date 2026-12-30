@@ -13,7 +13,7 @@ import * as compareEn from './content/compare.en.mjs';
 import * as compareId from './content/compare.id.mjs';
 import * as downloadEn from './content/download.en.mjs';
 import * as downloadId from './content/download.id.mjs';
-import { GITHUB, INSTALL, art, codeTags, codeText, esc, href, icon, inline, mark, renderPage, sectionHead } from './parts.mjs';
+import { GITHUB, INSTALL, art, codeTags, codeText, esc, href, icon, inline, linked, mark, renderPage, sectionHead } from './parts.mjs';
 
 const HOME = { en: homeEn, id: homeId };
 
@@ -31,12 +31,12 @@ export function copyButton(c, kind, target, text, glyph, label, copiedStatus = c
 }
 
 /** The first block of an inner page: its name, its title (the page's h1), its lede, an extra part, and its drawing. */
-function pageHero(p, drawing, label, extra = '') {
+function pageHero(p, drawing, label, extra = '', to) {
   return `<section class="page-hero">
   <div class="wrap"><div class="ph-grid" data-enter><div class="ph-copy">
     <p class="t-label">${esc(p.hero.label)}</p>
     <h1 class="t-display">${esc(p.hero.title)}</h1>
-    <p class="t-lead">${esc(p.hero.lede)}</p>${extra}
+    <p class="t-lead">${linked(p.hero.lede, p.hero.sources, to)}</p>${extra}
   </div><div class="ph-art illo flow">${art(drawing, label)}${drawing === 'suite' ? `<span class="badge badge-soon art-soon" aria-hidden="true">${esc(p.soon)}</span>` : ''}</div></div>
   </div>
 </section>`;
@@ -82,9 +82,9 @@ function pricing(c, p, to) {
   ].join('\n');
 }
 
-function security(c, p) {
+function security(c, p, to) {
   return [
-    pageHero(p, 'safe', c.drawings.safe),
+    pageHero(p, 'safe', c.drawings.safe, '', to),
     `<section class="sec sec-top">
   <div class="wrap grid rows24">
     ${p.facts.map(([i, t, b]) => `<article class="card fact lift"><div class="disc">${icon(i, 22)}</div><h2 class="t-h3">${esc(t)}</h2><p class="t-body">${codeTags(b)}</p></article>`).join('\n    ')}
@@ -118,7 +118,7 @@ function security(c, p) {
   ].join('\n');
 }
 
-function compare(c, p) {
+function compare(c, p, to) {
   const side = (s, disc, kind, glyph) => `<article class="card versus ${kind}"><div class="head">${disc}<h2 class="t-h3">${esc(s.title)}</h2></div>
       <ul>${s.points.map((t) => `<li>${icon(glyph, 20)}<span>${esc(t)}</span></li>`).join('')}</ul></article>`;
   return [
@@ -141,6 +141,7 @@ function compare(c, p) {
         </tbody>
       </table>
     </div>
+    <p class="t-body mt24 switch-from">${esc(p.jobs.switchFrom.text)} <a href="${to('docs/cli/switch-from-termius/')}">${esc(p.jobs.switchFrom.link)}</a></p>
   </div>
 </section>`,
     `<section class="sec" id="not-for">

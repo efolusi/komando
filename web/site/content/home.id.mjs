@@ -226,7 +226,9 @@ export const plans = {
 
 export const faq = {
   title: 'Pertanyaan yang pertama kali diajukan',
-  lede: 'Jawabannya diambil dari README dan panduan keamanannya.',
+  lede: 'Jawabannya diambil dari README dan panduan keamanan.',
+  // the words of the lede that link their source
+  sources: [['README', 'https://github.com/sgnd/komando#readme'], ['panduan keamanan', 'docs/shared/safety/']],
   items: [
     ['Apa itu Komando?', 'Komando adalah command line DevOps yang gratis dan sumber terbuka, untuk pekerjaan yang Anda lakukan bersama agen AI Anda. Server, database, cache, queue, bucket, cluster, dan VPN Anda ada di balik satu gerbang aman: kata sandi tetap di brankasnya, dan perubahan pada target yang Anda lindungi menunggu persetujuan Anda.'],
     ['Bisakah agen saya melihat kata sandi saya?', 'Tidak ada perintah Komando yang menunjukkan kata sandi kepada agen, dan nilai di keluaran server disembunyikan sebaik yang bisa dilakukan Komando. Brankas tidak tersegel dari program lain yang berjalan sebagai pengguna Anda.'],

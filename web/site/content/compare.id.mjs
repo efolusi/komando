@@ -32,6 +32,8 @@ export const jobs = {
   lede: 'Kolom kiri adalah cara pekerjaan itu sering dilakukan hari ini. Kolom kanan adalah perintah Komando dari dokumentasinya.',
   caption: 'Pekerjaan yang sama secara manual dan dengan Komando',
   head: ['Pekerjaan', 'Manual', 'Dengan Komando'],
+  // the one other tool the docs have a page for
+  switchFrom: { text: 'Pindah dari Termius? Satu halaman dokumentasi memindahkan host, kata sandi, dan key-nya ke Komando:', link: 'Pindah dari Termius' },
   rows: [
     ['Menjalankan perintah di server', '`ssh ubuntu@203.0.113.10 uptime`', '`komando host ssh exec web1 -- uptime`'],
     ['Query database', '`psql -h … -U … -c "select count(*) from users"` dengan kata sandi di variabel lingkungan', '`komando database postgres query prod-db "select count(*) from users"`; hanya membaca kecuali Anda menambahkan `--write`'],

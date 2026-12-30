@@ -308,6 +308,7 @@ h2+.t-lead{margin-top:16px}
 .mt-auto{margin-top:auto}
 .lnk-ic{color:var(--text-link);display:flex}
 .more-link{color:var(--text-link);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.t-lead a,.switch-from a{color:var(--text-link);text-decoration:underline;text-underline-offset:4px}
 .ul{text-decoration:underline;text-underline-offset:3px}
 .half{grid-column:span 6}
 

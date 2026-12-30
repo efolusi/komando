@@ -27,6 +27,10 @@ export const DRAFTS_ON = JSON.parse(readFileSync(join(HERE, 'content', 'drafts',
 const YEAR = new Date().getFullYear();
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/** Text that names its sources: each [words, link] makes the first place the words stand a link, through to(). */
+export const linked = (text, links = [], to = (l) => l) =>
+  links.reduce((h, [w, l]) => h.replace(esc(w), () => `<a href="${esc(to(l))}">${esc(w)}</a>`), esc(text));
 // codeText is the HTML inside a <code> element: a command, flag or address wraps only at a space,
 // after a / or |, or after a , = & or : (not a :/) that has two characters before it, never
 // inside a word or a flag such as --dry-run. In a word of more than 20 characters a "." may end a line too, when it ends
