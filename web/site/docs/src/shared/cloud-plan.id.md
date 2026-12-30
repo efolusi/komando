@@ -1,6 +1,6 @@
 # Paket cloud
 
-Command line Komando gratis dan open source, dan aplikasi Komando untuk Mac, iPhone, dan iPad juga gratis. Halaman ini tentang paket berbayar, yang segera hadir.
+Command line Komando gratis dan open source, dan aplikasi Komando untuk Mac, iPhone, dan iPad juga gratis. Halaman ini tentang dua paket berbayar, Pro dan Tim, yang segera hadir.
 
 ## Yang gratis sekarang
 
@@ -23,4 +23,4 @@ Aplikasinya segera hadir, gratis tanpa masa uji coba:
 
 ## Harga
 
-Segera hadir.
+Pro: $9 per bulan. Tim: $15 per pengguna per bulan. Keduanya segera hadir, dengan harga di halaman harga.

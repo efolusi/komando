@@ -33,6 +33,8 @@ export const jobs = {
   lede: 'The left column is how the job is often done today. The right column is the Komando command from its documentation.',
   caption: 'The same job by hand and with Komando',
   head: ['Job', 'By hand', 'With Komando'],
+  // the one other tool the docs have a page for
+  switchFrom: { text: 'Coming from Termius? One docs page brings its hosts, passwords and keys over to Komando:', link: 'Switch from Termius' },
   rows: [
     ['Run a command on a server', '`ssh ubuntu@203.0.113.10 uptime`', '`komando host ssh exec web1 -- uptime`'],
     ['Query a database', '`psql -h … -U … -c "select count(*) from users"` with the password in an environment variable', '`komando database postgres query prod-db "select count(*) from users"`; reads only unless you add `--write`'],

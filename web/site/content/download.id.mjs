@@ -20,7 +20,7 @@ export const unix = {
 
 export const windows = {
   title: 'Windows',
-  bodyHtml: 'Unduh <span class="mono ink">komando_windows_amd64.zip</span> (atau <span class="mono ink">komando_windows_arm64.zip</span> di komputer ARM) dari halaman Rilis dan taruh komando.exe di folder yang ada di PATH.',
+  bodyHtml: 'Unduh <span class="mono ink">komando_windows_amd64.zip</span> (atau <span class="mono ink">komando_windows_arm64.zip</span> di komputer ARM) dan <span class="mono ink">checksums.txt</span> dari halaman Rilis. Di PowerShell, <span class="mono ink">Get-FileHash komando_windows_amd64.zip</span> harus mencetak SHA-256 yang sama dengan baris zip itu di checksums.txt; jika berbeda, hapus zip-nya. Lalu ekstrak zip-nya, taruh komando.exe di sebuah folder, tambahkan folder itu ke Path lewat "Edit environment variables for your account", dan jalankan <span class="mono ink">komando version</span> di terminal baru.',
   action: 'Buka halaman Rilis',
 };
 

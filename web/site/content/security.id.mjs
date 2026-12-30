@@ -11,6 +11,8 @@ export const hero = {
   label: 'Keamanan',
   title: 'Dibuat agar agen bisa membantu tanpa memegang kuncinya',
   lede: 'Setiap klaim di halaman ini berasal dari panduan keamanan dan kode sumber Komando sendiri, yang terbuka untuk dibaca siapa pun.',
+  // the words of the lede that link their source
+  sources: [['panduan keamanan', 'docs/shared/safety/'], ['kode sumber', 'https://github.com/sgnd/komando']],
 };
 
 export const facts = [

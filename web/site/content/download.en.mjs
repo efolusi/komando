@@ -21,7 +21,7 @@ export const unix = {
 
 export const windows = {
   title: 'Windows',
-  bodyHtml: 'Download <span class="mono ink">komando_windows_amd64.zip</span> (or <span class="mono ink">komando_windows_arm64.zip</span> on an ARM computer) from Releases and put komando.exe in a folder on your PATH.',
+  bodyHtml: 'Download <span class="mono ink">komando_windows_amd64.zip</span> (or <span class="mono ink">komando_windows_arm64.zip</span> on an ARM computer) and <span class="mono ink">checksums.txt</span> from Releases. In PowerShell, <span class="mono ink">Get-FileHash komando_windows_amd64.zip</span> must print the SHA-256 that checksums.txt gives for the zip; if it differs, delete the zip. Then unzip it, put komando.exe in a folder, add that folder to Path under "Edit environment variables for your account", and run <span class="mono ink">komando version</span> in a new terminal.',
   action: 'Open Releases',
 };
 

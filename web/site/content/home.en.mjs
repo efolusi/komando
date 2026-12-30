@@ -235,6 +235,8 @@ export const plans = {
 export const faq = {
   title: 'Questions people ask first',
   lede: 'The answers come from the README and the safety guide.',
+  // the words of the lede that link their source
+  sources: [['README', 'https://github.com/sgnd/komando#readme'], ['safety guide', 'docs/shared/safety/']],
   items: [
     ['What is Komando?', 'Komando is a free, open-source command line for the DevOps work you share with your AI agent. Your servers, databases, caches, queues, buckets, clusters and VPNs sit behind one safe gate: passwords stay in its vault, and a change to a target you protect waits for your yes.'],
     ['Can my agent see my passwords?', 'No Komando command shows a password to an agent, and a value in a server\'s output is hidden as well as Komando can. The vault is not sealed against other programs that run as your user.'],

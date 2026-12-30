@@ -19,7 +19,7 @@ import * as id from './content/home.id.mjs';
 import * as docsEn from './content/docs.en.mjs';
 import * as docsId from './content/docs.id.mjs';
 import { renderDrafts } from './content/drafts/render.mjs';
-import { BASE, GITHUB, HERE, ICONS_V, INSTALL, art, codeTags, codeText, esc, sectionHead, footer, header, headShared, href, icon, iconLinks, inline, named, renderPage } from './parts.mjs';
+import { BASE, GITHUB, HERE, ICONS_V, INSTALL, art, codeTags, codeText, esc, sectionHead, footer, header, headShared, href, icon, iconLinks, inline, linked, named, renderPage } from './parts.mjs';
 import { PAGES, copyButton } from './pages.mjs';
 
 export { header, footer };
@@ -169,7 +169,7 @@ function homeBody(c, root) {
 
   const faq = `<section class="sec sunken" id="faq">
   <div class="wrap">
-    <div class="sec-head" data-reveal><h2 class="t-h2">${esc(c.faq.title)}</h2><p class="t-lead">${esc(c.faq.lede)}</p></div>
+    <div class="sec-head" data-reveal><h2 class="t-h2">${esc(c.faq.title)}</h2><p class="t-lead">${linked(c.faq.lede, c.faq.sources, to)}</p></div>
     <div class="faq sec-body">
       ${c.faq.items.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(q)}<span>${icon('chevron-down', 16)}</span></summary><div class="ans"><p class="t-body">${codeTags(a)}</p></div></details>`).join('\n      ')}
     </div>
