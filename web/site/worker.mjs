@@ -31,7 +31,8 @@ export async function handle(request, env) {
   if (path === '/en' || path.startsWith('/en/')) {
     // one leading slash only: /en//example.org or /en/\\example.org must not become an address on another host
     const rest = '/' + path.slice(3).replace(/^[/\\]+/, '');
-    return new Response(null, { status: 308, headers: { Location: rest + url.search } });
+    // 307 and no-store: this address scheme is due to change (English moves under /en/), so no browser may keep it
+    return new Response(null, { status: 307, headers: { Location: rest + url.search, 'Cache-Control': 'private, no-store' } });
   }
 
   const page = langOf(path);
