@@ -14,14 +14,14 @@ import * as id from '../content/home.id.mjs';
 
 const SITE = join(dirname(fileURLToPath(import.meta.url)), '..');
 
-const CLI = { tag: 'v0.34.0', commit: 'bf6793de0b2d716b2a7f4f48613efac7e22262fb' };
+const CLI = { tag: 'v0.35.0', commit: '01fd11db18bc6a1f30f782ab750f9251f935bda1' };
 
 // docs/features/safety.md:36: read-only by default covers three commands, not every target.
 const READ_ONLY_BY_DEFAULT = ['database KIND query', 'cache redis raw', 'cluster kubernetes raw'];
 // docs/features/safety.md:62-64: a protected target asks before every command komando does not know only reads.
 const PROTECTED_ASKS = 'A server that matters is marked protected. There komando asks before every command it does not know only reads';
 
-// The assets of release v0.34.0 (gh release view v0.34.0 -R sgnd/komando --json assets).
+// The assets of release v0.35.0 (gh release view v0.35.0 -R sgnd/komando --json assets).
 const RELEASE_ASSETS = [
   'checksums.txt', 'checksums.txt.sig',
   'komando_darwin_amd64.tar.gz', 'komando_darwin_arm64.tar.gz',

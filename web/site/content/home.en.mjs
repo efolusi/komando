@@ -6,7 +6,7 @@
 
 import { CONTACT, NEW_ISSUE, RELEASES } from './contact.mjs';
 
-export const release = 'v0.34.0';
+export const release = 'v0.35.0';
 
 export const meta = {
   lang: 'en',

@@ -92,6 +92,8 @@ const KEEP = [
   ['docs/cli/cloud/', 'sign-in are not available yet', UPSTREAM],
   ['docs/cli/cloud/', 'Google Cloud dan Azure belum tersedia', UPSTREAM],
   ['docs/shared/security-standards/', 'Not yet: OpenSSH 10.4 s hybrid signature is experimental', UPSTREAM],
+  ['docs/shared/security-standards/', '1Password Connect) are not built yet', UPSTREAM],
+  ['docs/shared/security-standards/', '1Password Connect) belum dibuat', UPSTREAM],
   ['docs/shared/security-standards/', 'Not yet: an ML-DSA signature next to Ed25519 is planned', UPSTREAM],
   ['docs/shared/security-standards/', 'OpenSSH 10.4 masih eksperimental', UPSTREAM],
   ['docs/shared/security-standards/', 'di samping Ed25519 sudah direncanakan', UPSTREAM],

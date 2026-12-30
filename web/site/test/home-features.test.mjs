@@ -36,7 +36,7 @@ const docsFeatures = () => {
 
 test('every docs/features page is placed on the home page or left off with a reason', () => {
   const features = docsFeatures();
-  // v0.34.0 has 29 files in docs/features: README.md (the index, the site's own docs home) and 28 feature pages
+  // v0.35.0 has 29 files in docs/features: README.md (the index, the site's own docs home) and 28 feature pages
   assert.ok(features.size >= 28, `${features.size} feature pages found`);
   const placed = [...Object.keys(MAP.home), ...Object.keys(MAP.off)];
   assert.equal(new Set(placed).size, placed.length, 'a feature is both on the home page and left off');
@@ -56,7 +56,7 @@ test('each placed feature shows on the home page, in its section, in both langua
   }
 });
 
-// docs/features/secrets.md at v0.34.0: outside stores "are meant to come in as read-only providers under credential;
+// docs/features/secrets.md at v0.35.0: outside stores "are meant to come in as read-only providers under credential;
 // that is not built yet", and internal/cli/root.go:243-247 refuses `credential store`. So the row says Coming soon.
 test('the outside secret stores show as Coming soon, not as working', () => {
   for (const [lang, c] of Object.entries({ en, id })) {
