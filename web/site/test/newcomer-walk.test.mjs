@@ -59,7 +59,9 @@ test('the Windows card checks the zip against checksums.txt, then says how to re
   for (const f of ['download/index.html', 'id/download/index.html']) {
     const card = /<h2 class="t-h3">Windows<\/h2>[\s\S]*?<\/article>/.exec(read(f));
     assert.ok(card, `${f}: no Windows card`);
-    for (const step of ['checksums.txt', 'Get-FileHash komando_windows_amd64.zip', 'SHA-256', 'Path', 'komando version'])
+    for (const step of ['checksums.txt', 'PowerShell', 'Get-FileHash .\\komando_windows_amd64.zip', 'arm64', 'SHA-256', 'Path', 'komando version'])
       assert.ok(card[0].includes(step), `${f}: the Windows card does not give "${step}"`);
+    // Get-FileHash prints capitals, checksums.txt small letters: the card says the case does not matter
+    assert.match(card[0], /case does not matter|besar kecil huruf tidak berpengaruh/, `${f}: the card does not say the case of the hash does not matter`);
   }
 });
